@@ -1,12 +1,20 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/async_value_view.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level.dart';
+import '../application/game_session_notifier.dart';
+import '../application/scene_image_provider.dart';
+import '../game/hidden_object_game.dart';
+import 'widgets/level_complete_overlay.dart';
+import 'widgets/object_tray.dart';
+import 'widgets/scene_view.dart';
 
-/// Phase 1 placeholder: proves a level loads end to end and lists its
-/// objects. Phase 2 replaces the body with the Flame scene.
+/// Loads a level and its scene image, then shows the game.
 class GameplayScreen extends ConsumerWidget {
   const GameplayScreen({super.key, required this.levelId});
 
@@ -17,24 +25,129 @@ class GameplayScreen extends ConsumerWidget {
     final level = ref.watch(levelProvider(levelId));
 
     return Scaffold(
-      appBar: AppBar(title: Text(level.value?.title ?? '')),
       body: AsyncValueView<Level>(
         value: level,
         onRetry: () => ref.invalidate(levelProvider(levelId)),
-        data: (level) => ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Text(
-              '${level.objects.length} gizli nesne',
-              style: Theme.of(context).textTheme.titleLarge,
+        data: (level) {
+          final asset = level.scene.asset;
+          return AsyncValueView<ui.Image>(
+            value: ref.watch(sceneImageProvider(asset)),
+            onRetry: () => ref.invalidate(sceneImageProvider(asset)),
+            data: (image) => GameplayView(level: level, sceneImage: image),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// The game itself: scene, HUD and end-of-level overlay.
+class GameplayView extends ConsumerStatefulWidget {
+  const GameplayView({
+    super.key,
+    required this.level,
+    required this.sceneImage,
+  });
+
+  final Level level;
+  final ui.Image sceneImage;
+
+  @override
+  ConsumerState<GameplayView> createState() => _GameplayViewState();
+}
+
+class _GameplayViewState extends ConsumerState<GameplayView> {
+  late HiddenObjectGame _game = _createGame();
+
+  HiddenObjectGame _createGame() => HiddenObjectGame(
+    level: widget.level,
+    sceneImage: widget.sceneImage,
+    onSceneTap: (point, {required tolerance}) => ref
+        .read(gameSessionProvider(widget.level).notifier)
+        .tap(point, tolerance: tolerance),
+  );
+
+  void _restart() {
+    ref.invalidate(gameSessionProvider(widget.level));
+    // A fresh game drops every marker and resets the camera.
+    setState(() => _game = _createGame());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final session = ref.watch(gameSessionProvider(widget.level));
+
+    return SafeArea(
+      child: Column(
+        children: [
+          Expanded(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                SceneView(
+                  key: ObjectKey(_game),
+                  game: _game,
+                  acceptTaps: !session.isComplete,
+                ),
+                const Positioned(top: 8, left: 8, child: _HudBackButton()),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: _ProgressBadge(
+                    found: session.foundCount,
+                    total: session.targets.length,
+                  ),
+                ),
+                if (session.isComplete)
+                  LevelCompleteOverlay(
+                    misses: session.misses,
+                    onReplay: _restart,
+                    onExit: () => context.pop(),
+                  ),
+              ],
             ),
-            const SizedBox(height: 8),
-            for (final object in level.objects)
-              ListTile(
-                leading: const Icon(Icons.search),
-                title: Text(object.name),
-              ),
-          ],
+          ),
+          ObjectTray(session: session),
+        ],
+      ),
+    );
+  }
+}
+
+class _HudBackButton extends StatelessWidget {
+  const _HudBackButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return BackButton(
+      style: IconButton.styleFrom(
+        backgroundColor: Theme.of(context).colorScheme.surface
+            .withValues(alpha: 0.7),
+      ),
+    );
+  }
+}
+
+class _ProgressBadge extends StatelessWidget {
+  const _ProgressBadge({required this.found, required this.total});
+
+  final int found;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.surface.withValues(alpha: 0.7),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        child: Text(
+          '$found / $total',
+          style: Theme.of(context).textTheme.titleMedium
+              ?.copyWith(color: colors.primary),
         ),
       ),
     );

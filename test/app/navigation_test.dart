@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/app/app.dart';
+import 'package:hidden_world/features/gameplay/application/scene_image_provider.dart';
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
@@ -10,7 +11,10 @@ import '../helpers/level_fixtures.dart';
 Future<void> _pumpApp(WidgetTester tester, LevelRepository repository) async {
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [levelRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        levelRepositoryProvider.overrideWithValue(repository),
+        sceneImageProvider.overrideWith((ref, asset) => testSceneImage()),
+      ],
       child: const HiddenWorldApp(),
     ),
   );
@@ -52,8 +56,11 @@ void main() {
     expect(find.text('Test World'), findsOneWidget);
 
     await tester.tap(find.text('Test Level'));
-    await tester.pumpAndSettle();
-    expect(find.text('2 gizli nesne'), findsOneWidget);
+    // The game loop never settles: pump frames instead.
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text('0 / 2'), findsOneWidget);
     expect(find.text('Fincan'), findsOneWidget);
 
     await _back(tester);
