@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
 import '../../features/economy/domain/currency.dart';
+import 'app_database.steps.dart';
 import 'tables.dart';
 
 part 'app_database.g.dart';
@@ -11,7 +12,9 @@ part 'app_database.g.dart';
 /// Changing a table means bumping [schemaVersion], running
 /// `dart run drift_dev make-migrations` and writing the step in
 /// [migration]; the generated tests then prove old saves upgrade safely.
-@DriftDatabase(tables: [LevelProgressTable, CurrencyLedgerTable])
+@DriftDatabase(
+  tables: [LevelProgressTable, CurrencyLedgerTable, AppSettingsTable],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
@@ -20,11 +23,16 @@ class AppDatabase extends _$AppDatabase {
       AppDatabase(driftDatabase(name: 'hidden_world'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
-  MigrationStrategy get migration =>
-      MigrationStrategy(onCreate: (m) => m.createAll());
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) => m.createAll(),
+    onUpgrade: stepByStep(
+      // v2: player settings.
+      from1To2: (m, schema) => m.createTable(schema.appSettings),
+    ),
+  );
 
   /// All saved level records, updated live.
   Stream<List<LevelProgressRow>> watchLevelProgress() =>
@@ -33,6 +41,27 @@ class AppDatabase extends _$AppDatabase {
   Future<LevelProgressRow?> levelProgressById(String levelId) => (select(
     levelProgressTable,
   )..where((t) => t.levelId.equals(levelId))).getSingleOrNull();
+
+  /// All settings as key/value pairs, updated live.
+  Stream<Map<String, String>> watchSettings() =>
+      select(appSettingsTable)
+          .watch()
+          .map((rows) => {for (final row in rows) row.key: row.value});
+
+  Future<void> writeSetting(String key, String value) =>
+      into(appSettingsTable)
+          .insertOnConflictUpdate(AppSettingRow(key: key, value: value));
+
+  Future<bool> ledgerEntryExists(String reason, String referenceId) =>
+      _ledgerEntry(reason, referenceId).get().then((rows) => rows.isNotEmpty);
+
+  Stream<bool> watchLedgerEntryExists(String reason, String referenceId) =>
+      _ledgerEntry(reason, referenceId).watch().map((rows) => rows.isNotEmpty);
+
+  Selectable<CurrencyLedgerRow> _ledgerEntry(String reason, String ref) =>
+      select(currencyLedgerTable)
+        ..where((t) => t.reason.equals(reason) & t.referenceId.equals(ref))
+        ..limit(1);
 
   /// Current balance of [currency], updated live.
   Stream<int> watchBalance(Currency currency) =>

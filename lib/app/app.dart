@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/audio/presentation/audio_host.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 
@@ -15,6 +16,7 @@ class HiddenWorldApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(),
       routerConfig: ref.watch(appRouterProvider),
+      builder: (context, child) => AudioHost(child: child!),
     );
   }
 }

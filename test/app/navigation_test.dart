@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/app/app.dart';
+import 'package:hidden_world/features/audio/application/game_feedback.dart';
+import 'package:hidden_world/features/economy/domain/gifts.dart';
+import 'package:hidden_world/features/economy/domain/ledger_reason.dart';
 import 'package:hidden_world/features/gameplay/application/scene_image_provider.dart';
 import 'package:hidden_world/features/gameplay/domain/game_mode.dart';
 import 'package:hidden_world/features/gameplay/presentation/gameplay_screen.dart';
@@ -10,8 +13,11 @@ import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
 import 'package:hidden_world/features/progress/domain/level_progress.dart';
+import 'package:hidden_world/features/settings/application/settings_providers.dart';
+import 'package:hidden_world/features/settings/domain/app_settings.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../helpers/fake_audio_and_settings.dart';
 import '../helpers/fake_progress_repository.dart';
 import '../helpers/level_fixtures.dart';
 
@@ -19,6 +25,8 @@ Future<void> _pumpApp(
   WidgetTester tester,
   LevelRepository repository, {
   FakeProgressRepository? progress,
+  FakeAudioPlayer? audio,
+  FakeSettingsRepository? settings,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -28,6 +36,10 @@ Future<void> _pumpApp(
           progress ?? FakeProgressRepository(),
         ),
         sceneImageProvider.overrideWith((ref, asset) => testSceneImage()),
+        audioPlayerProvider.overrideWithValue(audio ?? FakeAudioPlayer()),
+        settingsRepositoryProvider.overrideWithValue(
+          settings ?? FakeSettingsRepository(),
+        ),
       ],
       child: const HiddenWorldApp(),
     ),
@@ -53,6 +65,14 @@ class _FlakyRepository extends FakeLevelRepository {
     return super.loadCatalog();
   }
 }
+
+/// A returning player: no gift pops up and changes the numbers under test.
+FakeProgressRepository _withGiftsClaimed(FakeProgressRepository progress) =>
+    progress
+      ..gifts.addAll([
+        '${LedgerReason.welcomeBonus}/welcome',
+        '${LedgerReason.dailyReward}/${Gift.dayKey(DateTime.now())}',
+      ]);
 
 void main() {
   testWidgets('splash loads content and opens the home screen', (tester) async {
@@ -101,19 +121,72 @@ void main() {
     expect(find.byType(CountdownBadge), findsOneWidget);
   });
 
+  testWidgets('a new player gets the welcome gift once', (tester) async {
+    final progress = FakeProgressRepository();
+    await _pumpApp(tester, FakeLevelRepository(), progress: progress);
+
+    expect(find.text('Hoş geldin! +100 altın kazandın.'), findsOneWidget);
+    expect(find.bySemanticsLabel('Altın: 100'), findsOneWidget);
+
+    // Coming back to the home screen pays nothing more.
+    await tester.tap(find.text('Ayarlar'));
+    await tester.pumpAndSettle();
+    await _back(tester);
+    expect(progress.gold, 100);
+  });
+
+  testWidgets('the daily gift is collected once', (tester) async {
+    final progress = FakeProgressRepository()
+      ..gifts.add('${LedgerReason.welcomeBonus}/welcome');
+    await _pumpApp(tester, FakeLevelRepository(), progress: progress);
+
+    await tester.tap(find.text('Günlük ödül'));
+    await tester.pumpAndSettle();
+
+    expect(progress.gold, 25);
+    expect(find.text('Günlük ödül'), findsNothing);
+  });
+
+  testWidgets('settings switch the music and are saved', (tester) async {
+    final audio = FakeAudioPlayer();
+    final settings = FakeSettingsRepository();
+    await _pumpApp(
+      tester,
+      FakeLevelRepository(),
+      audio: audio,
+      settings: settings,
+    );
+    expect(audio.musicPlaying, isTrue);
+    expect(audio.preloads, 1);
+
+    await tester.tap(find.text('Ayarlar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Müzik'));
+    await tester.pumpAndSettle();
+
+    expect(settings.stored, {SettingKeys.music: 'false'});
+    expect(audio.musicPlaying, isFalse);
+    final musicSwitch = tester.widget<SwitchListTile>(
+      find.widgetWithText(SwitchListTile, 'Müzik'),
+    );
+    expect(musicSwitch.value, isFalse);
+  });
+
   testWidgets('home shows saved gold and total stars', (tester) async {
     await _pumpApp(
       tester,
       FakeLevelRepository(),
-      progress: FakeProgressRepository(
-        gold: 120,
-        progress: {
-          testLevelId: const LevelProgress(
-            levelId: testLevelId,
-            bestStars: 2,
-            completions: 1,
-          ),
-        },
+      progress: _withGiftsClaimed(
+        FakeProgressRepository(
+          gold: 120,
+          progress: {
+            testLevelId: const LevelProgress(
+              levelId: testLevelId,
+              bestStars: 2,
+              completions: 1,
+            ),
+          },
+        ),
       ),
     );
 
@@ -164,7 +237,7 @@ void main() {
 
     await tester.tap(find.text('Ayarlar'));
     await tester.pumpAndSettle();
-    expect(find.text('Ayarlar yakında eklenecek.'), findsOneWidget);
+    expect(find.text('Ses efektleri'), findsOneWidget);
 
     await _back(tester);
     expect(find.text('Oyna'), findsOneWidget);

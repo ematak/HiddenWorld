@@ -2,6 +2,7 @@ import 'package:flame/extensions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/core/providers/clock_provider.dart';
+import 'package:hidden_world/features/audio/application/game_feedback.dart';
 import 'package:hidden_world/features/gameplay/application/game_session_notifier.dart';
 import 'package:hidden_world/features/gameplay/domain/game_mode.dart';
 import 'package:hidden_world/features/gameplay/domain/game_session.dart';
@@ -9,8 +10,10 @@ import 'package:hidden_world/features/gameplay/presentation/gameplay_screen.dart
 import 'package:hidden_world/features/gameplay/presentation/widgets/scene_view.dart';
 import 'package:hidden_world/features/level/domain/level.dart';
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
+import 'package:hidden_world/features/settings/application/settings_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fake_audio_and_settings.dart';
 import 'fake_progress_repository.dart';
 import 'level_fixtures.dart';
 
@@ -41,6 +44,8 @@ Future<FakeProgressRepository> pumpGameplay(
   GameMode mode = GameMode.classic,
   required DateTime Function() clock,
   int gold = 0,
+  FakeAudioPlayer? audio,
+  FakeSettingsRepository? settings,
 }) async {
   final repository = FakeProgressRepository(gold: gold);
   await tester.pumpWidget(
@@ -48,6 +53,10 @@ Future<FakeProgressRepository> pumpGameplay(
       overrides: [
         progressRepositoryProvider.overrideWithValue(repository),
         clockProvider.overrideWithValue(clock),
+        audioPlayerProvider.overrideWithValue(audio ?? FakeAudioPlayer()),
+        settingsRepositoryProvider.overrideWithValue(
+          settings ?? FakeSettingsRepository(),
+        ),
       ],
       child: MaterialApp(
         home: Scaffold(

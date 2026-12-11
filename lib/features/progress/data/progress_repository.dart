@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../economy/domain/currency.dart';
+import '../../economy/domain/gifts.dart';
 import '../../economy/domain/ledger_reason.dart';
 import '../../level/domain/level.dart';
 import '../domain/level_progress.dart';
@@ -26,6 +27,12 @@ abstract interface class ProgressRepository {
     Duration? timeLeft,
     Duration? timeLimit,
   });
+
+  /// Pays [gift] unless it was paid before; returns whether it paid.
+  Future<bool> claimGift(Gift gift, {required DateTime at});
+
+  /// Whether [gift] has been paid, updated live.
+  Stream<bool> watchGiftClaimed(Gift gift);
 
   /// Takes [amount] gold for [reason] if the balance covers it; returns
   /// whether it did. Check and spend are one transaction, so two quick
@@ -110,6 +117,31 @@ class DriftProgressRepository implements ProgressRepository {
       return reward;
     });
   }
+
+  @override
+  Future<bool> claimGift(Gift gift, {required DateTime at}) {
+    return _db.transaction(() async {
+      if (await _db.ledgerEntryExists(gift.reason, gift.referenceId)) {
+        return false;
+      }
+      await _db
+          .into(_db.currencyLedgerTable)
+          .insert(
+            CurrencyLedgerTableCompanion.insert(
+              currency: Currency.gold,
+              amount: gift.gold,
+              reason: gift.reason,
+              referenceId: Value(gift.referenceId),
+              createdAt: at,
+            ),
+          );
+      return true;
+    });
+  }
+
+  @override
+  Stream<bool> watchGiftClaimed(Gift gift) =>
+      _db.watchLedgerEntryExists(gift.reason, gift.referenceId);
 
   @override
   Future<bool> trySpendGold(

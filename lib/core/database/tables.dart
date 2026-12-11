@@ -47,3 +47,17 @@ class CurrencyLedgerTable extends Table {
   TextColumn get referenceId => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
 }
+
+/// Player preferences as key/value text (added in schema v2). A generic
+/// table means a new setting never needs a schema migration.
+@DataClassName('AppSettingRow')
+class AppSettingsTable extends Table {
+  @override
+  String get tableName => 'app_settings';
+
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}

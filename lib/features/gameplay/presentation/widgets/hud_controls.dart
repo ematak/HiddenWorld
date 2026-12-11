@@ -152,7 +152,10 @@ class HintButton extends StatelessWidget {
         ],
       ),
       style: FilledButton.styleFrom(
-        backgroundColor: colors.surface.withValues(alpha: 0.7),
+        // The theme's large menu-button size is too big for the game bar.
+        minimumSize: const Size(0, 40),
+        visualDensity: VisualDensity.compact,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
       ),
     );
   }

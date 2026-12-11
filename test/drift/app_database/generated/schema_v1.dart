@@ -4,7 +4,8 @@
 //
 import 'package:drift/drift.dart';
 
-class LevelProgress extends Table with TableInfo {
+class LevelProgress extends Table
+    with TableInfo<LevelProgress, LevelProgressData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -83,8 +84,38 @@ class LevelProgress extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {levelId};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  LevelProgressData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LevelProgressData(
+      levelId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}level_id'],
+      )!,
+      worldId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}world_id'],
+      )!,
+      bestStars: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}best_stars'],
+      )!,
+      bestTimeMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}best_time_ms'],
+      ),
+      completions: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}completions'],
+      )!,
+      firstCompletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}first_completed_at'],
+      )!,
+      lastCompletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_completed_at'],
+      )!,
+    );
   }
 
   @override
@@ -98,7 +129,282 @@ class LevelProgress extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class CurrencyLedger extends Table with TableInfo {
+class LevelProgressData extends DataClass
+    implements Insertable<LevelProgressData> {
+  final String levelId;
+  final String worldId;
+  final int bestStars;
+  final int? bestTimeMs;
+  final int completions;
+  final int firstCompletedAt;
+  final int lastCompletedAt;
+  const LevelProgressData({
+    required this.levelId,
+    required this.worldId,
+    required this.bestStars,
+    this.bestTimeMs,
+    required this.completions,
+    required this.firstCompletedAt,
+    required this.lastCompletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['level_id'] = Variable<String>(levelId);
+    map['world_id'] = Variable<String>(worldId);
+    map['best_stars'] = Variable<int>(bestStars);
+    if (!nullToAbsent || bestTimeMs != null) {
+      map['best_time_ms'] = Variable<int>(bestTimeMs);
+    }
+    map['completions'] = Variable<int>(completions);
+    map['first_completed_at'] = Variable<int>(firstCompletedAt);
+    map['last_completed_at'] = Variable<int>(lastCompletedAt);
+    return map;
+  }
+
+  LevelProgressCompanion toCompanion(bool nullToAbsent) {
+    return LevelProgressCompanion(
+      levelId: Value(levelId),
+      worldId: Value(worldId),
+      bestStars: Value(bestStars),
+      bestTimeMs: bestTimeMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(bestTimeMs),
+      completions: Value(completions),
+      firstCompletedAt: Value(firstCompletedAt),
+      lastCompletedAt: Value(lastCompletedAt),
+    );
+  }
+
+  factory LevelProgressData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LevelProgressData(
+      levelId: serializer.fromJson<String>(json['levelId']),
+      worldId: serializer.fromJson<String>(json['worldId']),
+      bestStars: serializer.fromJson<int>(json['bestStars']),
+      bestTimeMs: serializer.fromJson<int?>(json['bestTimeMs']),
+      completions: serializer.fromJson<int>(json['completions']),
+      firstCompletedAt: serializer.fromJson<int>(json['firstCompletedAt']),
+      lastCompletedAt: serializer.fromJson<int>(json['lastCompletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'levelId': serializer.toJson<String>(levelId),
+      'worldId': serializer.toJson<String>(worldId),
+      'bestStars': serializer.toJson<int>(bestStars),
+      'bestTimeMs': serializer.toJson<int?>(bestTimeMs),
+      'completions': serializer.toJson<int>(completions),
+      'firstCompletedAt': serializer.toJson<int>(firstCompletedAt),
+      'lastCompletedAt': serializer.toJson<int>(lastCompletedAt),
+    };
+  }
+
+  LevelProgressData copyWith({
+    String? levelId,
+    String? worldId,
+    int? bestStars,
+    Value<int?> bestTimeMs = const Value.absent(),
+    int? completions,
+    int? firstCompletedAt,
+    int? lastCompletedAt,
+  }) => LevelProgressData(
+    levelId: levelId ?? this.levelId,
+    worldId: worldId ?? this.worldId,
+    bestStars: bestStars ?? this.bestStars,
+    bestTimeMs: bestTimeMs.present ? bestTimeMs.value : this.bestTimeMs,
+    completions: completions ?? this.completions,
+    firstCompletedAt: firstCompletedAt ?? this.firstCompletedAt,
+    lastCompletedAt: lastCompletedAt ?? this.lastCompletedAt,
+  );
+  LevelProgressData copyWithCompanion(LevelProgressCompanion data) {
+    return LevelProgressData(
+      levelId: data.levelId.present ? data.levelId.value : this.levelId,
+      worldId: data.worldId.present ? data.worldId.value : this.worldId,
+      bestStars: data.bestStars.present ? data.bestStars.value : this.bestStars,
+      bestTimeMs: data.bestTimeMs.present
+          ? data.bestTimeMs.value
+          : this.bestTimeMs,
+      completions: data.completions.present
+          ? data.completions.value
+          : this.completions,
+      firstCompletedAt: data.firstCompletedAt.present
+          ? data.firstCompletedAt.value
+          : this.firstCompletedAt,
+      lastCompletedAt: data.lastCompletedAt.present
+          ? data.lastCompletedAt.value
+          : this.lastCompletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LevelProgressData(')
+          ..write('levelId: $levelId, ')
+          ..write('worldId: $worldId, ')
+          ..write('bestStars: $bestStars, ')
+          ..write('bestTimeMs: $bestTimeMs, ')
+          ..write('completions: $completions, ')
+          ..write('firstCompletedAt: $firstCompletedAt, ')
+          ..write('lastCompletedAt: $lastCompletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    levelId,
+    worldId,
+    bestStars,
+    bestTimeMs,
+    completions,
+    firstCompletedAt,
+    lastCompletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LevelProgressData &&
+          other.levelId == this.levelId &&
+          other.worldId == this.worldId &&
+          other.bestStars == this.bestStars &&
+          other.bestTimeMs == this.bestTimeMs &&
+          other.completions == this.completions &&
+          other.firstCompletedAt == this.firstCompletedAt &&
+          other.lastCompletedAt == this.lastCompletedAt);
+}
+
+class LevelProgressCompanion extends UpdateCompanion<LevelProgressData> {
+  final Value<String> levelId;
+  final Value<String> worldId;
+  final Value<int> bestStars;
+  final Value<int?> bestTimeMs;
+  final Value<int> completions;
+  final Value<int> firstCompletedAt;
+  final Value<int> lastCompletedAt;
+  final Value<int> rowid;
+  const LevelProgressCompanion({
+    this.levelId = const Value.absent(),
+    this.worldId = const Value.absent(),
+    this.bestStars = const Value.absent(),
+    this.bestTimeMs = const Value.absent(),
+    this.completions = const Value.absent(),
+    this.firstCompletedAt = const Value.absent(),
+    this.lastCompletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LevelProgressCompanion.insert({
+    required String levelId,
+    required String worldId,
+    required int bestStars,
+    this.bestTimeMs = const Value.absent(),
+    required int completions,
+    required int firstCompletedAt,
+    required int lastCompletedAt,
+    this.rowid = const Value.absent(),
+  }) : levelId = Value(levelId),
+       worldId = Value(worldId),
+       bestStars = Value(bestStars),
+       completions = Value(completions),
+       firstCompletedAt = Value(firstCompletedAt),
+       lastCompletedAt = Value(lastCompletedAt);
+  static Insertable<LevelProgressData> custom({
+    Expression<String>? levelId,
+    Expression<String>? worldId,
+    Expression<int>? bestStars,
+    Expression<int>? bestTimeMs,
+    Expression<int>? completions,
+    Expression<int>? firstCompletedAt,
+    Expression<int>? lastCompletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (levelId != null) 'level_id': levelId,
+      if (worldId != null) 'world_id': worldId,
+      if (bestStars != null) 'best_stars': bestStars,
+      if (bestTimeMs != null) 'best_time_ms': bestTimeMs,
+      if (completions != null) 'completions': completions,
+      if (firstCompletedAt != null) 'first_completed_at': firstCompletedAt,
+      if (lastCompletedAt != null) 'last_completed_at': lastCompletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LevelProgressCompanion copyWith({
+    Value<String>? levelId,
+    Value<String>? worldId,
+    Value<int>? bestStars,
+    Value<int?>? bestTimeMs,
+    Value<int>? completions,
+    Value<int>? firstCompletedAt,
+    Value<int>? lastCompletedAt,
+    Value<int>? rowid,
+  }) {
+    return LevelProgressCompanion(
+      levelId: levelId ?? this.levelId,
+      worldId: worldId ?? this.worldId,
+      bestStars: bestStars ?? this.bestStars,
+      bestTimeMs: bestTimeMs ?? this.bestTimeMs,
+      completions: completions ?? this.completions,
+      firstCompletedAt: firstCompletedAt ?? this.firstCompletedAt,
+      lastCompletedAt: lastCompletedAt ?? this.lastCompletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (levelId.present) {
+      map['level_id'] = Variable<String>(levelId.value);
+    }
+    if (worldId.present) {
+      map['world_id'] = Variable<String>(worldId.value);
+    }
+    if (bestStars.present) {
+      map['best_stars'] = Variable<int>(bestStars.value);
+    }
+    if (bestTimeMs.present) {
+      map['best_time_ms'] = Variable<int>(bestTimeMs.value);
+    }
+    if (completions.present) {
+      map['completions'] = Variable<int>(completions.value);
+    }
+    if (firstCompletedAt.present) {
+      map['first_completed_at'] = Variable<int>(firstCompletedAt.value);
+    }
+    if (lastCompletedAt.present) {
+      map['last_completed_at'] = Variable<int>(lastCompletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LevelProgressCompanion(')
+          ..write('levelId: $levelId, ')
+          ..write('worldId: $worldId, ')
+          ..write('bestStars: $bestStars, ')
+          ..write('bestTimeMs: $bestTimeMs, ')
+          ..write('completions: $completions, ')
+          ..write('firstCompletedAt: $firstCompletedAt, ')
+          ..write('lastCompletedAt: $lastCompletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class CurrencyLedger extends Table
+    with TableInfo<CurrencyLedger, CurrencyLedgerData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -169,8 +475,34 @@ class CurrencyLedger extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  CurrencyLedgerData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CurrencyLedgerData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount'],
+      )!,
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      )!,
+      referenceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reference_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
   }
 
   @override
@@ -180,6 +512,232 @@ class CurrencyLedger extends Table with TableInfo {
 
   @override
   bool get dontWriteConstraints => true;
+}
+
+class CurrencyLedgerData extends DataClass
+    implements Insertable<CurrencyLedgerData> {
+  final int id;
+  final String currency;
+  final int amount;
+  final String reason;
+  final String? referenceId;
+  final int createdAt;
+  const CurrencyLedgerData({
+    required this.id,
+    required this.currency,
+    required this.amount,
+    required this.reason,
+    this.referenceId,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['currency'] = Variable<String>(currency);
+    map['amount'] = Variable<int>(amount);
+    map['reason'] = Variable<String>(reason);
+    if (!nullToAbsent || referenceId != null) {
+      map['reference_id'] = Variable<String>(referenceId);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  CurrencyLedgerCompanion toCompanion(bool nullToAbsent) {
+    return CurrencyLedgerCompanion(
+      id: Value(id),
+      currency: Value(currency),
+      amount: Value(amount),
+      reason: Value(reason),
+      referenceId: referenceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(referenceId),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory CurrencyLedgerData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CurrencyLedgerData(
+      id: serializer.fromJson<int>(json['id']),
+      currency: serializer.fromJson<String>(json['currency']),
+      amount: serializer.fromJson<int>(json['amount']),
+      reason: serializer.fromJson<String>(json['reason']),
+      referenceId: serializer.fromJson<String?>(json['referenceId']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'currency': serializer.toJson<String>(currency),
+      'amount': serializer.toJson<int>(amount),
+      'reason': serializer.toJson<String>(reason),
+      'referenceId': serializer.toJson<String?>(referenceId),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  CurrencyLedgerData copyWith({
+    int? id,
+    String? currency,
+    int? amount,
+    String? reason,
+    Value<String?> referenceId = const Value.absent(),
+    int? createdAt,
+  }) => CurrencyLedgerData(
+    id: id ?? this.id,
+    currency: currency ?? this.currency,
+    amount: amount ?? this.amount,
+    reason: reason ?? this.reason,
+    referenceId: referenceId.present ? referenceId.value : this.referenceId,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  CurrencyLedgerData copyWithCompanion(CurrencyLedgerCompanion data) {
+    return CurrencyLedgerData(
+      id: data.id.present ? data.id.value : this.id,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      referenceId: data.referenceId.present
+          ? data.referenceId.value
+          : this.referenceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CurrencyLedgerData(')
+          ..write('id: $id, ')
+          ..write('currency: $currency, ')
+          ..write('amount: $amount, ')
+          ..write('reason: $reason, ')
+          ..write('referenceId: $referenceId, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, currency, amount, reason, referenceId, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CurrencyLedgerData &&
+          other.id == this.id &&
+          other.currency == this.currency &&
+          other.amount == this.amount &&
+          other.reason == this.reason &&
+          other.referenceId == this.referenceId &&
+          other.createdAt == this.createdAt);
+}
+
+class CurrencyLedgerCompanion extends UpdateCompanion<CurrencyLedgerData> {
+  final Value<int> id;
+  final Value<String> currency;
+  final Value<int> amount;
+  final Value<String> reason;
+  final Value<String?> referenceId;
+  final Value<int> createdAt;
+  const CurrencyLedgerCompanion({
+    this.id = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.referenceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  CurrencyLedgerCompanion.insert({
+    this.id = const Value.absent(),
+    required String currency,
+    required int amount,
+    required String reason,
+    this.referenceId = const Value.absent(),
+    required int createdAt,
+  }) : currency = Value(currency),
+       amount = Value(amount),
+       reason = Value(reason),
+       createdAt = Value(createdAt);
+  static Insertable<CurrencyLedgerData> custom({
+    Expression<int>? id,
+    Expression<String>? currency,
+    Expression<int>? amount,
+    Expression<String>? reason,
+    Expression<String>? referenceId,
+    Expression<int>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (currency != null) 'currency': currency,
+      if (amount != null) 'amount': amount,
+      if (reason != null) 'reason': reason,
+      if (referenceId != null) 'reference_id': referenceId,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  CurrencyLedgerCompanion copyWith({
+    Value<int>? id,
+    Value<String>? currency,
+    Value<int>? amount,
+    Value<String>? reason,
+    Value<String?>? referenceId,
+    Value<int>? createdAt,
+  }) {
+    return CurrencyLedgerCompanion(
+      id: id ?? this.id,
+      currency: currency ?? this.currency,
+      amount: amount ?? this.amount,
+      reason: reason ?? this.reason,
+      referenceId: referenceId ?? this.referenceId,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<int>(amount.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (referenceId.present) {
+      map['reference_id'] = Variable<String>(referenceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CurrencyLedgerCompanion(')
+          ..write('id: $id, ')
+          ..write('currency: $currency, ')
+          ..write('amount: $amount, ')
+          ..write('reason: $reason, ')
+          ..write('referenceId: $referenceId, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
 }
 
 class DatabaseAtV1 extends GeneratedDatabase {

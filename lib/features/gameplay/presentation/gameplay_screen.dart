@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers/clock_provider.dart';
 import '../../../core/widgets/async_value_view.dart';
+import '../../audio/application/game_feedback.dart';
 import '../../economy/domain/ledger_reason.dart';
 import '../../economy/domain/prices.dart';
 import '../../level/application/level_providers.dart';
@@ -96,8 +97,20 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   HiddenObjectGame _createGame() => HiddenObjectGame(
     level: widget.level,
     sceneImage: widget.sceneImage,
-    onSceneTap: (point, {required tolerance}) =>
-        _notifier.tap(point, tolerance: tolerance),
+    onSceneTap: (point, {required tolerance}) {
+      final outcome = _notifier.tap(point, tolerance: tolerance);
+      final feedback = ref.read(gameFeedbackProvider);
+      switch (outcome) {
+        // The last find is celebrated by the level-complete sound instead.
+        case ObjectFound(completesLevel: false):
+          feedback.found();
+        case Miss():
+          feedback.missed();
+        case ObjectFound() || AlreadyFound() || SessionOver():
+          break;
+      }
+      return outcome;
+    },
   );
 
   @override
@@ -152,6 +165,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
         return;
       }
       _notifier.recordHint();
+      ref.read(gameFeedbackProvider).hint();
       _game.showHint(target);
     } finally {
       if (mounted) setState(() => _buyingHint = false);
@@ -159,8 +173,12 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   }
 
   void _onSessionChanged(GameSession? previous, GameSession next) {
+    if (next.isTimeUp && !(previous?.isTimeUp ?? false)) {
+      ref.read(gameFeedbackProvider).timeUp();
+    }
     final justCompleted = next.isComplete && !(previous?.isComplete ?? false);
     if (!justCompleted) return;
+    ref.read(gameFeedbackProvider).levelComplete();
     final completedAt = next.completedAt!;
     setState(() {
       _reward = ref
@@ -179,6 +197,8 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(gameSessionProvider(_setup));
+    // Keeps settings loaded, so the first sound already honours them.
+    ref.watch(gameFeedbackProvider);
     ref.listen(gameSessionProvider(_setup), _onSessionChanged);
     final playing = !session.isOver && !session.isPaused;
     final story = _story;
@@ -202,15 +222,6 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                   child: Row(
                     spacing: 8,
                     children: [
-                      HintButton(
-                        cost: Prices.hint,
-                        onPressed: playing && !_buyingHint ? _buyHint : null,
-                      ),
-                      HudIconButton(
-                        icon: Icons.pause,
-                        tooltip: 'Duraklat',
-                        onPressed: playing ? _notifier.pause : null,
-                      ),
                       if (session.timeLimit != null && !session.isComplete)
                         CountdownBadge(setup: _setup),
                       HudPill(
@@ -250,7 +261,29 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
               ],
             ),
           ),
-          ObjectTray(session: session, useClues: story != null),
+          // Tools sit beside the list, not over the scene, so they never
+          // hide an object.
+          Material(
+            color: Theme.of(context).colorScheme.surfaceContainer,
+            child: Row(
+              children: [
+                const SizedBox(width: 8),
+                HintButton(
+                  cost: Prices.hint,
+                  onPressed: playing && !_buyingHint ? _buyHint : null,
+                ),
+                Expanded(
+                  child: ObjectTray(session: session, useClues: story != null),
+                ),
+                HudIconButton(
+                  icon: Icons.pause,
+                  tooltip: 'Duraklat',
+                  onPressed: playing ? _notifier.pause : null,
+                ),
+                const SizedBox(width: 8),
+              ],
+            ),
+          ),
         ],
       ),
     );

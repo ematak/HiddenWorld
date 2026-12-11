@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/core/database/app_database.dart';
 import 'package:hidden_world/features/economy/domain/currency.dart';
+import 'package:hidden_world/features/economy/domain/gifts.dart';
 import 'package:hidden_world/features/economy/domain/ledger_reason.dart';
 import 'package:hidden_world/features/progress/data/progress_repository.dart';
 import 'package:hidden_world/features/progress/domain/level_progress.dart';
@@ -153,6 +154,44 @@ void main() {
 
     test('rejects a non-positive amount', () {
       expect(() => spend(0), throwsArgumentError);
+    });
+  });
+
+  group('gifts', () {
+    test('a gift is paid once, however often it is claimed', () async {
+      const gift = Gift.welcome();
+
+      expect(await repository.claimGift(gift, at: day1), isTrue);
+      expect(await repository.claimGift(gift, at: day2), isFalse);
+
+      expect(await repository.watchBalance(Currency.gold).first, gift.gold);
+      expect(await repository.watchGiftClaimed(gift).first, isTrue);
+    });
+
+    test('the daily gift returns every calendar day', () async {
+      final monday = DateTime(2026, 3, 2, 23, 59);
+      final tuesday = DateTime(2026, 3, 3, 0, 1);
+
+      expect(
+        await repository.claimGift(Gift.daily(monday), at: monday),
+        isTrue,
+      );
+      expect(
+        await repository.claimGift(Gift.daily(monday), at: monday),
+        isFalse,
+      );
+      expect(
+        await repository.watchGiftClaimed(Gift.daily(tuesday)).first,
+        isFalse,
+      );
+      expect(
+        await repository.claimGift(Gift.daily(tuesday), at: tuesday),
+        isTrue,
+      );
+    });
+
+    test('day keys use the local date', () {
+      expect(Gift.dayKey(DateTime(2026, 1, 5, 23)), '2026-01-05');
     });
   });
 }

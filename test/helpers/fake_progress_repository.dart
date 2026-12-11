@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:hidden_world/features/economy/domain/currency.dart';
+import 'package:hidden_world/features/economy/domain/gifts.dart';
 import 'package:hidden_world/features/level/domain/level.dart';
 import 'package:hidden_world/features/progress/data/progress_repository.dart';
 import 'package:hidden_world/features/progress/domain/level_progress.dart';
@@ -77,5 +78,23 @@ class FakeProgressRepository implements ProgressRepository {
     spent.add(reason);
     _changes.add(null);
     return true;
+  }
+
+  /// "reason/referenceId" of every gift paid.
+  final Set<String> gifts = {};
+
+  @override
+  Future<bool> claimGift(Gift gift, {required DateTime at}) async {
+    if (!gifts.add('${gift.reason}/${gift.referenceId}')) return false;
+    gold += gift.gold;
+    _changes.add(null);
+    return true;
+  }
+
+  @override
+  Stream<bool> watchGiftClaimed(Gift gift) async* {
+    bool claimed() => gifts.contains('${gift.reason}/${gift.referenceId}');
+    yield claimed();
+    yield* _changes.stream.map((_) => claimed());
   }
 }
