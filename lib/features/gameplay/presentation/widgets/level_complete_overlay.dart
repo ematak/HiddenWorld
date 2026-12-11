@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/star_rating.dart';
 import '../../../progress/domain/level_progress.dart';
+import 'game_overlay_card.dart';
 
 /// Shown over the scene when every object has been found: stars, gold and
 /// the choice to replay or leave.
@@ -13,6 +14,7 @@ class LevelCompleteOverlay extends StatelessWidget {
     required this.reward,
     required this.onReplay,
     required this.onExit,
+    this.outro,
   });
 
   final int misses;
@@ -23,64 +25,33 @@ class LevelCompleteOverlay extends StatelessWidget {
   final VoidCallback onReplay;
   final VoidCallback onExit;
 
-  /// Both choices look equally sized; only the colour marks the main one.
-  static const Size _buttonSize = Size(180, 48);
-  static const TextStyle _buttonText = TextStyle(
-    fontSize: 16,
-    fontWeight: FontWeight.w600,
-  );
+  /// Closing text of the level's story, in the story mode.
+  final String? outro;
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return ColoredBox(
-      color: Colors.black54,
-      child: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('Tebrikler!', style: textTheme.headlineMedium),
-                const SizedBox(height: 12),
-                FutureBuilder<LevelReward>(
-                  future: reward,
-                  builder: (context, snapshot) => _RewardSummary(snapshot),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Süre: ${formatDuration(elapsed)}  ·  Hatalı dokunuş: $misses',
-                  style: textTheme.bodySmall,
-                ),
-                const SizedBox(height: 20),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    OutlinedButton(
-                      onPressed: onExit,
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: _buttonSize,
-                        textStyle: _buttonText,
-                      ),
-                      child: const Text('Bölümlere dön'),
-                    ),
-                    const SizedBox(width: 12),
-                    FilledButton(
-                      onPressed: onReplay,
-                      style: FilledButton.styleFrom(
-                        minimumSize: _buttonSize,
-                        textStyle: _buttonText,
-                      ),
-                      child: const Text('Tekrar oyna'),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
+    final outro = this.outro;
+    return GameOverlayCard(
+      title: 'Tebrikler!',
+      secondaryLabel: 'Bölümlere dön',
+      onSecondary: onExit,
+      primaryLabel: 'Tekrar oyna',
+      onPrimary: onReplay,
+      children: [
+        if (outro != null) ...[
+          OverlayParagraph(outro),
+          const SizedBox(height: 12),
+        ],
+        FutureBuilder<LevelReward>(
+          future: reward,
+          builder: (context, snapshot) => _RewardSummary(snapshot),
         ),
-      ),
+        const SizedBox(height: 8),
+        Text(
+          'Süre: ${formatDuration(elapsed)}  ·  Hatalı dokunuş: $misses',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
     );
   }
 }
@@ -102,17 +73,19 @@ class _RewardSummary extends StatelessWidget {
     final reward = snapshot.data;
     if (reward == null) {
       return const SizedBox(
-        height: 72,
+        height: 40,
         child: Center(child: CircularProgressIndicator()),
       );
     }
     return Column(
       children: [
-        StarRating(stars: reward.stars, size: 40),
-        const SizedBox(height: 8),
+        // Stars and gold share a row to keep the card short on phones held
+        // sideways.
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            StarRating(stars: reward.stars, size: 36),
+            const SizedBox(width: 24),
             Icon(Icons.monetization_on, color: colors.primary),
             const SizedBox(width: 6),
             Text(

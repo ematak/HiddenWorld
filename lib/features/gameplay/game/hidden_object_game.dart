@@ -1,8 +1,11 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flame/camera.dart';
 import 'package:flame/components.dart';
+import 'package:flame/effects.dart';
 import 'package:flame/game.dart';
+import 'package:flutter/animation.dart' show Curves;
 
 import '../../level/domain/level.dart';
 import '../domain/game_session.dart';
@@ -119,6 +122,7 @@ class HiddenObjectGame extends FlameGame {
     final screenUnit = 1 / zoom;
     switch (outcome) {
       case ObjectFound(:final object):
+        _removeHints(object.id);
         final polygon = _scenePolygon(object);
         world.addAll([
           FoundMarker(polygon, strokeWidth: 3 * screenUnit),
@@ -130,6 +134,44 @@ class HiddenObjectGame extends FlameGame {
         break;
     }
     return outcome;
+  }
+
+  /// Points the player at [object]: glides the camera over it and rings it.
+  void showHint(HiddenObject object) {
+    final polygon = _scenePolygon(object);
+    final center = _centroid(polygon);
+    final reach = polygon
+        .map((p) => center.distanceTo(Vector2(p.x, p.y)))
+        .reduce(math.max);
+    final screenUnit = 1 / zoom;
+    _removeHints(object.id);
+    world.add(
+      HintMarker(
+        objectId: object.id,
+        center: center,
+        // Never smaller than a fingertip on screen.
+        radius: math.max(reach * 1.3, 32 * screenUnit),
+        strokeWidth: 4 * screenUnit,
+      ),
+    );
+
+    final limits = _limits;
+    if (limits == null) return;
+    _viewfinder.children.whereType<MoveEffect>().toList().forEach(
+      (effect) => effect.removeFromParent(),
+    );
+    _viewfinder.add(
+      MoveEffect.to(
+        limits.clampCenter(center, zoom),
+        EffectController(duration: 0.4, curve: Curves.easeInOut),
+      ),
+    );
+  }
+
+  void _removeHints(String objectId) {
+    for (final marker in world.children.whereType<HintMarker>().toList()) {
+      if (marker.objectId == objectId) marker.removeFromParent();
+    }
   }
 
   List<ScenePoint> _scenePolygon(HiddenObject object) => [

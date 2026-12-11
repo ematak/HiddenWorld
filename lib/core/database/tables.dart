@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../../features/economy/domain/currency.dart';
+import '../../features/economy/domain/ledger_reason.dart';
 
 /// One row per completed level. Levels never played have no row.
 @DataClassName('LevelProgressRow')
@@ -45,9 +46,4 @@ class CurrencyLedgerTable extends Table {
   /// What it relates to, e.g. the level id of a reward.
   TextColumn get referenceId => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
-}
-
-/// Values for [CurrencyLedgerTable.reason].
-abstract final class LedgerReason {
-  static const String levelReward = 'level_reward';
 }

@@ -54,4 +54,28 @@ void main() {
       ),
     );
   });
+
+  test('timed plays earn stars for the time left, not for misses', () {
+    const limit = Duration(seconds: 100);
+    int stars(int secondsLeft) => rules.starsFor(
+      misses: 50,
+      timeLeft: Duration(seconds: secondsLeft),
+      timeLimit: limit,
+    );
+    expect(stars(50), 3);
+    expect(stars(49), 2);
+    expect(stars(25), 2);
+    expect(stars(24), 1);
+    expect(stars(0), 1);
+  });
+
+  test('the timed star count flows into the reward', () {
+    final reward = rules.rewardFor(
+      misses: 0,
+      timeLeft: const Duration(seconds: 10),
+      timeLimit: const Duration(seconds: 100),
+    );
+    expect(reward.stars, 1);
+    expect(reward.gold, rules.firstClearGold + rules.goldPerStarOnFirstClear);
+  });
 }

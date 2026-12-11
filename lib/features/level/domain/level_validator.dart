@@ -35,12 +35,25 @@ class LevelValidator {
 
     if (level.objects.isEmpty) issues.add('level has no hidden objects');
 
+    final limit = level.timeLimitSeconds;
+    if (limit != null && limit <= 0) {
+      issues.add('timeLimitSeconds must be positive');
+    }
+    final story = level.story;
+    if (story != null) {
+      if (story.intro.trim().isEmpty) issues.add('story.intro is empty');
+      if (story.outro.trim().isEmpty) issues.add('story.outro is empty');
+    }
+
     final seenIds = <String>{};
     for (final object in level.objects) {
       final where = 'object "${object.id}"';
       _checkId(object.id, '$where id', issues);
       if (!seenIds.add(object.id)) issues.add('$where is duplicated');
       if (object.name.trim().isEmpty) issues.add('$where has no name');
+      if (object.clue?.trim().isEmpty ?? false) {
+        issues.add('$where has an empty clue');
+      }
       if (object.hitArea.length < 3) {
         issues.add('$where hitArea needs at least 3 points');
       }

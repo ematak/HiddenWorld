@@ -3,8 +3,8 @@ import 'level_progress.dart';
 /// Economy numbers for finishing a level, in one place so they can be tuned
 /// (and later served by remote config) without touching game code.
 ///
-/// Phase 2 has a single mode, so stars depend on wrong taps only; Phase 4
-/// gives each game mode its own star rules.
+/// Stars depend on wrong taps, except in the timed mode, where wrong taps
+/// already cost time and stars depend on the time left.
 class RewardRules {
   const RewardRules({
     this.maxMissesForThreeStars = 2,
@@ -13,6 +13,8 @@ class RewardRules {
     this.goldPerStarOnFirstClear = 10,
     this.replayGold = 5,
     this.goldPerImprovedStar = 10,
+    this.timeLeftForThreeStars = 0.5,
+    this.timeLeftForTwoStars = 0.25,
   });
 
   final int maxMissesForThreeStars;
@@ -31,16 +33,38 @@ class RewardRules {
   /// Paid on a replay for each star above the previous best.
   final int goldPerImprovedStar;
 
-  int starsFor({required int misses}) {
+  /// Timed mode: share of the time limit still left for 3 and 2 stars.
+  final double timeLeftForThreeStars;
+  final double timeLeftForTwoStars;
+
+  /// Stars for a finish with [misses] wrong taps; in a timed play (with
+  /// [timeLimit] set) for the [timeLeft] instead.
+  int starsFor({required int misses, Duration? timeLeft, Duration? timeLimit}) {
+    if (timeLimit != null && timeLimit > Duration.zero) {
+      final left =
+          (timeLeft ?? Duration.zero).inMicroseconds / timeLimit.inMicroseconds;
+      if (left >= timeLeftForThreeStars) return 3;
+      if (left >= timeLeftForTwoStars) return 2;
+      return 1;
+    }
     if (misses <= maxMissesForThreeStars) return 3;
     if (misses <= maxMissesForTwoStars) return 2;
     return 1;
   }
 
-  /// The reward for finishing a level with [misses] wrong taps, given the
-  /// level's [previous] record (null on a first clear).
-  LevelReward rewardFor({required int misses, LevelProgress? previous}) {
-    final stars = starsFor(misses: misses);
+  /// The reward for finishing a level, given the level's [previous] record
+  /// (null on a first clear). See [starsFor] for the other arguments.
+  LevelReward rewardFor({
+    required int misses,
+    LevelProgress? previous,
+    Duration? timeLeft,
+    Duration? timeLimit,
+  }) {
+    final stars = starsFor(
+      misses: misses,
+      timeLeft: timeLeft,
+      timeLimit: timeLimit,
+    );
     if (previous == null) {
       return LevelReward(
         stars: stars,

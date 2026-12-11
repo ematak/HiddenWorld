@@ -17,6 +17,12 @@ abstract class Level with _$Level {
     required String title,
     required SceneImage scene,
     required List<HiddenObject> objects,
+
+    /// Time limit of the timed mode; derived from the object count if absent.
+    int? timeLimitSeconds,
+
+    /// Story text for the story mode; levels without one play it as classic.
+    LevelStory? story,
   }) = _Level;
 
   factory Level.fromJson(Map<String, dynamic> json) => _$LevelFromJson(json);
@@ -45,10 +51,24 @@ abstract class HiddenObject with _$HiddenObject {
     /// Polygon around the object, in coordinates normalized to the scene
     /// (0..1), so it stays correct whatever resolution the image ships at.
     required List<NormalizedPoint> hitArea,
+
+    /// Riddle that describes the object in the story mode, e.g. "Kapıları
+    /// açan küçük metal". The name is shown when absent.
+    String? clue,
   }) = _HiddenObject;
 
   factory HiddenObject.fromJson(Map<String, dynamic> json) =>
       _$HiddenObjectFromJson(json);
+}
+
+/// Story mode text, shown before the search starts and after it ends.
+@freezed
+abstract class LevelStory with _$LevelStory {
+  const factory LevelStory({required String intro, required String outro}) =
+      _LevelStory;
+
+  factory LevelStory.fromJson(Map<String, dynamic> json) =>
+      _$LevelStoryFromJson(json);
 }
 
 /// A point on the scene where (0, 0) is top-left and (1, 1) bottom-right.

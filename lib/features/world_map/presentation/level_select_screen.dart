@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/star_rating.dart';
+import '../../gameplay/application/selected_mode_provider.dart';
+import '../../gameplay/domain/game_mode.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level_catalog.dart';
 import '../../level/domain/level_exceptions.dart';
@@ -23,9 +25,21 @@ class LevelSelectScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final catalog = ref.watch(levelCatalogProvider);
     final world = catalog.value?.worldById(worldId);
+    final mode = ref.watch(selectedModeProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(world?.title ?? 'Bölümler')),
+      appBar: AppBar(
+        title: Text(world?.title ?? 'Bölümler'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: _ModePicker(
+              selected: mode,
+              onChanged: ref.read(selectedModeProvider.notifier).select,
+            ),
+          ),
+        ],
+      ),
       body: AsyncValueView<LevelCatalog>(
         value: catalog,
         onRetry: () => ref.invalidate(levelCatalogProvider),
@@ -35,7 +49,7 @@ class LevelSelectScreen extends ConsumerWidget {
                 value: ref.watch(levelProgressProvider),
                 onRetry: () => ref.invalidate(levelProgressProvider),
                 data: (progress) =>
-                    _LevelGrid(world: world, progress: progress),
+                    _LevelGrid(world: world, progress: progress, mode: mode),
               ),
       ),
     );
@@ -43,10 +57,15 @@ class LevelSelectScreen extends ConsumerWidget {
 }
 
 class _LevelGrid extends StatelessWidget {
-  const _LevelGrid({required this.world, required this.progress});
+  const _LevelGrid({
+    required this.world,
+    required this.progress,
+    required this.mode,
+  });
 
   final WorldEntry world;
   final Map<String, LevelProgress> progress;
+  final GameMode mode;
 
   @override
   Widget build(BuildContext context) {
@@ -65,9 +84,40 @@ class _LevelGrid extends StatelessWidget {
           level: level,
           progress: progress[level.id],
           unlocked: isLevelUnlocked(world, index, progress),
-          onTap: () => context.go(AppRoutes.level(world.id, level.id)),
+          onTap: () =>
+              context.go(AppRoutes.level(world.id, level.id, mode: mode)),
         );
       },
+    );
+  }
+}
+
+class _ModePicker extends StatelessWidget {
+  const _ModePicker({required this.selected, required this.onChanged});
+
+  final GameMode selected;
+  final ValueChanged<GameMode> onChanged;
+
+  static const Map<GameMode, IconData> _icons = {
+    GameMode.classic: Icons.search,
+    GameMode.timed: Icons.timer_outlined,
+    GameMode.story: Icons.menu_book_outlined,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return SegmentedButton<GameMode>(
+      showSelectedIcon: false,
+      segments: [
+        for (final mode in GameMode.values)
+          ButtonSegment(
+            value: mode,
+            icon: Icon(_icons[mode]),
+            label: Text(mode.label),
+          ),
+      ],
+      selected: {selected},
+      onSelectionChanged: (modes) => onChanged(modes.single),
     );
   }
 }

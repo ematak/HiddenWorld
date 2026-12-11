@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/app/app.dart';
 import 'package:hidden_world/features/gameplay/application/scene_image_provider.dart';
+import 'package:hidden_world/features/gameplay/domain/game_mode.dart';
+import 'package:hidden_world/features/gameplay/presentation/gameplay_screen.dart';
+import 'package:hidden_world/features/gameplay/presentation/widgets/hud_controls.dart';
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
@@ -79,6 +82,23 @@ void main() {
 
     await _back(tester);
     expect(find.text('Oyna'), findsOneWidget);
+  });
+
+  testWidgets('the chosen mode is the one the level opens in', (tester) async {
+    await _pumpApp(tester, FakeLevelRepository());
+    await tester.tap(find.text('Oyna'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(GameMode.timed.label));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Test Level'));
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+
+    final screen = tester.widget<GameplayScreen>(find.byType(GameplayScreen));
+    expect(screen.mode, GameMode.timed);
+    expect(find.byType(CountdownBadge), findsOneWidget);
   });
 
   testWidgets('home shows saved gold and total stars', (tester) async {

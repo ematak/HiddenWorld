@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/core/database/app_database.dart';
 import 'package:hidden_world/features/economy/domain/currency.dart';
+import 'package:hidden_world/features/economy/domain/ledger_reason.dart';
 import 'package:hidden_world/features/progress/data/progress_repository.dart';
 import 'package:hidden_world/features/progress/domain/level_progress.dart';
 import 'package:hidden_world/features/progress/domain/reward_rules.dart';
@@ -116,17 +117,59 @@ void main() {
     expect(await repository.watchProgress().first, isEmpty);
     expect(await repository.watchBalance(Currency.gold).first, 0);
   });
+  group('trySpendGold', () {
+    Future<bool> spend(int amount) => repository.trySpendGold(
+      amount,
+      reason: LedgerReason.hint,
+      referenceId: level.id,
+      at: day2,
+    );
+
+    test('takes gold when the balance covers it', () async {
+      final earned = (await complete()).gold;
+
+      expect(await spend(20), isTrue);
+
+      expect(await repository.watchBalance(Currency.gold).first, earned - 20);
+      final rows = await db.select(db.currencyLedgerTable).get();
+      expect(rows.last.amount, -20);
+      expect(rows.last.reason, LedgerReason.hint);
+    });
+
+    test('refuses and records nothing when gold is short', () async {
+      expect(await spend(1), isFalse);
+
+      expect(await repository.watchBalance(Currency.gold).first, 0);
+      expect(await db.select(db.currencyLedgerTable).get(), isEmpty);
+    });
+
+    test('can spend the whole balance, but never more', () async {
+      final earned = (await complete()).gold;
+
+      expect(await spend(earned), isTrue);
+      expect(await spend(1), isFalse);
+      expect(await repository.watchBalance(Currency.gold).first, 0);
+    });
+
+    test('rejects a non-positive amount', () {
+      expect(() => spend(0), throwsArgumentError);
+    });
+  });
 }
 
 class _FourStarRules extends RewardRules {
   const _FourStarRules();
 
   @override
-  LevelReward rewardFor({required int misses, LevelProgress? previous}) =>
-      const LevelReward(
-        stars: 4,
-        gold: 99,
-        isFirstClear: true,
-        isNewBest: true,
-      );
+  LevelReward rewardFor({
+    required int misses,
+    LevelProgress? previous,
+    Duration? timeLeft,
+    Duration? timeLimit,
+  }) => const LevelReward(
+    stars: 4,
+    gold: 99,
+    isFirstClear: true,
+    isNewBest: true,
+  );
 }

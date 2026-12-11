@@ -1,8 +1,8 @@
 import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
-import '../../../core/database/tables.dart';
 import '../../economy/domain/currency.dart';
+import '../../economy/domain/ledger_reason.dart';
 import '../../level/domain/level.dart';
 import '../domain/level_progress.dart';
 import '../domain/reward_rules.dart';
@@ -17,11 +17,24 @@ abstract interface class ProgressRepository {
   Stream<int> watchBalance(Currency currency);
 
   /// Saves a finished play of [level] and pays its reward, atomically.
+  /// A timed play passes its [timeLimit] and the [timeLeft] at the finish.
   Future<LevelReward> recordCompletion({
     required Level level,
     required int misses,
     required Duration elapsed,
     required DateTime completedAt,
+    Duration? timeLeft,
+    Duration? timeLimit,
+  });
+
+  /// Takes [amount] gold for [reason] if the balance covers it; returns
+  /// whether it did. Check and spend are one transaction, so two quick
+  /// purchases can never overdraw the wallet.
+  Future<bool> trySpendGold(
+    int amount, {
+    required String reason,
+    String? referenceId,
+    required DateTime at,
   });
 }
 
@@ -45,13 +58,20 @@ class DriftProgressRepository implements ProgressRepository {
     required int misses,
     required Duration elapsed,
     required DateTime completedAt,
+    Duration? timeLeft,
+    Duration? timeLimit,
   }) {
     // One transaction: the record and the gold are saved together or not
     // at all, so a crash can never pay twice or lose a reward.
     return _db.transaction(() async {
       final row = await _db.levelProgressById(level.id);
       final previous = row == null ? null : _toProgress(row);
-      final reward = _rules.rewardFor(misses: misses, previous: previous);
+      final reward = _rules.rewardFor(
+        misses: misses,
+        previous: previous,
+        timeLeft: timeLeft,
+        timeLimit: timeLimit,
+      );
       final timeMs = elapsed.inMilliseconds;
 
       await _db
@@ -88,6 +108,34 @@ class DriftProgressRepository implements ProgressRepository {
             );
       }
       return reward;
+    });
+  }
+
+  @override
+  Future<bool> trySpendGold(
+    int amount, {
+    required String reason,
+    String? referenceId,
+    required DateTime at,
+  }) {
+    if (amount <= 0) {
+      throw ArgumentError.value(amount, 'amount', 'must be positive');
+    }
+    return _db.transaction(() async {
+      final balance = await _db.balanceOf(Currency.gold);
+      if (balance < amount) return false;
+      await _db
+          .into(_db.currencyLedgerTable)
+          .insert(
+            CurrencyLedgerTableCompanion.insert(
+              currency: Currency.gold,
+              amount: -amount,
+              reason: reason,
+              referenceId: Value(referenceId),
+              createdAt: at,
+            ),
+          );
+      return true;
     });
   }
 

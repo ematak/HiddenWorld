@@ -17,7 +17,9 @@ T _$identity<T>(T value) => value;
 mixin _$Level {
 
 /// Version of the JSON format, so old files can be migrated later.
- int get schemaVersion; String get id; String get worldId; String get title; SceneImage get scene; List<HiddenObject> get objects;
+ int get schemaVersion; String get id; String get worldId; String get title; SceneImage get scene; List<HiddenObject> get objects;/// Time limit of the timed mode; derived from the object count if absent.
+ int? get timeLimitSeconds;/// Story text for the story mode; levels without one play it as classic.
+ LevelStory? get story;
 /// Create a copy of Level
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,20 +33,20 @@ $LevelCopyWith<Level> get copyWith => _$LevelCopyWithImpl<Level>(this as Level, 
 @override
 bool operator ==(Object other) {
   final _this = this as Level;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Level&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.worldId, _this.worldId) || other.worldId == _this.worldId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.scene, _this.scene) || other.scene == _this.scene)&&const DeepCollectionEquality().equals(other.objects, _this.objects));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Level&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.worldId, _this.worldId) || other.worldId == _this.worldId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.scene, _this.scene) || other.scene == _this.scene)&&const DeepCollectionEquality().equals(other.objects, _this.objects)&&(identical(other.timeLimitSeconds, _this.timeLimitSeconds) || other.timeLimitSeconds == _this.timeLimitSeconds)&&(identical(other.story, _this.story) || other.story == _this.story));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Level;
-  return Object.hash(runtimeType,_this.schemaVersion,_this.id,_this.worldId,_this.title,_this.scene,const DeepCollectionEquality().hash(_this.objects));
+  return Object.hash(runtimeType,_this.schemaVersion,_this.id,_this.worldId,_this.title,_this.scene,const DeepCollectionEquality().hash(_this.objects),_this.timeLimitSeconds,_this.story);
 }
 
 @override
 String toString() {
   final _this = this as Level;
-  return 'Level(schemaVersion: ${_this.schemaVersion}, id: ${_this.id}, worldId: ${_this.worldId}, title: ${_this.title}, scene: ${_this.scene}, objects: ${_this.objects})';
+  return 'Level(schemaVersion: ${_this.schemaVersion}, id: ${_this.id}, worldId: ${_this.worldId}, title: ${_this.title}, scene: ${_this.scene}, objects: ${_this.objects}, timeLimitSeconds: ${_this.timeLimitSeconds}, story: ${_this.story})';
 }
 
 
@@ -55,11 +57,11 @@ abstract mixin class $LevelCopyWith<$Res>  {
   factory $LevelCopyWith(Level value, $Res Function(Level) _then) = _$LevelCopyWithImpl;
 @useResult
 $Res call({
- int schemaVersion, String id, String worldId, String title, SceneImage scene, List<HiddenObject> objects
+ int schemaVersion, String id, String worldId, String title, SceneImage scene, List<HiddenObject> objects, int? timeLimitSeconds, LevelStory? story
 });
 
 
-$SceneImageCopyWith<$Res> get scene;
+$SceneImageCopyWith<$Res> get scene;$LevelStoryCopyWith<$Res>? get story;
 
 }
 /// @nodoc
@@ -72,7 +74,7 @@ class _$LevelCopyWithImpl<$Res>
 
 /// Create a copy of Level
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? id = null,Object? worldId = null,Object? title = null,Object? scene = null,Object? objects = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? id = null,Object? worldId = null,Object? title = null,Object? scene = null,Object? objects = null,Object? timeLimitSeconds = freezed,Object? story = freezed,}) {
   return _then(Level(
 schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
@@ -80,7 +82,9 @@ as String,worldId: null == worldId ? _self.worldId : worldId // ignore: cast_nul
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,scene: null == scene ? _self.scene : scene // ignore: cast_nullable_to_non_nullable
 as SceneImage,objects: null == objects ? _self.objects : objects // ignore: cast_nullable_to_non_nullable
-as List<HiddenObject>,
+as List<HiddenObject>,timeLimitSeconds: freezed == timeLimitSeconds ? _self.timeLimitSeconds : timeLimitSeconds // ignore: cast_nullable_to_non_nullable
+as int?,story: freezed == story ? _self.story : story // ignore: cast_nullable_to_non_nullable
+as LevelStory?,
   ));
 }
 /// Create a copy of Level
@@ -91,6 +95,18 @@ $SceneImageCopyWith<$Res> get scene {
   
   return $SceneImageCopyWith<$Res>(_self.scene, (value) {
     return _then(_self.copyWith(scene: value));
+  });
+}/// Create a copy of Level
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LevelStoryCopyWith<$Res>? get story {
+    if (_self.story == null) {
+    return null;
+  }
+
+  return $LevelStoryCopyWith<$Res>(_self.story!, (value) {
+    return _then(_self.copyWith(story: value));
   });
 }
 }
@@ -174,10 +190,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  String id,  String worldId,  String title,  SceneImage scene,  List<HiddenObject> objects)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  String id,  String worldId,  String title,  SceneImage scene,  List<HiddenObject> objects,  int? timeLimitSeconds,  LevelStory? story)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Level() when $default != null:
-return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.scene,_that.objects);case _:
+return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.scene,_that.objects,_that.timeLimitSeconds,_that.story);case _:
   return orElse();
 
 }
@@ -195,10 +211,10 @@ return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.sce
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  String id,  String worldId,  String title,  SceneImage scene,  List<HiddenObject> objects)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  String id,  String worldId,  String title,  SceneImage scene,  List<HiddenObject> objects,  int? timeLimitSeconds,  LevelStory? story)  $default,) {final _that = this;
 switch (_that) {
 case _Level():
-return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.scene,_that.objects);case _:
+return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.scene,_that.objects,_that.timeLimitSeconds,_that.story);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -215,10 +231,10 @@ return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.sce
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  String id,  String worldId,  String title,  SceneImage scene,  List<HiddenObject> objects)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  String id,  String worldId,  String title,  SceneImage scene,  List<HiddenObject> objects,  int? timeLimitSeconds,  LevelStory? story)?  $default,) {final _that = this;
 switch (_that) {
 case _Level() when $default != null:
-return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.scene,_that.objects);case _:
+return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.scene,_that.objects,_that.timeLimitSeconds,_that.story);case _:
   return null;
 
 }
@@ -230,7 +246,7 @@ return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.sce
 @JsonSerializable()
 
 class _Level implements Level {
-  const _Level({required this.schemaVersion, required this.id, required this.worldId, required this.title, required this.scene, required  List<HiddenObject> objects}): _objects = objects;
+  const _Level({required this.schemaVersion, required this.id, required this.worldId, required this.title, required this.scene, required  List<HiddenObject> objects, this.timeLimitSeconds, this.story}): _objects = objects;
   factory _Level.fromJson(Map<String, dynamic> json) => _$LevelFromJson(json);
 
 /// Version of the JSON format, so old files can be migrated later.
@@ -246,6 +262,10 @@ class _Level implements Level {
   return EqualUnmodifiableListView(_objects);
 }
 
+/// Time limit of the timed mode; derived from the object count if absent.
+@override final  int? timeLimitSeconds;
+/// Story text for the story mode; levels without one play it as classic.
+@override final  LevelStory? story;
 
 /// Create a copy of Level
 /// with the given fields replaced by the non-null parameter values.
@@ -260,18 +280,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Level&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.id, id) || other.id == id)&&(identical(other.worldId, worldId) || other.worldId == worldId)&&(identical(other.title, title) || other.title == title)&&(identical(other.scene, scene) || other.scene == scene)&&const DeepCollectionEquality().equals(other.objects, _objects));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Level&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.id, id) || other.id == id)&&(identical(other.worldId, worldId) || other.worldId == worldId)&&(identical(other.title, title) || other.title == title)&&(identical(other.scene, scene) || other.scene == scene)&&const DeepCollectionEquality().equals(other.objects, _objects)&&(identical(other.timeLimitSeconds, timeLimitSeconds) || other.timeLimitSeconds == timeLimitSeconds)&&(identical(other.story, story) || other.story == story));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,schemaVersion,id,worldId,title,scene,const DeepCollectionEquality().hash(_objects));
+    return Object.hash(runtimeType,schemaVersion,id,worldId,title,scene,const DeepCollectionEquality().hash(_objects),timeLimitSeconds,story);
 }
 
 @override
 String toString() {
-    return 'Level(schemaVersion: $schemaVersion, id: $id, worldId: $worldId, title: $title, scene: $scene, objects: $objects)';
+    return 'Level(schemaVersion: $schemaVersion, id: $id, worldId: $worldId, title: $title, scene: $scene, objects: $objects, timeLimitSeconds: $timeLimitSeconds, story: $story)';
 }
 
 
@@ -282,11 +302,11 @@ abstract mixin class _$LevelCopyWith<$Res> implements $LevelCopyWith<$Res> {
   factory _$LevelCopyWith(_Level value, $Res Function(_Level) _then) = __$LevelCopyWithImpl;
 @override @useResult
 $Res call({
- int schemaVersion, String id, String worldId, String title, SceneImage scene, List<HiddenObject> objects
+ int schemaVersion, String id, String worldId, String title, SceneImage scene, List<HiddenObject> objects, int? timeLimitSeconds, LevelStory? story
 });
 
 
-@override $SceneImageCopyWith<$Res> get scene;
+@override $SceneImageCopyWith<$Res> get scene;@override $LevelStoryCopyWith<$Res>? get story;
 
 }
 /// @nodoc
@@ -299,7 +319,7 @@ class __$LevelCopyWithImpl<$Res>
 
 /// Create a copy of Level
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? id = null,Object? worldId = null,Object? title = null,Object? scene = null,Object? objects = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? id = null,Object? worldId = null,Object? title = null,Object? scene = null,Object? objects = null,Object? timeLimitSeconds = freezed,Object? story = freezed,}) {
   return _then(_Level(
 schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
@@ -307,7 +327,9 @@ as String,worldId: null == worldId ? _self.worldId : worldId // ignore: cast_nul
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,scene: null == scene ? _self.scene : scene // ignore: cast_nullable_to_non_nullable
 as SceneImage,objects: null == objects ? _self._objects : objects // ignore: cast_nullable_to_non_nullable
-as List<HiddenObject>,
+as List<HiddenObject>,timeLimitSeconds: freezed == timeLimitSeconds ? _self.timeLimitSeconds : timeLimitSeconds // ignore: cast_nullable_to_non_nullable
+as int?,story: freezed == story ? _self.story : story // ignore: cast_nullable_to_non_nullable
+as LevelStory?,
   ));
 }
 
@@ -319,6 +341,18 @@ $SceneImageCopyWith<$Res> get scene {
   
   return $SceneImageCopyWith<$Res>(_self.scene, (value) {
     return _then(_self.copyWith(scene: value));
+  });
+}/// Create a copy of Level
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LevelStoryCopyWith<$Res>? get story {
+    if (_self.story == null) {
+    return null;
+  }
+
+  return $LevelStoryCopyWith<$Res>(_self.story!, (value) {
+    return _then(_self.copyWith(story: value));
   });
 }
 }
@@ -605,7 +639,9 @@ mixin _$HiddenObject {
 
  String get id; String get name;/// Polygon around the object, in coordinates normalized to the scene
 /// (0..1), so it stays correct whatever resolution the image ships at.
- List<NormalizedPoint> get hitArea;
+ List<NormalizedPoint> get hitArea;/// Riddle that describes the object in the story mode, e.g. "Kapıları
+/// açan küçük metal". The name is shown when absent.
+ String? get clue;
 /// Create a copy of HiddenObject
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -619,20 +655,20 @@ $HiddenObjectCopyWith<HiddenObject> get copyWith => _$HiddenObjectCopyWithImpl<H
 @override
 bool operator ==(Object other) {
   final _this = this as HiddenObject;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HiddenObject&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.hitArea, _this.hitArea));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HiddenObject&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.hitArea, _this.hitArea)&&(identical(other.clue, _this.clue) || other.clue == _this.clue));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as HiddenObject;
-  return Object.hash(runtimeType,_this.id,_this.name,const DeepCollectionEquality().hash(_this.hitArea));
+  return Object.hash(runtimeType,_this.id,_this.name,const DeepCollectionEquality().hash(_this.hitArea),_this.clue);
 }
 
 @override
 String toString() {
   final _this = this as HiddenObject;
-  return 'HiddenObject(id: ${_this.id}, name: ${_this.name}, hitArea: ${_this.hitArea})';
+  return 'HiddenObject(id: ${_this.id}, name: ${_this.name}, hitArea: ${_this.hitArea}, clue: ${_this.clue})';
 }
 
 
@@ -643,7 +679,7 @@ abstract mixin class $HiddenObjectCopyWith<$Res>  {
   factory $HiddenObjectCopyWith(HiddenObject value, $Res Function(HiddenObject) _then) = _$HiddenObjectCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, List<NormalizedPoint> hitArea
+ String id, String name, List<NormalizedPoint> hitArea, String? clue
 });
 
 
@@ -660,12 +696,13 @@ class _$HiddenObjectCopyWithImpl<$Res>
 
 /// Create a copy of HiddenObject
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? hitArea = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? hitArea = null,Object? clue = freezed,}) {
   return _then(HiddenObject(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,hitArea: null == hitArea ? _self.hitArea : hitArea // ignore: cast_nullable_to_non_nullable
-as List<NormalizedPoint>,
+as List<NormalizedPoint>,clue: freezed == clue ? _self.clue : clue // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -750,10 +787,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  List<NormalizedPoint> hitArea)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  List<NormalizedPoint> hitArea,  String? clue)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HiddenObject() when $default != null:
-return $default(_that.id,_that.name,_that.hitArea);case _:
+return $default(_that.id,_that.name,_that.hitArea,_that.clue);case _:
   return orElse();
 
 }
@@ -771,10 +808,10 @@ return $default(_that.id,_that.name,_that.hitArea);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  List<NormalizedPoint> hitArea)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  List<NormalizedPoint> hitArea,  String? clue)  $default,) {final _that = this;
 switch (_that) {
 case _HiddenObject():
-return $default(_that.id,_that.name,_that.hitArea);case _:
+return $default(_that.id,_that.name,_that.hitArea,_that.clue);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -791,10 +828,10 @@ return $default(_that.id,_that.name,_that.hitArea);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  List<NormalizedPoint> hitArea)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  List<NormalizedPoint> hitArea,  String? clue)?  $default,) {final _that = this;
 switch (_that) {
 case _HiddenObject() when $default != null:
-return $default(_that.id,_that.name,_that.hitArea);case _:
+return $default(_that.id,_that.name,_that.hitArea,_that.clue);case _:
   return null;
 
 }
@@ -806,7 +843,7 @@ return $default(_that.id,_that.name,_that.hitArea);case _:
 @JsonSerializable()
 
 class _HiddenObject implements HiddenObject {
-  const _HiddenObject({required this.id, required this.name, required  List<NormalizedPoint> hitArea}): _hitArea = hitArea;
+  const _HiddenObject({required this.id, required this.name, required  List<NormalizedPoint> hitArea, this.clue}): _hitArea = hitArea;
   factory _HiddenObject.fromJson(Map<String, dynamic> json) => _$HiddenObjectFromJson(json);
 
 @override final  String id;
@@ -822,6 +859,9 @@ class _HiddenObject implements HiddenObject {
   return EqualUnmodifiableListView(_hitArea);
 }
 
+/// Riddle that describes the object in the story mode, e.g. "Kapıları
+/// açan küçük metal". The name is shown when absent.
+@override final  String? clue;
 
 /// Create a copy of HiddenObject
 /// with the given fields replaced by the non-null parameter values.
@@ -836,18 +876,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HiddenObject&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.hitArea, _hitArea));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HiddenObject&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.hitArea, _hitArea)&&(identical(other.clue, clue) || other.clue == clue));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,const DeepCollectionEquality().hash(_hitArea));
+    return Object.hash(runtimeType,id,name,const DeepCollectionEquality().hash(_hitArea),clue);
 }
 
 @override
 String toString() {
-    return 'HiddenObject(id: $id, name: $name, hitArea: $hitArea)';
+    return 'HiddenObject(id: $id, name: $name, hitArea: $hitArea, clue: $clue)';
 }
 
 
@@ -858,7 +898,7 @@ abstract mixin class _$HiddenObjectCopyWith<$Res> implements $HiddenObjectCopyWi
   factory _$HiddenObjectCopyWith(_HiddenObject value, $Res Function(_HiddenObject) _then) = __$HiddenObjectCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, List<NormalizedPoint> hitArea
+ String id, String name, List<NormalizedPoint> hitArea, String? clue
 });
 
 
@@ -875,12 +915,286 @@ class __$HiddenObjectCopyWithImpl<$Res>
 
 /// Create a copy of HiddenObject
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? hitArea = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? hitArea = null,Object? clue = freezed,}) {
   return _then(_HiddenObject(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,hitArea: null == hitArea ? _self._hitArea : hitArea // ignore: cast_nullable_to_non_nullable
-as List<NormalizedPoint>,
+as List<NormalizedPoint>,clue: freezed == clue ? _self.clue : clue // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$LevelStory {
+
+ String get intro; String get outro;
+/// Create a copy of LevelStory
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LevelStoryCopyWith<LevelStory> get copyWith => _$LevelStoryCopyWithImpl<LevelStory>(this as LevelStory, _$identity);
+
+  /// Serializes this LevelStory to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as LevelStory;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelStory&&(identical(other.intro, _this.intro) || other.intro == _this.intro)&&(identical(other.outro, _this.outro) || other.outro == _this.outro));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as LevelStory;
+  return Object.hash(runtimeType,_this.intro,_this.outro);
+}
+
+@override
+String toString() {
+  final _this = this as LevelStory;
+  return 'LevelStory(intro: ${_this.intro}, outro: ${_this.outro})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $LevelStoryCopyWith<$Res>  {
+  factory $LevelStoryCopyWith(LevelStory value, $Res Function(LevelStory) _then) = _$LevelStoryCopyWithImpl;
+@useResult
+$Res call({
+ String intro, String outro
+});
+
+
+
+
+}
+/// @nodoc
+class _$LevelStoryCopyWithImpl<$Res>
+    implements $LevelStoryCopyWith<$Res> {
+  _$LevelStoryCopyWithImpl(this._self, this._then);
+
+  final LevelStory _self;
+  final $Res Function(LevelStory) _then;
+
+/// Create a copy of LevelStory
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? intro = null,Object? outro = null,}) {
+  return _then(LevelStory(
+intro: null == intro ? _self.intro : intro // ignore: cast_nullable_to_non_nullable
+as String,outro: null == outro ? _self.outro : outro // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [LevelStory].
+extension LevelStoryPatterns on LevelStory {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LevelStory value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LevelStory() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LevelStory value)  $default,){
+final _that = this;
+switch (_that) {
+case _LevelStory():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LevelStory value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LevelStory() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String intro,  String outro)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LevelStory() when $default != null:
+return $default(_that.intro,_that.outro);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String intro,  String outro)  $default,) {final _that = this;
+switch (_that) {
+case _LevelStory():
+return $default(_that.intro,_that.outro);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String intro,  String outro)?  $default,) {final _that = this;
+switch (_that) {
+case _LevelStory() when $default != null:
+return $default(_that.intro,_that.outro);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _LevelStory implements LevelStory {
+  const _LevelStory({required this.intro, required this.outro});
+  factory _LevelStory.fromJson(Map<String, dynamic> json) => _$LevelStoryFromJson(json);
+
+@override final  String intro;
+@override final  String outro;
+
+/// Create a copy of LevelStory
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LevelStoryCopyWith<_LevelStory> get copyWith => __$LevelStoryCopyWithImpl<_LevelStory>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LevelStoryToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelStory&&(identical(other.intro, intro) || other.intro == intro)&&(identical(other.outro, outro) || other.outro == outro));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,intro,outro);
+}
+
+@override
+String toString() {
+    return 'LevelStory(intro: $intro, outro: $outro)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LevelStoryCopyWith<$Res> implements $LevelStoryCopyWith<$Res> {
+  factory _$LevelStoryCopyWith(_LevelStory value, $Res Function(_LevelStory) _then) = __$LevelStoryCopyWithImpl;
+@override @useResult
+$Res call({
+ String intro, String outro
+});
+
+
+
+
+}
+/// @nodoc
+class __$LevelStoryCopyWithImpl<$Res>
+    implements _$LevelStoryCopyWith<$Res> {
+  __$LevelStoryCopyWithImpl(this._self, this._then);
+
+  final _LevelStory _self;
+  final $Res Function(_LevelStory) _then;
+
+/// Create a copy of LevelStory
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? intro = null,Object? outro = null,}) {
+  return _then(_LevelStory(
+intro: null == intro ? _self.intro : intro // ignore: cast_nullable_to_non_nullable
+as String,outro: null == outro ? _self.outro : outro // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 

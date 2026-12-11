@@ -17,6 +17,9 @@ class FakeProgressRepository implements ProgressRepository {
   int gold;
   final List<LevelReward> recorded = [];
 
+  /// Reasons of successful spends, in order.
+  final List<String> spent = [];
+
   final _changes = StreamController<void>.broadcast();
   static const _rules = RewardRules();
 
@@ -38,9 +41,16 @@ class FakeProgressRepository implements ProgressRepository {
     required int misses,
     required Duration elapsed,
     required DateTime completedAt,
+    Duration? timeLeft,
+    Duration? timeLimit,
   }) async {
     final previous = progress[level.id];
-    final reward = _rules.rewardFor(misses: misses, previous: previous);
+    final reward = _rules.rewardFor(
+      misses: misses,
+      previous: previous,
+      timeLeft: timeLeft,
+      timeLimit: timeLimit,
+    );
     progress[level.id] = LevelProgress(
       levelId: level.id,
       bestStars: previous == null || reward.stars > previous.bestStars
@@ -53,5 +63,19 @@ class FakeProgressRepository implements ProgressRepository {
     recorded.add(reward);
     _changes.add(null);
     return reward;
+  }
+
+  @override
+  Future<bool> trySpendGold(
+    int amount, {
+    required String reason,
+    String? referenceId,
+    required DateTime at,
+  }) async {
+    if (gold < amount) return false;
+    gold -= amount;
+    spent.add(reason);
+    _changes.add(null);
+    return true;
   }
 }

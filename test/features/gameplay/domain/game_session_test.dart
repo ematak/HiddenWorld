@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hidden_world/features/gameplay/domain/game_mode.dart';
 import 'package:hidden_world/features/gameplay/domain/game_session.dart';
 import 'package:hidden_world/features/gameplay/domain/scene_hit_tester.dart';
 
@@ -89,5 +90,132 @@ void main() {
       () => tap(initial, onCup).$1.foundIds.add('x'),
       throwsUnsupportedError,
     );
+  });
+
+  group('timed mode', () {
+    GameSession timed() => GameSession.start(
+      testLevel(),
+      startedAt: t0,
+      mode: GameMode.timed,
+      timeLimit: const Duration(seconds: 30),
+      missPenalty: const Duration(seconds: 5),
+    );
+    DateTime after(int seconds) => t0.add(Duration(seconds: seconds));
+
+    test('the clock runs down from the limit', () {
+      expect(timed().timeLeftAt(after(12)), const Duration(seconds: 18));
+      expect(timed().timeLeftAt(after(99)), Duration.zero);
+      expect(start().timeLeftAt(after(12)), isNull);
+    });
+
+    test('each miss takes the penalty off the clock', () {
+      final (session, _) = timed().tap(onNothing, tolerance: 1, at: after(1));
+      expect(session.timeLeftAt(after(1)), const Duration(seconds: 24));
+    });
+
+    test('the level ends when time is up', () {
+      final session = timed();
+      expect(identical(session.expireIfDue(after(29)), session), isTrue);
+
+      final over = session.expireIfDue(after(30));
+      expect(over.isTimeUp, isTrue);
+      expect(over.isOver, isTrue);
+      expect(over.isComplete, isFalse);
+      expect(over.completedAt, isNull);
+    });
+
+    test('a tap after the deadline is ignored and ends the level', () {
+      final (session, outcome) = timed().tap(
+        onCup,
+        tolerance: 1,
+        at: after(31),
+      );
+      expect(outcome, isA<SessionOver>());
+      expect(session.isTimeUp, isTrue);
+      expect(session.foundCount, 0);
+    });
+
+    test('a miss can use up the last seconds', () {
+      final (session, outcome) = timed().tap(
+        onNothing,
+        tolerance: 1,
+        at: after(27),
+      );
+      expect(outcome, isA<Miss>());
+      expect(session.isTimeUp, isTrue);
+    });
+
+    test('finding everything in time completes the level', () {
+      final (one, _) = timed().tap(onCup, tolerance: 1, at: after(5));
+      final (done, _) = one.tap(onKey, tolerance: 1, at: after(20));
+      expect(done.isComplete, isTrue);
+      expect(done.timeLeftAt(after(25)), const Duration(seconds: 10));
+      expect(done.expireIfDue(after(99)).isTimeUp, isFalse);
+    });
+  });
+
+  group('pause', () {
+    DateTime after(int seconds) => t0.add(Duration(seconds: seconds));
+
+    test('paused time is not play time', () {
+      final session = start()
+          .pause(after(10))
+          .resume(after(70))
+          .pause(after(75))
+          .resume(after(100));
+      expect(session.activeTimeAt(after(110)), const Duration(seconds: 25));
+    });
+
+    test('the clock stands still while paused', () {
+      final paused = start().pause(after(10));
+      expect(paused.isPaused, isTrue);
+      expect(paused.activeTimeAt(after(500)), const Duration(seconds: 10));
+    });
+
+    test('taps are ignored while paused', () {
+      final (session, outcome) = start()
+          .pause(after(1))
+          .tap(onCup, tolerance: 1, at: after(2));
+      expect(outcome, isA<SessionOver>());
+      expect(session.foundCount, 0);
+    });
+
+    test('a session can start paused', () {
+      final session = GameSession.start(
+        testLevel(),
+        startedAt: t0,
+        paused: true,
+      ).resume(after(40));
+      expect(session.activeTimeAt(after(45)), const Duration(seconds: 5));
+    });
+
+    test('a timed level cannot be paused after time ran out', () {
+      final session = GameSession.start(
+        testLevel(),
+        startedAt: t0,
+        timeLimit: const Duration(seconds: 10),
+      ).pause(after(11));
+      expect(session.isTimeUp, isTrue);
+      expect(session.isPaused, isFalse);
+    });
+  });
+
+  group('hints', () {
+    test('point at the first object not yet found', () {
+      expect(start().hintTarget?.id, 'cup');
+      final (found, _) = tap(start(), onCup);
+      expect(found.hintTarget?.id, 'key');
+    });
+
+    test('are not offered when paused or over', () {
+      expect(start().pause(t0).hintTarget, isNull);
+      final (one, _) = tap(start(), onCup);
+      final (done, _) = tap(one, onKey);
+      expect(done.hintTarget, isNull);
+    });
+
+    test('are counted', () {
+      expect(start().withHintUsed().withHintUsed().hintsUsed, 2);
+    });
   });
 }

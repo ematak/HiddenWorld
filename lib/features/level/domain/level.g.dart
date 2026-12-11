@@ -26,6 +26,15 @@ _Level _$LevelFromJson(Map<String, dynamic> json) =>
               .map((e) => HiddenObject.fromJson(e as Map<String, dynamic>))
               .toList(),
         ),
+        timeLimitSeconds: $checkedConvert(
+          'timeLimitSeconds',
+          (v) => (v as num?)?.toInt(),
+        ),
+        story: $checkedConvert(
+          'story',
+          (v) =>
+              v == null ? null : LevelStory.fromJson(v as Map<String, dynamic>),
+        ),
       );
       return val;
     });
@@ -37,6 +46,8 @@ Map<String, dynamic> _$LevelToJson(_Level instance) => <String, dynamic>{
   'title': instance.title,
   'scene': instance.scene.toJson(),
   'objects': instance.objects.map((e) => e.toJson()).toList(),
+  'timeLimitSeconds': instance.timeLimitSeconds,
+  'story': instance.story?.toJson(),
 };
 
 _SceneImage _$SceneImageFromJson(Map<String, dynamic> json) =>
@@ -67,6 +78,7 @@ _HiddenObject _$HiddenObjectFromJson(Map<String, dynamic> json) =>
               .map((e) => NormalizedPoint.fromJson(e as Map<String, dynamic>))
               .toList(),
         ),
+        clue: $checkedConvert('clue', (v) => v as String?),
       );
       return val;
     });
@@ -76,7 +88,20 @@ Map<String, dynamic> _$HiddenObjectToJson(_HiddenObject instance) =>
       'id': instance.id,
       'name': instance.name,
       'hitArea': instance.hitArea.map((e) => e.toJson()).toList(),
+      'clue': instance.clue,
     };
+
+_LevelStory _$LevelStoryFromJson(Map<String, dynamic> json) =>
+    $checkedCreate('_LevelStory', json, ($checkedConvert) {
+      final val = _LevelStory(
+        intro: $checkedConvert('intro', (v) => v as String),
+        outro: $checkedConvert('outro', (v) => v as String),
+      );
+      return val;
+    });
+
+Map<String, dynamic> _$LevelStoryToJson(_LevelStory instance) =>
+    <String, dynamic>{'intro': instance.intro, 'outro': instance.outro};
 
 _NormalizedPoint _$NormalizedPointFromJson(Map<String, dynamic> json) =>
     $checkedCreate('_NormalizedPoint', json, ($checkedConvert) {

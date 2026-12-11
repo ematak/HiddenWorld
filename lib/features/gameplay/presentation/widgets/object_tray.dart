@@ -4,9 +4,13 @@ import '../../domain/game_session.dart';
 
 /// Strip listing the objects to find; found ones are ticked and dimmed.
 class ObjectTray extends StatelessWidget {
-  const ObjectTray({super.key, required this.session});
+  const ObjectTray({super.key, required this.session, this.useClues = false});
 
   final GameSession session;
+
+  /// Describe objects by their story clue (where they have one) instead of
+  /// their name; found objects always show their name.
+  final bool useClues;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +34,7 @@ class ObjectTray extends StatelessWidget {
                 key: ValueKey(object.id),
                 avatar: found ? Icon(Icons.check, color: colors.primary) : null,
                 label: Text(
-                  object.name,
+                  useClues && !found ? object.clue ?? object.name : object.name,
                   style: TextStyle(
                     decoration: found ? TextDecoration.lineThrough : null,
                   ),

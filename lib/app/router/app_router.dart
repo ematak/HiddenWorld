@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/gameplay/domain/game_mode.dart';
 import '../../features/gameplay/presentation/gameplay_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
@@ -28,8 +29,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'levels/:levelId',
-                builder: (_, state) =>
-                    GameplayScreen(levelId: state.pathParameters['levelId']!),
+                builder: (_, state) => GameplayScreen(
+                  levelId: state.pathParameters['levelId']!,
+                  // An unknown mode (old link, typo) falls back to classic.
+                  mode:
+                      GameMode.fromId(state.uri.queryParameters['mode']) ??
+                      GameMode.classic,
+                ),
               ),
             ],
           ),

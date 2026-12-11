@@ -35,11 +35,18 @@ class AppDatabase extends _$AppDatabase {
   )..where((t) => t.levelId.equals(levelId))).getSingleOrNull();
 
   /// Current balance of [currency], updated live.
-  Stream<int> watchBalance(Currency currency) {
+  Stream<int> watchBalance(Currency currency) =>
+      _balanceQuery(currency).watchSingle();
+
+  /// Current balance of [currency], read once (e.g. inside a transaction).
+  Future<int> balanceOf(Currency currency) =>
+      _balanceQuery(currency).getSingle();
+
+  Selectable<int> _balanceQuery(Currency currency) {
     final total = currencyLedgerTable.amount.sum();
     final query = selectOnly(currencyLedgerTable)
       ..addColumns([total])
       ..where(currencyLedgerTable.currency.equalsValue(currency));
-    return query.map((row) => row.read(total) ?? 0).watchSingle();
+    return query.map((row) => row.read(total) ?? 0);
   }
 }

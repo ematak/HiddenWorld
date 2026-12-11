@@ -13,6 +13,32 @@ void main() {
       expect(validator.validateLevel(testLevel()), isEmpty);
     });
 
+    test('accepts a level with story, clues and a time limit', () {
+      final level =
+          testLevel(objects: [testObject('cup').copyWith(clue: 'Çayın evi')])
+              .copyWith(
+                timeLimitSeconds: 90,
+                story: const LevelStory(intro: 'Başlangıç', outro: 'Son'),
+              );
+      expect(validator.validateLevel(level), isEmpty);
+    });
+
+    test('rejects a non-positive time limit', () {
+      final level = testLevel().copyWith(timeLimitSeconds: 0);
+      expect(validator.validateLevel(level), [contains('timeLimitSeconds')]);
+    });
+
+    test('rejects empty story text and empty clues', () {
+      final level = testLevel(objects: [testObject('cup').copyWith(clue: ' ')])
+          .copyWith(
+            story: const LevelStory(intro: '', outro: 'Son'),
+          );
+      expect(validator.validateLevel(level), [
+        contains('story.intro'),
+        contains('empty clue'),
+      ]);
+    });
+
     test('rejects an unsupported schema version', () {
       final level = testLevel().copyWith(schemaVersion: 99);
       expect(validator.validateLevel(level), [contains('schemaVersion 99')]);
