@@ -1,0 +1,108 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hidden_world/app/app.dart';
+import 'package:hidden_world/features/level/application/level_providers.dart';
+import 'package:hidden_world/features/level/data/level_repository.dart';
+import 'package:hidden_world/features/level/domain/level_catalog.dart';
+
+import '../helpers/level_fixtures.dart';
+
+Future<void> _pumpApp(WidgetTester tester, LevelRepository repository) async {
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [levelRepositoryProvider.overrideWithValue(repository)],
+      child: const HiddenWorldApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+Future<void> _back(WidgetTester tester) async {
+  await tester.pageBack();
+  await tester.pumpAndSettle();
+}
+
+/// Fails the first catalog load, then succeeds.
+class _FlakyRepository extends FakeLevelRepository {
+  bool failNext = true;
+
+  @override
+  Future<LevelCatalog> loadCatalog() async {
+    if (failNext) {
+      failNext = false;
+      throw Exception('disk error');
+    }
+    return super.loadCatalog();
+  }
+}
+
+void main() {
+  testWidgets('splash loads content and opens the home screen', (tester) async {
+    await _pumpApp(tester, FakeLevelRepository());
+
+    expect(find.text('Oyna'), findsOneWidget);
+    expect(find.text('Ayarlar'), findsOneWidget);
+  });
+
+  testWidgets('home -> level select -> level and back again', (tester) async {
+    await _pumpApp(tester, FakeLevelRepository());
+
+    await tester.tap(find.text('Oyna'));
+    await tester.pumpAndSettle();
+    expect(find.text('Test World'), findsOneWidget);
+
+    await tester.tap(find.text('Test Level'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 gizli nesne'), findsOneWidget);
+    expect(find.text('Fincan'), findsOneWidget);
+
+    await _back(tester);
+    expect(find.text('Test World'), findsOneWidget);
+
+    await _back(tester);
+    expect(find.text('Oyna'), findsOneWidget);
+  });
+
+  testWidgets('home -> settings and back', (tester) async {
+    await _pumpApp(tester, FakeLevelRepository());
+
+    await tester.tap(find.text('Ayarlar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ayarlar yakında eklenecek.'), findsOneWidget);
+
+    await _back(tester);
+    expect(find.text('Oyna'), findsOneWidget);
+  });
+
+  testWidgets('splash shows an error and recovers on retry', (tester) async {
+    await _pumpApp(tester, _FlakyRepository());
+
+    expect(find.text('Bir şeyler ters gitti.'), findsOneWidget);
+
+    await tester.tap(find.text('Tekrar dene'));
+    await tester.pumpAndSettle();
+    expect(find.text('Oyna'), findsOneWidget);
+  });
+
+  testWidgets('a level missing from the content shows an error', (
+    tester,
+  ) async {
+    await _pumpApp(tester, FakeLevelRepository(levels: []));
+
+    await tester.tap(find.text('Oyna'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Test Level'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Bir şeyler ters gitti.'), findsOneWidget);
+  });
+
+  testWidgets('an unknown route shows the not-found screen', (tester) async {
+    await _pumpApp(tester, FakeLevelRepository());
+
+    await tester.binding.handlePushRoute('/nowhere');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sayfa bulunamadı'), findsOneWidget);
+  });
+}

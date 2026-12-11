@@ -1,0 +1,20 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'router/app_router.dart';
+import 'theme/app_theme.dart';
+
+/// Root widget: wires the theme and the router together.
+class HiddenWorldApp extends ConsumerWidget {
+  const HiddenWorldApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
+      title: 'Hidden World',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.dark(),
+      routerConfig: ref.watch(appRouterProvider),
+    );
+  }
+}
