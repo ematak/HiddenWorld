@@ -36,17 +36,31 @@ final class SessionOver extends TapOutcome {
 ///
 /// Game modes (timed, story), hints and penalties build on this in Phase 4.
 class GameSession {
-  GameSession.start(this.level)
+  /// Times come from the caller, never `DateTime.now()`, so rules stay
+  /// deterministic in tests.
+  GameSession.start(this.level, {required this.startedAt})
     : _hitTester = SceneHitTester(level),
       foundIds = const {},
-      misses = 0;
+      misses = 0,
+      completedAt = null;
 
-  const GameSession._(this.level, this._hitTester, this.foundIds, this.misses);
+  const GameSession._(
+    this.level,
+    this._hitTester,
+    this.foundIds,
+    this.misses,
+    this.startedAt,
+    this.completedAt,
+  );
 
   final Level level;
   final SceneHitTester _hitTester;
   final Set<String> foundIds;
   final int misses;
+  final DateTime startedAt;
+
+  /// Set by the tap that finds the last object.
+  final DateTime? completedAt;
 
   List<HiddenObject> get targets => level.objects;
 
@@ -54,11 +68,19 @@ class GameSession {
 
   bool get isComplete => foundIds.length == targets.length;
 
+  /// Time from start to the last find; null while still playing.
+  Duration? get elapsed => completedAt?.difference(startedAt);
+
   bool isFound(HiddenObject object) => foundIds.contains(object.id);
 
-  /// Applies a tap at [point] (scene pixels). [tolerance] is how far, in
-  /// scene pixels, a tap may land outside an object and still hit it.
-  (GameSession, TapOutcome) tap(ScenePoint point, {required double tolerance}) {
+  /// Applies a tap at [point] (scene pixels) made at time [at]. [tolerance]
+  /// is how far, in scene pixels, a tap may land outside an object and
+  /// still hit it.
+  (GameSession, TapOutcome) tap(
+    ScenePoint point, {
+    required double tolerance,
+    required DateTime at,
+  }) {
     if (isComplete) return (this, const SessionOver());
 
     final newObject = _hitTester.objectAt(
@@ -67,20 +89,31 @@ class GameSession {
       where: (object) => !isFound(object),
     );
     if (newObject != null) {
+      final found = Set<String>.unmodifiable({...foundIds, newObject.id});
+      final completes = found.length == targets.length;
       final next = GameSession._(
         level,
         _hitTester,
-        Set.unmodifiable({...foundIds, newObject.id}),
+        found,
         misses,
+        startedAt,
+        completes ? at : null,
       );
-      return (next, ObjectFound(newObject, completesLevel: next.isComplete));
+      return (next, ObjectFound(newObject, completesLevel: completes));
     }
 
     final oldObject = _hitTester.objectAt(point, tolerance: tolerance);
     if (oldObject != null) return (this, AlreadyFound(oldObject));
 
     return (
-      GameSession._(level, _hitTester, foundIds, misses + 1),
+      GameSession._(
+        level,
+        _hitTester,
+        foundIds,
+        misses + 1,
+        startedAt,
+        completedAt,
+      ),
       const Miss(),
     );
   }

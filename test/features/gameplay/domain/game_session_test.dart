@@ -11,18 +11,25 @@ void main() {
   const onKey = (x: 25.0, y: 22.0);
   const onNothing = (x: 90.0, y: 5.0);
 
-  (GameSession, TapOutcome) tap(GameSession s, ScenePoint p) =>
-      s.tap(p, tolerance: 1);
+  final t0 = DateTime(2026, 1, 1, 12);
+  GameSession start() => GameSession.start(testLevel(), startedAt: t0);
+
+  // Every tap happens 10 seconds after the previous one.
+  (GameSession, TapOutcome) tap(GameSession s, ScenePoint p) => s.tap(
+    p,
+    tolerance: 1,
+    at: t0.add(Duration(seconds: 10 * (s.foundCount + s.misses + 1))),
+  );
 
   test('a new session has nothing found', () {
-    final session = GameSession.start(testLevel());
+    final session = start();
     expect(session.foundCount, 0);
     expect(session.misses, 0);
     expect(session.isComplete, isFalse);
   });
 
   test('tapping an object finds it', () {
-    final (session, outcome) = tap(GameSession.start(testLevel()), onCup);
+    final (session, outcome) = tap(start(), onCup);
 
     expect(outcome, isA<ObjectFound>());
     expect((outcome as ObjectFound).object.id, 'cup');
@@ -31,7 +38,7 @@ void main() {
   });
 
   test('tapping a found object again is neither a find nor a miss', () {
-    final (found, _) = tap(GameSession.start(testLevel()), onCup);
+    final (found, _) = tap(start(), onCup);
     final (again, outcome) = tap(found, onCup);
 
     expect(outcome, isA<AlreadyFound>());
@@ -40,7 +47,7 @@ void main() {
   });
 
   test('tapping empty space counts a miss', () {
-    final (session, outcome) = tap(GameSession.start(testLevel()), onNothing);
+    final (session, outcome) = tap(start(), onNothing);
 
     expect(outcome, isA<Miss>());
     expect(session.misses, 1);
@@ -48,15 +55,25 @@ void main() {
   });
 
   test('finding every object completes the level', () {
-    final (s1, _) = tap(GameSession.start(testLevel()), onCup);
+    final (s1, _) = tap(start(), onCup);
     final (s2, outcome) = tap(s1, onKey);
 
     expect((outcome as ObjectFound).completesLevel, isTrue);
     expect(s2.isComplete, isTrue);
   });
 
+  test('elapsed time runs from start to the last find', () {
+    final (s1, _) = tap(start(), onNothing); // t0 + 10 s
+    final (s2, _) = tap(s1, onCup); // t0 + 20 s
+    expect(s2.elapsed, isNull);
+
+    final (s3, _) = tap(s2, onKey); // t0 + 30 s
+    expect(s3.completedAt, t0.add(const Duration(seconds: 30)));
+    expect(s3.elapsed, const Duration(seconds: 30));
+  });
+
   test('taps after completion are ignored', () {
-    final (s1, _) = tap(GameSession.start(testLevel()), onCup);
+    final (s1, _) = tap(start(), onCup);
     final (s2, _) = tap(s1, onKey);
     final (s3, outcome) = tap(s2, onNothing);
 
@@ -65,11 +82,11 @@ void main() {
   });
 
   test('sessions are immutable', () {
-    final start = GameSession.start(testLevel());
-    tap(start, onCup);
-    expect(start.foundCount, 0);
+    final initial = start();
+    tap(initial, onCup);
+    expect(initial.foundCount, 0);
     expect(
-      () => tap(start, onCup).$1.foundIds.add('x'),
+      () => tap(initial, onCup).$1.foundIds.add('x'),
       throwsUnsupportedError,
     );
   });

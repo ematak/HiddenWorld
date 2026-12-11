@@ -20,6 +20,7 @@ analyzer:
     - linux/**
     - "**/*.g.dart"
     - "**/*.freezed.dart"
+    - test/drift/**/generated/**
   language:
     strict-casts: true
     strict-raw-types: true

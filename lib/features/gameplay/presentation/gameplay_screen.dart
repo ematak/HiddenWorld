@@ -7,8 +7,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level.dart';
+import '../../progress/application/progress_providers.dart';
+import '../../progress/domain/level_progress.dart';
 import '../application/game_session_notifier.dart';
 import '../application/scene_image_provider.dart';
+import '../domain/game_session.dart';
 import '../game/hidden_object_game.dart';
 import 'widgets/level_complete_overlay.dart';
 import 'widgets/object_tray.dart';
@@ -67,15 +70,37 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
         .tap(point, tolerance: tolerance),
   );
 
+  /// Saving the result and paying the reward; set when the level ends.
+  Future<LevelReward>? _reward;
+
   void _restart() {
     ref.invalidate(gameSessionProvider(widget.level));
     // A fresh game drops every marker and resets the camera.
-    setState(() => _game = _createGame());
+    setState(() {
+      _game = _createGame();
+      _reward = null;
+    });
+  }
+
+  void _onSessionChanged(GameSession? previous, GameSession next) {
+    final justCompleted = next.isComplete && !(previous?.isComplete ?? false);
+    if (!justCompleted) return;
+    setState(() {
+      _reward = ref
+          .read(progressRepositoryProvider)
+          .recordCompletion(
+            level: widget.level,
+            misses: next.misses,
+            elapsed: next.elapsed!,
+            completedAt: next.completedAt!,
+          );
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(gameSessionProvider(widget.level));
+    ref.listen(gameSessionProvider(widget.level), _onSessionChanged);
 
     return SafeArea(
       child: Column(
@@ -101,6 +126,8 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                 if (session.isComplete)
                   LevelCompleteOverlay(
                     misses: session.misses,
+                    elapsed: session.elapsed!,
+                    reward: _reward,
                     onReplay: _restart,
                     onExit: () => context.pop(),
                   ),

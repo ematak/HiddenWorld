@@ -1,0 +1,57 @@
+import 'dart:async';
+
+import 'package:hidden_world/features/economy/domain/currency.dart';
+import 'package:hidden_world/features/level/domain/level.dart';
+import 'package:hidden_world/features/progress/data/progress_repository.dart';
+import 'package:hidden_world/features/progress/domain/level_progress.dart';
+import 'package:hidden_world/features/progress/domain/reward_rules.dart';
+
+/// In-memory [ProgressRepository] for widget tests, which run in fake time
+/// where a real database's timers would misbehave. Applies the real
+/// [RewardRules], so rewards match production.
+class FakeProgressRepository implements ProgressRepository {
+  FakeProgressRepository({Map<String, LevelProgress>? progress, this.gold = 0})
+    : progress = {...?progress};
+
+  final Map<String, LevelProgress> progress;
+  int gold;
+  final List<LevelReward> recorded = [];
+
+  final _changes = StreamController<void>.broadcast();
+  static const _rules = RewardRules();
+
+  @override
+  Stream<Map<String, LevelProgress>> watchProgress() async* {
+    yield Map.of(progress);
+    yield* _changes.stream.map((_) => Map.of(progress));
+  }
+
+  @override
+  Stream<int> watchBalance(Currency currency) async* {
+    yield gold;
+    yield* _changes.stream.map((_) => gold);
+  }
+
+  @override
+  Future<LevelReward> recordCompletion({
+    required Level level,
+    required int misses,
+    required Duration elapsed,
+    required DateTime completedAt,
+  }) async {
+    final previous = progress[level.id];
+    final reward = _rules.rewardFor(misses: misses, previous: previous);
+    progress[level.id] = LevelProgress(
+      levelId: level.id,
+      bestStars: previous == null || reward.stars > previous.bestStars
+          ? reward.stars
+          : previous.bestStars,
+      completions: (previous?.completions ?? 0) + 1,
+      bestTime: elapsed,
+    );
+    gold += reward.gold;
+    recorded.add(reward);
+    _changes.add(null);
+    return reward;
+  }
+}

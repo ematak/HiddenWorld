@@ -5,14 +5,25 @@ import 'package:hidden_world/features/gameplay/application/scene_image_provider.
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
+import 'package:hidden_world/features/progress/application/progress_providers.dart';
+import 'package:hidden_world/features/progress/domain/level_progress.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../helpers/fake_progress_repository.dart';
 import '../helpers/level_fixtures.dart';
 
-Future<void> _pumpApp(WidgetTester tester, LevelRepository repository) async {
+Future<void> _pumpApp(
+  WidgetTester tester,
+  LevelRepository repository, {
+  FakeProgressRepository? progress,
+}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         levelRepositoryProvider.overrideWithValue(repository),
+        progressRepositoryProvider.overrideWithValue(
+          progress ?? FakeProgressRepository(),
+        ),
         sceneImageProvider.overrideWith((ref, asset) => testSceneImage()),
       ],
       child: const HiddenWorldApp(),
@@ -68,6 +79,64 @@ void main() {
 
     await _back(tester);
     expect(find.text('Oyna'), findsOneWidget);
+  });
+
+  testWidgets('home shows saved gold and total stars', (tester) async {
+    await _pumpApp(
+      tester,
+      FakeLevelRepository(),
+      progress: FakeProgressRepository(
+        gold: 120,
+        progress: {
+          testLevelId: const LevelProgress(
+            levelId: testLevelId,
+            bestStars: 2,
+            completions: 1,
+          ),
+        },
+      ),
+    );
+
+    expect(find.bySemanticsLabel('Altın: 120'), findsOneWidget);
+    expect(find.bySemanticsLabel('Yıldız: 2'), findsOneWidget);
+  });
+
+  testWidgets('later levels stay locked until the previous one is done', (
+    tester,
+  ) async {
+    const twoLevels = LevelCatalog(
+      worlds: [
+        WorldEntry(
+          id: testWorldId,
+          title: 'Test World',
+          levels: [
+            LevelEntry(id: testLevelId, title: 'First', asset: 'a.json'),
+            LevelEntry(id: 'lvl_two', title: 'Second', asset: 'b.json'),
+          ],
+        ),
+      ],
+    );
+    final progress = FakeProgressRepository();
+    await _pumpApp(
+      tester,
+      FakeLevelRepository(catalog: twoLevels),
+      progress: progress,
+    );
+    await tester.tap(find.text('Oyna'));
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.lock), findsOneWidget);
+
+    // Finishing the first level unlocks the second, live.
+    await progress.recordCompletion(
+      level: testLevel(),
+      misses: 0,
+      elapsed: const Duration(seconds: 30),
+      completedAt: DateTime(2026),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.lock), findsNothing);
   });
 
   testWidgets('home -> settings and back', (tester) async {

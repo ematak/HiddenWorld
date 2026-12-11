@@ -1,11 +1,17 @@
 import 'package:flame/extensions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hidden_world/core/providers/clock_provider.dart';
+import 'package:hidden_world/core/widgets/star_rating.dart';
 import 'package:hidden_world/features/gameplay/application/game_session_notifier.dart';
 import 'package:hidden_world/features/gameplay/presentation/gameplay_screen.dart';
 import 'package:hidden_world/features/gameplay/presentation/widgets/scene_view.dart';
+import 'package:hidden_world/features/level/domain/level.dart';
+import 'package:hidden_world/features/progress/application/progress_providers.dart';
+import 'package:hidden_world/features/progress/domain/level_progress.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/fake_progress_repository.dart';
 import '../../../helpers/level_fixtures.dart';
 
 /// The game loop ticks forever, so pumpAndSettle never returns while a game
@@ -18,13 +24,28 @@ Future<void> _pumpFrames(WidgetTester tester, [int frames = 5]) async {
 
 void main() {
   final level = testLevel();
+  late FakeProgressRepository repository;
 
-  Future<void> pumpGameplay(WidgetTester tester) async {
+  /// Each reading of the clock is 10 seconds after the previous one.
+  DateTime Function() steppingClock() {
+    var now = DateTime(2026, 1, 1, 12);
+    return () => now = now.add(const Duration(seconds: 10));
+  }
+
+  Future<void> pumpGameplay(WidgetTester tester, {Level? of}) async {
+    repository = FakeProgressRepository();
     await tester.pumpWidget(
       ProviderScope(
+        overrides: [
+          progressRepositoryProvider.overrideWithValue(repository),
+          clockProvider.overrideWithValue(steppingClock()),
+        ],
         child: MaterialApp(
           home: Scaffold(
-            body: GameplayView(level: level, sceneImage: testSceneImage()),
+            body: GameplayView(
+              level: of ?? level,
+              sceneImage: testSceneImage(),
+            ),
           ),
         ),
       ),
@@ -85,7 +106,7 @@ void main() {
     expect(find.text('0 / 2'), findsOneWidget);
   });
 
-  testWidgets('finding everything shows the end screen; replay resets', (
+  testWidgets('finishing saves the result and shows stars, gold and time', (
     tester,
   ) async {
     await pumpGameplay(tester);
@@ -95,7 +116,27 @@ void main() {
     await tapScene(tester, 25, 22); // key
 
     expect(find.text('Tebrikler!'), findsOneWidget);
-    expect(find.text('Hatalı dokunuş: 1'), findsOneWidget);
+    expect(repository.recorded, [
+      const LevelReward(
+        stars: 3,
+        gold: 50,
+        isFirstClear: true,
+        isNewBest: true,
+      ),
+    ]);
+    expect(tester.widget<StarRating>(find.byType(StarRating)).stars, 3);
+    expect(find.text('+50 altın'), findsOneWidget);
+    // Start + 3 taps, 10 s apart on the test clock.
+    expect(find.textContaining('Süre: 0:30'), findsOneWidget);
+    expect(find.textContaining('Hatalı dokunuş: 1'), findsOneWidget);
+  });
+
+  testWidgets('replay resets the level and saves again on finishing', (
+    tester,
+  ) async {
+    await pumpGameplay(tester);
+    await tapScene(tester, 50, 25);
+    await tapScene(tester, 25, 22);
 
     await tester.tap(find.text('Tekrar oyna'));
     await _pumpFrames(tester);
@@ -103,27 +144,27 @@ void main() {
     expect(find.text('Tebrikler!'), findsNothing);
     expect(find.text('0 / 2'), findsOneWidget);
     expect(misses(tester), 0);
+
+    await tapScene(tester, 50, 25);
+    await tapScene(tester, 25, 22);
+    expect(repository.recorded, hasLength(2));
+    expect(repository.recorded.last.isFirstClear, isFalse);
+    expect(find.text('+5 altın'), findsOneWidget);
   });
 
   testWidgets('taps are ignored once the level is over', (tester) async {
-    final oneObject = testLevel(
-      objects: [testObject('cup', left: 0.4, top: 0.4, size: 0.2)],
-    );
-    await tester.pumpWidget(
-      ProviderScope(
-        child: MaterialApp(
-          home: Scaffold(
-            body: GameplayView(level: oneObject, sceneImage: testSceneImage()),
-          ),
-        ),
+    await pumpGameplay(
+      tester,
+      of: testLevel(
+        objects: [testObject('cup', left: 0.4, top: 0.4, size: 0.2)],
       ),
     );
-    await _pumpFrames(tester);
 
     await tapScene(tester, 50, 25);
     expect(find.text('Tebrikler!'), findsOneWidget);
 
     final view = tester.widget<SceneView>(find.byType(SceneView));
     expect(view.acceptTaps, isFalse);
+    expect(repository.recorded, hasLength(1));
   });
 }

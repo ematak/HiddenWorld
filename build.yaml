@@ -7,3 +7,9 @@ targets:
           explicit_to_json: true
           # Errors name the failing JSON key: vital for hand-written levels.
           checked: true
+      drift_dev:
+        options:
+          # Used by `dart run drift_dev make-migrations`: schema snapshots go
+          # to drift_schemas/, generated migration tests to test/drift/.
+          databases:
+            app_database: lib/core/database/app_database.dart
