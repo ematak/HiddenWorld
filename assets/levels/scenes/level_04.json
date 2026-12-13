@@ -16,7 +16,7 @@
     {
       "id": "clapperboard",
       "name": "Klaket",
-      "icon": "assets/images/objects/s04_clapperboard.png",
+      "icon": "assets/images/objects/s04_clapperboard.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_clapperboard.webp",
         "left": 0.679739,
@@ -147,7 +147,7 @@
     {
       "id": "film_reel",
       "name": "Film makarası",
-      "icon": "assets/images/objects/s04_film_reel.png",
+      "icon": "assets/images/objects/s04_film_reel.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_film_reel.webp",
         "left": 0.223529,
@@ -290,7 +290,7 @@
     {
       "id": "top_hat",
       "name": "Silindir şapka",
-      "icon": "assets/images/objects/s04_top_hat.png",
+      "icon": "assets/images/objects/s04_top_hat.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_top_hat.webp",
         "left": 0.106536,
@@ -433,7 +433,7 @@
     {
       "id": "bow_tie",
       "name": "Papyon",
-      "icon": "assets/images/objects/s04_bow_tie.png",
+      "icon": "assets/images/objects/s04_bow_tie.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_bow_tie.webp",
         "left": 0.235948,
@@ -532,7 +532,7 @@
     {
       "id": "trophy",
       "name": "Yıldızlı ödül",
-      "icon": "assets/images/objects/s04_trophy.png",
+      "icon": "assets/images/objects/s04_trophy.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_trophy.webp",
         "left": 0.844444,
@@ -611,7 +611,7 @@
     {
       "id": "megaphone",
       "name": "Megafon",
-      "icon": "assets/images/objects/s04_megaphone.png",
+      "icon": "assets/images/objects/s04_megaphone.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_megaphone.webp",
         "left": 0.229412,
@@ -754,7 +754,7 @@
     {
       "id": "microphone",
       "name": "Mikrofon",
-      "icon": "assets/images/objects/s04_microphone.png",
+      "icon": "assets/images/objects/s04_microphone.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_microphone.webp",
         "left": 0.64902,
@@ -849,7 +849,7 @@
     {
       "id": "opera_glasses",
       "name": "Opera dürbünü",
-      "icon": "assets/images/objects/s04_opera_glasses.png",
+      "icon": "assets/images/objects/s04_opera_glasses.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_opera_glasses.webp",
         "left": 0.14902,
@@ -960,7 +960,7 @@
     {
       "id": "rose",
       "name": "Gül",
-      "icon": "assets/images/objects/s04_rose.png",
+      "icon": "assets/images/objects/s04_rose.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_rose.webp",
         "left": 0.39085,
@@ -1067,7 +1067,7 @@
     {
       "id": "umbrella",
       "name": "Şemsiye",
-      "icon": "assets/images/objects/s04_umbrella.png",
+      "icon": "assets/images/objects/s04_umbrella.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_umbrella.webp",
         "left": 0.18366,
@@ -1174,7 +1174,7 @@
     {
       "id": "pocket_watch",
       "name": "Cep saati",
-      "icon": "assets/images/objects/s04_pocket_watch.png",
+      "icon": "assets/images/objects/s04_pocket_watch.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_pocket_watch.webp",
         "left": 0.371895,
@@ -1317,7 +1317,7 @@
     {
       "id": "magic_wand",
       "name": "Sihirli değnek",
-      "icon": "assets/images/objects/s04_magic_wand.png",
+      "icon": "assets/images/objects/s04_magic_wand.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_magic_wand.webp",
         "left": 0.312418,
@@ -1460,7 +1460,7 @@
     {
       "id": "yo_yo",
       "name": "Yoyo",
-      "icon": "assets/images/objects/s04_yo_yo.png",
+      "icon": "assets/images/objects/s04_yo_yo.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_yo_yo.webp",
         "left": 0.613072,
@@ -1579,7 +1579,7 @@
     {
       "id": "robot",
       "name": "Oyuncak robot",
-      "icon": "assets/images/objects/s04_robot.png",
+      "icon": "assets/images/objects/s04_robot.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_robot.webp",
         "left": 0.905882,
@@ -1722,7 +1722,7 @@
     {
       "id": "dinosaur",
       "name": "Oyuncak dinozor",
-      "icon": "assets/images/objects/s04_dinosaur.png",
+      "icon": "assets/images/objects/s04_dinosaur.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_dinosaur.webp",
         "left": 0.006536,
@@ -1825,7 +1825,7 @@
     {
       "id": "lipstick",
       "name": "Ruj",
-      "icon": "assets/images/objects/s04_lipstick.png",
+      "icon": "assets/images/objects/s04_lipstick.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_lipstick.webp",
         "left": 0.395425,
@@ -1880,7 +1880,7 @@
     {
       "id": "handbag",
       "name": "El çantası",
-      "icon": "assets/images/objects/s04_handbag.png",
+      "icon": "assets/images/objects/s04_handbag.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_handbag.webp",
         "left": 0.218301,
@@ -2023,7 +2023,7 @@
     {
       "id": "golden_key",
       "name": "Altın anahtar",
-      "icon": "assets/images/objects/s04_golden_key.png",
+      "icon": "assets/images/objects/s04_golden_key.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_golden_key.webp",
         "left": 0.115686,
@@ -2114,7 +2114,7 @@
     {
       "id": "teddy_bear",
       "name": "Oyuncak ayı",
-      "icon": "assets/images/objects/s04_teddy_bear.png",
+      "icon": "assets/images/objects/s04_teddy_bear.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_teddy_bear.webp",
         "left": 0.287582,
@@ -2257,7 +2257,7 @@
     {
       "id": "camera",
       "name": "Eski fotoğraf makinesi",
-      "icon": "assets/images/objects/s04_camera.png",
+      "icon": "assets/images/objects/s04_camera.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_camera.webp",
         "left": 0.80915,
@@ -2396,7 +2396,7 @@
     {
       "id": "harmonica",
       "name": "Mızıka",
-      "icon": "assets/images/objects/s04_harmonica.png",
+      "icon": "assets/images/objects/s04_harmonica.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_harmonica.webp",
         "left": 0.205882,
@@ -2539,7 +2539,7 @@
     {
       "id": "fan",
       "name": "Yelpaze",
-      "icon": "assets/images/objects/s04_fan.png",
+      "icon": "assets/images/objects/s04_fan.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_fan.webp",
         "left": 0.0,
@@ -2666,7 +2666,7 @@
     {
       "id": "crown",
       "name": "Taç",
-      "icon": "assets/images/objects/s04_crown.png",
+      "icon": "assets/images/objects/s04_crown.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_crown.webp",
         "left": 0.845752,
@@ -2789,7 +2789,7 @@
     {
       "id": "mask",
       "name": "Tiyatro maskesi",
-      "icon": "assets/images/objects/s04_mask.png",
+      "icon": "assets/images/objects/s04_mask.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_mask.webp",
         "left": 0.103922,
@@ -2888,7 +2888,7 @@
     {
       "id": "glasses_3d",
       "name": "3D gözlük",
-      "icon": "assets/images/objects/s04_glasses_3d.png",
+      "icon": "assets/images/objects/s04_glasses_3d.webp",
       "sprite": {
         "asset": "assets/images/sprites/s04_glasses_3d.webp",
         "left": 0.843137,

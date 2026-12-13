@@ -16,7 +16,7 @@
     {
       "id": "snorkel",
       "name": "Şnorkel maskesi",
-      "icon": "assets/images/objects/s03b_snorkel.png",
+      "icon": "assets/images/objects/s03b_snorkel.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_snorkel.webp",
         "left": 0.592157,
@@ -159,7 +159,7 @@
     {
       "id": "pineapple",
       "name": "Ananas",
-      "icon": "assets/images/objects/s03b_pineapple.png",
+      "icon": "assets/images/objects/s03b_pineapple.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_pineapple.webp",
         "left": 0.624183,
@@ -302,7 +302,7 @@
     {
       "id": "beach_ball",
       "name": "Plaj topu",
-      "icon": "assets/images/objects/s03b_beach_ball.png",
+      "icon": "assets/images/objects/s03b_beach_ball.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_beach_ball.webp",
         "left": 0.89085,
@@ -445,7 +445,7 @@
     {
       "id": "heart_glasses",
       "name": "Kalpli gözlük",
-      "icon": "assets/images/objects/s03b_heart_glasses.png",
+      "icon": "assets/images/objects/s03b_heart_glasses.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_heart_glasses.webp",
         "left": 0.65817,
@@ -556,7 +556,7 @@
     {
       "id": "bucket",
       "name": "Kova",
-      "icon": "assets/images/objects/s03b_bucket.png",
+      "icon": "assets/images/objects/s03b_bucket.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_bucket.webp",
         "left": 0.543137,
@@ -699,7 +699,7 @@
     {
       "id": "shovel",
       "name": "Kürek",
-      "icon": "assets/images/objects/s03b_shovel.png",
+      "icon": "assets/images/objects/s03b_shovel.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_shovel.webp",
         "left": 0.924183,
@@ -810,7 +810,7 @@
     {
       "id": "conch",
       "name": "Deniz kabuğu",
-      "icon": "assets/images/objects/s03b_conch.png",
+      "icon": "assets/images/objects/s03b_conch.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_conch.webp",
         "left": 0.698693,
@@ -953,7 +953,7 @@
     {
       "id": "ukulele",
       "name": "Ukulele",
-      "icon": "assets/images/objects/s03b_ukulele.png",
+      "icon": "assets/images/objects/s03b_ukulele.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_ukulele.webp",
         "left": 0.101961,
@@ -1092,7 +1092,7 @@
     {
       "id": "straw_hat",
       "name": "Hasır şapka",
-      "icon": "assets/images/objects/s03b_straw_hat.png",
+      "icon": "assets/images/objects/s03b_straw_hat.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_straw_hat.webp",
         "left": 0.821569,
@@ -1235,7 +1235,7 @@
     {
       "id": "camera",
       "name": "Fotoğraf makinesi",
-      "icon": "assets/images/objects/s03b_camera.png",
+      "icon": "assets/images/objects/s03b_camera.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_camera.webp",
         "left": 0.277124,
@@ -1378,7 +1378,7 @@
     {
       "id": "ice_cream",
       "name": "Dondurma",
-      "icon": "assets/images/objects/s03b_ice_cream.png",
+      "icon": "assets/images/objects/s03b_ice_cream.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_ice_cream.webp",
         "left": 0.31634,
@@ -1485,7 +1485,7 @@
     {
       "id": "flip_flop",
       "name": "Terlik",
-      "icon": "assets/images/objects/s03b_flip_flop.png",
+      "icon": "assets/images/objects/s03b_flip_flop.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_flip_flop.webp",
         "left": 0.462092,
@@ -1628,7 +1628,7 @@
     {
       "id": "fish",
       "name": "Balık",
-      "icon": "assets/images/objects/s03b_fish.png",
+      "icon": "assets/images/objects/s03b_fish.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_fish.webp",
         "left": 0.12549,
@@ -1771,7 +1771,7 @@
     {
       "id": "message_bottle",
       "name": "Şişedeki mektup",
-      "icon": "assets/images/objects/s03b_message_bottle.png",
+      "icon": "assets/images/objects/s03b_message_bottle.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_message_bottle.webp",
         "left": 0.581699,
@@ -1910,7 +1910,7 @@
     {
       "id": "fan",
       "name": "Yelpaze",
-      "icon": "assets/images/objects/s03b_fan.png",
+      "icon": "assets/images/objects/s03b_fan.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_fan.webp",
         "left": 0.65817,
@@ -2053,7 +2053,7 @@
     {
       "id": "whistle",
       "name": "Düdük",
-      "icon": "assets/images/objects/s03b_whistle.png",
+      "icon": "assets/images/objects/s03b_whistle.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_whistle.webp",
         "left": 0.201307,
@@ -2156,7 +2156,7 @@
     {
       "id": "sunscreen",
       "name": "Güneş kremi",
-      "icon": "assets/images/objects/s03b_sunscreen.png",
+      "icon": "assets/images/objects/s03b_sunscreen.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_sunscreen.webp",
         "left": 0.879085,
@@ -2247,7 +2247,7 @@
     {
       "id": "starfish",
       "name": "Deniz yıldızı",
-      "icon": "assets/images/objects/s03b_starfish.png",
+      "icon": "assets/images/objects/s03b_starfish.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_starfish.webp",
         "left": 0.414379,
@@ -2334,7 +2334,7 @@
     {
       "id": "binoculars",
       "name": "Dürbün",
-      "icon": "assets/images/objects/s03b_binoculars.png",
+      "icon": "assets/images/objects/s03b_binoculars.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_binoculars.webp",
         "left": 0.269935,
@@ -2477,7 +2477,7 @@
     {
       "id": "postcard",
       "name": "Kartpostal",
-      "icon": "assets/images/objects/s03b_postcard.png",
+      "icon": "assets/images/objects/s03b_postcard.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_postcard.webp",
         "left": 0.923529,
@@ -2580,7 +2580,7 @@
     {
       "id": "turtle",
       "name": "Kaplumbağa",
-      "icon": "assets/images/objects/s03b_turtle.png",
+      "icon": "assets/images/objects/s03b_turtle.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_turtle.webp",
         "left": 0.536601,
@@ -2723,7 +2723,7 @@
     {
       "id": "crab",
       "name": "Yengeç",
-      "icon": "assets/images/objects/s03b_crab.png",
+      "icon": "assets/images/objects/s03b_crab.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_crab.webp",
         "left": 0.175817,
@@ -2866,7 +2866,7 @@
     {
       "id": "seagull",
       "name": "Martı",
-      "icon": "assets/images/objects/s03b_seagull.png",
+      "icon": "assets/images/objects/s03b_seagull.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_seagull.webp",
         "left": 0.069935,
@@ -2969,7 +2969,7 @@
     {
       "id": "anchor",
       "name": "Çapa",
-      "icon": "assets/images/objects/s03b_anchor.png",
+      "icon": "assets/images/objects/s03b_anchor.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_anchor.webp",
         "left": 0.850327,
@@ -3112,7 +3112,7 @@
     {
       "id": "compass",
       "name": "Pusula",
-      "icon": "assets/images/objects/s03b_compass.png",
+      "icon": "assets/images/objects/s03b_compass.webp",
       "sprite": {
         "asset": "assets/images/sprites/s03b_compass.webp",
         "left": 0.39281,

@@ -31,12 +31,11 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
-        <!-- AdMob app id. This is Google's TEST id: swap it for the game's own
-             id (and the ad unit ids in lib/features/monetization/domain/ad_units.dart)
-             before release. -->
+        <!-- AdMob app id, from android/app/build.gradle.kts: Google's TEST id
+             until gradle.properties gives the real one (admobAppId). -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="${admobAppId}" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

@@ -120,6 +120,9 @@ UPSCALE_MODEL = "realesr-animevideov3"
 # WebP quality of a sharpened picture: keeps it small in the app.
 WEBP_QUALITY = 88
 
+# WebP quality of the icons in the list of objects to find.
+ICON_WEBP_QUALITY = 90
+
 
 def sharpen(path, factor, dest):
     """Writes to dest a WebP of the picture at path, factor times larger,
@@ -275,9 +278,20 @@ def save_scaled(path, rgba, width, height):
     image = bpy.data.images.new("icon", w, h, alpha=True)
     image.pixels = rgba[::-1].ravel()
     image.scale(width, height)
-    image.filepath_raw = path
-    image.file_format = "PNG"
-    image.save()
+    if path.endswith(".webp"):
+        # WebP keeps the app small; "Standard" keeps the colours as drawn.
+        scene = bpy.context.scene
+        scene.view_settings.view_transform = "Standard"
+        scene.view_settings.look = "None"
+        settings = scene.render.image_settings
+        settings.file_format = "WEBP"
+        settings.quality = ICON_WEBP_QUALITY
+        settings.color_mode = "RGBA"
+        image.save_render(path, scene=scene)
+    else:
+        image.filepath_raw = path
+        image.file_format = "PNG"
+        image.save()
     bpy.data.images.remove(image)
 
 
@@ -952,7 +966,7 @@ def import_level(world, number, level):
 
         slug = f"{level['id']}_{obj['id']}"
         sprite_path = f"assets/images/sprites/{slug}.{'webp' if level.get('sharpen') else 'png'}"
-        icon_path = f"assets/images/objects/{slug}.png"
+        icon_path = f"assets/images/objects/{slug}.webp"
         if level.get("sharpen"):
             drawn = os.path.join(ROOT, f"assets/images/sprites/{slug}.png")
             save(drawn, rgba)

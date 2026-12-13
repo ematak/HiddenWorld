@@ -16,7 +16,7 @@
     {
       "id": "frog",
       "name": "Kurbağa",
-      "icon": "assets/images/objects/s02b_frog.png",
+      "icon": "assets/images/objects/s02b_frog.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_frog.webp",
         "left": 0.863399,
@@ -143,7 +143,7 @@
     {
       "id": "rain_boot",
       "name": "Yağmur çizmesi",
-      "icon": "assets/images/objects/s02b_rain_boot.png",
+      "icon": "assets/images/objects/s02b_rain_boot.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_rain_boot.webp",
         "left": 0.253595,
@@ -254,7 +254,7 @@
     {
       "id": "bicycle_bell",
       "name": "Bisiklet zili",
-      "icon": "assets/images/objects/s02b_bicycle_bell.png",
+      "icon": "assets/images/objects/s02b_bicycle_bell.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_bicycle_bell.webp",
         "left": 0.873856,
@@ -369,7 +369,7 @@
     {
       "id": "straw_hat",
       "name": "Hasır şapka",
-      "icon": "assets/images/objects/s02b_straw_hat.png",
+      "icon": "assets/images/objects/s02b_straw_hat.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_straw_hat.webp",
         "left": 0.045752,
@@ -512,7 +512,7 @@
     {
       "id": "ladybug",
       "name": "Uğur böceği",
-      "icon": "assets/images/objects/s02b_ladybug.png",
+      "icon": "assets/images/objects/s02b_ladybug.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_ladybug.webp",
         "left": 0.737908,
@@ -623,7 +623,7 @@
     {
       "id": "wooden_spoon",
       "name": "Tahta kaşık",
-      "icon": "assets/images/objects/s02b_wooden_spoon.png",
+      "icon": "assets/images/objects/s02b_wooden_spoon.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_wooden_spoon.webp",
         "left": 0.311111,
@@ -738,7 +738,7 @@
     {
       "id": "kettle",
       "name": "Bakır çaydanlık",
-      "icon": "assets/images/objects/s02b_kettle.png",
+      "icon": "assets/images/objects/s02b_kettle.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_kettle.webp",
         "left": 0.49281,
@@ -881,7 +881,7 @@
     {
       "id": "garden_glove",
       "name": "Bahçe eldiveni",
-      "icon": "assets/images/objects/s02b_garden_glove.png",
+      "icon": "assets/images/objects/s02b_garden_glove.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_garden_glove.webp",
         "left": 0.618954,
@@ -1008,7 +1008,7 @@
     {
       "id": "pinwheel",
       "name": "Fırıldak",
-      "icon": "assets/images/objects/s02b_pinwheel.png",
+      "icon": "assets/images/objects/s02b_pinwheel.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_pinwheel.webp",
         "left": 0.017647,
@@ -1151,7 +1151,7 @@
     {
       "id": "birdhouse",
       "name": "Kuş evi",
-      "icon": "assets/images/objects/s02b_birdhouse.png",
+      "icon": "assets/images/objects/s02b_birdhouse.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_birdhouse.webp",
         "left": 0.794118,
@@ -1270,7 +1270,7 @@
     {
       "id": "radio",
       "name": "Eski radyo",
-      "icon": "assets/images/objects/s02b_radio.png",
+      "icon": "assets/images/objects/s02b_radio.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_radio.webp",
         "left": 0.036601,
@@ -1413,7 +1413,7 @@
     {
       "id": "accordion",
       "name": "Akordeon",
-      "icon": "assets/images/objects/s02b_accordion.png",
+      "icon": "assets/images/objects/s02b_accordion.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_accordion.webp",
         "left": 0.180392,
@@ -1556,7 +1556,7 @@
     {
       "id": "scissors",
       "name": "Makas",
-      "icon": "assets/images/objects/s02b_scissors.png",
+      "icon": "assets/images/objects/s02b_scissors.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_scissors.webp",
         "left": 0.886275,
@@ -1655,7 +1655,7 @@
     {
       "id": "hourglass",
       "name": "Kum saati",
-      "icon": "assets/images/objects/s02b_hourglass.png",
+      "icon": "assets/images/objects/s02b_hourglass.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_hourglass.webp",
         "left": 0.787582,
@@ -1782,7 +1782,7 @@
     {
       "id": "bee",
       "name": "Arı",
-      "icon": "assets/images/objects/s02b_bee.png",
+      "icon": "assets/images/objects/s02b_bee.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_bee.webp",
         "left": 0.011111,
@@ -1857,7 +1857,7 @@
     {
       "id": "lantern",
       "name": "Fener",
-      "icon": "assets/images/objects/s02b_lantern.png",
+      "icon": "assets/images/objects/s02b_lantern.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_lantern.webp",
         "left": 0.108497,
@@ -2000,7 +2000,7 @@
     {
       "id": "paintbrush",
       "name": "Fırça",
-      "icon": "assets/images/objects/s02b_paintbrush.png",
+      "icon": "assets/images/objects/s02b_paintbrush.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_paintbrush.webp",
         "left": 0.562092,
@@ -2111,7 +2111,7 @@
     {
       "id": "sunglasses",
       "name": "Güneş gözlüğü",
-      "icon": "assets/images/objects/s02b_sunglasses.png",
+      "icon": "assets/images/objects/s02b_sunglasses.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_sunglasses.webp",
         "left": 0.081699,
@@ -2254,7 +2254,7 @@
     {
       "id": "trowel",
       "name": "Bahçe küreği",
-      "icon": "assets/images/objects/s02b_trowel.png",
+      "icon": "assets/images/objects/s02b_trowel.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_trowel.webp",
         "left": 0.254902,
@@ -2389,7 +2389,7 @@
     {
       "id": "cat",
       "name": "Kedi biblosu",
-      "icon": "assets/images/objects/s02b_cat.png",
+      "icon": "assets/images/objects/s02b_cat.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_cat.webp",
         "left": 0.009804,
@@ -2500,7 +2500,7 @@
     {
       "id": "hammer",
       "name": "Çekiç",
-      "icon": "assets/images/objects/s02b_hammer.png",
+      "icon": "assets/images/objects/s02b_hammer.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_hammer.webp",
         "left": 0.148366,
@@ -2607,7 +2607,7 @@
     {
       "id": "teacup",
       "name": "Fincan",
-      "icon": "assets/images/objects/s02b_teacup.png",
+      "icon": "assets/images/objects/s02b_teacup.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_teacup.webp",
         "left": 0.756863,
@@ -2746,7 +2746,7 @@
     {
       "id": "yarn",
       "name": "Yün yumağı",
-      "icon": "assets/images/objects/s02b_yarn.png",
+      "icon": "assets/images/objects/s02b_yarn.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_yarn.webp",
         "left": 0.510458,
@@ -2865,7 +2865,7 @@
     {
       "id": "snail",
       "name": "Salyangoz",
-      "icon": "assets/images/objects/s02b_snail.png",
+      "icon": "assets/images/objects/s02b_snail.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_snail.webp",
         "left": 0.011111,
@@ -2968,7 +2968,7 @@
     {
       "id": "whistle",
       "name": "Düdük",
-      "icon": "assets/images/objects/s02b_whistle.png",
+      "icon": "assets/images/objects/s02b_whistle.webp",
       "sprite": {
         "asset": "assets/images/sprites/s02b_whistle.webp",
         "left": 0.516993,

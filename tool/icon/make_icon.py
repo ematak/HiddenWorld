@@ -17,7 +17,7 @@ ROOT = os.getcwd()
 UI = os.path.join(ROOT, "assets", "images", "ui")
 RES = os.path.join(ROOT, "android", "app", "src", "main", "res")
 IOS = os.path.join(ROOT, "ios", "Runner", "Assets.xcassets", "AppIcon.appiconset")
-PREVIEW = os.path.join(ROOT, "tool", "icon", "icon_preview.png")
+PREVIEW = os.path.join(ROOT, "tool", "icon", "icon_512.png")
 
 N = 1024  # master size; the adaptive icon's 108 dp canvas
 SOURCE_BOX = (90, 600, 900)  # village square in background.webp: x, y, size
@@ -118,6 +118,7 @@ def build():
 
 def main():
     bg, fg, full = build()
+    # Also the Play Store listing icon: 512 x 512, no transparency.
     save(full, PREVIEW, 512, alpha=False)
 
     # Android: legacy icons (48 dp) and adaptive layers (108 dp).

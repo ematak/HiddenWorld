@@ -16,7 +16,7 @@
     {
       "id": "compass",
       "name": "Pusula",
-      "icon": "assets/images/objects/s08_compass.png",
+      "icon": "assets/images/objects/s08_compass.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_compass.webp",
         "left": 0.103268,
@@ -159,7 +159,7 @@
     {
       "id": "old_key",
       "name": "Eski anahtar",
-      "icon": "assets/images/objects/s08_old_key.png",
+      "icon": "assets/images/objects/s08_old_key.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_old_key.webp",
         "left": 0.200654,
@@ -266,7 +266,7 @@
     {
       "id": "clam",
       "name": "İnci midyesi",
-      "icon": "assets/images/objects/s08_clam.png",
+      "icon": "assets/images/objects/s08_clam.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_clam.webp",
         "left": 0.047059,
@@ -409,7 +409,7 @@
     {
       "id": "pirate_hat",
       "name": "Korsan şapkası",
-      "icon": "assets/images/objects/s08_pirate_hat.png",
+      "icon": "assets/images/objects/s08_pirate_hat.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_pirate_hat.webp",
         "left": 0.262092,
@@ -552,7 +552,7 @@
     {
       "id": "bell",
       "name": "Gemi çanı",
-      "icon": "assets/images/objects/s08_bell.png",
+      "icon": "assets/images/objects/s08_bell.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_bell.webp",
         "left": 0.560131,
@@ -671,7 +671,7 @@
     {
       "id": "gold_bag",
       "name": "Altın kesesi",
-      "icon": "assets/images/objects/s08_gold_bag.png",
+      "icon": "assets/images/objects/s08_gold_bag.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_gold_bag.webp",
         "left": 0.34902,
@@ -806,7 +806,7 @@
     {
       "id": "bottle",
       "name": "Şişede mektup",
-      "icon": "assets/images/objects/s08_bottle.png",
+      "icon": "assets/images/objects/s08_bottle.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_bottle.webp",
         "left": 0.773856,
@@ -949,7 +949,7 @@
     {
       "id": "trident",
       "name": "Üç dişli mızrak",
-      "icon": "assets/images/objects/s08_trident.png",
+      "icon": "assets/images/objects/s08_trident.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_trident.webp",
         "left": 0.530065,
@@ -1044,7 +1044,7 @@
     {
       "id": "spyglass",
       "name": "Dürbün",
-      "icon": "assets/images/objects/s08_spyglass.png",
+      "icon": "assets/images/objects/s08_spyglass.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_spyglass.webp",
         "left": 0.234641,
@@ -1187,7 +1187,7 @@
     {
       "id": "anchor",
       "name": "Çapa",
-      "icon": "assets/images/objects/s08_anchor.png",
+      "icon": "assets/images/objects/s08_anchor.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_anchor.webp",
         "left": 0.065359,
@@ -1330,7 +1330,7 @@
     {
       "id": "crown",
       "name": "Taç",
-      "icon": "assets/images/objects/s08_crown.png",
+      "icon": "assets/images/objects/s08_crown.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_crown.webp",
         "left": 0.460784,
@@ -1445,7 +1445,7 @@
     {
       "id": "goblet",
       "name": "Altın kadeh",
-      "icon": "assets/images/objects/s08_goblet.png",
+      "icon": "assets/images/objects/s08_goblet.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_goblet.webp",
         "left": 0.813072,
@@ -1588,7 +1588,7 @@
     {
       "id": "lantern",
       "name": "Fener",
-      "icon": "assets/images/objects/s08_lantern.png",
+      "icon": "assets/images/objects/s08_lantern.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_lantern.webp",
         "left": 0.71634,
@@ -1731,7 +1731,7 @@
     {
       "id": "pocket_watch",
       "name": "Cep saati",
-      "icon": "assets/images/objects/s08_pocket_watch.png",
+      "icon": "assets/images/objects/s08_pocket_watch.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_pocket_watch.webp",
         "left": 0.494771,
@@ -1858,7 +1858,7 @@
     {
       "id": "ring",
       "name": "Mavi taşlı yüzük",
-      "icon": "assets/images/objects/s08_ring.png",
+      "icon": "assets/images/objects/s08_ring.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_ring.webp",
         "left": 0.608497,
@@ -1981,7 +1981,7 @@
     {
       "id": "seahorse",
       "name": "Denizatı",
-      "icon": "assets/images/objects/s08_seahorse.png",
+      "icon": "assets/images/objects/s08_seahorse.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_seahorse.webp",
         "left": 0.883007,
@@ -2096,7 +2096,7 @@
     {
       "id": "teacup",
       "name": "Çay fincanı",
-      "icon": "assets/images/objects/s08_teacup.png",
+      "icon": "assets/images/objects/s08_teacup.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_teacup.webp",
         "left": 0.418301,
@@ -2239,7 +2239,7 @@
     {
       "id": "dagger",
       "name": "Hançer",
-      "icon": "assets/images/objects/s08_dagger.png",
+      "icon": "assets/images/objects/s08_dagger.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_dagger.webp",
         "left": 0.302614,
@@ -2370,7 +2370,7 @@
     {
       "id": "diving_helmet",
       "name": "Dalgıç başlığı",
-      "icon": "assets/images/objects/s08_diving_helmet.png",
+      "icon": "assets/images/objects/s08_diving_helmet.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_diving_helmet.webp",
         "left": 0.0,
@@ -2513,7 +2513,7 @@
     {
       "id": "map",
       "name": "Rulo harita",
-      "icon": "assets/images/objects/s08_map.png",
+      "icon": "assets/images/objects/s08_map.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_map.webp",
         "left": 0.673203,
@@ -2656,7 +2656,7 @@
     {
       "id": "sand_dollar",
       "name": "Deniz bisküvisi",
-      "icon": "assets/images/objects/s08_sand_dollar.png",
+      "icon": "assets/images/objects/s08_sand_dollar.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_sand_dollar.webp",
         "left": 0.609804,
@@ -2799,7 +2799,7 @@
     {
       "id": "rubber_duck",
       "name": "Lastik ördek",
-      "icon": "assets/images/objects/s08_rubber_duck.png",
+      "icon": "assets/images/objects/s08_rubber_duck.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_rubber_duck.webp",
         "left": 0.829412,
@@ -2942,7 +2942,7 @@
     {
       "id": "boot",
       "name": "Çizme",
-      "icon": "assets/images/objects/s08_boot.png",
+      "icon": "assets/images/objects/s08_boot.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_boot.webp",
         "left": 0.150327,
@@ -3085,7 +3085,7 @@
     {
       "id": "hourglass",
       "name": "Kum saati",
-      "icon": "assets/images/objects/s08_hourglass.png",
+      "icon": "assets/images/objects/s08_hourglass.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_hourglass.webp",
         "left": 0.856209,
@@ -3212,7 +3212,7 @@
     {
       "id": "starfish",
       "name": "Deniz yıldızı",
-      "icon": "assets/images/objects/s08_starfish.png",
+      "icon": "assets/images/objects/s08_starfish.webp",
       "sprite": {
         "asset": "assets/images/sprites/s08_starfish.webp",
         "left": 0.55817,

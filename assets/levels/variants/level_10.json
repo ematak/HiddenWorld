@@ -16,7 +16,7 @@
     {
       "id": "tea_glass",
       "name": "Çay bardağı",
-      "icon": "assets/images/objects/s10b_tea_glass.png",
+      "icon": "assets/images/objects/s10b_tea_glass.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_tea_glass.webp",
         "left": 0.575163,
@@ -159,7 +159,7 @@
     {
       "id": "pomegranate",
       "name": "Nar",
-      "icon": "assets/images/objects/s10b_pomegranate.png",
+      "icon": "assets/images/objects/s10b_pomegranate.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_pomegranate.webp",
         "left": 0.250327,
@@ -302,7 +302,7 @@
     {
       "id": "camel",
       "name": "Deve biblosu",
-      "icon": "assets/images/objects/s10b_camel.png",
+      "icon": "assets/images/objects/s10b_camel.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_camel.webp",
         "left": 0.817647,
@@ -441,7 +441,7 @@
     {
       "id": "tambourine",
       "name": "Tef",
-      "icon": "assets/images/objects/s10b_tambourine.png",
+      "icon": "assets/images/objects/s10b_tambourine.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_tambourine.webp",
         "left": 0.571242,
@@ -584,7 +584,7 @@
     {
       "id": "bracelet",
       "name": "Gümüş bilezik",
-      "icon": "assets/images/objects/s10b_bracelet.png",
+      "icon": "assets/images/objects/s10b_bracelet.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_bracelet.webp",
         "left": 0.66732,
@@ -727,7 +727,7 @@
     {
       "id": "perfume",
       "name": "Parfüm şişesi",
-      "icon": "assets/images/objects/s10b_perfume.png",
+      "icon": "assets/images/objects/s10b_perfume.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_perfume.webp",
         "left": 0.734641,
@@ -870,7 +870,7 @@
     {
       "id": "scoop",
       "name": "Pirinç kepçe",
-      "icon": "assets/images/objects/s10b_scoop.png",
+      "icon": "assets/images/objects/s10b_scoop.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_scoop.webp",
         "left": 0.789542,
@@ -969,7 +969,7 @@
     {
       "id": "lemon",
       "name": "Limon",
-      "icon": "assets/images/objects/s10b_lemon.png",
+      "icon": "assets/images/objects/s10b_lemon.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_lemon.webp",
         "left": 0.118954,
@@ -1112,7 +1112,7 @@
     {
       "id": "mint",
       "name": "Nane dalı",
-      "icon": "assets/images/objects/s10b_mint.png",
+      "icon": "assets/images/objects/s10b_mint.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_mint.webp",
         "left": 0.540523,
@@ -1203,7 +1203,7 @@
     {
       "id": "purse",
       "name": "Küçük çanta",
-      "icon": "assets/images/objects/s10b_purse.png",
+      "icon": "assets/images/objects/s10b_purse.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_purse.webp",
         "left": 0.219608,
@@ -1346,7 +1346,7 @@
     {
       "id": "compass",
       "name": "Pusula",
-      "icon": "assets/images/objects/s10b_compass.png",
+      "icon": "assets/images/objects/s10b_compass.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_compass.webp",
         "left": 0.098039,
@@ -1489,7 +1489,7 @@
     {
       "id": "magnifier",
       "name": "Büyüteç",
-      "icon": "assets/images/objects/s10b_magnifier.png",
+      "icon": "assets/images/objects/s10b_magnifier.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_magnifier.webp",
         "left": 0.479739,
@@ -1632,7 +1632,7 @@
     {
       "id": "abacus",
       "name": "Abaküs",
-      "icon": "assets/images/objects/s10b_abacus.png",
+      "icon": "assets/images/objects/s10b_abacus.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_abacus.webp",
         "left": 0.881699,
@@ -1767,7 +1767,7 @@
     {
       "id": "pocket_watch",
       "name": "Cep saati",
-      "icon": "assets/images/objects/s10b_pocket_watch.png",
+      "icon": "assets/images/objects/s10b_pocket_watch.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_pocket_watch.webp",
         "left": 0.2,
@@ -1910,7 +1910,7 @@
     {
       "id": "dagger",
       "name": "Kıvrık hançer",
-      "icon": "assets/images/objects/s10b_dagger.png",
+      "icon": "assets/images/objects/s10b_dagger.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_dagger.webp",
         "left": 0.44902,
@@ -2053,7 +2053,7 @@
     {
       "id": "crown",
       "name": "Taç",
-      "icon": "assets/images/objects/s10b_crown.png",
+      "icon": "assets/images/objects/s10b_crown.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_crown.webp",
         "left": 0.118954,
@@ -2124,7 +2124,7 @@
     {
       "id": "necklace",
       "name": "İnci kolye",
-      "icon": "assets/images/objects/s10b_necklace.png",
+      "icon": "assets/images/objects/s10b_necklace.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_necklace.webp",
         "left": 0.180392,
@@ -2267,7 +2267,7 @@
     {
       "id": "flute",
       "name": "Tahta kaval",
-      "icon": "assets/images/objects/s10b_flute.png",
+      "icon": "assets/images/objects/s10b_flute.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_flute.webp",
         "left": 0.027451,
@@ -2378,7 +2378,7 @@
     {
       "id": "dice",
       "name": "Zar",
-      "icon": "assets/images/objects/s10b_dice.png",
+      "icon": "assets/images/objects/s10b_dice.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_dice.webp",
         "left": 0.037255,
@@ -2517,7 +2517,7 @@
     {
       "id": "toy_ship",
       "name": "Oyuncak gemi",
-      "icon": "assets/images/objects/s10b_toy_ship.png",
+      "icon": "assets/images/objects/s10b_toy_ship.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_toy_ship.webp",
         "left": 0.337255,
@@ -2632,7 +2632,7 @@
     {
       "id": "fez",
       "name": "Kırmızı fes",
-      "icon": "assets/images/objects/s10b_fez.png",
+      "icon": "assets/images/objects/s10b_fez.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_fez.webp",
         "left": 0.843137,
@@ -2775,7 +2775,7 @@
     {
       "id": "peacock_feather",
       "name": "Tavus tüyü",
-      "icon": "assets/images/objects/s10b_peacock_feather.png",
+      "icon": "assets/images/objects/s10b_peacock_feather.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_peacock_feather.webp",
         "left": 0.217647,
@@ -2894,7 +2894,7 @@
     {
       "id": "candle",
       "name": "Mum",
-      "icon": "assets/images/objects/s10b_candle.png",
+      "icon": "assets/images/objects/s10b_candle.webp",
       "sprite": {
         "asset": "assets/images/sprites/s10b_candle.webp",
         "left": 0.903268,

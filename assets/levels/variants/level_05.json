@@ -16,7 +16,7 @@
     {
       "id": "mug",
       "name": "Kahve kupası",
-      "icon": "assets/images/objects/s05b_mug.png",
+      "icon": "assets/images/objects/s05b_mug.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_mug.webp",
         "left": 0.473856,
@@ -151,7 +151,7 @@
     {
       "id": "rubber_duck",
       "name": "Lastik ördek",
-      "icon": "assets/images/objects/s05b_rubber_duck.png",
+      "icon": "assets/images/objects/s05b_rubber_duck.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_rubber_duck.webp",
         "left": 0.396078,
@@ -294,7 +294,7 @@
     {
       "id": "headphones",
       "name": "Kulaklık",
-      "icon": "assets/images/objects/s05b_headphones.png",
+      "icon": "assets/images/objects/s05b_headphones.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_headphones.webp",
         "left": 0.303268,
@@ -437,7 +437,7 @@
     {
       "id": "alarm_clock",
       "name": "Çalar saat",
-      "icon": "assets/images/objects/s05b_alarm_clock.png",
+      "icon": "assets/images/objects/s05b_alarm_clock.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_alarm_clock.webp",
         "left": 0.882353,
@@ -568,7 +568,7 @@
     {
       "id": "cactus",
       "name": "Saksıda kaktüs",
-      "icon": "assets/images/objects/s05b_cactus.png",
+      "icon": "assets/images/objects/s05b_cactus.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_cactus.webp",
         "left": 0.093464,
@@ -711,7 +711,7 @@
     {
       "id": "sneaker",
       "name": "Spor ayakkabı",
-      "icon": "assets/images/objects/s05b_sneaker.png",
+      "icon": "assets/images/objects/s05b_sneaker.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_sneaker.webp",
         "left": 0.854902,
@@ -854,7 +854,7 @@
     {
       "id": "paper_crane",
       "name": "Kâğıt turna",
-      "icon": "assets/images/objects/s05b_paper_crane.png",
+      "icon": "assets/images/objects/s05b_paper_crane.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_paper_crane.webp",
         "left": 0.73268,
@@ -945,7 +945,7 @@
     {
       "id": "banana",
       "name": "Muz",
-      "icon": "assets/images/objects/s05b_banana.png",
+      "icon": "assets/images/objects/s05b_banana.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_banana.webp",
         "left": 0.392157,
@@ -1088,7 +1088,7 @@
     {
       "id": "donut",
       "name": "Donut",
-      "icon": "assets/images/objects/s05b_donut.png",
+      "icon": "assets/images/objects/s05b_donut.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_donut.webp",
         "left": 0.824183,
@@ -1223,7 +1223,7 @@
     {
       "id": "magnifier",
       "name": "Büyüteç",
-      "icon": "assets/images/objects/s05b_magnifier.png",
+      "icon": "assets/images/objects/s05b_magnifier.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_magnifier.webp",
         "left": 0.185621,
@@ -1366,7 +1366,7 @@
     {
       "id": "trophy",
       "name": "Altın kupa",
-      "icon": "assets/images/objects/s05b_trophy.png",
+      "icon": "assets/images/objects/s05b_trophy.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_trophy.webp",
         "left": 0.133987,
@@ -1485,7 +1485,7 @@
     {
       "id": "camera",
       "name": "Fotoğraf makinesi",
-      "icon": "assets/images/objects/s05b_camera.png",
+      "icon": "assets/images/objects/s05b_camera.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_camera.webp",
         "left": 0.242484,
@@ -1624,7 +1624,7 @@
     {
       "id": "yo_yo",
       "name": "Yoyo",
-      "icon": "assets/images/objects/s05b_yo_yo.png",
+      "icon": "assets/images/objects/s05b_yo_yo.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_yo_yo.webp",
         "left": 0.85817,
@@ -1767,7 +1767,7 @@
     {
       "id": "bow_tie",
       "name": "Papyon",
-      "icon": "assets/images/objects/s05b_bow_tie.png",
+      "icon": "assets/images/objects/s05b_bow_tie.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_bow_tie.webp",
         "left": 0.60915,
@@ -1878,7 +1878,7 @@
     {
       "id": "pizza",
       "name": "Pizza dilimi",
-      "icon": "assets/images/objects/s05b_pizza.png",
+      "icon": "assets/images/objects/s05b_pizza.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_pizza.webp",
         "left": 0.071895,
@@ -1977,7 +1977,7 @@
     {
       "id": "glasses",
       "name": "Gözlük",
-      "icon": "assets/images/objects/s05b_glasses.png",
+      "icon": "assets/images/objects/s05b_glasses.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_glasses.webp",
         "left": 0.501307,
@@ -2092,7 +2092,7 @@
     {
       "id": "toy_rocket",
       "name": "Oyuncak roket",
-      "icon": "assets/images/objects/s05b_toy_rocket.png",
+      "icon": "assets/images/objects/s05b_toy_rocket.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_toy_rocket.webp",
         "left": 0.166013,
@@ -2235,7 +2235,7 @@
     {
       "id": "snow_globe",
       "name": "Kar küresi",
-      "icon": "assets/images/objects/s05b_snow_globe.png",
+      "icon": "assets/images/objects/s05b_snow_globe.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_snow_globe.webp",
         "left": 0.550327,
@@ -2378,7 +2378,7 @@
     {
       "id": "tape_measure",
       "name": "Şerit metre",
-      "icon": "assets/images/objects/s05b_tape_measure.png",
+      "icon": "assets/images/objects/s05b_tape_measure.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_tape_measure.webp",
         "left": 0.708497,
@@ -2493,7 +2493,7 @@
     {
       "id": "baseball",
       "name": "Beyzbol topu",
-      "icon": "assets/images/objects/s05b_baseball.png",
+      "icon": "assets/images/objects/s05b_baseball.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_baseball.webp",
         "left": 0.3,
@@ -2636,7 +2636,7 @@
     {
       "id": "kite",
       "name": "Uçurtma",
-      "icon": "assets/images/objects/s05b_kite.png",
+      "icon": "assets/images/objects/s05b_kite.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_kite.webp",
         "left": 0.882353,
@@ -2719,7 +2719,7 @@
     {
       "id": "skateboard",
       "name": "Kaykay",
-      "icon": "assets/images/objects/s05b_skateboard.png",
+      "icon": "assets/images/objects/s05b_skateboard.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_skateboard.webp",
         "left": 0.026797,
@@ -2862,7 +2862,7 @@
     {
       "id": "light_bulb",
       "name": "Ampul",
-      "icon": "assets/images/objects/s05b_light_bulb.png",
+      "icon": "assets/images/objects/s05b_light_bulb.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_light_bulb.webp",
         "left": 0.175817,
@@ -3005,7 +3005,7 @@
     {
       "id": "sock",
       "name": "Çizgili çorap",
-      "icon": "assets/images/objects/s05b_sock.png",
+      "icon": "assets/images/objects/s05b_sock.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_sock.webp",
         "left": 0.768627,
@@ -3144,7 +3144,7 @@
     {
       "id": "golden_key",
       "name": "Altın anahtar",
-      "icon": "assets/images/objects/s05b_golden_key.png",
+      "icon": "assets/images/objects/s05b_golden_key.webp",
       "sprite": {
         "asset": "assets/images/sprites/s05b_golden_key.webp",
         "left": 0.711111,
