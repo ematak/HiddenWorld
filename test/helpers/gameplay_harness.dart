@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flame/extensions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hidden_world/core/providers/clock_provider.dart';
 import 'package:hidden_world/features/audio/application/game_feedback.dart';
 import 'package:hidden_world/features/gameplay/application/game_session_notifier.dart';
@@ -12,6 +13,9 @@ import 'package:hidden_world/features/gameplay/presentation/widgets/scene_view.d
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/domain/level.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
+import 'package:hidden_world/features/monetization/application/monetization_providers.dart';
+import 'package:hidden_world/features/monetization/domain/ad_service.dart';
+import 'package:hidden_world/features/monetization/domain/interstitial_policy.dart';
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
 import 'package:hidden_world/features/settings/application/settings_providers.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,6 +54,8 @@ Future<FakeProgressRepository> pumpGameplay(
   FakeSettingsRepository? settings,
   LevelCatalog? catalog,
   Map<String, ui.Image> objectSprites = const {},
+  AdService ads = const NoAdService(),
+  InterstitialPolicy? interstitials,
 }) async {
   final repository = FakeProgressRepository(gold: gold);
   // The celebrations show their end at once when animations are turned
@@ -62,6 +68,9 @@ Future<FakeProgressRepository> pumpGameplay(
       overrides: [
         progressRepositoryProvider.overrideWithValue(repository),
         clockProvider.overrideWithValue(clock),
+        adServiceProvider.overrideWithValue(ads),
+        if (interstitials != null)
+          interstitialPolicyProvider.overrideWithValue(interstitials),
         audioPlayerProvider.overrideWithValue(audio ?? FakeAudioPlayer()),
         settingsRepositoryProvider.overrideWithValue(
           settings ?? FakeSettingsRepository(),
@@ -70,13 +79,33 @@ Future<FakeProgressRepository> pumpGameplay(
           (ref) async => catalog ?? testCatalog(),
         ),
       ],
-      child: MaterialApp(
-        home: Scaffold(
-          body: GameplayView(
-            level: level,
-            sceneImage: testSceneImage(),
-            objectSprites: objectSprites,
-          ),
+      // The real route shape, so leaving a finished level can be seen:
+      // home shows "Ana ekran", another level "Bölüm <id>".
+      child: MaterialApp.router(
+        routerConfig: GoRouter(
+          initialLocation: '/home/play/${level.id}',
+          routes: [
+            GoRoute(
+              path: '/home',
+              builder: (_, _) => const Text('Ana ekran'),
+              routes: [
+                GoRoute(
+                  path: 'play/:levelId',
+                  builder: (_, state) {
+                    final id = state.pathParameters['levelId'];
+                    if (id != level.id) return Text('Bölüm $id');
+                    return Scaffold(
+                      body: GameplayView(
+                        level: level,
+                        sceneImage: testSceneImage(),
+                        objectSprites: objectSprites,
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     ),

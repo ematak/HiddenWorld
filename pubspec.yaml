@@ -44,6 +44,8 @@ dependencies:
   drift_flutter: ^0.3.1
   flame_audio: ^2.12.2
   audioplayers: ^6.8.1
+  google_mobile_ads: ^9.3.0
+  in_app_purchase: ^3.3.2
 
 dev_dependencies:
   flutter_test:

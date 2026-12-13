@@ -9,12 +9,14 @@ import '../../../core/providers/clock_provider.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/game_ui.dart';
 import '../../audio/application/game_feedback.dart';
+import '../../economy/domain/gifts.dart';
 import '../../economy/domain/ledger_reason.dart';
 import '../../economy/domain/prices.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level.dart';
 import '../../level/domain/level_difficulty.dart';
 import '../../level/presentation/difficulty_badge.dart';
+import '../../monetization/application/monetization_providers.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../progress/domain/level_progress.dart';
 import '../application/game_session_notifier.dart';
@@ -22,6 +24,7 @@ import '../application/scene_image_provider.dart';
 import '../domain/game_session.dart';
 import '../game/hidden_object_game.dart';
 import 'widgets/flying_object.dart';
+import 'widgets/free_hint_offer.dart';
 import 'widgets/hud_controls.dart';
 import 'widgets/level_complete_overlay.dart';
 import 'widgets/object_tray.dart';
@@ -92,6 +95,9 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
 
   /// A hint purchase is in flight; blocks double taps on the button.
   bool _buyingHint = false;
+
+  /// The finished level is being left (maybe after an ad).
+  bool _leaving = false;
 
   /// Found objects flying to the list, in launch order.
   final List<({String id, ui.Image image, Rect from})> _flights = [];
@@ -212,7 +218,60 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
         .value
         ?.levelAfter(widget.level.id);
     if (next == null) return null;
-    return () => context.go(AppRoutes.level(next.level.id));
+    return () =>
+        _leaveFinished(() => context.go(AppRoutes.level(next.level.id)));
+  }
+
+  /// Leaves a finished level, after a full-screen ad when one is due.
+  Future<void> _leaveFinished(VoidCallback go) async {
+    if (_leaving) return;
+    _leaving = true;
+    final policy = ref.read(interstitialPolicyProvider);
+    final now = ref.read(clockProvider)();
+    if (!ref.read(adsRemovedProvider) && policy.shouldShow(now)) {
+      if (await ref.read(adServiceProvider).showInterstitial()) {
+        policy.recordShown(ref.read(clockProvider)());
+      }
+    }
+    if (mounted) go();
+  }
+
+  /// Shows a rewarded ad; once watched, pays [gold] again for this play.
+  Future<bool> _doubleGold(int gold) async {
+    if (!await ref.read(adServiceProvider).showRewarded()) return false;
+    final completedAt = ref.read(gameSessionProvider(_setup)).completedAt;
+    await ref
+        .read(progressRepositoryProvider)
+        .claimGift(
+          Gift(
+            reason: LedgerReason.adReward,
+            referenceId:
+                'double:${widget.level.id}@'
+                '${completedAt?.toIso8601String()}',
+            gold: gold,
+          ),
+          at: ref.read(clockProvider)(),
+        );
+    return true;
+  }
+
+  /// Not enough gold: offers a rewarded ad for the hint instead.
+  Future<bool> _freeHintFromAd() async {
+    _notifier.pause();
+    final watch = await offerFreeHint(context);
+    final earned = watch && await ref.read(adServiceProvider).showRewarded();
+    if (!mounted) return false;
+    _notifier.resume();
+    if (watch && !earned) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(
+            content: Text('Şu an reklam yok, biraz sonra tekrar dene.'),
+          ),
+        );
+    }
+    return earned;
   }
 
   void _resume() => _notifier.resume();
@@ -231,16 +290,8 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
             at: ref.read(clockProvider)(),
           );
       if (!mounted) return;
-      if (!paid) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            const SnackBar(
-              content: Text('İpucu için ${Prices.hint} altın gerekiyor.'),
-            ),
-          );
-        return;
-      }
+      if (!paid && !await _freeHintFromAd()) return;
+      if (!mounted) return;
       _notifier.recordHint();
       ref.read(gameFeedbackProvider).hint();
       _game.showHint(target);
@@ -254,6 +305,13 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     if (!justCompleted) return;
     ref.read(gameFeedbackProvider).levelComplete();
     final completedAt = next.completedAt!;
+    final number = ref
+        .read(levelCatalogProvider)
+        .value
+        ?.numberOf(widget.level.id);
+    if (number != null) {
+      ref.read(interstitialPolicyProvider).recordFinished(number);
+    }
     setState(() {
       _reward = ref
           .read(progressRepositoryProvider)
@@ -335,8 +393,9 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                 misses: session.misses,
                 elapsed: session.elapsed!,
                 reward: _reward,
-                onExit: () => context.pop(),
+                onExit: () => _leaveFinished(() => context.pop()),
                 onNext: _nextLevelAction(),
+                onDoubleGold: _doubleGold,
               )
             else if (session.isPaused)
               PauseOverlay(onResume: _resume, onExit: () => context.pop()),

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/game_ui.dart';
+import '../../monetization/application/monetization_providers.dart';
 import '../application/settings_providers.dart';
 import '../domain/app_settings.dart';
 
@@ -103,12 +104,36 @@ class _SettingsPanel extends StatelessWidget {
                     value: settings.haptics,
                     onChanged: (on) => set(SettingKeys.haptics, on),
                   ),
+                  const _PrivacyOptions(),
                 ],
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Where the law needs it (for example in the EEA), the way to change the
+/// ad privacy choices made at the first start.
+final _privacyOptionsRequiredProvider = FutureProvider.autoDispose<bool>(
+  (ref) => ref.watch(adServiceProvider).privacyOptionsRequired(),
+);
+
+class _PrivacyOptions extends ConsumerWidget {
+  const _PrivacyOptions();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!(ref.watch(_privacyOptionsRequiredProvider).value ?? false)) {
+      return const SizedBox.shrink();
+    }
+    return ListTile(
+      leading: const Icon(Icons.privacy_tip_outlined, size: 36),
+      title: const Text('Gizlilik seçenekleri'),
+      subtitle: const Text('Reklam izinlerini değiştir'),
+      onTap: () => unawaited(ref.read(adServiceProvider).showPrivacyOptions()),
     );
   }
 }

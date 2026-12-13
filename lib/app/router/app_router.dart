@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/gameplay/presentation/gameplay_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/monetization/presentation/store_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import 'app_routes.dart';
@@ -20,6 +21,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const HomeScreen(),
         routes: [
           GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
+          GoRoute(path: 'store', builder: (_, _) => const StoreScreen()),
           GoRoute(
             path: 'play/:levelId',
             builder: (_, state) =>

@@ -22,6 +22,7 @@ class LevelCompleteOverlay extends StatefulWidget {
     required this.reward,
     required this.onExit,
     this.onNext,
+    this.onDoubleGold,
   });
 
   final int misses;
@@ -37,6 +38,10 @@ class LevelCompleteOverlay extends StatefulWidget {
 
   /// Opens the next level; null after the last one.
   final VoidCallback? onNext;
+
+  /// Shows a rewarded ad and, once watched, adds the level's gold again;
+  /// completes with whether it did. Null hides the offer.
+  final Future<bool> Function(int gold)? onDoubleGold;
 
   @override
   State<LevelCompleteOverlay> createState() => _LevelCompleteOverlayState();
@@ -71,6 +76,29 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
   bool _still = false;
   LevelReward? _reward;
   Object? _error;
+
+  /// The ad for double gold is showing, or has paid out.
+  bool _doubling = false;
+  bool _doubled = false;
+
+  Future<void> _doubleGold(int gold) async {
+    setState(() => _doubling = true);
+    final doubled = await widget.onDoubleGold!(gold);
+    if (!mounted) return;
+    setState(() {
+      _doubling = false;
+      _doubled = doubled;
+    });
+    if (!doubled) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(
+            content: Text('Şu an reklam yok, biraz sonra tekrar dene.'),
+          ),
+        );
+    }
+  }
 
   @override
   void initState() {
@@ -136,6 +164,9 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
   @override
   Widget build(BuildContext context) {
     final onNext = widget.onNext;
+    final reward = _reward;
+    final canDouble =
+        widget.onDoubleGold != null && reward != null && reward.gold > 0;
     final backdrop = _part(_intro, 0, 0.3);
     final ribbon = _part(_intro, 0.15, 0.65, Curves.elasticOut);
     final panel = _part(_intro, 0.05, 0.5, Curves.easeOutBack);
@@ -188,6 +219,41 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                               error: _error,
                               progress: _result,
                             ),
+                            if (canDouble) ...[
+                              const SizedBox(height: 10),
+                              FadeTransition(
+                                opacity: details,
+                                child: _doubled
+                                    ? Text(
+                                        '2 kat! +${reward.gold} altın daha',
+                                        style: gameLettering(
+                                          20,
+                                          color: GameArt.gold,
+                                        ),
+                                      )
+                                    : Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const Text(
+                                            'Reklam izle, altının 2 katı olsun',
+                                            textAlign: TextAlign.center,
+                                          ),
+                                          const SizedBox(height: 6),
+                                          ArtButton(
+                                            label: '2 kat altın',
+                                            icon: GameArt.coin,
+                                            color: ArtButtonColor.orange,
+                                            height: 48,
+                                            minWidth: 180,
+                                            onPressed: _doubling
+                                                ? null
+                                                : () =>
+                                                      _doubleGold(reward.gold),
+                                          ),
+                                        ],
+                                      ),
+                              ),
+                            ],
                             const SizedBox(height: 12),
                             FadeTransition(
                               opacity: details,

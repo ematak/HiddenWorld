@@ -9,6 +9,7 @@ import 'package:hidden_world/features/gameplay/application/scene_image_provider.
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
+import 'package:hidden_world/features/monetization/application/monetization_providers.dart';
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
 import 'package:hidden_world/features/progress/domain/level_progress.dart';
 import 'package:hidden_world/features/settings/application/settings_providers.dart';
@@ -16,6 +17,7 @@ import 'package:hidden_world/features/settings/domain/app_settings.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/fake_audio_and_settings.dart';
+import '../helpers/fake_monetization.dart';
 import '../helpers/fake_progress_repository.dart';
 import '../helpers/level_fixtures.dart';
 
@@ -25,6 +27,7 @@ Future<void> _pumpApp(
   FakeProgressRepository? progress,
   FakeAudioPlayer? audio,
   FakeSettingsRepository? settings,
+  FakeAdService? ads,
 }) async {
   // The menus' endless motions (the floating title, the breathing "Oyna")
   // rest when animations are turned down, as here, so screens can settle.
@@ -43,6 +46,7 @@ Future<void> _pumpApp(
         settingsRepositoryProvider.overrideWithValue(
           settings ?? FakeSettingsRepository(),
         ),
+        if (ads != null) adServiceProvider.overrideWithValue(ads),
       ],
       child: const HiddenWorldApp(),
     ),
@@ -163,6 +167,42 @@ void main() {
       find.widgetWithText(SwitchListTile, 'Müzik'),
     );
     expect(musicSwitch.value, isFalse);
+  });
+
+  testWidgets('the gold opens the store', (tester) async {
+    await _pumpApp(
+      tester,
+      FakeLevelRepository(),
+      progress: _withGiftsClaimed(FakeProgressRepository(gold: 40)),
+    );
+
+    await tester.tap(find.bySemanticsLabel('Altın: 40'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mağaza'), findsOneWidget);
+    // No store in tests: it says so instead of showing empty shelves.
+    expect(find.text('Satın alma şu an kullanılamıyor'), findsOneWidget);
+
+    await _back(tester);
+    expect(find.text('Oyna'), findsOneWidget);
+  });
+
+  testWidgets('privacy choices are offered only where needed', (tester) async {
+    final ads = FakeAdService(privacyRequired: true);
+    await _pumpApp(tester, FakeLevelRepository(), ads: ads);
+    await tester.tap(find.text('Ayarlar'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Gizlilik seçenekleri'));
+    await tester.pumpAndSettle();
+    expect(ads.privacyFormsShown, 1);
+  });
+
+  testWidgets('no privacy button where it is not needed', (tester) async {
+    await _pumpApp(tester, FakeLevelRepository(), ads: FakeAdService());
+    await tester.tap(find.text('Ayarlar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Gizlilik seçenekleri'), findsNothing);
   });
 
   testWidgets('home shows saved gold and total stars', (tester) async {

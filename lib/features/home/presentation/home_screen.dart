@@ -100,10 +100,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       value: ref.watch(totalStarsProvider),
                       label: 'Yıldız',
                     ),
+                    // The gold opens the store.
                     StatChip(
                       icon: GameArt.coin,
                       value: ref.watch(goldBalanceProvider).value ?? 0,
                       label: 'Altın',
+                      onTap: () => context.go(AppRoutes.store),
                     ),
                   ],
                 ),
@@ -326,6 +328,7 @@ class StatChip extends StatelessWidget {
     required this.icon,
     required this.value,
     required this.label,
+    this.onTap,
   });
 
   /// Picture of what is counted.
@@ -333,18 +336,28 @@ class StatChip extends StatelessWidget {
   final int value;
   final String label;
 
+  /// Gets more (shown with a "+"); null for a plain counter.
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     return Semantics(
       label: '$label: $value',
+      button: onTap != null,
       excludeSemantics: true,
-      child: ArtCounter(
-        icon: icon,
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(end: value.toDouble()),
-          duration: const Duration(milliseconds: 600),
-          curve: Curves.easeOut,
-          builder: (context, shown, _) => Text('${shown.round()}'),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ArtCounter(
+          icon: icon,
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(end: value.toDouble()),
+            duration: const Duration(milliseconds: 600),
+            curve: Curves.easeOut,
+            builder: (context, shown, _) => Text(
+              onTap == null ? '${shown.round()}' : '${shown.round()}  +',
+            ),
+          ),
         ),
       ),
     );

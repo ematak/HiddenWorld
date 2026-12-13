@@ -5,6 +5,7 @@ import 'package:hidden_world/features/gameplay/game/scene_effects.dart';
 import 'package:hidden_world/features/gameplay/presentation/widgets/scene_view.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/fake_monetization.dart';
 import '../../../helpers/gameplay_harness.dart';
 import '../../../helpers/level_fixtures.dart';
 
@@ -101,11 +102,57 @@ void main() {
       await tester.tap(find.byTooltip('İpucu'));
       await pumpFrames(tester);
 
-      expect(
-        find.text('İpucu için ${Prices.hint} altın gerekiyor.'),
-        findsOneWidget,
-      );
+      // An ad is offered instead; saying no gives nothing.
+      expect(find.text('Altının yetmiyor'), findsOneWidget);
+      await tester.tap(find.text('Vazgeç'));
+      await pumpFrames(tester);
+
+      expect(find.text('Altının yetmiyor'), findsNothing);
       expect(repository.spent, isEmpty);
+      expect(sessionOf(tester).hintsUsed, 0);
+      expect(hintMarkers(tester), isEmpty);
+    });
+
+    testWidgets('a watched ad gives the hint for free', (tester) async {
+      final ads = FakeAdService();
+      final repository = await pumpGameplay(
+        tester,
+        level: testLevel(),
+        clock: clock.call,
+        gold: Prices.hint - 1,
+        ads: ads,
+      );
+
+      await tester.tap(find.byTooltip('İpucu'));
+      await pumpFrames(tester);
+      await tester.tap(find.text('Reklam izle'));
+      await pumpFrames(tester);
+
+      expect(ads.rewardedShown, 1);
+      expect(repository.spent, isEmpty);
+      expect(repository.gold, Prices.hint - 1);
+      expect(sessionOf(tester).hintsUsed, 1);
+      expect(hintMarkers(tester).map((m) => m.objectId), ['cup']);
+      // The game goes on after the ad.
+      expect(acceptsTaps(tester), isTrue);
+    });
+
+    testWidgets('an ad closed early gives no hint', (tester) async {
+      final ads = FakeAdService(rewards: false);
+      await pumpGameplay(
+        tester,
+        level: testLevel(),
+        clock: clock.call,
+        gold: 0,
+        ads: ads,
+      );
+
+      await tester.tap(find.byTooltip('İpucu'));
+      await pumpFrames(tester);
+      await tester.tap(find.text('Reklam izle'));
+      await pumpFrames(tester);
+
+      expect(ads.rewardedShown, 1);
       expect(sessionOf(tester).hintsUsed, 0);
       expect(hintMarkers(tester), isEmpty);
     });

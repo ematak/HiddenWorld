@@ -19,6 +19,15 @@ class Gift {
     : reason = LedgerReason.dailyReward,
       referenceId = dayKey(now);
 
+  /// Gold for the [watch]th rewarded ad watched in the store on the local
+  /// day of [now] (from 1 to [adGoldPerDay]).
+  Gift.adGold(DateTime now, int watch, {this.gold = 30})
+    : reason = LedgerReason.adReward,
+      referenceId = 'ad_gold:${dayKey(now)}#$watch';
+
+  /// Rewarded ads for gold a player may watch in the store each day.
+  static const int adGoldPerDay = 5;
+
   final String reason;
   final String referenceId;
   final int gold;
