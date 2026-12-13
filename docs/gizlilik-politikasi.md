@@ -1,8 +1,8 @@
 # Gizli Dünya – Gizlilik Politikası
 
-*Son güncelleme: [TARİH]*
+*Son güncelleme: 13 Aralık 2026*
 
-Bu politika, [GELİŞTİRİCİ ADI] ("biz") tarafından geliştirilen **Gizli Dünya**
+Bu politika, AFA Soft ("biz") tarafından geliştirilen **Gizli Dünya**
 mobil oyununun ("Oyun") hangi bilgileri nasıl kullandığını açıklar.
 
 ## Bizim topladığımız bilgiler
@@ -40,16 +40,16 @@ Bu politikayı güncelleyebiliriz. Güncel metin her zaman bu sayfada yer alır.
 
 ## İletişim
 
-Sorularınız için: [E-POSTA ADRESİ]
+Sorularınız için: ematak34@hotmail.com
 
 ---
 
 # Gizli Dünya – Privacy Policy
 
-*Last updated: [DATE]*
+*Last updated: 13 December 2026*
 
 This policy explains what information the **Gizli Dünya** mobile game
-("the Game"), developed by [DEVELOPER NAME] ("we"), uses and how.
+("the Game"), developed by AFA Soft ("we"), uses and how.
 
 ## Information we collect
 
@@ -83,4 +83,4 @@ We may update this policy; the current version is always on this page.
 
 ## Contact
 
-Questions: [EMAIL ADDRESS]
+Questions: ematak34@hotmail.com
