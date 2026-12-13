@@ -56,6 +56,12 @@ boşluksuz bir yola taşımak ya da oraya bir bağlantı (junction) açıp
 
 ## 4. AdMob (gerçek reklamlar)
 
+> Yapıldı (13 Aralık 2026): AdMob'da "Gizli Dünya" Android uygulaması
+> (`ca-app-pub-6425907894199062~6718236299`), "Gizli Dunya - Gecis" ve
+> "Gizli Dunya - Odullu" reklam birimleri oluşturuldu ve kimlikler koda
+> girildi. Play'de yayınlanınca AdMob'da uygulamaya mağaza bağlanmalı
+> (Uygulamalar → Mağaza ekle); o zamana kadar reklam sunumu sınırlı.
+
 1. https://admob.google.com → Uygulama ekle → Android → "Gizli Dünya".
 2. İki reklam birimi oluştur: **Ödüllü** ve **Geçiş (Interstitial)**.
 3. Kimlikleri yerleştir:
