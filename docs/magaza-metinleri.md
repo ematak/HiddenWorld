@@ -7,13 +7,13 @@ Play Console sınırları: ad 30, kısa açıklama 80, tam açıklama 4000 karak
 **Uygulama adı:** Gizli Dünya
 
 **Kısa açıklama (≤80):**
-Elle çizilmiş sahnelerde gizli nesneleri bul, ipuçlarıyla bölümleri bitir!
+Masalsı sahnelerde gizli nesneleri bul, ipuçlarıyla bölümleri bitir!
 
 **Tam açıklama:**
 
 Büyütecini al, Gizli Dünya'nın sokaklarına dal!
 
-Her bölüm, elle çizilmiş masalsı bir sahne: şekerci dükkânı, batık gemi,
+Her bölüm, sulu boya tarzında masalsı bir sahne: şekerci dükkânı, batık gemi,
 karlı dağ evi, gün batımında çarşı ve daha fazlası. Listedeki nesneleri
 sahnenin içinde bul, yakınlaştır, kaydır, dikkatle bak; her şey bir yerlerde
 saklı.
@@ -26,7 +26,7 @@ saklı.
 ★ Yıldızları topla, günlük ödülünü kap
 ★ İnternetsiz oynanır, acele yok, süre baskısı yok
 
-Rahatlatıcı müzik ve sıcak, sulu boya çizimlerle kendi hızında oyna.
+Rahatlatıcı müzik ve sıcak, sulu boya tarzı görsellerle kendi hızında oyna.
 Gizli nesne oyunlarını sevenler için!
 
 Yeni sahneler yolda.
@@ -38,13 +38,13 @@ Yeni sahneler yolda.
 **App name:** Gizli Dünya – Hidden Objects
 
 **Short description (≤80):**
-Find hidden objects in hand-drawn scenes and solve every level with hints!
+Find hidden objects in storybook scenes and solve every level with hints!
 
 **Full description:**
 
 Grab your magnifier and step into the streets of Gizli Dünya!
 
-Every level is a hand-drawn storybook scene: a candy shop, a sunken ship, a
+Every level is a watercolour-style storybook scene: a candy shop, a sunken ship, a
 snowy mountain cabin, a market at sunset and more. Find the objects on the
 list hidden in the picture: zoom, pan and look closely, everything is in
 there somewhere.
@@ -57,7 +57,7 @@ there somewhere.
 ★ Collect stars and claim your daily reward
 ★ Plays offline, no rush, no timers
 
-Play at your own pace with relaxing music and warm watercolour art.
+Play at your own pace with relaxing music and warm watercolour-style art.
 Made for hidden object lovers!
 
 New scenes are on the way.
@@ -69,3 +69,9 @@ New scenes are on the way.
 - Kategori: **Oyun → Bulmaca**
 - Etiketler: Gizli nesne, Bulmaca, Rahatlatıcı, Tek oyunculu, Çevrimdışı
 - İçerik: Reklam içerir · Uygulama içi satın alma
+
+## Yapay zeka beyanı
+
+Sahneler, logo ve arka planlar yapay zekayla üretildi. Play Console'da simge,
+özellik grafiği ve tüm ekran görüntüleri "yapay zekayla oluşturulmuş" olarak
+etiketlendi. Metinlerde "elle çizilmiş" / "hand-drawn" ifadesi kullanılmamalı.
