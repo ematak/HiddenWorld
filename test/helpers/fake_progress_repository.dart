@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:hidden_world/features/economy/domain/currency.dart';
 import 'package:hidden_world/features/economy/domain/gifts.dart';
 import 'package:hidden_world/features/level/domain/level.dart';
+import 'package:hidden_world/features/level/domain/level_difficulty.dart';
 import 'package:hidden_world/features/progress/data/progress_repository.dart';
 import 'package:hidden_world/features/progress/domain/level_progress.dart';
 import 'package:hidden_world/features/progress/domain/reward_rules.dart';
@@ -42,6 +43,7 @@ class FakeProgressRepository implements ProgressRepository {
     required int misses,
     required Duration elapsed,
     required DateTime completedAt,
+    LevelDifficulty difficulty = LevelDifficulty.normal,
     Duration? timeLeft,
     Duration? timeLimit,
   }) async {
@@ -49,6 +51,7 @@ class FakeProgressRepository implements ProgressRepository {
     final reward = _rules.rewardFor(
       misses: misses,
       previous: previous,
+      difficulty: difficulty,
       timeLeft: timeLeft,
       timeLimit: timeLimit,
     );

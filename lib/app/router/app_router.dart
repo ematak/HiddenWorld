@@ -2,16 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../features/gameplay/domain/game_mode.dart';
 import '../../features/gameplay/presentation/gameplay_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
-import '../../features/world_map/presentation/level_select_screen.dart';
 import 'app_routes.dart';
 
-/// Routes are nested so the system back button walks
-/// level -> level select -> home naturally.
+/// Routes are nested so the system back button walks from a level or the
+/// settings back to home.
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: AppRoutes.splash,
@@ -23,21 +21,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
           GoRoute(
-            path: 'worlds/:worldId',
+            path: 'play/:levelId',
             builder: (_, state) =>
-                LevelSelectScreen(worldId: state.pathParameters['worldId']!),
-            routes: [
-              GoRoute(
-                path: 'levels/:levelId',
-                builder: (_, state) => GameplayScreen(
-                  levelId: state.pathParameters['levelId']!,
-                  // An unknown mode (old link, typo) falls back to classic.
-                  mode:
-                      GameMode.fromId(state.uri.queryParameters['mode']) ??
-                      GameMode.classic,
-                ),
-              ),
-            ],
+                GameplayScreen(levelId: state.pathParameters['levelId']!),
           ),
         ],
       ),

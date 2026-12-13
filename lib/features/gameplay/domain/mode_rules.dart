@@ -1,20 +1,22 @@
-import '../../level/domain/level.dart';
-
-/// Tunable numbers of the timed mode, in one place.
-class TimedModeRules {
-  const TimedModeRules({
-    this.secondsPerObject = 12,
-    this.missPenalty = const Duration(seconds: 5),
+/// Tunable numbers of the combo: finds made in quick succession score more.
+class ComboRules {
+  const ComboRules({
+    this.window = const Duration(seconds: 4),
+    this.pointsPerFind = 100,
+    this.maxMultiplier = 5,
+    this.timeBonusPerCombo = const Duration(seconds: 2),
   });
 
-  /// Time allowed per object when a level does not set its own limit.
-  final int secondsPerObject;
+  /// Longest pause between two finds that keeps the combo going. Paused
+  /// time does not count.
+  final Duration window;
 
-  /// Time taken off the clock by each wrong tap, so tapping everywhere
-  /// does not pay.
-  final Duration missPenalty;
+  /// Points for a find outside a combo.
+  final int pointsPerFind;
 
-  Duration timeLimitFor(Level level) => Duration(
-    seconds: level.timeLimitSeconds ?? level.objects.length * secondsPerObject,
-  );
+  /// A find scores [pointsPerFind] times its place in the combo, up to this.
+  final int maxMultiplier;
+
+  /// With a clock, each find that continues a combo adds this much time.
+  final Duration timeBonusPerCombo;
 }

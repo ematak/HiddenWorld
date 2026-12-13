@@ -1,13 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/app/app.dart';
+import 'package:hidden_world/core/widgets/game_ui.dart';
 import 'package:hidden_world/features/audio/application/game_feedback.dart';
 import 'package:hidden_world/features/economy/domain/gifts.dart';
 import 'package:hidden_world/features/economy/domain/ledger_reason.dart';
 import 'package:hidden_world/features/gameplay/application/scene_image_provider.dart';
-import 'package:hidden_world/features/gameplay/domain/game_mode.dart';
-import 'package:hidden_world/features/gameplay/presentation/gameplay_screen.dart';
-import 'package:hidden_world/features/gameplay/presentation/widgets/hud_controls.dart';
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
@@ -28,6 +26,11 @@ Future<void> _pumpApp(
   FakeAudioPlayer? audio,
   FakeSettingsRepository? settings,
 }) async {
+  // The menus' endless motions (the floating title, the breathing "Oyna")
+  // rest when animations are turned down, as here, so screens can settle.
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -74,6 +77,19 @@ FakeProgressRepository _withGiftsClaimed(FakeProgressRepository progress) =>
         '${LedgerReason.dailyReward}/${Gift.dayKey(DateTime.now())}',
       ]);
 
+const _twoLevels = LevelCatalog(
+  worlds: [
+    WorldEntry(
+      id: testWorldId,
+      title: 'Test World',
+      levels: [
+        LevelEntry(id: testLevelId, title: 'First', asset: 'a.json'),
+        LevelEntry(id: 'lvl_two', title: 'Second', asset: 'b.json'),
+      ],
+    ),
+  ],
+);
+
 void main() {
   testWidgets('splash loads content and opens the home screen', (tester) async {
     await _pumpApp(tester, FakeLevelRepository());
@@ -82,14 +98,11 @@ void main() {
     expect(find.text('Ayarlar'), findsOneWidget);
   });
 
-  testWidgets('home -> level select -> level and back again', (tester) async {
+  testWidgets('Oyna opens the first level and back leads home', (tester) async {
     await _pumpApp(tester, FakeLevelRepository());
+    expect(find.text('Bölüm 1 · Test Level'), findsOneWidget);
 
     await tester.tap(find.text('Oyna'));
-    await tester.pumpAndSettle();
-    expect(find.text('Test World'), findsOneWidget);
-
-    await tester.tap(find.text('Test Level'));
     // The game loop never settles: pump frames instead.
     for (var i = 0; i < 30; i++) {
       await tester.pump(const Duration(milliseconds: 50));
@@ -98,27 +111,7 @@ void main() {
     expect(find.text('Fincan'), findsOneWidget);
 
     await _back(tester);
-    expect(find.text('Test World'), findsOneWidget);
-
-    await _back(tester);
     expect(find.text('Oyna'), findsOneWidget);
-  });
-
-  testWidgets('the chosen mode is the one the level opens in', (tester) async {
-    await _pumpApp(tester, FakeLevelRepository());
-    await tester.tap(find.text('Oyna'));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text(GameMode.timed.label));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Test Level'));
-    for (var i = 0; i < 30; i++) {
-      await tester.pump(const Duration(milliseconds: 50));
-    }
-
-    final screen = tester.widget<GameplayScreen>(find.byType(GameplayScreen));
-    expect(screen.mode, GameMode.timed);
-    expect(find.byType(CountdownBadge), findsOneWidget);
   });
 
   testWidgets('a new player gets the welcome gift once', (tester) async {
@@ -194,33 +187,17 @@ void main() {
     expect(find.bySemanticsLabel('Yıldız: 2'), findsOneWidget);
   });
 
-  testWidgets('later levels stay locked until the previous one is done', (
+  testWidgets('a finished level is skipped; the next one is offered', (
     tester,
   ) async {
-    const twoLevels = LevelCatalog(
-      worlds: [
-        WorldEntry(
-          id: testWorldId,
-          title: 'Test World',
-          levels: [
-            LevelEntry(id: testLevelId, title: 'First', asset: 'a.json'),
-            LevelEntry(id: 'lvl_two', title: 'Second', asset: 'b.json'),
-          ],
-        ),
-      ],
-    );
     final progress = FakeProgressRepository();
     await _pumpApp(
       tester,
-      FakeLevelRepository(catalog: twoLevels),
+      FakeLevelRepository(catalog: _twoLevels),
       progress: progress,
     );
-    await tester.tap(find.text('Oyna'));
-    await tester.pumpAndSettle();
+    expect(find.text('Bölüm 1 · First'), findsOneWidget);
 
-    expect(find.byIcon(Icons.lock), findsOneWidget);
-
-    // Finishing the first level unlocks the second, live.
     await progress.recordCompletion(
       level: testLevel(),
       misses: 0,
@@ -229,7 +206,37 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byIcon(Icons.lock), findsNothing);
+    expect(find.text('Bölüm 1 · First'), findsNothing);
+    expect(find.text('Bölüm 2 · Second'), findsOneWidget);
+  });
+
+  testWidgets('with every level done there is nothing left to play', (
+    tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      FakeLevelRepository(),
+      progress: _withGiftsClaimed(
+        FakeProgressRepository(
+          progress: {
+            testLevelId: const LevelProgress(
+              levelId: testLevelId,
+              bestStars: 3,
+              completions: 1,
+            ),
+          },
+        ),
+      ),
+    );
+
+    expect(
+      find.text('Tüm bölümleri bitirdin. Yenileri yakında!'),
+      findsOneWidget,
+    );
+    final play = tester.widget<ArtButton>(
+      find.widgetWithText(ArtButton, 'Oyna'),
+    );
+    expect(play.onPressed, isNull);
   });
 
   testWidgets('home -> settings and back', (tester) async {
@@ -259,8 +266,6 @@ void main() {
     await _pumpApp(tester, FakeLevelRepository(levels: []));
 
     await tester.tap(find.text('Oyna'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Test Level'));
     await tester.pumpAndSettle();
 
     expect(find.text('Bir şeyler ters gitti.'), findsOneWidget);

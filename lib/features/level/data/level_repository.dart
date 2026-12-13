@@ -16,6 +16,52 @@ abstract interface class LevelRepository {
   Future<Level> loadLevel(String levelId);
 }
 
+/// The level [id] made from a scene file: it asks for the objects in
+/// [find], in the scene's order, and keeps the rest as scenery.
+Level sceneLevel(
+  Level scene, {
+  required String id,
+  required String title,
+  required List<String> find,
+}) {
+  final wanted = find.toSet();
+  return scene.copyWith(
+    id: id,
+    title: title,
+    objects: [
+      for (final object in scene.objects)
+        if (wanted.contains(object.id)) object,
+    ],
+    decor: [
+      ...scene.decor,
+      for (final object in scene.objects)
+        if (!wanted.contains(object.id)) object,
+    ],
+  );
+}
+
+/// [level] flipped left to right: its pictures are drawn flipped and every
+/// position on the scene moves to the other side.
+Level mirroredLevel(Level level) {
+  double flip(double x) => 1 - x;
+  HiddenObject flipObject(HiddenObject object) => object.copyWith(
+    hitArea: [for (final p in object.hitArea) p.copyWith(x: flip(p.x))],
+    sprite: switch (object.sprite) {
+      final sprite? => sprite.copyWith(left: flip(sprite.left + sprite.width)),
+      null => null,
+    },
+  );
+  final effects = level.effects;
+  return level.copyWith(
+    scene: level.scene.copyWith(mirrored: !level.scene.mirrored),
+    objects: [for (final o in level.objects) flipObject(o)],
+    decor: [for (final o in level.decor) flipObject(o)],
+    effects: effects?.copyWith(
+      glows: [for (final g in effects.glows) g.copyWith(x: flip(g.x))],
+    ),
+  );
+}
+
 /// Reads levels from JSON files bundled with the app.
 class AssetLevelRepository implements LevelRepository {
   AssetLevelRepository({
@@ -55,13 +101,24 @@ class AssetLevelRepository implements LevelRepository {
     final entry = catalog.levelById(levelId);
     if (entry == null) throw LevelNotFoundException(levelId);
 
-    final level = await _decode(entry.asset, Level.fromJson);
+    final file = await _decode(entry.asset, Level.fromJson);
+    final find = entry.find;
+    if (find == null) {
+      _throwIfInvalid(entry.asset, [
+        if (file.id != levelId)
+          'id "${file.id}" does not match catalog id "$levelId"',
+        ..._validator.validateLevel(file),
+      ]);
+      return file;
+    }
+    final known = {for (final object in file.objects) object.id};
     _throwIfInvalid(entry.asset, [
-      if (level.id != levelId)
-        'id "${level.id}" does not match catalog id "$levelId"',
-      ..._validator.validateLevel(level),
+      for (final id in find)
+        if (!known.contains(id)) 'level "$levelId" asks for unknown "$id"',
     ]);
-    return level;
+    final level = sceneLevel(file, id: levelId, title: entry.title, find: find);
+    _throwIfInvalid(entry.asset, _validator.validateLevel(level));
+    return entry.mirror ? mirroredLevel(level) : level;
   }
 
   Future<T> _decode<T>(

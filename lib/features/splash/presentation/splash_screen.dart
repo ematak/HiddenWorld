@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
 import '../../../core/widgets/async_value_view.dart';
+import '../../../core/widgets/game_ui.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level_catalog.dart';
 
@@ -19,12 +20,14 @@ class SplashScreen extends ConsumerWidget {
     });
 
     return Scaffold(
-      body: AsyncValueView<LevelCatalog>(
-        value: ref.watch(levelCatalogProvider),
-        onRetry: () => ref.invalidate(levelCatalogProvider),
-        // Shown for the instant before the listener navigates away.
-        data: (_) => const SizedBox.shrink(),
-        loading: const _SplashLogo(),
+      body: MenuBackground(
+        child: AsyncValueView<LevelCatalog>(
+          value: ref.watch(levelCatalogProvider),
+          onRetry: () => ref.invalidate(levelCatalogProvider),
+          // Shown for the instant before the listener navigates away.
+          data: (_) => const SizedBox.shrink(),
+          loading: const _SplashLogo(),
+        ),
       ),
     );
   }
@@ -36,13 +39,22 @@ class _SplashLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text('Hidden World', style: Theme.of(context).textTheme.displaySmall),
-          const SizedBox(height: 24),
-          const CircularProgressIndicator(),
-        ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 40),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              GameArt.logo,
+              filterQuality: FilterQuality.medium,
+              semanticLabel: 'Gizli Dünya',
+              errorBuilder: (_, _, _) =>
+                  Text('Gizli Dünya', style: gameLettering(40)),
+            ),
+            const SizedBox(height: 24),
+            const CircularProgressIndicator(color: GameArt.gold),
+          ],
+        ),
       ),
     );
   }

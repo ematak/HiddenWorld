@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hidden_world/features/gameplay/domain/game_mode.dart';
 import 'package:hidden_world/features/gameplay/domain/game_session.dart';
+import 'package:hidden_world/features/gameplay/domain/mode_rules.dart';
 import 'package:hidden_world/features/gameplay/domain/scene_hit_tester.dart';
 
 import '../../../helpers/level_fixtures.dart';
@@ -96,7 +96,6 @@ void main() {
     GameSession timed() => GameSession.start(
       testLevel(),
       startedAt: t0,
-      mode: GameMode.timed,
       timeLimit: const Duration(seconds: 30),
       missPenalty: const Duration(seconds: 5),
     );
@@ -216,6 +215,95 @@ void main() {
 
     test('are counted', () {
       expect(start().withHintUsed().withHintUsed().hintsUsed, 2);
+    });
+  });
+
+  group('combo', () {
+    // A third object, so a combo can continue without ending the level.
+    const onPen = (x: 85.0, y: 45.0);
+    final level = testLevel(
+      objects: [
+        ...testLevel().objects,
+        testObject('pen', left: 0.8, top: 0.8, size: 0.15),
+      ],
+    );
+    GameSession fresh({Duration? timeLimit}) =>
+        GameSession.start(level, startedAt: t0, timeLimit: timeLimit);
+    DateTime after(int seconds) => t0.add(Duration(seconds: seconds));
+    (GameSession, ObjectFound) find(GameSession s, ScenePoint p, int second) {
+      final (next, outcome) = s.tap(p, tolerance: 1, at: after(second));
+      return (next, outcome as ObjectFound);
+    }
+
+    test('a find on its own scores the base points', () {
+      final (session, found) = find(fresh(), onCup, 10);
+      expect(found.combo, 1);
+      expect(found.points, 100);
+      expect(session.score, 100);
+    });
+
+    test('quick finds chain into a combo that scores more', () {
+      final (s1, _) = find(fresh(), onCup, 10);
+      final (s2, second) = find(s1, onKey, 13);
+      final (s3, third) = find(s2, onPen, 16);
+      expect(second.combo, 2);
+      expect(second.points, 200);
+      expect(third.combo, 3);
+      expect(third.points, 300);
+      expect(s3.score, 600);
+      expect(s3.bestCombo, 3);
+    });
+
+    test('a slow find starts over', () {
+      final (s1, _) = find(fresh(), onCup, 10);
+      final (_, slow) = find(s1, onKey, 15);
+      expect(slow.combo, 1);
+    });
+
+    test('a miss breaks the combo, but not the best one', () {
+      final (s1, _) = find(fresh(), onCup, 10);
+      final (s2, _) = find(s1, onKey, 11);
+      final (s3, _) = s2.tap(onNothing, tolerance: 1, at: after(12));
+      final (s4, next) = find(s3, onPen, 13);
+      expect(s3.combo, 0);
+      expect(next.combo, 1);
+      expect(s4.bestCombo, 2);
+    });
+
+    test('paused time does not break a combo', () {
+      final (s1, _) = find(fresh(), onCup, 10);
+      final paused = s1.pause(after(11)).resume(after(60));
+      final (_, next) = find(paused, onKey, 62);
+      expect(next.combo, 2);
+    });
+
+    test('the multiplier stops growing at its cap', () {
+      final rules = const ComboRules(maxMultiplier: 2);
+      final session = GameSession.start(
+        level,
+        startedAt: t0,
+        comboRules: rules,
+      );
+      final (s1, _) = find(session, onCup, 10);
+      final (s2, _) = find(s1, onKey, 11);
+      final (_, third) = find(s2, onPen, 12);
+      expect(third.combo, 3);
+      expect(third.points, 200);
+    });
+
+    test('with a clock, a combo adds time', () {
+      final timed = fresh(timeLimit: const Duration(seconds: 30));
+      final (s1, first) = find(timed, onCup, 10);
+      final (s2, second) = find(s1, onKey, 12);
+      expect(first.timeBonus, Duration.zero);
+      expect(second.timeBonus, const Duration(seconds: 2));
+      expect(s2.timeLeftAt(after(12)), const Duration(seconds: 20));
+    });
+
+    test('without a clock, a combo adds no time', () {
+      final (s1, _) = find(fresh(), onCup, 10);
+      final (_, second) = find(s1, onKey, 12);
+      expect(second.timeBonus, Duration.zero);
     });
   });
 }

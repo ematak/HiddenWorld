@@ -10,11 +10,20 @@ import 'package:flutter/animation.dart' show Curves;
 import '../../level/domain/level.dart';
 import '../domain/game_session.dart';
 import '../domain/scene_hit_tester.dart';
+import 'scene_ambience.dart';
 import 'scene_camera_limits.dart';
 import 'scene_effects.dart';
 
 /// Decides what a tap at [point] did. Supplied by the Flutter side, which
 /// owns the game rules; the game only draws.
+/// Hands a found object's layer, and where it is on screen (in the
+/// game widget's coordinates), to the Flutter side to animate.
+typedef ObjectCollectedHandler = void Function(
+  String objectId,
+  ui.Image image,
+  ui.Rect screenRect,
+);
+
 typedef SceneTapHandler = TapOutcome Function(
   ScenePoint point, {
   required double tolerance,
@@ -30,11 +39,26 @@ class HiddenObjectGame extends FlameGame {
     required this.level,
     required this.sceneImage,
     required this.onSceneTap,
+    this.objectSprites = const {},
+    this.onObjectCollected,
   });
+
+  /// When set, a found layer is lifted out of the scene at once and handed
+  /// over here (to fly to the list); otherwise it vanishes in place.
+  final ObjectCollectedHandler? onObjectCollected;
 
   final Level level;
   final ui.Image sceneImage;
+
+  /// Ids of the objects still drawn as their own layer.
+  Iterable<String> get layeredObjectIds => _layers.keys;
   final SceneTapHandler onSceneTap;
+
+  /// Decoded layers of the objects that have one, by object id. Such an
+  /// object is drawn over the scene and leaves it once found.
+  final Map<String, ui.Image> objectSprites;
+
+  final Map<String, ObjectLayer> _layers = {};
 
   /// How far (logical pixels on screen) a tap may land outside an object and
   /// still hit it: about a fingertip's radius.
@@ -46,6 +70,11 @@ class HiddenObjectGame extends FlameGame {
   );
   SceneCameraLimits? _limits;
 
+  /// Shows in the thin bars beside a scene that does not fill the view:
+  /// the dark wood of the panels round it.
+  @override
+  ui.Color backgroundColor() => const ui.Color(0xFF3A2414);
+
   Viewfinder get _viewfinder => camera.viewfinder;
 
   double get zoom => _viewfinder.zoom;
@@ -56,9 +85,38 @@ class HiddenObjectGame extends FlameGame {
   Future<void> onLoad() async {
     // The image is drawn at the scene's declared size, so hit areas stay
     // correct even if a lower-resolution image ships for small devices.
-    await world.add(
-      SpriteComponent(sprite: Sprite(sceneImage), size: _sceneSize),
+    final mirrored = level.scene.mirrored;
+    final scene = SpriteComponent(
+      sprite: Sprite(sceneImage),
+      size: _sceneSize,
+      paint: smoothPaint(),
     );
+    if (mirrored) scene.flipHorizontallyAroundCenter();
+    await world.add(scene);
+    // Scenery objects are drawn like the others, but never found.
+    final layered = [...level.objects, ...level.decor].where(
+      (object) => object.sprite != null && objectSprites[object.id] != null,
+    );
+    for (final object in layered) {
+      final sprite = object.sprite!;
+      _layers[object.id] = ObjectLayer(
+        image: objectSprites[object.id]!,
+        position: Vector2(
+          sprite.left * _sceneSize.x,
+          sprite.top * _sceneSize.y,
+        ),
+        size: Vector2(
+          sprite.width * _sceneSize.x,
+          sprite.height * _sceneSize.y,
+        ),
+        // Over the scene and its glows, under the feedback markers.
+        priority: ambiencePriority + 1 + sprite.layer,
+        mirrored: mirrored,
+      );
+    }
+    await world.addAll(_layers.values);
+    final effects = level.effects;
+    if (effects != null) await world.addAll(ambienceFor(effects, _sceneSize));
     _viewfinder.anchor = Anchor.center;
     _viewfinder.position = _sceneSize / 2;
     _fitToViewport(resetZoom: true);
@@ -121,19 +179,57 @@ class HiddenObjectGame extends FlameGame {
     // Keep feedback a constant size on screen whatever the zoom.
     final screenUnit = 1 / zoom;
     switch (outcome) {
-      case ObjectFound(:final object):
+      case ObjectFound(
+        :final object,
+        :final combo,
+        :final points,
+        :final timeBonus,
+      ):
         _removeHints(object.id);
         final polygon = _scenePolygon(object);
+        final center = _centroid(polygon);
+        final layer = _layers.remove(object.id);
+        final bonus = timeBonus.inSeconds;
         world.addAll([
-          FoundMarker(polygon, strokeWidth: 3 * screenUnit),
-          FoundBurst(center: _centroid(polygon), radius: 28 * screenUnit),
+          // A layered object leaves the scene; one painted into the
+          // picture keeps an outline instead.
+          if (layer == null) FoundMarker(polygon, strokeWidth: 3 * screenUnit),
+          FoundBurst(center: center, radius: 28 * screenUnit),
+          SparkleBurst(center: center, unit: screenUnit),
+          ScorePopup(
+            center: center,
+            unit: screenUnit,
+            bounds: camera.visibleWorldRect,
+            lines: [
+              if (combo > 1) 'Kombo x$combo',
+              '+$points',
+              if (bonus > 0) '+$bonus sn',
+            ],
+          ),
         ]);
+        if (layer != null) _collect(object.id, layer);
       case Miss():
         world.add(MissMarker(center: scene, radius: 18 * screenUnit));
       case AlreadyFound() || SessionOver():
         break;
     }
     return outcome;
+  }
+
+  void _collect(String objectId, ObjectLayer layer) {
+    final handler = onObjectCollected;
+    if (handler == null) {
+      layer.vanish();
+      return;
+    }
+    final topLeft = camera.localToGlobal(layer.position - layer.size / 2);
+    final bottomRight = camera.localToGlobal(layer.position + layer.size / 2);
+    layer.removeFromParent();
+    handler(
+      objectId,
+      objectSprites[objectId]!,
+      ui.Rect.fromPoints(topLeft.toOffset(), bottomRight.toOffset()),
+    );
   }
 
   /// Points the player at [object]: glides the camera over it and rings it.

@@ -46,3 +46,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Scene drawings: the sources tool/scenes/import_drawn.py cuts into level
+# assets (art_source/drawn), and the images as they come from the drawing
+# tool. Large, and the shipped assets are built from them.
+/art_source/
+/images/
+
+__pycache__/

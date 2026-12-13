@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hidden_world/features/level/domain/level_difficulty.dart';
 import 'package:hidden_world/features/progress/domain/level_progress.dart';
 import 'package:hidden_world/features/progress/domain/reward_rules.dart';
 
@@ -77,5 +78,18 @@ void main() {
     );
     expect(reward.stars, 1);
     expect(reward.gold, rules.firstClearGold + rules.goldPerStarOnFirstClear);
+  });
+
+  test('harder levels pay more gold', () {
+    const rules = RewardRules();
+    final normal = rules.rewardFor(misses: 0).gold;
+    expect(
+      rules.rewardFor(misses: 0, difficulty: LevelDifficulty.challenging).gold,
+      (normal * 1.5).round(),
+    );
+    expect(
+      rules.rewardFor(misses: 0, difficulty: LevelDifficulty.hard).gold,
+      normal * 2,
+    );
   });
 }

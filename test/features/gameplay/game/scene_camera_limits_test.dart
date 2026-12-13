@@ -12,13 +12,13 @@ void main() {
 
   test('min zoom makes the scene cover the screen', () {
     expect(limits.minZoom, 0.6);
-    expect(limits.maxZoom, closeTo(2.4, 1e-9));
+    expect(limits.maxZoom, closeTo(1.8, 1e-9));
   });
 
   test('clampZoom keeps zoom within the limits', () {
     expect(limits.clampZoom(0.1), 0.6);
     expect(limits.clampZoom(1), 1);
-    expect(limits.clampZoom(10), closeTo(2.4, 1e-9));
+    expect(limits.clampZoom(10), closeTo(1.8, 1e-9));
   });
 
   test('clampCenter stops the view at the scene edges', () {
@@ -28,9 +28,8 @@ void main() {
     expect(limits.clampCenter(Vector2(1000, 500), 1), Vector2(1000, 500));
   });
 
-  test('clampCenter centres an axis the view fully covers', () {
-    // At min zoom the whole scene height is visible.
-    final center = limits.clampCenter(Vector2(1000, 100), limits.minZoom);
-    expect(center.y, 500);
+  test('at min zoom the scene does not move on either axis', () {
+    final center = limits.clampCenter(Vector2(100, 100), limits.minZoom);
+    expect(center, Vector2(1000, 500));
   });
 }

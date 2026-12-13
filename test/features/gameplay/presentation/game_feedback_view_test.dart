@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/features/audio/domain/sound.dart';
-import 'package:hidden_world/features/gameplay/domain/game_mode.dart';
 import 'package:hidden_world/features/settings/domain/app_settings.dart';
 
 import '../../../helpers/fake_audio_and_settings.dart';
@@ -46,25 +45,10 @@ void main() {
       gold: 100,
     );
 
-    await tester.tap(find.text('İpucu'));
+    await tester.tap(find.byTooltip('İpucu'));
     await pumpFrames(tester);
 
     expect(audio.played, [Sound.hint]);
-  });
-
-  testWidgets('running out of time plays its sound once', (tester) async {
-    await pumpGameplay(
-      tester,
-      level: testLevel(),
-      mode: GameMode.timed,
-      clock: clock.call,
-      audio: audio,
-    );
-
-    clock.advance(const Duration(minutes: 1));
-    await pumpFrames(tester, 4);
-
-    expect(audio.played, [Sound.timeUp]);
   });
 
   testWidgets('turning sound effects off silences the game', (tester) async {

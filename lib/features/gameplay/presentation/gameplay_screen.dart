@@ -4,20 +4,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/router/app_routes.dart';
 import '../../../core/providers/clock_provider.dart';
 import '../../../core/widgets/async_value_view.dart';
+import '../../../core/widgets/game_ui.dart';
 import '../../audio/application/game_feedback.dart';
 import '../../economy/domain/ledger_reason.dart';
 import '../../economy/domain/prices.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level.dart';
+import '../../level/domain/level_difficulty.dart';
+import '../../level/presentation/difficulty_badge.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../progress/domain/level_progress.dart';
 import '../application/game_session_notifier.dart';
 import '../application/scene_image_provider.dart';
-import '../domain/game_mode.dart';
 import '../domain/game_session.dart';
 import '../game/hidden_object_game.dart';
+import 'widgets/flying_object.dart';
 import 'widgets/hud_controls.dart';
 import 'widgets/level_complete_overlay.dart';
 import 'widgets/object_tray.dart';
@@ -26,14 +30,9 @@ import 'widgets/scene_view.dart';
 
 /// Loads a level and its scene image, then shows the game.
 class GameplayScreen extends ConsumerWidget {
-  const GameplayScreen({
-    super.key,
-    required this.levelId,
-    this.mode = GameMode.classic,
-  });
+  const GameplayScreen({super.key, required this.levelId});
 
   final String levelId;
-  final GameMode mode;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,8 +47,15 @@ class GameplayScreen extends ConsumerWidget {
           return AsyncValueView<ui.Image>(
             value: ref.watch(sceneImageProvider(asset)),
             onRetry: () => ref.invalidate(sceneImageProvider(asset)),
-            data: (image) =>
-                GameplayView(level: level, sceneImage: image, mode: mode),
+            data: (image) => AsyncValueView<Map<String, ui.Image>>(
+              value: ref.watch(objectSpritesProvider(level)),
+              onRetry: () => ref.invalidate(objectSpritesProvider(level)),
+              data: (sprites) => GameplayView(
+                level: level,
+                sceneImage: image,
+                objectSprites: sprites,
+              ),
+            ),
           );
         },
       ),
@@ -63,20 +69,22 @@ class GameplayView extends ConsumerStatefulWidget {
     super.key,
     required this.level,
     required this.sceneImage,
-    this.mode = GameMode.classic,
+    this.objectSprites = const {},
   });
 
   final Level level;
   final ui.Image sceneImage;
-  final GameMode mode;
+
+  /// Decoded object layers, by object id (see [HiddenObjectGame]).
+  final Map<String, ui.Image> objectSprites;
 
   @override
   ConsumerState<GameplayView> createState() => _GameplayViewState();
 }
 
 class _GameplayViewState extends ConsumerState<GameplayView> {
-  late final GameSetup _setup = (level: widget.level, mode: widget.mode);
-  late HiddenObjectGame _game = _createGame();
+  Level get _setup => widget.level;
+  late final HiddenObjectGame _game = _createGame();
   late final AppLifecycleListener _lifecycle;
 
   /// Saving the result and paying the reward; set when the level ends.
@@ -85,11 +93,21 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   /// A hint purchase is in flight; blocks double taps on the button.
   bool _buyingHint = false;
 
-  /// Whether the story intro has been read in this visit.
-  bool _introDone = false;
+  /// Found objects flying to the list, in launch order.
+  final List<({String id, ui.Image image, Rect from})> _flights = [];
 
-  LevelStory? get _story =>
-      widget.mode == GameMode.story ? widget.level.story : null;
+  final GlobalKey _stackKey = GlobalKey();
+  final GlobalKey _sceneKey = GlobalKey();
+  final GlobalKey _trayKey = GlobalKey();
+  final ScrollController _trayScroll = ScrollController();
+  late final Map<String, GlobalKey> _trayKeys = {
+    for (final object in widget.level.objects) object.id: GlobalKey(),
+  };
+
+  /// How hard this level is, from its place in the game.
+  LevelDifficulty get _difficulty =>
+      ref.read(levelCatalogProvider).value?.difficultyOf(widget.level.id) ??
+      LevelDifficulty.normal;
 
   GameSessionNotifier get _notifier =>
       ref.read(gameSessionProvider(_setup).notifier);
@@ -97,6 +115,8 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   HiddenObjectGame _createGame() => HiddenObjectGame(
     level: widget.level,
     sceneImage: widget.sceneImage,
+    objectSprites: widget.objectSprites,
+    onObjectCollected: _launch,
     onSceneTap: (point, {required tolerance}) {
       final outcome = _notifier.tap(point, tolerance: tolerance);
       final feedback = ref.read(gameFeedbackProvider);
@@ -113,6 +133,64 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     },
   );
 
+  /// The rect of [key]'s box in the stack's coordinates, if laid out.
+  Rect? _rectInStack(GlobalKey key, [Rect? local]) {
+    final box = key.currentContext?.findRenderObject();
+    final stack = _stackKey.currentContext?.findRenderObject();
+    if (box is! RenderBox || stack is! RenderBox) return null;
+    if (!box.attached || !box.hasSize) return null;
+    final rect = local ?? Offset.zero & box.size;
+    return Rect.fromPoints(
+      stack.globalToLocal(box.localToGlobal(rect.topLeft)),
+      stack.globalToLocal(box.localToGlobal(rect.bottomRight)),
+    );
+  }
+
+  /// Sends a found object, lifted out of the scene, to its card.
+  void _launch(String id, ui.Image image, Rect sceneRect) {
+    final from = _rectInStack(_sceneKey, sceneRect);
+    if (from == null) return;
+    final card = _trayKeys[id]?.currentContext;
+    if (card != null) {
+      Scrollable.ensureVisible(
+        card,
+        alignment: 0.5,
+        duration: const Duration(milliseconds: 300),
+      );
+    }
+    setState(() => _flights.add((id: id, image: image, from: from)));
+  }
+
+  /// Ticks the card off; once nothing is in the air, the list goes back to
+  /// its start, where the objects still to find are.
+  void _landed(({String id, ui.Image image, Rect from}) flight) {
+    setState(() => _flights.remove(flight));
+    if (_flights.isEmpty && _trayScroll.hasClients) {
+      _trayScroll.animateTo(
+        0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    }
+  }
+
+  /// Where the object [id] lands: its card, kept within the visible list;
+  /// the middle of the list if the card is not built.
+  Rect _landingFor(String id) {
+    final tray = _rectInStack(_trayKey) ?? Rect.zero;
+    final card = _trayKeys[id];
+    final rect = card == null ? null : _rectInStack(card);
+    if (rect == null) {
+      return Rect.fromCenter(
+        center: tray.center,
+        width: tray.height,
+        height: tray.height,
+      );
+    }
+    final dx = rect.center.dx.clamp(tray.left, tray.right) - rect.center.dx;
+    return rect.shift(Offset(dx, 0));
+  }
+
   @override
   void initState() {
     super.initState();
@@ -123,22 +201,21 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   @override
   void dispose() {
     _lifecycle.dispose();
+    _trayScroll.dispose();
     super.dispose();
   }
 
-  void _restart() {
-    ref.invalidate(gameSessionProvider(_setup));
-    // A fresh game drops every marker and resets the camera.
-    setState(() {
-      _game = _createGame();
-      _reward = null;
-    });
+  /// Goes to the level after this one; null after the last level.
+  VoidCallback? _nextLevelAction() {
+    final next = ref
+        .watch(levelCatalogProvider)
+        .value
+        ?.levelAfter(widget.level.id);
+    if (next == null) return null;
+    return () => context.go(AppRoutes.level(next.level.id));
   }
 
-  void _resume() {
-    setState(() => _introDone = true);
-    _notifier.resume();
-  }
+  void _resume() => _notifier.resume();
 
   Future<void> _buyHint() async {
     final target = ref.read(gameSessionProvider(_setup)).hintTarget;
@@ -173,9 +250,6 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   }
 
   void _onSessionChanged(GameSession? previous, GameSession next) {
-    if (next.isTimeUp && !(previous?.isTimeUp ?? false)) {
-      ref.read(gameFeedbackProvider).timeUp();
-    }
     final justCompleted = next.isComplete && !(previous?.isComplete ?? false);
     if (!justCompleted) return;
     ref.read(gameFeedbackProvider).levelComplete();
@@ -188,8 +262,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
             misses: next.misses,
             elapsed: next.elapsed!,
             completedAt: completedAt,
-            timeLeft: next.timeLeftAt(completedAt),
-            timeLimit: next.timeLimit,
+            difficulty: _difficulty,
           );
     });
   }
@@ -201,105 +274,195 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     ref.watch(gameFeedbackProvider);
     ref.listen(gameSessionProvider(_setup), _onSessionChanged);
     final playing = !session.isOver && !session.isPaused;
-    final story = _story;
 
     return SafeArea(
-      child: Column(
+      child: Stack(
+        key: _stackKey,
+        fit: StackFit.expand,
         children: [
-          Expanded(
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                SceneView(
-                  key: ObjectKey(_game),
-                  game: _game,
-                  acceptTaps: playing,
+          _buildPlayArea(context, session, playing),
+          for (final flight in _flights)
+            FlyingObject(
+              key: ObjectKey(flight),
+              image: flight.image,
+              from: flight.from,
+              to: () => _landingFor(flight.id),
+              onLanded: () => _landed(flight),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPlayArea(
+    BuildContext context,
+    GameSession session,
+    bool playing,
+  ) {
+    final difficulty =
+        ref.watch(levelCatalogProvider).value?.difficultyOf(widget.level.id) ??
+        LevelDifficulty.normal;
+    // A harder level shows it all through the play: a frame round the
+    // scene, a tag over it and a tinted panel, all in its colour.
+    final accent = DifficultyBadge.colorOf(difficulty);
+    // Clipped, so a zoomed or panned picture never draws over the bar.
+    final scene = Expanded(
+      child: ClipRect(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            KeyedSubtree(
+              key: _sceneKey,
+              child: SceneView(
+                key: ObjectKey(_game),
+                game: _game,
+                acceptTaps: playing,
+              ),
+            ),
+            if (accent != null) ...[
+              IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: accent, width: _frameWidth),
+                  ),
                 ),
-                const Positioned(top: 8, left: 8, child: _HudBackButton()),
-                Positioned(
-                  top: 8,
-                  right: 8,
+              ),
+            ],
+            if (session.isComplete)
+              LevelCompleteOverlay(
+                score: session.score,
+                bestCombo: session.bestCombo,
+                misses: session.misses,
+                elapsed: session.elapsed!,
+                reward: _reward,
+                onExit: () => context.pop(),
+                onNext: _nextLevelAction(),
+              )
+            else if (session.isPaused)
+              PauseOverlay(onResume: _resume, onExit: () => context.pop()),
+          ],
+        ),
+      ),
+    );
+    // The panel under the scene: a strip with the buttons, the count and the
+    // score, then the list. Nothing sits over the picture but the hint
+    // button, on the panel's top edge at the far right, so the scene can
+    // fill the screen from side to side.
+    final panel = _WoodStrip(
+      accent: accent,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            height: _panelStrip,
+            child: Padding(
+              // Leaves room on the right for the hint button.
+              padding: const EdgeInsets.only(left: 8, right: 84),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
                   child: Row(
                     spacing: 8,
                     children: [
-                      if (session.timeLimit != null && !session.isComplete)
-                        CountdownBadge(setup: _setup),
-                      HudPill(
-                        child: Text(
-                          '${session.foundCount} / ${session.targets.length}',
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
-                        ),
+                      const _HudBackButton(),
+                      HudIconButton(
+                        size: _stripButton,
+                        icon: GameArt.pause,
+                        tooltip: 'Duraklat',
+                        onPressed: playing ? _notifier.pause : null,
                       ),
+                      const SizedBox(width: 2),
+                      Text(
+                        '${session.foundCount} / ${session.targets.length}',
+                        style: embossedLettering(18, edge: woodEdge),
+                      ),
+                      DifficultyBadge(difficulty: difficulty),
+                      ScorePill(score: session.score),
                     ],
                   ),
                 ),
-                if (session.isComplete)
-                  LevelCompleteOverlay(
-                    misses: session.misses,
-                    elapsed: session.elapsed!,
-                    reward: _reward,
-                    outro: story?.outro,
-                    onReplay: _restart,
-                    onExit: () => context.pop(),
-                  )
-                else if (session.isTimeUp)
-                  TimeUpOverlay(
-                    found: session.foundCount,
-                    total: session.targets.length,
-                    onRetry: _restart,
-                    onExit: () => context.pop(),
-                  )
-                else if (session.isPaused)
-                  PauseOverlay(
-                    storyIntro: _introDone ? null : story?.intro,
-                    onResume: _resume,
-                    onExit: () => context.pop(),
-                  ),
-              ],
+              ),
             ),
           ),
-          // Tools sit beside the list, not over the scene, so they never
-          // hide an object.
-          Material(
-            color: Theme.of(context).colorScheme.surfaceContainer,
-            child: Row(
-              children: [
-                const SizedBox(width: 8),
-                HintButton(
-                  cost: Prices.hint,
-                  onPressed: playing && !_buyingHint ? _buyHint : null,
-                ),
-                Expanded(
-                  child: ObjectTray(session: session, useClues: story != null),
-                ),
-                HudIconButton(
-                  icon: Icons.pause,
-                  tooltip: 'Duraklat',
-                  onPressed: playing ? _notifier.pause : null,
-                ),
-                const SizedBox(width: 8),
-              ],
+          ObjectTray(
+            key: _trayKey,
+            session: session,
+            pending: {for (final flight in _flights) flight.id},
+            itemKeys: _trayKeys,
+            controller: _trayScroll,
+          ),
+        ],
+      ),
+    );
+    final stopped = session.isComplete || session.isPaused;
+    return Stack(
+      children: [
+        Column(children: [scene, panel]),
+        if (!stopped)
+          Positioned(
+            right: 12,
+            bottom: ObjectTray.height + _panelStrip - HintButton.size / 2 - 4,
+            child: HintButton(
+              cost: Prices.hint,
+              onPressed: playing && !_buyingHint ? _buyHint : null,
             ),
           ),
+      ],
+    );
+  }
+}
+
+/// Height of the strip over the list: the buttons, count and score.
+const double _panelStrip = 52;
+
+/// Size of the round buttons in that strip.
+const double _stripButton = 44;
+
+/// A strip of the wooden panel art, darkened so light things on it stand
+/// out, and tinted in a harder level's colour.
+class _WoodStrip extends StatelessWidget {
+  const _WoodStrip({required this.child, this.accent});
+
+  final Widget child;
+  final Color? accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = this.accent;
+    return Material(
+      color: const Color(0xFF4A2F1B),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              GameArt.wood,
+              fit: BoxFit.cover,
+              filterQuality: FilterQuality.medium,
+              excludeFromSemantics: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+          const Positioned.fill(child: ColoredBox(color: Color(0x59000000))),
+          if (accent != null)
+            Positioned.fill(
+              child: ColoredBox(color: accent.withValues(alpha: 0.18)),
+            ),
+          child,
         ],
       ),
     );
   }
 }
 
+/// Width of the coloured frame round a harder level's scene.
+const double _frameWidth = 4;
+
 class _HudBackButton extends StatelessWidget {
   const _HudBackButton();
 
   @override
   Widget build(BuildContext context) {
-    return BackButton(
-      style: IconButton.styleFrom(
-        backgroundColor: Theme.of(context).colorScheme.surface
-            .withValues(alpha: 0.7),
-      ),
-    );
+    return const ArtBackButton(size: _stripButton);
   }
 }

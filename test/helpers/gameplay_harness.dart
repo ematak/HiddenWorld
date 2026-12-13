@@ -1,14 +1,17 @@
+import 'dart:ui' as ui;
+
 import 'package:flame/extensions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/core/providers/clock_provider.dart';
 import 'package:hidden_world/features/audio/application/game_feedback.dart';
 import 'package:hidden_world/features/gameplay/application/game_session_notifier.dart';
-import 'package:hidden_world/features/gameplay/domain/game_mode.dart';
 import 'package:hidden_world/features/gameplay/domain/game_session.dart';
 import 'package:hidden_world/features/gameplay/presentation/gameplay_screen.dart';
 import 'package:hidden_world/features/gameplay/presentation/widgets/scene_view.dart';
+import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/domain/level.dart';
+import 'package:hidden_world/features/level/domain/level_catalog.dart';
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
 import 'package:hidden_world/features/settings/application/settings_providers.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,13 +44,19 @@ Future<void> pumpFrames(WidgetTester tester, [int frames = 5]) async {
 Future<FakeProgressRepository> pumpGameplay(
   WidgetTester tester, {
   required Level level,
-  GameMode mode = GameMode.classic,
   required DateTime Function() clock,
   int gold = 0,
   FakeAudioPlayer? audio,
   FakeSettingsRepository? settings,
+  LevelCatalog? catalog,
+  Map<String, ui.Image> objectSprites = const {},
 }) async {
   final repository = FakeProgressRepository(gold: gold);
+  // The celebrations show their end at once when animations are turned
+  // down, so a few frames show the whole result.
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -57,13 +66,16 @@ Future<FakeProgressRepository> pumpGameplay(
         settingsRepositoryProvider.overrideWithValue(
           settings ?? FakeSettingsRepository(),
         ),
+        levelCatalogProvider.overrideWith(
+          (ref) async => catalog ?? testCatalog(),
+        ),
       ],
       child: MaterialApp(
         home: Scaffold(
           body: GameplayView(
             level: level,
             sceneImage: testSceneImage(),
-            mode: mode,
+            objectSprites: objectSprites,
           ),
         ),
       ),
@@ -89,7 +101,7 @@ Future<void> tapScene(WidgetTester tester, double x, double y) async {
 GameSession sessionOf(WidgetTester tester) {
   final view = tester.widget<GameplayView>(find.byType(GameplayView));
   return ProviderScope.containerOf(tester.element(find.byType(GameplayView)))
-      .read(gameSessionProvider((level: view.level, mode: view.mode)));
+      .read(gameSessionProvider(view.level));
 }
 
 /// In the test level (100 x 50 px): the cup and the key.

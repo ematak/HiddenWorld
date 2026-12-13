@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'level_difficulty.dart';
+
 part 'level_catalog.freezed.dart';
 part 'level_catalog.g.dart';
 
@@ -21,6 +23,47 @@ abstract class LevelCatalog with _$LevelCatalog {
       if (world.id == worldId) return world;
     }
     return null;
+  }
+
+  /// Every level in play order, each with its world.
+  List<({WorldEntry world, LevelEntry level})> get _all => [
+    for (final world in worlds)
+      for (final level in world.levels) (world: world, level: level),
+  ];
+
+  /// The level played after [levelId]: the next one in its world, or the
+  /// first of the next world. Null after the last level.
+  ({WorldEntry world, LevelEntry level})? levelAfter(String levelId) {
+    final all = _all;
+    final index = all.indexWhere((entry) => entry.level.id == levelId);
+    if (index == -1 || index + 1 == all.length) return null;
+    return all[index + 1];
+  }
+
+  /// The first level, in play order, not in [completed]; null once every
+  /// level is done.
+  ({int number, LevelEntry level})? nextToPlay(Set<String> completed) {
+    final all = _all;
+    for (var i = 0; i < all.length; i++) {
+      if (!completed.contains(all[i].level.id)) {
+        return (number: i + 1, level: all[i].level);
+      }
+    }
+    return null;
+  }
+
+  /// Place of [levelId] in the whole game, from 1; null if unknown.
+  int? numberOf(String levelId) {
+    final index = _all.indexWhere((entry) => entry.level.id == levelId);
+    return index == -1 ? null : index + 1;
+  }
+
+  /// How hard [levelId] is, from its place in the game.
+  LevelDifficulty difficultyOf(String levelId) {
+    final number = numberOf(levelId);
+    return number == null
+        ? LevelDifficulty.normal
+        : LevelDifficulty.forNumber(number);
   }
 
   LevelEntry? levelById(String levelId) {
@@ -53,6 +96,15 @@ abstract class LevelEntry with _$LevelEntry {
 
     /// Asset path of the level's JSON file.
     required String asset,
+
+    /// For a level that reuses a scene: the ids of the scene's objects to
+    /// find, in the scene file at [asset]; the others become scenery. Null
+    /// to find every object, the file then being the level itself.
+    List<String>? find,
+
+    /// Plays the scene flipped left to right, so a scene that comes back
+    /// has every object in a new place.
+    @Default(false) bool mirror,
   }) = _LevelEntry;
 
   factory LevelEntry.fromJson(Map<String, dynamic> json) =>

@@ -1,5 +1,7 @@
+import 'dart:math' as math;
+
 import '../../level/domain/level.dart';
-import 'game_mode.dart';
+import 'mode_rules.dart';
 import 'scene_hit_tester.dart';
 
 /// What a tap on the scene did.
@@ -9,10 +11,25 @@ sealed class TapOutcome {
 
 /// A new object was found.
 final class ObjectFound extends TapOutcome {
-  const ObjectFound(this.object, {required this.completesLevel});
+  const ObjectFound(
+    this.object, {
+    required this.completesLevel,
+    this.combo = 1,
+    this.points = 0,
+    this.timeBonus = Duration.zero,
+  });
 
   final HiddenObject object;
   final bool completesLevel;
+
+  /// Place of this find in the current combo: 1 for a find on its own.
+  final int combo;
+
+  /// Points the find scored.
+  final int points;
+
+  /// Time added to the clock by the find.
+  final Duration timeBonus;
 }
 
 /// The tap hit an object that was found earlier: neither reward nor penalty.
@@ -45,12 +62,17 @@ class GameSession {
   GameSession.start(
     this.level, {
     required this.startedAt,
-    this.mode = GameMode.classic,
     this.timeLimit,
     this.missPenalty = Duration.zero,
+    this.comboRules = const ComboRules(),
     bool paused = false,
   }) : _hitTester = SceneHitTester(level),
        foundIds = const {},
+       score = 0,
+       combo = 0,
+       bestCombo = 0,
+       lastFindAt = null,
+       timeBonus = Duration.zero,
        misses = 0,
        hintsUsed = 0,
        pausedAt = paused ? startedAt : null,
@@ -61,10 +83,15 @@ class GameSession {
   const GameSession._({
     required this.level,
     required this._hitTester,
-    required this.mode,
     required this.timeLimit,
     required this.missPenalty,
+    required this.comboRules,
     required this.foundIds,
+    required this.score,
+    required this.combo,
+    required this.bestCombo,
+    required this.lastFindAt,
+    required this.timeBonus,
     required this.misses,
     required this.hintsUsed,
     required this.startedAt,
@@ -76,13 +103,28 @@ class GameSession {
 
   final Level level;
   final SceneHitTester _hitTester;
-  final GameMode mode;
 
-  /// Null when the mode has no clock.
+  /// Null when the play has no clock.
   final Duration? timeLimit;
   final Duration missPenalty;
+  final ComboRules comboRules;
 
   final Set<String> foundIds;
+
+  /// Points scored so far; finds in a combo score more.
+  final int score;
+
+  /// Length of the running combo; 0 after a miss.
+  final int combo;
+
+  /// Longest combo of the play.
+  final int bestCombo;
+
+  /// Play time (see [activeTimeAt]) of the latest find.
+  final Duration? lastFindAt;
+
+  /// Time added to the clock by combos.
+  final Duration timeBonus;
   final int misses;
   final int hintsUsed;
   final DateTime startedAt;
@@ -127,11 +169,11 @@ class GameSession {
     return active.isNegative ? Duration.zero : active;
   }
 
-  /// Time left on the clock at [now]; null when the mode has no clock.
+  /// Time left on the clock at [now]; null when the play has no clock.
   Duration? timeLeftAt(DateTime now) {
     final limit = timeLimit;
     if (limit == null) return null;
-    final left = limit - missPenalty * misses - activeTimeAt(now);
+    final left = limit + timeBonus - missPenalty * misses - activeTimeAt(now);
     return left.isNegative ? Duration.zero : left;
   }
 
@@ -193,21 +235,51 @@ class GameSession {
     if (newObject != null) {
       final found = Set<String>.unmodifiable({...foundIds, newObject.id});
       final completes = found.length == targets.length;
-      final next = _copy(foundIds: found, endedAt: completes ? at : null);
-      return (next, ObjectFound(newObject, completesLevel: completes));
+      final now = live.activeTimeAt(at);
+      final last = live.lastFindAt;
+      final chained = last != null && now - last <= comboRules.window;
+      final combo = chained ? live.combo + 1 : 1;
+      final points =
+          comboRules.pointsPerFind *
+          math.min<int>(combo, comboRules.maxMultiplier);
+      final bonus = chained && timeLimit != null && !completes
+          ? comboRules.timeBonusPerCombo
+          : Duration.zero;
+      final next = live._copy(
+        foundIds: found,
+        endedAt: completes ? at : null,
+        score: score + points,
+        combo: combo,
+        bestCombo: math.max(bestCombo, combo),
+        lastFindAt: now,
+        timeBonus: timeBonus + bonus,
+      );
+      final outcome = ObjectFound(
+        newObject,
+        completesLevel: completes,
+        combo: combo,
+        points: points,
+        timeBonus: bonus,
+      );
+      return (next, outcome);
     }
 
     final oldObject = _hitTester.objectAt(point, tolerance: tolerance);
     if (oldObject != null) return (this, AlreadyFound(oldObject));
 
     // A miss may use up the last of the clock.
-    return (_copy(misses: misses + 1).expireIfDue(at), const Miss());
+    return (_copy(misses: misses + 1, combo: 0).expireIfDue(at), const Miss());
   }
 
   static const Object _unchanged = Object();
 
   GameSession _copy({
     Set<String>? foundIds,
+    int? score,
+    int? combo,
+    int? bestCombo,
+    Duration? lastFindAt,
+    Duration? timeBonus,
     int? misses,
     int? hintsUsed,
     Object? pausedAt = _unchanged,
@@ -217,10 +289,15 @@ class GameSession {
   }) => GameSession._(
     level: level,
     hitTester: _hitTester,
-    mode: mode,
     timeLimit: timeLimit,
     missPenalty: missPenalty,
+    comboRules: comboRules,
     foundIds: foundIds ?? this.foundIds,
+    score: score ?? this.score,
+    combo: combo ?? this.combo,
+    bestCombo: bestCombo ?? this.bestCombo,
+    lastFindAt: lastFindAt ?? this.lastFindAt,
+    timeBonus: timeBonus ?? this.timeBonus,
     misses: misses ?? this.misses,
     hintsUsed: hintsUsed ?? this.hintsUsed,
     startedAt: startedAt,

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/retry_policies.dart';
+import '../../level/domain/level.dart';
 import '../../level/domain/level_exceptions.dart';
 
 /// Decoded scene image for an asset path.
@@ -15,19 +16,44 @@ final sceneImageProvider = FutureProvider.autoDispose.family<ui.Image, String>((
   ref,
   asset,
 ) async {
+  final image = await _decode(asset);
+  ref.onDispose(image.dispose);
+  return image;
+}, retry: noRetry);
+
+/// Decoded layers of a level's objects, by object id; objects without a
+/// layer are absent. Freed with the level screen, like the scene image.
+final objectSpritesProvider = FutureProvider.autoDispose
+    .family<Map<String, ui.Image>, Level>((ref, level) async {
+      final withSprite = [
+        for (final object in [...level.objects, ...level.decor])
+          if (object.sprite case final sprite?) (object.id, sprite.asset),
+      ];
+      final images = await Future.wait([
+        for (final (_, asset) in withSprite) _decode(asset),
+      ]);
+      ref.onDispose(() {
+        for (final image in images) {
+          image.dispose();
+        }
+      });
+      return {
+        for (var i = 0; i < withSprite.length; i++) withSprite[i].$1: images[i],
+      };
+    }, retry: noRetry);
+
+Future<ui.Image> _decode(String asset) async {
   final ByteData data;
   try {
     data = await rootBundle.load(asset);
   } on Object catch (error) {
-    throw LevelFormatException(asset, ['scene image cannot be read: $error']);
+    throw LevelFormatException(asset, ['image cannot be read: $error']);
   }
 
   final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
   try {
-    final frame = await codec.getNextFrame();
-    ref.onDispose(frame.image.dispose);
-    return frame.image;
+    return (await codec.getNextFrame()).image;
   } finally {
     codec.dispose();
   }
-}, retry: noRetry);
+}

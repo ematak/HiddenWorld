@@ -6,9 +6,34 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
 import '../../../core/providers/clock_provider.dart';
+import '../../../core/widgets/game_ui.dart';
 import '../../economy/domain/gifts.dart';
 import '../../level/application/level_providers.dart';
+import '../../level/domain/level_catalog.dart';
+import '../../level/domain/level_difficulty.dart';
+import '../../level/presentation/difficulty_badge.dart';
 import '../../progress/application/progress_providers.dart';
+
+/// A test build can open one level again: built with
+/// `--dart-define=REPLAY_LEVEL=s01_r2`, "Oyna" opens that level, whatever
+/// has been played. Empty, and so without effect, in a normal build.
+const _replayLevel = String.fromEnvironment('REPLAY_LEVEL');
+
+/// The level "Oyna" opens: the first not finished, or in a test build the
+/// replay level.
+({int number, LevelEntry level})? _nextToPlay(
+  LevelCatalog catalog,
+  Set<String> finished,
+) {
+  if (_replayLevel.isEmpty) return catalog.nextToPlay(finished);
+  final skipped = finished.toSet()..remove(_replayLevel);
+  var next = catalog.nextToPlay(skipped);
+  while (next != null && next.level.id != _replayLevel) {
+    skipped.add(next.level.id);
+    next = catalog.nextToPlay(skipped);
+  }
+  return next ?? catalog.nextToPlay(finished);
+}
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -41,82 +66,254 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget build(BuildContext context) {
     // The splash screen has already loaded the catalog.
     final catalog = ref.watch(levelCatalogProvider).value;
-    final firstWorld = catalog?.worlds.firstOrNull;
+    // Levels are played in order, each once: "Oyna" opens the first one not
+    // yet finished. Null while the saved progress loads.
+    final progress = ref.watch(levelProgressProvider).value;
+    final next = progress == null || catalog == null
+        ? null
+        : _nextToPlay(catalog, progress.keys.toSet());
+    final accent = next == null
+        ? null
+        : DifficultyBadge.colorOf(LevelDifficulty.forNumber(next.number));
+    final allDone =
+        progress != null &&
+        next == null &&
+        (catalog?.worlds.isNotEmpty ?? false);
     final dailyClaimed = ref.watch(dailyGiftClaimedProvider).value ?? true;
-    final textTheme = Theme.of(context).textTheme;
+    final difficulty = next == null
+        ? null
+        : LevelDifficulty.forNumber(next.number);
 
     return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Positioned(
-              top: 12,
-              right: 16,
-              child: Row(
-                spacing: 8,
-                children: [
-                  StatChip(
-                    icon: Icons.star_rounded,
-                    value: ref.watch(totalStarsProvider),
-                    label: 'Yıldız',
-                  ),
-                  StatChip(
-                    icon: Icons.monetization_on,
-                    value: ref.watch(goldBalanceProvider).value ?? 0,
-                    label: 'Altın',
-                  ),
-                ],
+      body: MenuBackground(
+        child: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  spacing: 8,
+                  children: [
+                    StatChip(
+                      icon: GameArt.star,
+                      value: ref.watch(totalStarsProvider),
+                      label: 'Yıldız',
+                    ),
+                    StatChip(
+                      icon: GameArt.coin,
+                      value: ref.watch(goldBalanceProvider).value ?? 0,
+                      label: 'Altın',
+                    ),
+                  ],
+                ),
               ),
-            ),
-            Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
+              const Expanded(flex: 2, child: _FloatingLogo()),
+              const Spacer(),
+              _Breathing(
+                active: next != null,
+                child: ArtButton(
+                  label: 'Oyna',
+                  height: 72,
+                  minWidth: 240,
+                  // A harder next level colours the button.
+                  color: accent == null
+                      ? ArtButtonColor.green
+                      : ArtButtonColor.orange,
+                  onPressed: next == null
+                      ? null
+                      : () => context.go(AppRoutes.level(next.level.id)),
+                ),
+              ),
+              const SizedBox(height: 12),
+              if (next != null)
+                _Line(
+                  child: ArtCounter(
+                    icon: difficulty == LevelDifficulty.hard
+                        ? GameArt.flame
+                        : difficulty == LevelDifficulty.challenging
+                        ? GameArt.bolt
+                        : GameArt.star,
+                    height: 44,
+                    child: Text('Bölüm ${next.number} · ${next.level.title}'),
+                  ),
+                )
+              else if (allDone)
+                _Line(
+                  child: ArtCounter(
+                    icon: GameArt.star,
+                    height: 44,
+                    child: const Text(
+                      'Tüm bölümleri bitirdin. Yenileri yakında!',
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 12,
                 children: [
-                  Text('Hidden World', style: textTheme.displaySmall),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Gizli nesneleri bul, sırları çöz.',
-                    style: textTheme.bodyLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  const SizedBox(height: 36),
-                  FilledButton(
-                    onPressed: firstWorld == null
-                        ? null
-                        : () => context.go(AppRoutes.world(firstWorld.id)),
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size(220, 52),
-                    ),
-                    child: const Text('Oyna'),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: 12,
-                    children: [
-                      if (!dailyClaimed)
-                        FilledButton.tonalIcon(
-                          onPressed: () => _claim(
-                            Gift.daily(ref.read(clockProvider)()),
-                            'Günlük ödül:',
-                          ),
-                          icon: const Icon(Icons.card_giftcard),
-                          label: const Text('Günlük ödül'),
-                        ),
-                      OutlinedButton.icon(
-                        onPressed: () => context.go(AppRoutes.settings),
-                        icon: const Icon(Icons.settings),
-                        label: const Text('Ayarlar'),
+                  if (!dailyClaimed)
+                    ArtButton(
+                      label: 'Günlük ödül',
+                      icon: GameArt.gift,
+                      color: ArtButtonColor.orange,
+                      height: 52,
+                      minWidth: 150,
+                      onPressed: () => _claim(
+                        Gift.daily(ref.read(clockProvider)()),
+                        'Günlük ödül:',
                       ),
-                    ],
+                    ),
+                  ArtButton(
+                    label: 'Ayarlar',
+                    icon: GameArt.settings,
+                    color: ArtButtonColor.blue,
+                    height: 52,
+                    minWidth: 150,
+                    onPressed: () => context.go(AppRoutes.settings),
                   ),
                 ],
               ),
-            ),
-          ],
+              const SizedBox(height: 40),
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// Keeps a line of the menu clear of the screen's edges.
+class _Line extends StatelessWidget {
+  const _Line({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 24),
+    child: child,
+  );
+}
+
+/// The title, drifting gently up and down.
+class _FloatingLogo extends StatefulWidget {
+  const _FloatingLogo();
+
+  @override
+  State<_FloatingLogo> createState() => _FloatingLogoState();
+}
+
+class _FloatingLogoState extends State<_FloatingLogo>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _drift = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 3),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Still for players who turned animations down.
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _drift
+        ..stop()
+        ..value = 0.5;
+    } else if (!_drift.isAnimating) {
+      _drift.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _drift.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 8),
+      child: AnimatedBuilder(
+        animation: _drift,
+        builder: (context, child) => Transform.translate(
+          offset: Offset(0, Curves.easeInOut.transform(_drift.value) * 8 - 4),
+          child: child,
+        ),
+        child: Semantics(
+          header: true,
+          label: 'Gizli Dünya',
+          child: Image.asset(
+            GameArt.logo,
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.medium,
+            excludeFromSemantics: true,
+            errorBuilder: (_, _, _) =>
+                Center(child: Text('Gizli Dünya', style: gameLettering(40))),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Grows and shrinks a little, again and again, to draw the eye.
+class _Breathing extends StatefulWidget {
+  const _Breathing({required this.active, required this.child});
+
+  final bool active;
+  final Widget child;
+
+  @override
+  State<_Breathing> createState() => _BreathingState();
+}
+
+class _BreathingState extends State<_Breathing>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _update();
+  }
+
+  @override
+  void didUpdateWidget(_Breathing old) {
+    super.didUpdateWidget(old);
+    _update();
+  }
+
+  /// Breathes while active, unless the player turned animations down.
+  void _update() {
+    final moving = widget.active && !MediaQuery.disableAnimationsOf(context);
+    if (moving && !_pulse.isAnimating) {
+      _pulse.repeat(reverse: true);
+    } else if (!moving) {
+      _pulse
+        ..stop()
+        ..value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ScaleTransition(
+      scale: Tween(
+        begin: 1.0,
+        end: 1.05,
+      ).animate(CurvedAnimation(parent: _pulse, curve: Curves.easeInOut)),
+      child: widget.child,
     );
   }
 }
@@ -131,19 +328,19 @@ class StatChip extends StatelessWidget {
     required this.label,
   });
 
-  final IconData icon;
+  /// Picture of what is counted.
+  final String icon;
   final int value;
   final String label;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return Semantics(
       label: '$label: $value',
       excludeSemantics: true,
-      child: Chip(
-        avatar: Icon(icon, color: colors.primary),
-        label: TweenAnimationBuilder<double>(
+      child: ArtCounter(
+        icon: icon,
+        child: TweenAnimationBuilder<double>(
           tween: Tween(end: value.toDouble()),
           duration: const Duration(milliseconds: 600),
           curve: Curves.easeOut,

@@ -1,3 +1,4 @@
+import '../../level/domain/level_difficulty.dart';
 import 'level_progress.dart';
 
 /// Economy numbers for finishing a level, in one place so they can be tuned
@@ -53,10 +54,12 @@ class RewardRules {
   }
 
   /// The reward for finishing a level, given the level's [previous] record
-  /// (null on a first clear). See [starsFor] for the other arguments.
+  /// (null on a first clear). Harder levels pay more gold. See [starsFor]
+  /// for the other arguments.
   LevelReward rewardFor({
     required int misses,
     LevelProgress? previous,
+    LevelDifficulty difficulty = LevelDifficulty.normal,
     Duration? timeLeft,
     Duration? timeLimit,
   }) {
@@ -68,7 +71,10 @@ class RewardRules {
     if (previous == null) {
       return LevelReward(
         stars: stars,
-        gold: firstClearGold + stars * goldPerStarOnFirstClear,
+        gold: _scaled(
+          firstClearGold + stars * goldPerStarOnFirstClear,
+          difficulty,
+        ),
         isFirstClear: true,
         isNewBest: true,
       );
@@ -76,11 +82,16 @@ class RewardRules {
     final improvedStars = stars - previous.bestStars;
     return LevelReward(
       stars: stars,
-      gold:
-          replayGold +
-          (improvedStars > 0 ? improvedStars : 0) * goldPerImprovedStar,
+      gold: _scaled(
+        replayGold +
+            (improvedStars > 0 ? improvedStars : 0) * goldPerImprovedStar,
+        difficulty,
+      ),
       isFirstClear: false,
       isNewBest: improvedStars > 0,
     );
   }
+
+  int _scaled(int gold, LevelDifficulty difficulty) =>
+      (gold * difficulty.goldMultiplier).round();
 }

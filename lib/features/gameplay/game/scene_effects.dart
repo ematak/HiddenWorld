@@ -1,8 +1,10 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
 import 'package:flutter/animation.dart' show Curves;
+import 'package:flutter/painting.dart' show TextPainter, TextSpan, TextStyle;
 
 import '../domain/scene_hit_tester.dart';
 
@@ -14,11 +16,74 @@ abstract final class SceneColors {
   static const Color hint = Color(0xFF80DEEA);
 }
 
+/// Feedback is drawn over the scene and every object layer.
+const int _feedbackPriority = 1000;
+
+/// Paint for the scene picture and its objects. The default samples the
+/// nearest pixel only: blocky when zoomed in, flickering lines when the
+/// picture is drawn smaller than it is. Medium blends neighbouring pixels
+/// and uses smaller copies of the picture when it is drawn small.
+Paint smoothPaint() => Paint()..filterQuality = FilterQuality.medium;
+
+/// One object drawn over the scene. Found, it pops and shrinks away,
+/// leaving the empty spot the scene picture shows behind it.
+class ObjectLayer extends SpriteComponent {
+  ObjectLayer({
+    required Image image,
+    required Vector2 position,
+    required Vector2 size,
+    required int priority,
+    this.mirrored = false,
+  }) : super(
+         sprite: Sprite(image),
+         // Anchored at the centre, so it scales in place.
+         position: position + size / 2,
+         size: size,
+         anchor: Anchor.center,
+         priority: priority,
+         paint: smoothPaint(),
+       ) {
+    if (mirrored) flipHorizontally();
+  }
+
+  /// Whether the picture is drawn flipped left to right.
+  final bool mirrored;
+
+  /// Whether the find animation has started.
+  bool get isVanishing => _vanishing;
+  bool _vanishing = false;
+
+  void vanish() {
+    if (_vanishing) return;
+    _vanishing = true;
+    add(
+      SequenceEffect([
+        ScaleEffect.to(
+          _scaled(1.15),
+          EffectController(duration: 0.12, curve: Curves.easeOut),
+        ),
+        ScaleEffect.to(
+          _scaled(0.05),
+          EffectController(duration: 0.35, curve: Curves.easeIn),
+        ),
+      ], onComplete: removeFromParent),
+    );
+    add(
+      OpacityEffect.fadeOut(EffectController(duration: 0.3, startDelay: 0.17)),
+    );
+  }
+
+  /// A scale of [factor] that keeps a flipped picture flipped.
+  Vector2 _scaled(double factor) =>
+      Vector2(mirrored ? -factor : factor, factor);
+}
+
 /// Gold outline that stays on a found object for the rest of the level.
 class FoundMarker extends PolygonComponent {
   FoundMarker(List<ScenePoint> polygon, {required double strokeWidth})
     : super(
         [for (final p in polygon) Vector2(p.x, p.y)],
+        priority: _feedbackPriority,
         paint: Paint()
           ..color = SceneColors.found
           ..style = PaintingStyle.stroke
@@ -40,6 +105,7 @@ class FoundBurst extends CircleComponent {
         position: center,
         radius: radius,
         anchor: Anchor.center,
+        priority: _feedbackPriority,
         paint: Paint()
           ..color = SceneColors.found
           ..style = PaintingStyle.stroke
@@ -59,6 +125,74 @@ class FoundBurst extends CircleComponent {
   }
 }
 
+/// Little golden stars that fly out of a found object, turn and fade: the
+/// small reward of a find.
+class SparkleBurst extends PositionComponent {
+  SparkleBurst({required Vector2 center, required this.unit, int seed = 0})
+    : _random = math.Random(seed),
+      super(position: center, priority: _feedbackPriority);
+
+  /// One logical pixel on screen, in world units, so the stars keep their
+  /// size whatever the zoom.
+  final double unit;
+
+  /// Seconds until it is gone.
+  static const double lifetime = 0.7;
+  static const int count = 10;
+
+  final math.Random _random;
+  late final List<(double angle, double speed, double size, double spin)>
+  _stars = [
+    for (var i = 0; i < count; i++)
+      (
+        2 * math.pi * (i + _random.nextDouble() * 0.6) / count,
+        60 + _random.nextDouble() * 50,
+        4 + _random.nextDouble() * 4,
+        (_random.nextDouble() - 0.5) * 8,
+      ),
+  ];
+  final Paint _paint = Paint()..color = SceneColors.found;
+  double _age = 0;
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    _age += dt;
+    if (_age >= lifetime) removeFromParent();
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final t = (_age / lifetime).clamp(0.0, 1.0);
+    // Fast out, slowing down; fading over the second half.
+    final travel = 1 - (1 - t) * (1 - t);
+    final alpha = t < 0.5 ? 1.0 : 1 - (t - 0.5) / 0.5;
+    _paint.color = SceneColors.found.withValues(alpha: alpha);
+    for (final (angle, speed, size, spin) in _stars) {
+      final d = speed * travel * unit;
+      canvas
+        ..save()
+        ..translate(math.cos(angle) * d, math.sin(angle) * d)
+        ..rotate(spin * t)
+        ..drawPath(_star(size * unit * (1 - 0.4 * t)), _paint)
+        ..restore();
+    }
+  }
+
+  /// A four-pointed star of radius [r] around the origin.
+  static Path _star(double r) {
+    final inner = r * 0.3;
+    final path = Path();
+    for (var i = 0; i < 8; i++) {
+      final radius = i.isEven ? r : inner;
+      final a = math.pi / 4 * i - math.pi / 2;
+      final x = math.cos(a) * radius, y = math.sin(a) * radius;
+      i == 0 ? path.moveTo(x, y) : path.lineTo(x, y);
+    }
+    return path..close();
+  }
+}
+
 /// Short red ring where a tap hit nothing.
 class MissMarker extends CircleComponent {
   MissMarker({required Vector2 center, required double radius})
@@ -66,6 +200,7 @@ class MissMarker extends CircleComponent {
         position: center,
         radius: radius,
         anchor: Anchor.center,
+        priority: _feedbackPriority,
         paint: Paint()
           ..color = SceneColors.miss
           ..style = PaintingStyle.stroke
@@ -95,6 +230,7 @@ class HintMarker extends CircleComponent {
          position: center,
          radius: radius,
          anchor: Anchor.center,
+         priority: _feedbackPriority,
          paint: Paint()
            ..color = SceneColors.hint
            ..style = PaintingStyle.stroke
@@ -120,5 +256,96 @@ class HintMarker extends CircleComponent {
       ),
       RemoveEffect(delay: lifetime),
     ]);
+  }
+}
+
+/// Points (and the combo) of a find, rising from the object and fading.
+class ScorePopup extends PositionComponent {
+  ScorePopup({
+    required Vector2 center,
+    required this.lines,
+    required this.unit,
+    this.bounds,
+    this.lifetime = 1.0,
+  }) : super(
+         position: center,
+         anchor: Anchor.center,
+         priority: _feedbackPriority,
+       );
+
+  /// Text lines, top first; the first one is drawn largest.
+  final List<String> lines;
+
+  /// One logical pixel on screen, in world units, so the text keeps its
+  /// size whatever the zoom.
+  final double unit;
+
+  /// The part of the world on screen, in world units: the text is kept
+  /// inside it. Null to leave it centred on the object.
+  final Rect? bounds;
+
+  /// Seconds until it is gone.
+  final double lifetime;
+
+  double _age = 0;
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    _age += dt;
+    // Rises about 50 pixels on screen over its life.
+    position.y -= 50 * unit * dt / lifetime;
+    if (_age >= lifetime) removeFromParent();
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final t = (_age / lifetime).clamp(0.0, 1.0);
+    // Fully visible for the first half, then fades.
+    final alpha = t < 0.5 ? 1.0 : 1 - (t - 0.5) / 0.5;
+    final painters = [
+      for (final (i, line) in lines.indexed) _painter(line, i == 0, alpha),
+    ];
+    final widest = painters.fold(0.0, (w, p) => w > p.width ? w : p.width);
+    // Shift sideways so the widest line stays on screen.
+    var dx = 0.0;
+    final bounds = this.bounds;
+    if (bounds != null) {
+      final margin = 6 * unit;
+      final left = position.x - widest / 2;
+      final right = position.x + widest / 2;
+      if (left < bounds.left + margin) {
+        dx = bounds.left + margin - left;
+      } else if (right > bounds.right - margin) {
+        dx = bounds.right - margin - right;
+      }
+    }
+    var y = 0.0;
+    for (final painter in painters) {
+      painter.paint(canvas, Offset(dx - painter.width / 2, y));
+      y += painter.height;
+    }
+  }
+
+  TextPainter _painter(String line, bool first, double alpha) {
+    final size = (first ? 26 : 18) * unit;
+    return TextPainter(
+      text: TextSpan(
+        text: line,
+        style: TextStyle(
+          fontSize: size,
+          fontWeight: FontWeight.w800,
+          color: SceneColors.found.withValues(alpha: alpha),
+          shadows: [
+            Shadow(
+              color: const Color(0xFF000000).withValues(alpha: 0.7 * alpha),
+              blurRadius: 4 * unit,
+              offset: Offset(0, 1.5 * unit),
+            ),
+          ],
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
   }
 }

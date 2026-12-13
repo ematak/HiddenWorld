@@ -23,6 +23,35 @@ void main() {
       expect(validator.validateLevel(level), isEmpty);
     });
 
+    test('accepts scene effects', () {
+      final level = testLevel().copyWith(
+        effects: const SceneEffects(
+          motes: 20,
+          glows: [SceneGlow(x: 0.5, y: 0.4, radius: 0.03, color: '#ffaa33')],
+        ),
+      );
+      expect(validator.validateLevel(level), isEmpty);
+    });
+
+    test('rejects glows off the scene, oversized or with a bad color', () {
+      final level = testLevel().copyWith(
+        effects: const SceneEffects(
+          motes: -1,
+          glows: [
+            SceneGlow(x: 1.5, y: 0.4, radius: 0.03, color: '#ffaa33'),
+            SceneGlow(x: 0.5, y: 0.4, radius: 0, color: '#ffaa33'),
+            SceneGlow(x: 0.5, y: 0.4, radius: 0.03, color: 'orange'),
+          ],
+        ),
+      );
+      expect(validator.validateLevel(level), [
+        contains('motes'),
+        contains('glows[0] is outside'),
+        contains('glows[1] radius'),
+        contains('glows[2] color'),
+      ]);
+    });
+
     test('rejects a non-positive time limit', () {
       final level = testLevel().copyWith(timeLimitSeconds: 0);
       expect(validator.validateLevel(level), [contains('timeLimitSeconds')]);

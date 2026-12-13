@@ -575,7 +575,12 @@ as List<LevelEntry>,
 mixin _$LevelEntry {
 
  String get id; String get title;/// Asset path of the level's JSON file.
- String get asset;
+ String get asset;/// For a level that reuses a scene: the ids of the scene's objects to
+/// find, in the scene file at [asset]; the others become scenery. Null
+/// to find every object, the file then being the level itself.
+ List<String>? get find;/// Plays the scene flipped left to right, so a scene that comes back
+/// has every object in a new place.
+ bool get mirror;
 /// Create a copy of LevelEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -589,20 +594,20 @@ $LevelEntryCopyWith<LevelEntry> get copyWith => _$LevelEntryCopyWithImpl<LevelEn
 @override
 bool operator ==(Object other) {
   final _this = this as LevelEntry;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.asset, _this.asset) || other.asset == _this.asset));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.asset, _this.asset) || other.asset == _this.asset)&&const DeepCollectionEquality().equals(other.find, _this.find)&&(identical(other.mirror, _this.mirror) || other.mirror == _this.mirror));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LevelEntry;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.asset);
+  return Object.hash(runtimeType,_this.id,_this.title,_this.asset,const DeepCollectionEquality().hash(_this.find),_this.mirror);
 }
 
 @override
 String toString() {
   final _this = this as LevelEntry;
-  return 'LevelEntry(id: ${_this.id}, title: ${_this.title}, asset: ${_this.asset})';
+  return 'LevelEntry(id: ${_this.id}, title: ${_this.title}, asset: ${_this.asset}, find: ${_this.find}, mirror: ${_this.mirror})';
 }
 
 
@@ -613,7 +618,7 @@ abstract mixin class $LevelEntryCopyWith<$Res>  {
   factory $LevelEntryCopyWith(LevelEntry value, $Res Function(LevelEntry) _then) = _$LevelEntryCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String asset
+ String id, String title, String asset, List<String>? find, bool mirror
 });
 
 
@@ -630,12 +635,14 @@ class _$LevelEntryCopyWithImpl<$Res>
 
 /// Create a copy of LevelEntry
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? asset = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? asset = null,Object? find = freezed,Object? mirror = null,}) {
   return _then(LevelEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,asset: null == asset ? _self.asset : asset // ignore: cast_nullable_to_non_nullable
-as String,
+as String,find: freezed == find ? _self.find : find // ignore: cast_nullable_to_non_nullable
+as List<String>?,mirror: null == mirror ? _self.mirror : mirror // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -720,10 +727,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String asset)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String asset,  List<String>? find,  bool mirror)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LevelEntry() when $default != null:
-return $default(_that.id,_that.title,_that.asset);case _:
+return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror);case _:
   return orElse();
 
 }
@@ -741,10 +748,10 @@ return $default(_that.id,_that.title,_that.asset);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String asset)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String asset,  List<String>? find,  bool mirror)  $default,) {final _that = this;
 switch (_that) {
 case _LevelEntry():
-return $default(_that.id,_that.title,_that.asset);case _:
+return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -761,10 +768,10 @@ return $default(_that.id,_that.title,_that.asset);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String asset)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String asset,  List<String>? find,  bool mirror)?  $default,) {final _that = this;
 switch (_that) {
 case _LevelEntry() when $default != null:
-return $default(_that.id,_that.title,_that.asset);case _:
+return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror);case _:
   return null;
 
 }
@@ -776,13 +783,31 @@ return $default(_that.id,_that.title,_that.asset);case _:
 @JsonSerializable()
 
 class _LevelEntry implements LevelEntry {
-  const _LevelEntry({required this.id, required this.title, required this.asset});
+  const _LevelEntry({required this.id, required this.title, required this.asset,  List<String>? find, this.mirror = false}): _find = find;
   factory _LevelEntry.fromJson(Map<String, dynamic> json) => _$LevelEntryFromJson(json);
 
 @override final  String id;
 @override final  String title;
 /// Asset path of the level's JSON file.
 @override final  String asset;
+/// For a level that reuses a scene: the ids of the scene's objects to
+/// find, in the scene file at [asset]; the others become scenery. Null
+/// to find every object, the file then being the level itself.
+ final  List<String>? _find;
+/// For a level that reuses a scene: the ids of the scene's objects to
+/// find, in the scene file at [asset]; the others become scenery. Null
+/// to find every object, the file then being the level itself.
+@override List<String>? get find {
+  final value = _find;
+  if (value == null) return null;
+  if (_find is EqualUnmodifiableListView) return _find;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
+/// Plays the scene flipped left to right, so a scene that comes back
+/// has every object in a new place.
+@override@JsonKey() final  bool mirror;
 
 /// Create a copy of LevelEntry
 /// with the given fields replaced by the non-null parameter values.
@@ -797,18 +822,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.asset, asset) || other.asset == asset));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.asset, asset) || other.asset == asset)&&const DeepCollectionEquality().equals(other.find, _find)&&(identical(other.mirror, mirror) || other.mirror == mirror));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,asset);
+    return Object.hash(runtimeType,id,title,asset,const DeepCollectionEquality().hash(_find),mirror);
 }
 
 @override
 String toString() {
-    return 'LevelEntry(id: $id, title: $title, asset: $asset)';
+    return 'LevelEntry(id: $id, title: $title, asset: $asset, find: $find, mirror: $mirror)';
 }
 
 
@@ -819,7 +844,7 @@ abstract mixin class _$LevelEntryCopyWith<$Res> implements $LevelEntryCopyWith<$
   factory _$LevelEntryCopyWith(_LevelEntry value, $Res Function(_LevelEntry) _then) = __$LevelEntryCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String asset
+ String id, String title, String asset, List<String>? find, bool mirror
 });
 
 
@@ -836,12 +861,14 @@ class __$LevelEntryCopyWithImpl<$Res>
 
 /// Create a copy of LevelEntry
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? asset = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? asset = null,Object? find = freezed,Object? mirror = null,}) {
   return _then(_LevelEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,asset: null == asset ? _self.asset : asset // ignore: cast_nullable_to_non_nullable
-as String,
+as String,find: freezed == find ? _self._find : find // ignore: cast_nullable_to_non_nullable
+as List<String>?,mirror: null == mirror ? _self.mirror : mirror // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

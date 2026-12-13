@@ -14,6 +14,8 @@ class LevelValidator {
   /// Ids appear in URLs and database keys, so keep them to a safe slug.
   static final RegExp _idPattern = RegExp(r'^[a-z0-9_]+$');
 
+  static final RegExp _colorPattern = RegExp(r'^#[0-9a-fA-F]{6}$');
+
   List<String> validateLevel(Level level) {
     final issues = <String>[];
 
@@ -45,6 +47,23 @@ class LevelValidator {
       if (story.outro.trim().isEmpty) issues.add('story.outro is empty');
     }
 
+    final effects = level.effects;
+    if (effects != null) {
+      if (effects.motes < 0) issues.add('effects.motes must not be negative');
+      for (final (i, glow) in effects.glows.indexed) {
+        final where = 'effects.glows[$i]';
+        if (!_isNormalized(glow.x) || !_isNormalized(glow.y)) {
+          issues.add('$where is outside the scene');
+        }
+        if (glow.radius <= 0 || glow.radius > 0.5) {
+          issues.add('$where radius must be in (0, 0.5]');
+        }
+        if (!_colorPattern.hasMatch(glow.color)) {
+          issues.add('$where color "${glow.color}" is not #rrggbb');
+        }
+      }
+    }
+
     final seenIds = <String>{};
     for (final object in level.objects) {
       final where = 'object "${object.id}"';
@@ -53,6 +72,23 @@ class LevelValidator {
       if (object.name.trim().isEmpty) issues.add('$where has no name');
       if (object.clue?.trim().isEmpty ?? false) {
         issues.add('$where has an empty clue');
+      }
+      if (object.icon?.trim().isEmpty ?? false) {
+        issues.add('$where has an empty icon');
+      }
+      final sprite = object.sprite;
+      if (sprite != null) {
+        if (sprite.asset.trim().isEmpty) {
+          issues.add('$where sprite has no asset');
+        }
+        final fits =
+            sprite.width > 0 &&
+            sprite.height > 0 &&
+            sprite.left >= 0 &&
+            sprite.top >= 0 &&
+            sprite.left + sprite.width <= 1.0001 &&
+            sprite.top + sprite.height <= 1.0001;
+        if (!fits) issues.add('$where sprite is outside the scene');
       }
       if (object.hitArea.length < 3) {
         issues.add('$where hitArea needs at least 3 points');

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/async_value_view.dart';
+import '../../../core/widgets/game_ui.dart';
 import '../application/settings_providers.dart';
 import '../domain/app_settings.dart';
 
@@ -20,38 +21,90 @@ class SettingsScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Ayarlar')),
-      body: AsyncValueView<AppSettings>(
-        value: settings,
-        onRetry: () => ref.invalidate(settingsStreamProvider),
-        data: (settings) => Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: ListView(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              children: [
-                SwitchListTile(
-                  secondary: const Icon(Icons.volume_up_outlined),
-                  title: const Text('Ses efektleri'),
-                  subtitle: const Text('Bulma, hata ve ipucu sesleri'),
-                  value: settings.soundEffects,
-                  onChanged: (on) => set(SettingKeys.soundEffects, on),
+      body: MenuBackground(
+        dim: 0.35,
+        child: SafeArea(
+          child: Column(
+            children: [
+              const Padding(
+                padding: EdgeInsets.fromLTRB(12, 8, 12, 0),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: ArtBackButton(),
                 ),
-                SwitchListTile(
-                  secondary: const Icon(Icons.music_note_outlined),
-                  title: const Text('Müzik'),
-                  subtitle: const Text('Arka plan müziği'),
-                  value: settings.music,
-                  onChanged: (on) => set(SettingKeys.music, on),
+              ),
+              const ArtRibbon('Ayarlar'),
+              Expanded(
+                child: AsyncValueView<AppSettings>(
+                  value: settings,
+                  onRetry: () => ref.invalidate(settingsStreamProvider),
+                  data: (settings) =>
+                      _SettingsPanel(settings: settings, set: set),
                 ),
-                SwitchListTile(
-                  secondary: const Icon(Icons.vibration),
-                  title: const Text('Titreşim'),
-                  subtitle: const Text('Dokunuşlarda hafif titreşim'),
-                  value: settings.haptics,
-                  onChanged: (on) => set(SettingKeys.haptics, on),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SettingsPanel extends StatelessWidget {
+  const _SettingsPanel({required this.settings, required this.set});
+
+  final AppSettings settings;
+  final void Function(String key, bool enabled) set;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.topCenter,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: ArtPanel(
+            padding: const EdgeInsets.fromLTRB(34, 40, 34, 40),
+            child: SwitchTheme(
+              data: SwitchThemeData(
+                thumbColor: WidgetStateProperty.resolveWith(
+                  (states) => states.contains(WidgetState.selected)
+                      ? Colors.white
+                      : const Color(0xFFB9A88F),
                 ),
-              ],
+                trackColor: WidgetStateProperty.resolveWith(
+                  (states) => states.contains(WidgetState.selected)
+                      ? const Color(0xFF3E9B3A)
+                      : const Color(0xFFE6D8BE),
+                ),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SwitchListTile(
+                    secondary: const GameIcon(GameArt.sound, size: 36),
+                    title: const Text('Ses efektleri'),
+                    subtitle: const Text('Bulma, hata ve ipucu sesleri'),
+                    value: settings.soundEffects,
+                    onChanged: (on) => set(SettingKeys.soundEffects, on),
+                  ),
+                  SwitchListTile(
+                    secondary: const GameIcon(GameArt.music, size: 36),
+                    title: const Text('Müzik'),
+                    subtitle: const Text('Arka plan müziği'),
+                    value: settings.music,
+                    onChanged: (on) => set(SettingKeys.music, on),
+                  ),
+                  SwitchListTile(
+                    secondary: const GameIcon(GameArt.vibration, size: 36),
+                    title: const Text('Titreşim'),
+                    subtitle: const Text('Dokunuşlarda hafif titreşim'),
+                    value: settings.haptics,
+                    onChanged: (on) => set(SettingKeys.haptics, on),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

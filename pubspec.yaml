@@ -72,11 +72,23 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # Fredoka (SIL Open Font License 1.1, see assets/fonts/Fredoka-OFL.txt),
+  # a variable font: its weight is set with the 'wght' axis.
+  fonts:
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka.ttf
+
   # Asset folders are not recursive: list every world folder.
   assets:
     - assets/levels/
-    - assets/levels/world_01/
-    - assets/images/scenes/world_01/
+    - assets/levels/scenes/
+    - assets/levels/variants/
+    - assets/images/scenes/scenes/
+    - assets/images/scenes/variants/
+    - assets/images/objects/
+    - assets/images/ui/
+    - assets/images/sprites/
     - assets/audio/
 
   # To add assets to your application, add an assets section, like this:

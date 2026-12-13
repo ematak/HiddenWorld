@@ -6,6 +6,9 @@ abstract final class AppTheme {
   /// Antique gold: the game's accent color (gold economy, highlights).
   static const Color seedColor = Color(0xFFC9A227);
 
+  /// The game's lettering: round and friendly, with every Turkish letter.
+  static const String fontFamily = 'Fredoka';
+
   static ThemeData dark() {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: seedColor,
@@ -13,6 +16,7 @@ abstract final class AppTheme {
     );
 
     return ThemeData(
+      fontFamily: fontFamily,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colorScheme.surface,
       appBarTheme: AppBarTheme(

@@ -5,6 +5,7 @@ import '../../economy/domain/currency.dart';
 import '../../economy/domain/gifts.dart';
 import '../../economy/domain/ledger_reason.dart';
 import '../../level/domain/level.dart';
+import '../../level/domain/level_difficulty.dart';
 import '../domain/level_progress.dart';
 import '../domain/reward_rules.dart';
 
@@ -17,13 +18,15 @@ abstract interface class ProgressRepository {
   /// Current balance of [currency], updated live.
   Stream<int> watchBalance(Currency currency);
 
-  /// Saves a finished play of [level] and pays its reward, atomically.
+  /// Saves a finished play of [level] and pays its reward, atomically;
+  /// a harder level ([difficulty]) pays more.
   /// A timed play passes its [timeLimit] and the [timeLeft] at the finish.
   Future<LevelReward> recordCompletion({
     required Level level,
     required int misses,
     required Duration elapsed,
     required DateTime completedAt,
+    LevelDifficulty difficulty = LevelDifficulty.normal,
     Duration? timeLeft,
     Duration? timeLimit,
   });
@@ -65,6 +68,7 @@ class DriftProgressRepository implements ProgressRepository {
     required int misses,
     required Duration elapsed,
     required DateTime completedAt,
+    LevelDifficulty difficulty = LevelDifficulty.normal,
     Duration? timeLeft,
     Duration? timeLimit,
   }) {
@@ -76,6 +80,7 @@ class DriftProgressRepository implements ProgressRepository {
       final reward = _rules.rewardFor(
         misses: misses,
         previous: previous,
+        difficulty: difficulty,
         timeLeft: timeLeft,
         timeLimit: timeLimit,
       );

@@ -4,6 +4,7 @@ import 'package:hidden_world/core/database/app_database.dart';
 import 'package:hidden_world/features/economy/domain/currency.dart';
 import 'package:hidden_world/features/economy/domain/gifts.dart';
 import 'package:hidden_world/features/economy/domain/ledger_reason.dart';
+import 'package:hidden_world/features/level/domain/level_difficulty.dart';
 import 'package:hidden_world/features/progress/data/progress_repository.dart';
 import 'package:hidden_world/features/progress/domain/level_progress.dart';
 import 'package:hidden_world/features/progress/domain/reward_rules.dart';
@@ -203,6 +204,7 @@ class _FourStarRules extends RewardRules {
   LevelReward rewardFor({
     required int misses,
     LevelProgress? previous,
+    LevelDifficulty difficulty = LevelDifficulty.normal,
     Duration? timeLeft,
     Duration? timeLimit,
   }) => const LevelReward(

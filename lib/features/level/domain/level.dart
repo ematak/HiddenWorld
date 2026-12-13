@@ -18,11 +18,20 @@ abstract class Level with _$Level {
     required SceneImage scene,
     required List<HiddenObject> objects,
 
+    /// Objects painted in the scene that this level does not ask for: the
+    /// same scene returns in later levels with a different list, and what
+    /// is not searched for stays as part of the scenery. Drawn, never hit.
+    @Default(<HiddenObject>[]) List<HiddenObject> decor,
+
     /// Time limit of the timed mode; derived from the object count if absent.
     int? timeLimitSeconds,
 
     /// Story text for the story mode; levels without one play it as classic.
     LevelStory? story,
+
+    /// Living touches drawn over the scene: flickering lights and drifting
+    /// specks. A level without them shows the still picture.
+    SceneEffects? effects,
   }) = _Level;
 
   factory Level.fromJson(Map<String, dynamic> json) => _$LevelFromJson(json);
@@ -35,6 +44,10 @@ abstract class SceneImage with _$SceneImage {
     required String asset,
     required int width,
     required int height,
+
+    /// Whether the picture, and every object picture, is drawn flipped left
+    /// to right. The positions in the level are already flipped to match.
+    @Default(false) bool mirrored,
   }) = _SceneImage;
 
   factory SceneImage.fromJson(Map<String, dynamic> json) =>
@@ -55,10 +68,72 @@ abstract class HiddenObject with _$HiddenObject {
     /// Riddle that describes the object in the story mode, e.g. "Kapıları
     /// açan küçük metal". The name is shown when absent.
     String? clue,
+
+    /// Asset path of a small picture of the object on a transparent
+    /// background, shown in the tray so the player can search by shape.
+    /// The tray falls back to the name alone when absent.
+    String? icon,
+
+    /// The object as its own layer over the scene, which leaves the scene
+    /// once found. Without one the object is part of the scene picture and
+    /// stays there, outlined.
+    ObjectSprite? sprite,
   }) = _HiddenObject;
 
   factory HiddenObject.fromJson(Map<String, dynamic> json) =>
       _$HiddenObjectFromJson(json);
+}
+
+/// Picture of one object, drawn over the scene inside the rectangle at
+/// [left], [top] sized [width] x [height], all normalized to the scene.
+/// The scene picture shows what is behind the object, so removing the layer
+/// takes the object away.
+@freezed
+abstract class ObjectSprite with _$ObjectSprite {
+  const factory ObjectSprite({
+    required String asset,
+    required double left,
+    required double top,
+    required double width,
+    required double height,
+
+    /// Drawing order: higher layers are nearer and drawn over lower ones.
+    @Default(0) int layer,
+  }) = _ObjectSprite;
+
+  factory ObjectSprite.fromJson(Map<String, dynamic> json) =>
+      _$ObjectSpriteFromJson(json);
+}
+
+/// Ambient animation of a scene. Purely decorative: it never hides an
+/// object or takes a tap.
+@freezed
+abstract class SceneEffects with _$SceneEffects {
+  const factory SceneEffects({
+    /// How many specks of light (dust, fireflies) drift over the scene.
+    @Default(0) int motes,
+
+    /// Lights in the picture (a candle, a glowing bottle) that flicker.
+    @Default(<SceneGlow>[]) List<SceneGlow> glows,
+  }) = _SceneEffects;
+
+  factory SceneEffects.fromJson(Map<String, dynamic> json) =>
+      _$SceneEffectsFromJson(json);
+}
+
+/// A flickering halo centred on ([x], [y]) with a [radius] relative to the
+/// scene width, all normalized; [color] is "#rrggbb".
+@freezed
+abstract class SceneGlow with _$SceneGlow {
+  const factory SceneGlow({
+    required double x,
+    required double y,
+    required double radius,
+    required String color,
+  }) = _SceneGlow;
+
+  factory SceneGlow.fromJson(Map<String, dynamic> json) =>
+      _$SceneGlowFromJson(json);
 }
 
 /// Story mode text, shown before the search starts and after it ends.
