@@ -16,7 +16,7 @@ class HiddenWorldApp extends ConsumerWidget {
     // game was closed.
     ref.watch(purchaseFulfillmentProvider);
     return MaterialApp.router(
-      title: 'Hidden World',
+      title: 'Gizli Dünya',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(),
       routerConfig: ref.watch(appRouterProvider),

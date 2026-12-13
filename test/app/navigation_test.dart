@@ -14,6 +14,7 @@ import 'package:hidden_world/features/progress/application/progress_providers.da
 import 'package:hidden_world/features/progress/domain/level_progress.dart';
 import 'package:hidden_world/features/settings/application/settings_providers.dart';
 import 'package:hidden_world/features/settings/domain/app_settings.dart';
+import 'package:hidden_world/features/splash/presentation/splash_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/fake_audio_and_settings.dart';
@@ -47,6 +48,8 @@ Future<void> _pumpApp(
           settings ?? FakeSettingsRepository(),
         ),
         if (ads != null) adServiceProvider.overrideWithValue(ads),
+        // Pictures never finish decoding in widget tests.
+        imagePreloaderProvider.overrideWithValue((_, _) async {}),
       ],
       child: const HiddenWorldApp(),
     ),
