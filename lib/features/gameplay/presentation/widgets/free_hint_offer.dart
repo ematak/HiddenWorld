@@ -48,7 +48,7 @@ class _FreeHintOffer extends StatelessWidget {
               runSpacing: 10,
               children: [
                 ArtButton(
-                  label: 'Vazgeç',
+                  label: 'Boşver',
                   color: ArtButtonColor.blue,
                   height: 48,
                   minWidth: 110,

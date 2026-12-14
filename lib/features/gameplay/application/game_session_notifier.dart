@@ -17,8 +17,12 @@ class GameSessionNotifier extends Notifier<GameSession> {
 
   DateTime _now() => ref.read(clockProvider)();
 
+  /// Wrong taps a play allows: the next one after the last life ends it.
+  static const int lives = 3;
+
   @override
-  GameSession build() => GameSession.start(level, startedAt: _now());
+  GameSession build() =>
+      GameSession.start(level, startedAt: _now(), lives: lives);
 
   TapOutcome tap(ScenePoint point, {required double tolerance}) {
     final (next, outcome) = state.tap(point, tolerance: tolerance, at: _now());
@@ -31,4 +35,7 @@ class GameSessionNotifier extends Notifier<GameSession> {
   void resume() => state = state.resume(_now());
 
   void recordHint() => state = state.withHintUsed();
+
+  /// Gives back a life after the last one went (paid for with an ad).
+  void extraLife() => state = state.withExtraLife(_now());
 }

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/game_ui.dart';
+import 'binoculars_icon.dart';
 
 /// A dark wooden counter that keeps HUD items readable over any scene.
 class HudPill extends StatelessWidget {
@@ -44,10 +45,18 @@ class HudIconButton extends StatelessWidget {
     required this.tooltip,
     required this.onPressed,
     this.size = 50,
+    this.picture,
+    this.green = false,
   });
 
   /// The picture, one of [GameArt]'s icons.
   final String icon;
+
+  /// Drawn instead of [icon] when set.
+  final Widget? picture;
+
+  /// The green base, for a button that is switched on.
+  final bool green;
   final String tooltip;
   final VoidCallback? onPressed;
   final double size;
@@ -58,66 +67,148 @@ class HudIconButton extends StatelessWidget {
     tooltip: tooltip,
     onPressed: onPressed,
     size: size,
+    picture: picture,
+    green: green,
   );
 }
 
 /// Buys a hint: a big round button that floats over the scene, with the
 /// price on it so the cost is never a surprise.
 class HintButton extends StatelessWidget {
-  const HintButton({super.key, required this.cost, required this.onPressed});
+  const HintButton({
+    super.key,
+    required this.cost,
+    required this.onPressed,
+    this.size = defaultSize,
+    this.priceBeside = false,
+  });
 
   final int cost;
   final VoidCallback? onPressed;
+  final double size;
 
-  static const double size = 62;
+  /// The price on a tag coming out from behind the button, one piece with
+  /// it, rather than on its foot: for a small button, which the tag would
+  /// cover.
+  final bool priceBeside;
+
+  static const double defaultSize = 62;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size + 8,
-      height: size + 8,
-      child: Stack(
-        clipBehavior: Clip.none,
+    // The whole square takes the tap, the price tag too: a tap there
+    // used to fall through to the scene and count as a miss.
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onPressed,
+      child: _buildFace(),
+    );
+  }
+
+  Widget _buildFace() {
+    final button = ArtIconButton(
+      icon: GameArt.hint,
+      tooltip: 'İpucu',
+      green: true,
+      size: size,
+      onPressed: onPressed,
+    );
+    if (priceBeside) {
+      return Stack(
+        alignment: Alignment.centerLeft,
         children: [
-          Positioned(
-            left: 0,
-            top: 0,
-            child: ArtIconButton(
-              icon: GameArt.hint,
-              tooltip: 'İpucu',
-              green: true,
-              size: size,
-              onPressed: onPressed,
-            ),
-          ),
-          // The price, on a coin tag at the button's foot.
-          Positioned(
-            right: -6,
-            bottom: 0,
+          Padding(
+            padding: EdgeInsets.only(left: size / 2),
             child: IgnorePointer(
               child: Container(
-                padding: const EdgeInsets.fromLTRB(3, 1, 7, 1),
+                height: size * 0.62,
+                padding: EdgeInsets.only(left: size / 2 + 4, right: 9),
                 decoration: BoxDecoration(
                   color: const Color(0xFF5A3A22),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.horizontal(
+                    right: Radius.circular(size),
+                  ),
                   border: Border.all(color: const Color(0xFFE0B84E), width: 2),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  spacing: 2,
+                  spacing: 3,
                   children: [
                     const GameIcon(GameArt.coin, size: 16),
                     Text(
                       '$cost',
-                      style: gameLettering(13, color: GameArt.gold),
+                      style: gameLettering(14, color: GameArt.gold),
                     ),
                   ],
                 ),
               ),
             ),
           ),
+          button,
+        ],
+      );
+    }
+    return SizedBox(
+      width: size + 8,
+      height: size + 8,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned(left: 0, top: 0, child: button),
+          // The price, on a coin tag at the button's foot.
+          Positioned(right: -6, bottom: 0, child: _priceTag()),
         ],
       ),
+    );
+  }
+
+  Widget _priceTag() {
+    return IgnorePointer(
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(3, 1, 7, 1),
+        decoration: BoxDecoration(
+          color: const Color(0xFF5A3A22),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFFE0B84E), width: 2),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 2,
+          children: [
+            const GameIcon(GameArt.coin, size: 16),
+            Text('$cost', style: gameLettering(13, color: GameArt.gold)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Starts and stops the camera's tour of the scene: a small round button
+/// beside the [HintButton]. Wooden while idle, green while touring.
+class TourButton extends StatelessWidget {
+  const TourButton({
+    super.key,
+    required this.touring,
+    required this.onPressed,
+    this.size = defaultSize,
+  });
+
+  static const double defaultSize = 42;
+
+  final bool touring;
+  final VoidCallback? onPressed;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return ArtIconButton(
+      icon: GameArt.hint,
+      picture: const BinocularsIcon(),
+      tooltip: touring ? 'Gezmeyi bitir' : 'Sahneyi gez',
+      green: touring,
+      size: size,
+      onPressed: onPressed,
     );
   }
 }

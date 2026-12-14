@@ -49,7 +49,7 @@ TextStyle gameLettering(double size, {Color color = Colors.white}) => TextStyle(
   fontSize: size,
   fontWeight: FontWeight.w700,
   // The font is variable: its weight comes from the 'wght' axis.
-  fontVariations: const [FontVariation('wght', 650)],
+  fontVariations: const [FontVariation('wght', 800)],
   color: color,
   letterSpacing: 0.3,
   shadows: const [
@@ -66,12 +66,13 @@ TextStyle embossedLettering(
   required Color edge,
   List<Color> face = _whiteFace,
 }) {
-  final r = size * 0.075;
+  // A thinner edge than before: the lettering stays light, not heavy.
+  final r = size * 0.06;
   return TextStyle(
     fontSize: size,
     fontWeight: FontWeight.w700,
-    fontVariations: const [FontVariation('wght', 700)],
-    letterSpacing: size * 0.02,
+    fontVariations: const [FontVariation('wght', 850)],
+    letterSpacing: size * 0.01,
     height: 1.1,
     foreground: Paint()
       ..shader = LinearGradient(
@@ -293,7 +294,7 @@ class ArtButton extends StatelessWidget {
                       Text(
                         label,
                         style: embossedLettering(
-                          height * 0.4,
+                          height * 0.32,
                           edge: color.edge,
                         ),
                       ),
@@ -318,9 +319,13 @@ class ArtIconButton extends StatelessWidget {
     required this.onPressed,
     this.size = 50,
     this.green = false,
+    this.picture,
   });
 
   final String icon;
+
+  /// Drawn instead of [icon] when set: a picture painted in code.
+  final Widget? picture;
   final String tooltip;
   final VoidCallback? onPressed;
   final double size;
@@ -346,7 +351,9 @@ class ArtIconButton extends StatelessWidget {
                   green ? GameArt.roundGreen : GameArt.roundWood,
                   size: size,
                 ),
-                GameIcon(icon, size: size * 0.55),
+                picture == null
+                    ? GameIcon(icon, size: size * 0.55)
+                    : SizedBox.square(dimension: size * 0.6, child: picture),
               ],
             ),
           ),

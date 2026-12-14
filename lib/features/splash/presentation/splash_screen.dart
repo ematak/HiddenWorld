@@ -22,6 +22,9 @@ final imagePreloaderProvider =
           ]),
     );
 
+/// Width of the title on the system start screen (launch_background.xml).
+const double launchTitleWidth = 164;
+
 /// The loading screen's own pictures, ready before it starts its show.
 const List<String> splashArt = [GameArt.background, GameArt.logo];
 
@@ -113,8 +116,18 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     }
     if (!_started) {
       _started = true;
+      // The system start screen, the title on brown, stays until this
+      // screen can show the same title: no empty brown in between.
+      final binding = WidgetsBinding.instance..deferFirstFrame();
+      unawaited(
+        ref
+            .read(imagePreloaderProvider)(context, const [GameArt.logo])
+            .timeout(const Duration(seconds: 2))
+            .catchError((Object _) {})
+            .whenComplete(binding.allowFirstFrame),
+      );
       // After the first frame: loading changes this screen's state.
-      WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_load()));
+      binding.addPostFrameCallback((_) => unawaited(_load()));
     }
   }
 
@@ -184,80 +197,103 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
 
     return Scaffold(
       backgroundColor: const Color(0xFF3A2414),
-      body: FadeTransition(
-        // The village fades in from the brown of the system start screen.
-        opacity: error != null ? const AlwaysStoppedAnimation(1) : scene,
-        child: MenuBackground(
-          dim: 0.15,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              if (!_still)
-                IgnorePointer(child: CustomPaint(painter: _Sparkles(_idle))),
-              SafeArea(
-                child: error != null
-                    ? ErrorMessage(error: error, onRetry: _retry)
-                    : Column(
-                        children: [
-                          const Spacer(flex: 2),
-                          AnimatedBuilder(
-                            animation: _idle,
-                            builder: (context, child) => Transform.translate(
-                              offset: Offset(
-                                0,
-                                math.sin(_idle.value * 2 * math.pi) * 6,
-                              ),
-                              child: child,
-                            ),
-                            child: ScaleTransition(
-                              scale: title,
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 32,
-                                ),
-                                child: Image.asset(
-                                  GameArt.logo,
-                                  filterQuality: FilterQuality.medium,
-                                  semanticLabel: 'Gizli Dünya',
-                                  errorBuilder: (_, _, _) => Text(
-                                    'Gizli Dünya',
-                                    style: gameLettering(40),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          const Spacer(flex: 2),
-                          FadeTransition(
-                            opacity: fade,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 40,
-                              ),
-                              child: Column(
-                                children: [
-                                  _LoadingBar(progress: _shown),
-                                  const SizedBox(height: 18),
-                                  Text(
-                                    _tip,
-                                    textAlign: TextAlign.center,
-                                    style: embossedLettering(
-                                      17,
-                                      edge: woodEdge,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          // The title as the system start screen shows it, while the
+          // village gets ready; it gives way as the village fades in.
+          if (error == null)
+            FadeTransition(
+              opacity: ReverseAnimation(scene),
+              child: Center(
+                child: Image.asset(
+                  GameArt.logo,
+                  width: launchTitleWidth,
+                  filterQuality: FilterQuality.medium,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              ),
+            ),
+          FadeTransition(
+            // The village fades in from the brown of the system start screen.
+            opacity: error != null ? const AlwaysStoppedAnimation(1) : scene,
+            child: MenuBackground(
+              dim: 0.15,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (!_still)
+                    IgnorePointer(
+                      child: CustomPaint(painter: _Sparkles(_idle)),
+                    ),
+                  SafeArea(
+                    child: error != null
+                        ? ErrorMessage(error: error, onRetry: _retry)
+                        : Column(
+                            children: [
+                              const Spacer(flex: 2),
+                              AnimatedBuilder(
+                                animation: _idle,
+                                builder: (context, child) =>
+                                    Transform.translate(
+                                      offset: Offset(
+                                        0,
+                                        math.sin(_idle.value * 2 * math.pi) * 6,
+                                      ),
+                                      child: child,
+                                    ),
+                                child: ScaleTransition(
+                                  scale: title,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 32,
+                                    ),
+                                    child: Image.asset(
+                                      GameArt.logo,
+                                      filterQuality: FilterQuality.medium,
+                                      semanticLabel: 'Gizli Dünya',
+                                      errorBuilder: (_, _, _) => Text(
+                                        'Gizli Dünya',
+                                        style: gameLettering(40),
+                                      ),
                                     ),
                                   ),
-                                ],
+                                ),
                               ),
-                            ),
+                              const Spacer(flex: 2),
+                              FadeTransition(
+                                opacity: fade,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 40,
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      _LoadingBar(progress: _shown),
+                                      const SizedBox(height: 18),
+                                      Text(
+                                        _tip,
+                                        textAlign: TextAlign.center,
+                                        style: embossedLettering(
+                                          17,
+                                          edge: woodEdge,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              // Above the magnifier and key drawn at the bottom.
+                              const Spacer(flex: 2),
+                            ],
                           ),
-                          // Above the magnifier and key drawn at the bottom.
-                          const Spacer(flex: 2),
-                        ],
-                      ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

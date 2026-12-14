@@ -21,9 +21,12 @@ abstract interface class ProgressRepository {
   /// Saves a finished play of [level] and pays its reward, atomically;
   /// a harder level ([difficulty]) pays more.
   /// A timed play passes its [timeLimit] and the [timeLeft] at the finish.
+  /// The play's [score] is kept, and compared with the record of all
+  /// levels.
   Future<LevelReward> recordCompletion({
     required Level level,
     required int misses,
+    int score = 0,
     required Duration elapsed,
     required DateTime completedAt,
     LevelDifficulty difficulty = LevelDifficulty.normal,
@@ -66,6 +69,7 @@ class DriftProgressRepository implements ProgressRepository {
   Future<LevelReward> recordCompletion({
     required Level level,
     required int misses,
+    int score = 0,
     required Duration elapsed,
     required DateTime completedAt,
     LevelDifficulty difficulty = LevelDifficulty.normal,
@@ -77,13 +81,15 @@ class DriftProgressRepository implements ProgressRepository {
     return _db.transaction(() async {
       final row = await _db.levelProgressById(level.id);
       final previous = row == null ? null : _toProgress(row);
-      final reward = _rules.rewardFor(
-        misses: misses,
-        previous: previous,
-        difficulty: difficulty,
-        timeLeft: timeLeft,
-        timeLimit: timeLimit,
-      );
+      final reward = _rules
+          .rewardFor(
+            misses: misses,
+            previous: previous,
+            difficulty: difficulty,
+            timeLeft: timeLeft,
+            timeLimit: timeLimit,
+          )
+          .withScore(score, previousRecord: await _db.bestScoreEver());
       final timeMs = elapsed.inMilliseconds;
 
       await _db
@@ -99,6 +105,11 @@ class DriftProgressRepository implements ProgressRepository {
                 row?.bestTimeMs == null || timeMs < row!.bestTimeMs!
                     ? timeMs
                     : row.bestTimeMs,
+              ),
+              bestScore: Value(
+                row?.bestScore == null || score > row!.bestScore!
+                    ? score
+                    : row.bestScore,
               ),
               completions: (row?.completions ?? 0) + 1,
               firstCompletedAt: row?.firstCompletedAt ?? completedAt,
@@ -183,5 +194,6 @@ class DriftProgressRepository implements ProgressRepository {
     bestTime: row.bestTimeMs == null
         ? null
         : Duration(milliseconds: row.bestTimeMs!),
+    bestScore: row.bestScore,
   );
 }

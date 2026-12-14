@@ -55,6 +55,64 @@ void main() {
     expect(session.foundCount, 0);
   });
 
+  group('lives', () {
+    GameSession withLives() =>
+        GameSession.start(testLevel(), startedAt: t0, lives: 3);
+
+    test('each miss costs a life; the last one ends the play', () {
+      var session = withLives();
+      expect(session.livesLeft, 3);
+      for (var i = 0; i < 2; i++) {
+        (session, _) = tap(session, onNothing);
+      }
+      expect(session.livesLeft, 1);
+      expect(session.isOver, isFalse);
+
+      (session, _) = tap(session, onNothing);
+
+      expect(session.livesLeft, 0);
+      expect(session.isOutOfLives, isTrue);
+      expect(session.isOver, isTrue);
+      expect(session.isComplete, isFalse);
+      expect(session.hintTarget, isNull);
+      // Nothing counts any more.
+      final (after, outcome) = tap(session, onCup);
+      expect(outcome, isA<SessionOver>());
+      expect(after.foundCount, 0);
+    });
+
+    test('an extra life lets the play go on', () {
+      var session = withLives();
+      for (var i = 0; i < 3; i++) {
+        (session, _) = tap(session, onNothing);
+      }
+      final outAt = t0.add(const Duration(seconds: 30));
+      final revived = session.withExtraLife(
+        outAt.add(const Duration(minutes: 5)),
+      );
+
+      expect(revived.isOver, isFalse);
+      expect(revived.livesLeft, 1);
+      // The time spent out of lives is not play time.
+      expect(
+        revived.activeTimeAt(outAt.add(const Duration(minutes: 5))),
+        const Duration(seconds: 30),
+      );
+      final (found, outcome) = tap(revived, onCup);
+      expect(outcome, isA<ObjectFound>());
+      expect(found.foundCount, 1);
+    });
+
+    test('a play without lives never runs out', () {
+      var session = start();
+      for (var i = 0; i < 10; i++) {
+        (session, _) = tap(session, onNothing);
+      }
+      expect(session.livesLeft, isNull);
+      expect(session.isOver, isFalse);
+    });
+  });
+
   test('finding every object completes the level', () {
     final (s1, _) = tap(start(), onCup);
     final (s2, outcome) = tap(s1, onKey);

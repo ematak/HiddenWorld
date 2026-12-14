@@ -8,7 +8,7 @@ import '../../domain/game_session.dart';
 import '../../domain/tray_order.dart';
 
 /// Strip listing the objects to find: a picture of each, as it looks in
-/// the scene, with its name under it.
+/// the scene, standing on the wood; a long press shows its name.
 /// Objects next to each other in the scene are not next to each other here
 /// (see [trayOrder]); the order is fixed for the whole play. Found ones are
 /// ticked, dimmed and moved to the end, so what is left to find stays in
@@ -26,7 +26,7 @@ class ObjectTray extends StatelessWidget {
   final ScrollController? controller;
 
   /// Height the tray takes in the bottom bar.
-  static const double height = 100;
+  static const double height = 80;
 
   final GameSession session;
 
@@ -57,16 +57,16 @@ class ObjectTray extends StatelessWidget {
       child: ListView.separated(
         controller: controller,
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
         itemCount: targets.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 7),
+        separatorBuilder: (_, _) => const SizedBox(width: 4),
         itemBuilder: (context, index) {
           final object = targets[index];
           final found = _isDone(object);
           final icon = object.icon;
           return AnimatedOpacity(
             key: itemKeys[object.id] ?? ValueKey(object.id),
-            opacity: found ? 0.45 : 1,
+            opacity: found ? 0.55 : 1,
             duration: const Duration(milliseconds: 250),
             child: icon == null
                 ? _TextItem(object: object, found: found)
@@ -78,13 +78,88 @@ class ObjectTray extends StatelessWidget {
   }
 }
 
-const _cardColor = Color(0xFFF6EEDF);
-const _cardWidth = 76.0;
+/// Size of one item.
+const _item = 68.0;
 
-/// Dark warm brown: reads on the light card.
-const _nameColor = Color(0xFF4A3524);
-const _cardEdge = Color(0xFFD8C3A0);
+/// The panel under the scene: the list on dark warm wood under a brass
+/// rim. [accent] colours the rim for harder levels. [topRoom] between the
+/// rim and the list leaves room for buttons standing on the rim.
+class TrayPanel extends StatelessWidget {
+  const TrayPanel({
+    super.key,
+    required this.child,
+    this.accent,
+    this.topRoom = 0,
+  });
 
+  final Widget child;
+  final Color? accent;
+  final double topRoom;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: Color(0xFF4A2F1B),
+        boxShadow: [
+          // A dark line over the rim, not a blur: cheap to draw.
+          BoxShadow(color: Color(0x66000000), offset: Offset(0, -1.5)),
+        ],
+      ),
+      // The rim goes over the wood.
+      position: DecorationPosition.background,
+      child: Stack(
+        children: [
+          // Planks of the wood art, each the panel's width, one over
+          // another: sharp and seamless, where one plank stretched over the
+          // whole panel was blurred.
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage(GameArt.wood),
+                  fit: BoxFit.fitWidth,
+                  repeat: ImageRepeat.repeatY,
+                  alignment: Alignment.topCenter,
+                  filterQuality: FilterQuality.medium,
+                ),
+              ),
+            ),
+          ),
+          // Darker and warmer, so the framed pictures stand out.
+          const Positioned.fill(child: ColoredBox(color: Color(0x704A2208))),
+          // The brass rim along the top, with a light line under it.
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 3,
+                  width: double.infinity,
+                  child: ColoredBox(color: accent ?? const Color(0xFFD9A441)),
+                ),
+                const SizedBox(
+                  height: 1,
+                  width: double.infinity,
+                  child: ColoredBox(color: Color(0x66FFE3A0)),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            // Under the rim.
+            padding: EdgeInsets.only(top: 4 + topRoom),
+            child: child,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// An object's picture in a simple frame: a soft light tile edged in gold.
 class _PictureItem extends StatelessWidget {
   const _PictureItem({
     required this.object,
@@ -96,65 +171,44 @@ class _PictureItem extends StatelessWidget {
   final String icon;
   final bool found;
 
-  Widget _picture() => Image.asset(
-    icon,
-    fit: BoxFit.contain,
-    semanticLabel: object.name,
-    // A missing picture must not break the tray: the name still shows.
-    errorBuilder: (_, _, _) => const SizedBox.expand(),
-  );
-
   @override
   Widget build(BuildContext context) {
     return Tooltip(
       message: object.name,
       triggerMode: TooltipTriggerMode.longPress,
-      child: Container(
-        width: _cardWidth,
-        padding: const EdgeInsets.fromLTRB(5, 5, 5, 3),
-        // A light card on the dark bar, like a sticker: the picture stands
-        // out whatever its colours.
-        decoration: BoxDecoration(
-          color: _cardColor,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: _cardEdge, width: 1.5),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x40000000),
-              blurRadius: 3,
-              offset: Offset(0, 1),
-            ),
-          ],
-        ),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Column(
-              children: [
-                Expanded(child: _picture()),
-                const SizedBox(height: 2),
-                ExcludeSemantics(
-                  child: Text(
-                    object.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 10,
-                      height: 1.05,
-                      fontWeight: FontWeight.w700,
-                      color: _nameColor,
-                    ),
+      child: Center(
+        child: SizedBox.square(
+          dimension: _item,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Color(0x40FFF1D0),
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                  border: Border.fromBorderSide(
+                    BorderSide(color: Color(0xCCE0B84E), width: 1.5),
                   ),
                 ),
-              ],
-            ),
-            if (found)
-              Align(
-                alignment: Alignment.bottomRight,
-                child: const GameIcon(GameArt.check, size: 24),
               ),
-          ],
+              Padding(
+                padding: const EdgeInsets.all(7),
+                child: Image.asset(
+                  icon,
+                  fit: BoxFit.contain,
+                  semanticLabel: object.name,
+                  // A missing picture must not break the tray: a long
+                  // press still names it.
+                  errorBuilder: (_, _, _) => const SizedBox.expand(),
+                ),
+              ),
+              if (found)
+                const Align(
+                  alignment: Alignment.bottomRight,
+                  child: GameIcon(GameArt.check, size: 24),
+                ),
+            ],
+          ),
         ),
       ),
     );

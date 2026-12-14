@@ -3,9 +3,9 @@ import 'dart:ui' as ui;
 
 import 'package:flame/camera.dart';
 import 'package:flame/components.dart';
-import 'package:flame/effects.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/animation.dart' show Curves;
+import 'package:flutter/foundation.dart' show ValueNotifier;
 
 import '../../level/domain/level.dart';
 import '../domain/game_session.dart';
@@ -151,6 +151,7 @@ class HiddenObjectGame extends FlameGame {
 
   /// Moves the view by a finger drag of [screenDelta] logical pixels.
   void panBy(Vector2 screenDelta) {
+    _takeOver();
     _viewfinder.position = _viewfinder.position - screenDelta / zoom;
     _clampPosition();
   }
@@ -160,6 +161,7 @@ class HiddenObjectGame extends FlameGame {
   void zoomBy(double factor, Vector2 screenFocus) {
     final limits = _limits;
     if (limits == null) return;
+    _takeOver();
     final before = camera.globalToLocal(screenFocus);
     _viewfinder.zoom = limits.clampZoom(zoom * factor);
     final after = camera.globalToLocal(screenFocus);
@@ -168,9 +170,16 @@ class HiddenObjectGame extends FlameGame {
   }
 
   /// Handles a tap at [screenPoint]: asks the rules what it hit and shows
-  /// the matching feedback.
-  TapOutcome tapAt(Vector2 screenPoint) {
+  /// the matching feedback. A tap beside the picture (on the bands a wide
+  /// screen shows) is no tap at all: null, never a miss.
+  TapOutcome? tapAt(Vector2 screenPoint) {
     final scene = camera.globalToLocal(screenPoint);
+    if (scene.x < 0 ||
+        scene.y < 0 ||
+        scene.x > _sceneSize.x ||
+        scene.y > _sceneSize.y) {
+      return null;
+    }
     final outcome = onSceneTap((
       x: scene.x,
       y: scene.y,
@@ -232,14 +241,112 @@ class HiddenObjectGame extends FlameGame {
     );
   }
 
-  /// Points the player at [object]: glides the camera over it and rings it.
-  void showHint(HiddenObject object) {
+  /// How much closer than fully zoomed out a hint brings the view, at
+  /// least: fully zoomed out the camera cannot move, and the object is
+  /// small.
+  static const double hintZoomFactor = 1.6;
+
+  /// How long the camera takes to reach a hinted object, in seconds.
+  static const double hintGlideSeconds = 0.5;
+
+  /// How long the camera takes to go back after a hint, in seconds.
+  static const double returnSeconds = 0.6;
+
+  /// How much closer than fully zoomed out the tour shows the scene.
+  static const double tourZoomFactor = 2.2;
+
+  /// The tour's stops, as fractions of the scene: along the top, down,
+  /// back across the middle, down, along the bottom; a slow look round.
+  static const List<(double, double)> tourStops = [
+    (0, 0),
+    (1, 0),
+    (1, 0.5),
+    (0, 0.5),
+    (0, 1),
+    (1, 1),
+  ];
+
+  /// Seconds for the tour's first move in, for each move across the
+  /// scene, for each move down and for the stop at each corner: slow
+  /// enough to look as it passes.
+  static const double tourInSeconds = 1.2;
+  static const double tourAcrossSeconds = 3.6;
+  static const double tourDownSeconds = 2.0;
+  static const double tourHoldSeconds = 0.6;
+
+  /// True while the camera tours the scene by itself.
+  final ValueNotifier<bool> touring = ValueNotifier(false);
+
+  /// Camera moves still to make, the current one first.
+  final List<_CameraLeg> _legs = [];
+
+  /// The view before a hint took the camera, to go back to after it.
+  _View? _beforeHint;
+
+  /// The view the tour started from, to go back to at its end.
+  _View? _tourStart;
+
+  _View get _view => (position: _viewfinder.position.clone(), zoom: zoom);
+
+  /// The player moved the camera: every automatic move stops, and the view
+  /// stays where the player put it.
+  void _takeOver() {
+    _legs.clear();
+    _beforeHint = null;
+    _tourStart = null;
+    touring.value = false;
+  }
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    if (_legs.isEmpty) return;
+    final leg = _legs.first;
+    leg.from ??= _view;
+    leg.age += dt;
+    final from = leg.from!;
+    final t = Curves.easeInOut.transform(
+      leg.seconds <= 0 ? 1 : (leg.age / leg.seconds).clamp(0.0, 1.0),
+    );
+    _viewfinder.zoom = ui.lerpDouble(from.zoom, leg.to.zoom, t)!;
+    _viewfinder.position =
+        from.position + (leg.to.position - from.position) * t;
+    _clampPosition();
+    if (t < 1) return;
+    _legs.removeAt(0);
+    if (_legs.isEmpty && touring.value) {
+      touring.value = false;
+      _tourStart = null;
+    }
+  }
+
+  /// Points the player at [object]: zooms in and glides the camera over it,
+  /// and rings it. Returns where it is in the scene and how far it reaches
+  /// from there, for the magnifier drawn over it. The ring shows after
+  /// [ringDelay] seconds. [endHint] takes the camera back.
+  ({ScenePoint center, double reach}) showHint(
+    HiddenObject object, {
+    double ringDelay = 0,
+  }) {
     final polygon = _scenePolygon(object);
     final center = _centroid(polygon);
     final reach = polygon
         .map((p) => center.distanceTo(Vector2(p.x, p.y)))
         .reduce(math.max);
-    final screenUnit = 1 / zoom;
+    final limits = _limits;
+    // Back to where the player was: before the tour, if one was running;
+    // before the first hint, if one is still showing.
+    final back = _tourStart ?? _beforeHint ?? _view;
+    _tourStart = null;
+    touring.value = false;
+    final toZoom = limits == null
+        ? zoom
+        : limits.clampZoom(
+            math.max(back.zoom, limits.minZoom * hintZoomFactor),
+          );
+    // Sized for the view the player comes back to, where the ring is seen
+    // once the magnifier has gone.
+    final screenUnit = 1 / back.zoom;
     _removeHints(object.id);
     world.add(
       HintMarker(
@@ -248,21 +355,88 @@ class HiddenObjectGame extends FlameGame {
         // Never smaller than a fingertip on screen.
         radius: math.max(reach * 1.3, 32 * screenUnit),
         strokeWidth: 4 * screenUnit,
+        delay: ringDelay,
       ),
     );
+    _legs.clear();
+    if (limits != null) {
+      _beforeHint = back;
+      _legs.add(
+        _CameraLeg(
+          to: (position: limits.clampCenter(center, toZoom), zoom: toZoom),
+          seconds: hintGlideSeconds,
+        ),
+      );
+    }
+    return (center: (x: center.x, y: center.y), reach: reach);
+  }
 
+  /// The hint is over: the camera glides back to the view before it,
+  /// unless the player has moved it since.
+  void endHint() {
+    final back = _beforeHint;
+    if (back == null) return;
+    _beforeHint = null;
+    _legs
+      ..clear()
+      ..add(_CameraLeg(to: back, seconds: returnSeconds));
+  }
+
+  /// Starts the camera's look round the scene, or stops it and goes back.
+  void toggleTour() => touring.value ? stopTour() : startTour();
+
+  /// Zooms in a little and glides the camera round the whole scene, then
+  /// back to where it started. Moving the camera by hand stops it.
+  void startTour() {
     final limits = _limits;
     if (limits == null) return;
-    _viewfinder.children.whereType<MoveEffect>().toList().forEach(
-      (effect) => effect.removeFromParent(),
+    final start = _beforeHint ?? _view;
+    _beforeHint = null;
+    final tourZoom = limits.clampZoom(
+      math.max(start.zoom, limits.minZoom * tourZoomFactor),
     );
-    _viewfinder.add(
-      MoveEffect.to(
-        limits.clampCenter(center, zoom),
-        EffectController(duration: 0.4, curve: Curves.easeInOut),
+    _View at((double, double) stop) => (
+      position: limits.clampCenter(
+        Vector2(stop.$1 * _sceneSize.x, stop.$2 * _sceneSize.y),
+        tourZoom,
       ),
+      zoom: tourZoom,
     );
+    _legs
+      ..clear()
+      ..add(_CameraLeg(to: at(tourStops.first), seconds: tourInSeconds))
+      ..add(_CameraLeg(to: at(tourStops.first), seconds: tourHoldSeconds));
+    for (var i = 1; i < tourStops.length; i++) {
+      final across = tourStops[i].$2 == tourStops[i - 1].$2;
+      _legs
+        ..add(
+          _CameraLeg(
+            to: at(tourStops[i]),
+            seconds: across ? tourAcrossSeconds : tourDownSeconds,
+          ),
+        )
+        ..add(_CameraLeg(to: at(tourStops[i]), seconds: tourHoldSeconds));
+    }
+    _legs.add(_CameraLeg(to: start, seconds: tourInSeconds));
+    _tourStart = start;
+    touring.value = true;
   }
+
+  /// Ends the tour early; the camera goes back to where it started.
+  void stopTour() {
+    final start = _tourStart;
+    if (!touring.value || start == null) return;
+    _tourStart = null;
+    touring.value = false;
+    _legs
+      ..clear()
+      ..add(_CameraLeg(to: start, seconds: returnSeconds));
+  }
+
+  /// Where the scene point [point] is now on screen, in the game widget's
+  /// coordinates.
+  ui.Offset screenOf(ScenePoint point) =>
+      camera.localToGlobal(Vector2(point.x, point.y)).toOffset();
 
   void _removeHints(String objectId) {
     for (final marker in world.children.whereType<HintMarker>().toList()) {
@@ -282,4 +456,21 @@ class HiddenObjectGame extends FlameGame {
     }
     return sum / polygon.length.toDouble();
   }
+}
+
+/// Where the camera looks and how close.
+typedef _View = ({Vector2 position, double zoom});
+
+/// One camera move: from wherever the camera is when it starts, to [to].
+class _CameraLeg {
+  _CameraLeg({required this.to, required this.seconds});
+
+  final _View to;
+  final double seconds;
+
+  /// Set when the move starts.
+  _View? from;
+
+  /// Seconds since the move began.
+  double age = 0;
 }

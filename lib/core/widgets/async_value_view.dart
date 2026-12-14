@@ -57,10 +57,7 @@ class ErrorMessage extends StatelessWidget {
             ),
             if (onRetry != null) ...[
               const SizedBox(height: 16),
-              FilledButton(
-                onPressed: onRetry,
-                child: const Text('Tekrar dene'),
-              ),
+              FilledButton(onPressed: onRetry, child: const Text('Bir Daha!')),
             ],
           ],
         ),

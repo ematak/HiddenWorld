@@ -23,7 +23,7 @@ class AppDatabase extends _$AppDatabase {
       AppDatabase(driftDatabase(name: 'hidden_world'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -31,12 +31,23 @@ class AppDatabase extends _$AppDatabase {
     onUpgrade: stepByStep(
       // v2: player settings.
       from1To2: (m, schema) => m.createTable(schema.appSettings),
+      // v3: each level's points.
+      from2To3: (m, schema) =>
+          m.addColumn(schema.levelProgress, schema.levelProgress.bestScore),
     ),
   );
 
   /// All saved level records, updated live.
   Stream<List<LevelProgressRow>> watchLevelProgress() =>
       select(levelProgressTable).watch();
+
+  /// The most points any level has scored; null when none has.
+  Future<int?> bestScoreEver() {
+    final best = levelProgressTable.bestScore.max();
+    return (selectOnly(
+      levelProgressTable,
+    )..addColumns([best])).map((row) => row.read(best)).getSingle();
+  }
 
   Future<LevelProgressRow?> levelProgressById(String levelId) => (select(
     levelProgressTable,

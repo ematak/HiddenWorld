@@ -57,12 +57,14 @@ final class SessionOver extends TapOutcome {
 /// deterministic in tests. Play time is "active" time: pauses don't count.
 class GameSession {
   /// Starts a play of [level]. A [timeLimit] makes it a race against the
-  /// clock, and each miss takes [missPenalty] off it. A session started
-  /// [paused] (e.g. behind the story intro) waits for [resume].
+  /// clock, and each miss takes [missPenalty] off it. With [lives], that
+  /// many misses end the play. A session started [paused] (e.g. behind the
+  /// story intro) waits for [resume].
   GameSession.start(
     this.level, {
     required this.startedAt,
     this.timeLimit,
+    this.lives,
     this.missPenalty = Duration.zero,
     this.comboRules = const ComboRules(),
     bool paused = false,
@@ -84,6 +86,7 @@ class GameSession {
     required this.level,
     required this._hitTester,
     required this.timeLimit,
+    required this.lives,
     required this.missPenalty,
     required this.comboRules,
     required this.foundIds,
@@ -107,6 +110,9 @@ class GameSession {
   /// Null when the play has no clock.
   final Duration? timeLimit;
   final Duration missPenalty;
+
+  /// How many misses end the play; null for no limit.
+  final int? lives;
   final ComboRules comboRules;
 
   final Set<String> foundIds;
@@ -147,7 +153,16 @@ class GameSession {
 
   bool get isComplete => foundIds.length == targets.length;
 
-  bool get isOver => isComplete || isTimeUp;
+  bool get isOver => isComplete || isTimeUp || isOutOfLives;
+
+  /// Lives not yet lost; null when the play has no lives.
+  int? get livesLeft {
+    final lives = this.lives;
+    return lives == null ? null : math.max(0, lives - misses);
+  }
+
+  /// True when the last life went before everything was found.
+  bool get isOutOfLives => livesLeft == 0 && !isComplete;
 
   bool get isPaused => pausedAt != null;
 
@@ -267,8 +282,38 @@ class GameSession {
     final oldObject = _hitTester.objectAt(point, tolerance: tolerance);
     if (oldObject != null) return (this, AlreadyFound(oldObject));
 
-    // A miss may use up the last of the clock.
-    return (_copy(misses: misses + 1, combo: 0).expireIfDue(at), const Miss());
+    // A miss may use up the last life, or the last of the clock.
+    final missed = _copy(misses: misses + 1, combo: 0);
+    if (missed.isOutOfLives) return (missed._copy(endedAt: at), const Miss());
+    return (missed.expireIfDue(at), const Miss());
+  }
+
+  /// One more life after the last one went, at [at]: play goes on, and the
+  /// time spent out of lives does not count.
+  GameSession withExtraLife(DateTime at) {
+    final ended = endedAt;
+    if (!isOutOfLives || ended == null) return this;
+    return GameSession._(
+      level: level,
+      hitTester: _hitTester,
+      timeLimit: timeLimit,
+      lives: lives! + 1,
+      missPenalty: missPenalty,
+      comboRules: comboRules,
+      foundIds: foundIds,
+      score: score,
+      combo: combo,
+      bestCombo: bestCombo,
+      lastFindAt: lastFindAt,
+      timeBonus: timeBonus,
+      misses: misses,
+      hintsUsed: hintsUsed,
+      startedAt: startedAt,
+      pausedAt: pausedAt,
+      pausedTotal: pausedTotal + at.difference(ended),
+      endedAt: null,
+      isTimeUp: isTimeUp,
+    );
   }
 
   static const Object _unchanged = Object();
@@ -290,6 +335,7 @@ class GameSession {
     level: level,
     hitTester: _hitTester,
     timeLimit: timeLimit,
+    lives: lives,
     missPenalty: missPenalty,
     comboRules: comboRules,
     foundIds: foundIds ?? this.foundIds,

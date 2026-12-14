@@ -26,6 +26,15 @@ final totalStarsProvider = Provider<int>((ref) {
   return progress.values.fold(0, (sum, p) => sum + p.bestStars);
 });
 
+/// The most points any level has scored; 0 before the first.
+final bestScoreProvider = Provider<int>((ref) {
+  final progress = ref.watch(levelProgressProvider).value ?? const {};
+  return progress.values.fold(0, (best, p) {
+    final score = p.bestScore ?? 0;
+    return score > best ? score : best;
+  });
+});
+
 /// Whether today's daily gift has been collected. Re-read on each visit to
 /// a screen that shows it, so a new day is picked up.
 final dailyGiftClaimedProvider = StreamProvider.autoDispose<bool>((ref) {

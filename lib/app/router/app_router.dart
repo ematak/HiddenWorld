@@ -53,7 +53,7 @@ class _RouteNotFoundScreen extends StatelessWidget {
             const SizedBox(height: 16),
             FilledButton(
               onPressed: () => context.go(AppRoutes.home),
-              child: const Text('Ana menü'),
+              child: const Text('Eve Dön'),
             ),
           ],
         ),

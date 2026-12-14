@@ -11,10 +11,8 @@ void main() {
 
   test('stars drop as wrong taps add up', () {
     expect(rules.starsFor(misses: 0), 3);
-    expect(rules.starsFor(misses: 2), 3);
-    expect(rules.starsFor(misses: 3), 2);
-    expect(rules.starsFor(misses: 5), 2);
-    expect(rules.starsFor(misses: 6), 1);
+    expect(rules.starsFor(misses: 1), 2);
+    expect(rules.starsFor(misses: 2), 1);
     expect(rules.starsFor(misses: 100), 1);
   });
 

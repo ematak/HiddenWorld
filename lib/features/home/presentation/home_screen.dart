@@ -15,11 +15,11 @@ import '../../level/presentation/difficulty_badge.dart';
 import '../../progress/application/progress_providers.dart';
 
 /// A test build can open one level again: built with
-/// `--dart-define=REPLAY_LEVEL=s01_r2`, "Oyna" opens that level, whatever
+/// `--dart-define=REPLAY_LEVEL=s01_r2`, "Haydi Başlayalım!" opens that level, whatever
 /// has been played. Empty, and so without effect, in a normal build.
 const _replayLevel = String.fromEnvironment('REPLAY_LEVEL');
 
-/// The level "Oyna" opens: the first not finished, or in a test build the
+/// The level "Haydi Başlayalım!" opens: the first not finished, or in a test build the
 /// replay level.
 ({int number, LevelEntry level})? _nextToPlay(
   LevelCatalog catalog,
@@ -66,7 +66,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget build(BuildContext context) {
     // The splash screen has already loaded the catalog.
     final catalog = ref.watch(levelCatalogProvider).value;
-    // Levels are played in order, each once: "Oyna" opens the first one not
+    // Levels are played in order, each once: "Haydi Başlayalım!" opens the first one not
     // yet finished. Null while the saved progress loads.
     final progress = ref.watch(levelProgressProvider).value;
     final next = progress == null || catalog == null
@@ -95,6 +95,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   spacing: 8,
                   children: [
+                    // The most points of any level: the bolt of the
+                    // score in play.
+                    StatChip(
+                      icon: GameArt.bolt,
+                      value: ref.watch(bestScoreProvider),
+                      label: 'Rekor',
+                    ),
                     StatChip(
                       icon: GameArt.star,
                       value: ref.watch(totalStarsProvider),
@@ -115,7 +122,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               _Breathing(
                 active: next != null,
                 child: ArtButton(
-                  label: 'Oyna',
+                  label: 'Haydi Başlayalım!',
                   height: 72,
                   minWidth: 240,
                   // A harder next level colours the button.

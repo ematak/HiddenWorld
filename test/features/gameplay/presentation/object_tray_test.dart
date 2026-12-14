@@ -37,13 +37,14 @@ void main() {
     ),
   );
 
-  testWidgets('objects with a picture show it with the name under it', (
+  testWidgets('objects with a picture show it, named for screen readers', (
     tester,
   ) async {
     await pump(tester, start(pictures: true));
 
     expect(find.byType(Image), findsNWidgets(2));
-    expect(find.text('Fincan'), findsOneWidget);
+    // No writing under the pictures: a long press names them.
+    expect(find.text('Fincan'), findsNothing);
     expect(find.byType(Chip), findsNothing);
     expect(find.bySemanticsLabel('Fincan'), findsOneWidget);
   });

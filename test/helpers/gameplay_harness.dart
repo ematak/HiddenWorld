@@ -17,6 +17,7 @@ import 'package:hidden_world/features/monetization/application/monetization_prov
 import 'package:hidden_world/features/monetization/domain/ad_service.dart';
 import 'package:hidden_world/features/monetization/domain/interstitial_policy.dart';
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
+import 'package:hidden_world/features/progress/domain/level_progress.dart';
 import 'package:hidden_world/features/settings/application/settings_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,13 +44,15 @@ Future<void> pumpFrames(WidgetTester tester, [int frames = 5]) async {
   }
 }
 
-/// Shows [GameplayView] for [level] with an in-memory save holding [gold];
-/// returns that save so tests can inspect it.
+/// Shows [GameplayView] for [level] with an in-memory save holding [gold]
+/// and the records of [progress]; returns that save so tests can inspect
+/// it.
 Future<FakeProgressRepository> pumpGameplay(
   WidgetTester tester, {
   required Level level,
   required DateTime Function() clock,
   int gold = 0,
+  Map<String, LevelProgress>? progress,
   FakeAudioPlayer? audio,
   FakeSettingsRepository? settings,
   LevelCatalog? catalog,
@@ -57,7 +60,7 @@ Future<FakeProgressRepository> pumpGameplay(
   AdService ads = const NoAdService(),
   InterstitialPolicy? interstitials,
 }) async {
-  final repository = FakeProgressRepository(gold: gold);
+  final repository = FakeProgressRepository(gold: gold, progress: progress);
   // The celebrations show their end at once when animations are turned
   // down, so a few frames show the whole result.
   tester.platformDispatcher.accessibilityFeaturesTestValue =

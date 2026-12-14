@@ -5,11 +5,12 @@ import 'level_progress.dart';
 /// (and later served by remote config) without touching game code.
 ///
 /// Stars depend on wrong taps, except in the timed mode, where wrong taps
-/// already cost time and stars depend on the time left.
+/// already cost time and stars depend on the time left. A play has three
+/// lives, so a finish has at most two wrong taps: each one costs a star.
 class RewardRules {
   const RewardRules({
-    this.maxMissesForThreeStars = 2,
-    this.maxMissesForTwoStars = 5,
+    this.maxMissesForThreeStars = 0,
+    this.maxMissesForTwoStars = 1,
     this.firstClearGold = 20,
     this.goldPerStarOnFirstClear = 10,
     this.replayGold = 5,

@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/features/economy/domain/ledger_reason.dart';
 import 'package:hidden_world/features/economy/domain/prices.dart';
 import 'package:hidden_world/features/gameplay/game/scene_effects.dart';
+import 'package:hidden_world/features/gameplay/presentation/widgets/hint_spotlight.dart';
+import 'package:hidden_world/features/gameplay/presentation/widgets/hud_controls.dart';
 import 'package:hidden_world/features/gameplay/presentation/widgets/scene_view.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -38,15 +40,15 @@ void main() {
 
       await tester.tap(find.byTooltip('Duraklat'));
       await pumpFrames(tester);
-      expect(find.text('Duraklatıldı'), findsOneWidget);
+      expect(find.text('Çay Molası'), findsOneWidget);
       expect(acceptsTaps(tester), isFalse);
 
       // A long pause costs nothing.
       await advance(tester, const Duration(minutes: 5));
-      await tester.tap(find.text('Devam et'));
+      await tester.tap(find.text('Kaldığım Yerden'));
       await pumpFrames(tester);
 
-      expect(find.text('Duraklatıldı'), findsNothing);
+      expect(find.text('Çay Molası'), findsNothing);
       expect(sessionOf(tester).activeTimeAt(clock.call()), Duration.zero);
       expect(acceptsTaps(tester), isTrue);
     });
@@ -58,14 +60,36 @@ void main() {
         ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
         ..handleAppLifecycleStateChanged(AppLifecycleState.hidden);
       await pumpFrames(tester);
-      expect(find.text('Duraklatıldı'), findsOneWidget);
+      expect(find.text('Çay Molası'), findsOneWidget);
 
       tester.binding
         ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
         ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await pumpFrames(tester);
       // Coming back keeps the pause until the player chooses to go on.
-      expect(find.text('Duraklatıldı'), findsOneWidget);
+      expect(find.text('Çay Molası'), findsOneWidget);
+    });
+  });
+
+  group('tour', () {
+    testWidgets('the binoculars start and stop a tour of the scene', (
+      tester,
+    ) async {
+      await pumpGameplay(tester, level: testLevel(), clock: clock.call);
+      final game = tester.widget<SceneView>(find.byType(SceneView)).game;
+      final start = game.zoom;
+
+      await tester.tap(find.byTooltip('Sahneyi gez'));
+      await pumpFrames(tester, 12);
+      expect(game.touring.value, isTrue);
+      expect(game.zoom, greaterThan(start));
+
+      await tester.tap(find.byTooltip('Gezmeyi bitir'));
+      await pumpFrames(tester, 20);
+      expect(game.touring.value, isFalse);
+      expect(game.zoom, closeTo(start, 1e-4));
+      // Free: the tour is a way to look, not a hint.
+      expect(sessionOf(tester).hintsUsed, 0);
     });
   });
 
@@ -91,6 +115,104 @@ void main() {
       expect(hintMarkers(tester), isEmpty);
     });
 
+    testWidgets('a hint opens the magnifier, which closes by itself', (
+      tester,
+    ) async {
+      await pumpGameplay(
+        tester,
+        level: testLevel(),
+        clock: clock.call,
+        gold: 50,
+      );
+
+      await tester.tap(find.byTooltip('İpucu'));
+      await pumpFrames(tester);
+      expect(find.byType(HintSpotlight), findsOneWidget);
+
+      await tester.pump(HintSpotlight.defaultDuration);
+      await pumpFrames(tester);
+      expect(find.byType(HintSpotlight), findsNothing);
+      // The ring stays a while after the magnifier.
+      expect(hintMarkers(tester).map((m) => m.objectId), ['cup']);
+    });
+
+    testWidgets('the view zooms back out when the magnifier closes', (
+      tester,
+    ) async {
+      await pumpGameplay(
+        tester,
+        level: testLevel(),
+        clock: clock.call,
+        gold: 50,
+      );
+      final game = tester.widget<SceneView>(find.byType(SceneView)).game;
+      final start = game.zoom;
+
+      await tester.tap(find.byTooltip('İpucu'));
+      await pumpFrames(tester, 12);
+      expect(game.zoom, greaterThan(start));
+
+      await tester.pump(HintSpotlight.defaultDuration);
+      await pumpFrames(tester, 20);
+      expect(game.zoom, closeTo(start, 1e-4));
+    });
+
+    testWidgets('finding the hinted object closes the magnifier', (
+      tester,
+    ) async {
+      await pumpGameplay(
+        tester,
+        level: testLevel(),
+        clock: clock.call,
+        gold: 50,
+      );
+
+      await tester.tap(find.byTooltip('İpucu'));
+      await pumpFrames(tester);
+      // Taps go through the magnifier to the object under it.
+      await tap(tester, onCup);
+      expect(find.byType(HintSpotlight), findsNothing);
+      expect(sessionOf(tester).foundCount, 1);
+    });
+
+    testWidgets('asking again for the same object costs nothing', (
+      tester,
+    ) async {
+      final repository = await pumpGameplay(
+        tester,
+        level: testLevel(),
+        clock: clock.call,
+        gold: 50,
+      );
+
+      await tester.tap(find.byTooltip('İpucu'));
+      await pumpFrames(tester);
+      await tester.pump(HintSpotlight.defaultDuration);
+      await tester.tap(find.byTooltip('İpucu'));
+      await pumpFrames(tester);
+
+      expect(repository.spent, [LedgerReason.hint]);
+      expect(sessionOf(tester).hintsUsed, 1);
+      expect(find.byType(HintSpotlight), findsOneWidget);
+    });
+
+    testWidgets('the price tag is part of the button', (tester) async {
+      final repository = await pumpGameplay(
+        tester,
+        level: testLevel(),
+        clock: clock.call,
+        gold: 50,
+      );
+
+      // Bottom right: on the price tag, off the round button.
+      await tester.tapAt(
+        tester.getBottomRight(find.byType(HintButton)) - const Offset(6, 6),
+      );
+      await pumpFrames(tester);
+
+      expect(repository.spent, [LedgerReason.hint]);
+    });
+
     testWidgets('without enough gold nothing is charged', (tester) async {
       final repository = await pumpGameplay(
         tester,
@@ -104,7 +226,7 @@ void main() {
 
       // An ad is offered instead; saying no gives nothing.
       expect(find.text('Altının yetmiyor'), findsOneWidget);
-      await tester.tap(find.text('Vazgeç'));
+      await tester.tap(find.text('Boşver'));
       await pumpFrames(tester);
 
       expect(find.text('Altının yetmiyor'), findsNothing);

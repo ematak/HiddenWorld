@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flame/extensions.dart';
 
 /// Zoom and pan limits for the scene camera.
@@ -19,11 +17,11 @@ class SceneCameraLimits {
   /// about as far as the scene pictures stay sharp.
   final double maxZoomFactor;
 
-  /// Fully zoomed out: the scene covers the whole viewport, touching all
-  /// four edges. A different aspect ratio crops a thin band, which the
-  /// player reaches by zooming in.
-  double get minZoom =>
-      math.max(viewportSize.x / sceneSize.x, viewportSize.y / sceneSize.y);
+  /// Fully zoomed out: the scene's whole height fills the viewport, from
+  /// its top edge to its bottom edge. A relatively wider viewport shows
+  /// thin bands at the sides; a narrower one crops a thin band of the
+  /// sides, which the player reaches by zooming in.
+  double get minZoom => viewportSize.y / sceneSize.y;
 
   double get maxZoom => minZoom * maxZoomFactor;
 

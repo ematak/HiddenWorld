@@ -1,4 +1,6 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -73,6 +75,12 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
     duration: const Duration(seconds: 14),
   );
 
+  /// The light behind the stars, drawn once: turning a picture is cheap,
+  /// drawing the rays afresh on every frame was not.
+  ui.Image? _raysImage;
+
+  static const double _raysSize = 420;
+
   bool _still = false;
   LevelReward? _reward;
   Object? _error;
@@ -119,6 +127,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
   void didChangeDependencies() {
     super.didChangeDependencies();
     _still = MediaQuery.disableAnimationsOf(context);
+    _raysImage ??= _drawRays(MediaQuery.devicePixelRatioOf(context));
     if (_still) {
       for (final c in [_intro, _result, _confetti]) {
         c.value = 1;
@@ -148,7 +157,19 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
     for (final c in [_intro, _result, _confetti, _rays]) {
       c.dispose();
     }
+    _raysImage?.dispose();
     super.dispose();
+  }
+
+  static ui.Image _drawRays(double pixelRatio) {
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder)..scale(pixelRatio);
+    const _RaysPainter().paint(canvas, const Size.square(_raysSize));
+    final side = (_raysSize * pixelRatio).ceil();
+    final picture = recorder.endRecording();
+    final image = picture.toImageSync(side, side);
+    picture.dispose();
+    return image;
   }
 
   Animation<double> _part(
@@ -197,9 +218,12 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                         opacity: panel,
                         child: RotationTransition(
                           turns: _rays,
-                          child: const CustomPaint(
-                            size: Size.square(420),
-                            painter: _RaysPainter(),
+                          child: RawImage(
+                            image: _raysImage,
+                            width: _raysSize,
+                            height: _raysSize,
+                            fit: BoxFit.fill,
+                            filterQuality: FilterQuality.low,
                           ),
                         ),
                       ),
@@ -259,6 +283,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                               opacity: details,
                               child: _Details(
                                 score: widget.score,
+                                record: _reward?.record,
                                 bestCombo: widget.bestCombo,
                                 elapsed: widget.elapsed,
                                 misses: widget.misses,
@@ -274,7 +299,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                                 children: [
                                   if (onNext != null)
                                     ArtButton(
-                                      label: 'Ana menü',
+                                      label: 'Eve Dön',
                                       icon: GameArt.home,
                                       onPressed: widget.onExit,
                                       color: ArtButtonColor.blue,
@@ -283,8 +308,8 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                                     ),
                                   ArtButton(
                                     label: onNext == null
-                                        ? 'Ana menü'
-                                        : 'Sonraki bölüm',
+                                        ? 'Eve Dön'
+                                        : 'Sıradaki Sahne',
                                     onPressed: onNext ?? widget.onExit,
                                     height: 52,
                                     minWidth: 170,
@@ -299,7 +324,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                   ),
                   ScaleTransition(
                     scale: ribbon,
-                    child: const ArtRibbon('Tebrikler!', width: 320),
+                    child: const ArtRibbon('Harikasın!', width: 320),
                   ),
                 ],
               ),
@@ -384,7 +409,9 @@ class _Result extends StatelessWidget {
             ],
           ),
         ),
-        if (reward.isNewBest && !reward.isFirstClear)
+        // Beating the best points of every level before; the very first
+        // level has nothing to beat.
+        if (reward.isNewRecord && reward.previousRecord != null)
           ScaleTransition(
             scale: record,
             child: Padding(
@@ -403,12 +430,16 @@ class _Result extends StatelessWidget {
 class _Details extends StatelessWidget {
   const _Details({
     required this.score,
+    required this.record,
     required this.bestCombo,
     required this.elapsed,
     required this.misses,
   });
 
   final int score;
+
+  /// The most points of any level so far; null until the save is done.
+  final int? record;
   final int bestCombo;
   final Duration elapsed;
   final int misses;
@@ -419,10 +450,15 @@ class _Details extends StatelessWidget {
     return Column(
       children: [
         Text(
-          'Puan: $score  ·  En uzun kombo: x$bestCombo',
+          [
+            'Puan: $score',
+            if (record case final record?) 'Rekor: $record',
+          ].join('  ·  '),
           style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 4),
+        Text('En uzun kombo: x$bestCombo', style: text.bodySmall),
+        const SizedBox(height: 2),
         Text(
           'Süre: ${formatDuration(elapsed)}  ·  Hatalı dokunuş: $misses',
           style: text.bodySmall,
@@ -512,29 +548,43 @@ class _ConfettiPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     // Fades out over the last fifth.
     final fade = t > 0.8 ? (1 - t) / 0.2 : 1.0;
-    final paint = Paint();
+    // Every piece is two triangles of one batch: one draw for all of them.
+    final positions = Float32List(_pieces.length * 12);
+    final colors = Int32List(_pieces.length * 6);
+    var n = 0;
     for (final p in _pieces) {
       final life = (t - p.delay) / (1 - p.delay);
       if (life <= 0) continue;
       final y = -20 + life * p.speed * (size.height + 40);
       final x = p.x * size.width + math.sin(p.sway + life * 9) * 18;
-      paint.color = p.color.withValues(alpha: fade);
-      canvas
-        ..save()
-        ..translate(x, y)
-        ..rotate(p.spin * life)
-        // Turning paper: its width shrinks and grows.
-        ..scale(math.cos(p.sway + life * 12), 1)
-        ..drawRect(
-          Rect.fromCenter(
-            center: Offset.zero,
-            width: p.size,
-            height: p.size * 0.55,
-          ),
-          paint,
-        )
-        ..restore();
+      final angle = p.spin * life;
+      // Turning paper: its width shrinks and grows.
+      final halfW = p.size / 2 * math.cos(p.sway + life * 12);
+      final halfH = p.size * 0.55 / 2;
+      final cos = math.cos(angle), sin = math.sin(angle);
+      Offset corner(double dx, double dy) =>
+          Offset(x + dx * cos - dy * sin, y + dx * sin + dy * cos);
+      final a = corner(-halfW, -halfH);
+      final b = corner(halfW, -halfH);
+      final c = corner(halfW, halfH);
+      final d = corner(-halfW, halfH);
+      for (final v in [a, b, c, a, c, d]) {
+        positions[n * 2] = v.dx;
+        positions[n * 2 + 1] = v.dy;
+        colors[n] = p.color.withValues(alpha: fade).toARGB32();
+        n++;
+      }
     }
+    if (n == 0) return;
+    canvas.drawVertices(
+      ui.Vertices.raw(
+        VertexMode.triangles,
+        Float32List.sublistView(positions, 0, n * 2),
+        colors: Int32List.sublistView(colors, 0, n),
+      ),
+      BlendMode.dst,
+      Paint(),
+    );
   }
 
   @override

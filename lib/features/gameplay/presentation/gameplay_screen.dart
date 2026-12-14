@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,12 +24,16 @@ import '../../progress/domain/level_progress.dart';
 import '../application/game_session_notifier.dart';
 import '../application/scene_image_provider.dart';
 import '../domain/game_session.dart';
+import '../domain/scene_hit_tester.dart';
 import '../game/hidden_object_game.dart';
 import 'widgets/flying_object.dart';
 import 'widgets/free_hint_offer.dart';
+import 'widgets/hint_spotlight.dart';
 import 'widgets/hud_controls.dart';
 import 'widgets/level_complete_overlay.dart';
+import 'widgets/lives_hearts.dart';
 import 'widgets/object_tray.dart';
+import 'widgets/out_of_lives_overlay.dart';
 import 'widgets/play_state_overlays.dart';
 import 'widgets/scene_view.dart';
 
@@ -96,6 +102,13 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   /// A hint purchase is in flight; blocks double taps on the button.
   bool _buyingHint = false;
 
+  /// The object last paid for with a hint. Asking again while it is still
+  /// hidden shows it again for free.
+  String? _paidHintId;
+
+  /// The magnifier over a hinted object, while it shows.
+  ({Key key, String id, ScenePoint center, double reach})? _spotlight;
+
   /// The finished level is being left (maybe after an ad).
   bool _leaving = false;
 
@@ -104,6 +117,15 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
 
   final GlobalKey _stackKey = GlobalKey();
   final GlobalKey _sceneKey = GlobalKey();
+
+  /// Wraps the live scene, so a still of it can be taken.
+  final GlobalKey _sceneBoundaryKey = GlobalKey();
+
+  /// A still of the scene, shown in its place once the level is complete:
+  /// drawing the live scene under the celebration on every frame made it
+  /// stutter.
+  ui.Image? _sceneStill;
+  Timer? _stillTimer;
   final GlobalKey _trayKey = GlobalKey();
   final ScrollController _trayScroll = ScrollController();
   late final Map<String, GlobalKey> _trayKeys = {
@@ -126,6 +148,11 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     onSceneTap: (point, {required tolerance}) {
       final outcome = _notifier.tap(point, tolerance: tolerance);
       final feedback = ref.read(gameFeedbackProvider);
+      // Finding the hinted object closes its magnifier.
+      if (outcome case ObjectFound(:final object)
+          when object.id == _spotlight?.id) {
+        _closeSpotlight();
+      }
       switch (outcome) {
         // The last find is celebrated by the level-complete sound instead.
         case ObjectFound(completesLevel: false):
@@ -206,6 +233,8 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
 
   @override
   void dispose() {
+    _stillTimer?.cancel();
+    _sceneStill?.dispose();
     _lifecycle.dispose();
     _trayScroll.dispose();
     super.dispose();
@@ -234,6 +263,27 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
       }
     }
     if (mounted) go();
+  }
+
+  /// Plays the level again from the start: a fresh screen and a fresh
+  /// session (the session outlives a screen that is replaced by another
+  /// one of the same level).
+  void _retry() {
+    ref.invalidate(gameSessionProvider(_setup));
+    context.pushReplacement(AppRoutes.level(widget.level.id));
+  }
+
+  /// A life was already won back with an ad in this play: once is enough.
+  bool _revived = false;
+
+  /// Shows a rewarded ad; once watched, the play goes on with one more
+  /// life. Completes with whether it did.
+  Future<bool> _extraLife() async {
+    if (!await ref.read(adServiceProvider).showRewarded()) return false;
+    if (!mounted) return false;
+    setState(() => _revived = true);
+    _notifier.extraLife();
+    return true;
   }
 
   /// Shows a rewarded ad; once watched, pays [gold] again for this play.
@@ -279,6 +329,11 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   Future<void> _buyHint() async {
     final target = ref.read(gameSessionProvider(_setup)).hintTarget;
     if (target == null || _buyingHint) return;
+    // Already paid for and still hidden: shown again, free.
+    if (target.id == _paidHintId) {
+      _showHint(target);
+      return;
+    }
     setState(() => _buyingHint = true);
     try {
       final paid = await ref
@@ -293,16 +348,48 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
       if (!paid && !await _freeHintFromAd()) return;
       if (!mounted) return;
       _notifier.recordHint();
-      ref.read(gameFeedbackProvider).hint();
-      _game.showHint(target);
+      _paidHintId = target.id;
+      _showHint(target);
     } finally {
       if (mounted) setState(() => _buyingHint = false);
     }
   }
 
+  /// Closes the magnifier; the camera goes back to the view before it.
+  void _closeSpotlight() {
+    setState(() => _spotlight = null);
+    _game.endHint();
+  }
+
+  /// Takes the camera to [target] and opens the magnifier over it.
+  void _showHint(HiddenObject target) {
+    ref.read(gameFeedbackProvider).hint();
+    // The ring comes as the magnifier fades.
+    final spot = _game.showHint(
+      target,
+      ringDelay: HintSpotlight.defaultDuration.inMilliseconds / 1000 * 0.8,
+    );
+    setState(
+      () => _spotlight = (
+        key: UniqueKey(),
+        id: target.id,
+        center: spot.center,
+        reach: spot.reach,
+      ),
+    );
+  }
+
   void _onSessionChanged(GameSession? previous, GameSession next) {
+    if (next.isOver && !(previous?.isOver ?? false)) {
+      // The camera stops looking round; the play is over.
+      _game.stopTour();
+      if (_spotlight != null) _closeSpotlight();
+    }
     final justCompleted = next.isComplete && !(previous?.isComplete ?? false);
     if (!justCompleted) return;
+    // Once the last find's sparkle has mostly played, under the darkening
+    // backdrop.
+    _stillTimer = Timer(_stillDelay, _freezeScene);
     ref.read(gameFeedbackProvider).levelComplete();
     final completedAt = next.completedAt!;
     final number = ref
@@ -318,11 +405,26 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
           .recordCompletion(
             level: widget.level,
             misses: next.misses,
+            score: next.score,
             elapsed: next.elapsed!,
             completedAt: completedAt,
             difficulty: _difficulty,
           );
     });
+  }
+
+  /// How long after the last find the scene is swapped for a still.
+  static const Duration _stillDelay = Duration(milliseconds: 400);
+
+  /// Swaps the live scene for a still at half resolution and stops the
+  /// game loop: nothing moves in it any more.
+  void _freezeScene() {
+    final boundary = _sceneBoundaryKey.currentContext?.findRenderObject();
+    if (!mounted || boundary is! RenderRepaintBoundary) return;
+    final ratio = MediaQuery.devicePixelRatioOf(context) / 2;
+    final still = boundary.toImageSync(pixelRatio: ratio);
+    _game.pauseEngine();
+    setState(() => _sceneStill = still);
   }
 
   @override
@@ -352,6 +454,65 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     );
   }
 
+  /// The bar over the scene: the pause button and how many are found on
+  /// the left, the lives and the level's difficulty in the middle, the
+  /// score on the right.
+  Widget _buildTopBar(
+    GameSession session,
+    LevelDifficulty difficulty,
+    Color? accent,
+    bool playing,
+  ) {
+    return _WoodStrip(
+      accent: accent,
+      child: SizedBox(
+        height: _topBar,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: Row(
+                  spacing: 8,
+                  children: [
+                    HudIconButton(
+                      size: _topButton,
+                      icon: GameArt.pause,
+                      tooltip: 'Duraklat',
+                      onPressed: playing ? _notifier.pause : null,
+                    ),
+                    Text(
+                      '${session.foundCount} / ${session.targets.length}',
+                      style: embossedLettering(20, edge: woodEdge),
+                    ),
+                  ],
+                ),
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 8,
+                children: [
+                  if (session.livesLeft case final left?)
+                    LivesHearts(left: left, total: session.lives!),
+                  DifficultyBadge(difficulty: difficulty),
+                ],
+              ),
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: ScorePill(score: session.score),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildPlayArea(
     BuildContext context,
     GameSession session,
@@ -371,12 +532,40 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
           children: [
             KeyedSubtree(
               key: _sceneKey,
-              child: SceneView(
-                key: ObjectKey(_game),
-                game: _game,
-                acceptTaps: playing,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  // Kept in the tree, only no longer painted, once the
+                  // still takes its place.
+                  Offstage(
+                    offstage: _sceneStill != null,
+                    child: RepaintBoundary(
+                      key: _sceneBoundaryKey,
+                      child: SceneView(
+                        key: ObjectKey(_game),
+                        game: _game,
+                        acceptTaps: playing,
+                      ),
+                    ),
+                  ),
+                  if (_sceneStill case final still?)
+                    RawImage(
+                      image: still,
+                      fit: BoxFit.fill,
+                      filterQuality: FilterQuality.low,
+                    ),
+                ],
               ),
             ),
+            if (_spotlight case final spot? when playing)
+              HintSpotlight(
+                key: spot.key,
+                focus: () => _game.screenOf(spot.center),
+                // Round the object with some room, and never smaller than
+                // a fingertip or wider than a third of a phone screen.
+                radius: () => (spot.reach * _game.zoom * 1.35).clamp(48, 120),
+                onDone: _closeSpotlight,
+              ),
             if (accent != null) ...[
               IgnorePointer(
                 child: DecoratedBox(
@@ -397,74 +586,71 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                 onNext: _nextLevelAction(),
                 onDoubleGold: _doubleGold,
               )
+            else if (session.isOutOfLives)
+              OutOfLivesOverlay(
+                onRetry: _retry,
+                onExit: () => context.pop(),
+                onExtraLife: _revived ? null : _extraLife,
+              )
             else if (session.isPaused)
               PauseOverlay(onResume: _resume, onExit: () => context.pop()),
           ],
         ),
       ),
     );
-    // The panel under the scene: a strip with the buttons, the count and the
-    // score, then the list. Nothing sits over the picture but the hint
-    // button, on the panel's top edge at the far right, so the scene can
-    // fill the screen from side to side.
-    final panel = _WoodStrip(
+    // The panel under the scene, apart from it, the list the whole width.
+    // The small tour button and the hint stand centred on its rim: their
+    // upper half in the gap over the panel, the lower half in room left
+    // over the list. They hide neither the scene nor the list.
+    final panel = TrayPanel(
       accent: accent,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            height: _panelStrip,
-            child: Padding(
-              // Leaves room on the right for the hint button.
-              padding: const EdgeInsets.only(left: 8, right: 84),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Row(
-                    spacing: 8,
-                    children: [
-                      const _HudBackButton(),
-                      HudIconButton(
-                        size: _stripButton,
-                        icon: GameArt.pause,
-                        tooltip: 'Duraklat',
-                        onPressed: playing ? _notifier.pause : null,
-                      ),
-                      const SizedBox(width: 2),
-                      Text(
-                        '${session.foundCount} / ${session.targets.length}',
-                        style: embossedLettering(18, edge: woodEdge),
-                      ),
-                      DifficultyBadge(difficulty: difficulty),
-                      ScorePill(score: session.score),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-          ObjectTray(
-            key: _trayKey,
-            session: session,
-            pending: {for (final flight in _flights) flight.id},
-            itemKeys: _trayKeys,
-            controller: _trayScroll,
-          ),
-        ],
+      topRoom: _listRoom,
+      child: ObjectTray(
+        key: _trayKey,
+        session: session,
+        pending: {for (final flight in _flights) flight.id},
+        itemKeys: _trayKeys,
+        controller: _trayScroll,
       ),
     );
-    final stopped = session.isComplete || session.isPaused;
+    final stopped = session.isOver || session.isPaused;
     return Stack(
       children: [
-        Column(children: [scene, panel]),
+        Column(
+          children: [
+            _buildTopBar(session, difficulty, accent, playing),
+            scene,
+            const SizedBox(
+              height: _sceneGap,
+              width: double.infinity,
+              child: ColoredBox(color: Color(0xFF24140A)),
+            ),
+            panel,
+          ],
+        ),
         if (!stopped)
           Positioned(
-            right: 12,
-            bottom: ObjectTray.height + _panelStrip - HintButton.size / 2 - 4,
-            child: HintButton(
-              cost: Prices.hint,
-              onPressed: playing && !_buyingHint ? _buyHint : null,
+            right: 10,
+            // The buttons' middle on the rim's middle.
+            bottom: _panelHeight - _hintSize / 2 - 1.5,
+            child: Row(
+              spacing: 10,
+              children: [
+                ValueListenableBuilder(
+                  valueListenable: _game.touring,
+                  builder: (context, touring, _) => TourButton(
+                    touring: touring,
+                    size: _tourSize,
+                    onPressed: playing ? _game.toggleTour : null,
+                  ),
+                ),
+                HintButton(
+                  cost: Prices.hint,
+                  size: _hintSize,
+                  priceBeside: true,
+                  onPressed: playing && !_buyingHint ? _buyHint : null,
+                ),
+              ],
             ),
           ),
       ],
@@ -472,11 +658,19 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   }
 }
 
-/// Height of the strip over the list: the buttons, count and score.
-const double _panelStrip = 52;
+/// The hint and tour buttons standing on the panel's rim.
+const double _hintSize = 44;
+const double _tourSize = 38;
 
-/// Size of the round buttons in that strip.
-const double _stripButton = 44;
+/// The gap between the scene and the panel: the buttons' upper half, so
+/// they never lie over the scene.
+const double _sceneGap = _hintSize / 2 + 2;
+
+/// Room between the rim and the list for the buttons' lower half.
+const double _listRoom = 14;
+
+/// The whole panel: rim, room, list.
+const double _panelHeight = 4 + _listRoom + ObjectTray.height;
 
 /// A strip of the wooden panel art, darkened so light things on it stand
 /// out, and tinted in a harder level's colour.
@@ -514,14 +708,12 @@ class _WoodStrip extends StatelessWidget {
   }
 }
 
+/// Height of the bar over the scene: the count, the difficulty and the
+/// score.
+const double _topBar = 46;
+
+/// Size of the round buttons in the bar over the scene.
+const double _topButton = 38;
+
 /// Width of the coloured frame round a harder level's scene.
 const double _frameWidth = 4;
-
-class _HudBackButton extends StatelessWidget {
-  const _HudBackButton();
-
-  @override
-  Widget build(BuildContext context) {
-    return const ArtBackButton(size: _stripButton);
-  }
-}

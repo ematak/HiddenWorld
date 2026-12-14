@@ -17,7 +17,7 @@ void main() {
   Future<void> finish(WidgetTester tester) async {
     await tapScene(tester, onCup.x, onCup.y);
     await tapScene(tester, onKey.x, onKey.y);
-    expect(find.text('Tebrikler!'), findsOneWidget);
+    expect(find.text('Harikasın!'), findsOneWidget);
   }
 
   /// A catalog where the test level is the [number]th of the game.
@@ -97,8 +97,8 @@ void main() {
       await finish(tester);
       expect(ads.interstitialsShown, 0);
 
-      await tester.ensureVisible(find.text('Ana menü'));
-      await tester.tap(find.text('Ana menü'));
+      await tester.ensureVisible(find.text('Eve Dön'));
+      await tester.tap(find.text('Eve Dön'));
       await pumpFrames(tester);
 
       expect(ads.interstitialsShown, 1);
@@ -116,8 +116,8 @@ void main() {
         interstitials: twoPlayed(),
       );
       await finish(tester);
-      await tester.ensureVisible(find.text('Ana menü'));
-      await tester.tap(find.text('Ana menü'));
+      await tester.ensureVisible(find.text('Eve Dön'));
+      await tester.tap(find.text('Eve Dön'));
       await pumpFrames(tester);
 
       expect(ads.interstitialsShown, 0);
@@ -136,8 +136,8 @@ void main() {
         settings: FakeSettingsRepository({SettingKeys.adsRemoved: 'true'}),
       );
       await finish(tester);
-      await tester.ensureVisible(find.text('Ana menü'));
-      await tester.tap(find.text('Ana menü'));
+      await tester.ensureVisible(find.text('Eve Dön'));
+      await tester.tap(find.text('Eve Dön'));
       await pumpFrames(tester);
 
       expect(ads.interstitialsShown, 0);

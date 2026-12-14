@@ -2124,6 +2124,217 @@
             }
           ],
           "sheet_reach": 15
+        },
+        {
+          "id": "s11",
+          "title": "Büyükannenin Mutfağı",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "objects": [
+            {
+              "id": "ball_of_yarn",
+              "name": "Yün yumağı",
+              "at": [
+                48,
+                1167
+              ]
+            },
+            {
+              "id": "knitting_needles",
+              "name": "Örgü şişleri",
+              "at": [
+                412,
+                2070
+              ]
+            },
+            {
+              "id": "sleeping_cat",
+              "name": "Uyuyan kedi",
+              "at": [
+                845,
+                1732
+              ]
+            },
+            {
+              "id": "reading_glasses",
+              "name": "Okuma gözlüğü",
+              "at": [
+                713,
+                931
+              ]
+            },
+            {
+              "id": "egg_whisk",
+              "name": "Yumurta çırpıcı",
+              "at": [
+                232,
+                1447
+              ]
+            },
+            {
+              "id": "star_cookie_cutter",
+              "name": "Yıldız kurabiye kalıbı",
+              "at": [
+                1457,
+                1177
+              ]
+            },
+            {
+              "id": "egg_timer",
+              "name": "Kum saati",
+              "at": [
+                287,
+                1758
+              ]
+            },
+            {
+              "id": "salt_shaker",
+              "name": "Tuzluk",
+              "at": [
+                461,
+                1895
+              ]
+            },
+            {
+              "id": "honey_dipper",
+              "name": "Bal kaşığı",
+              "at": [
+                238,
+                1165
+              ]
+            },
+            {
+              "id": "teapot",
+              "name": "Demlik",
+              "at": [
+                618,
+                1943
+              ]
+            },
+            {
+              "id": "coffee_grinder",
+              "name": "Kahve değirmeni",
+              "at": [
+                130,
+                2520
+              ]
+            },
+            {
+              "id": "oven_mitt",
+              "name": "Fırın eldiveni",
+              "at": [
+                1151,
+                1663
+              ]
+            },
+            {
+              "id": "thimble",
+              "name": "Yüksük",
+              "at": [
+                459,
+                2119
+              ]
+            },
+            {
+              "id": "recipe_box",
+              "name": "Tarif kutusu",
+              "at": [
+                855,
+                910
+              ]
+            },
+            {
+              "id": "lemon_squeezer",
+              "name": "Limon sıkacağı",
+              "at": [
+                1340,
+                755
+              ]
+            },
+            {
+              "id": "walnut",
+              "name": "Ceviz",
+              "at": [
+                1145,
+                960
+              ]
+            },
+            {
+              "id": "carrot",
+              "name": "Havuç",
+              "at": [
+                290,
+                2460
+              ]
+            },
+            {
+              "id": "milk_bottle",
+              "name": "Süt şişesi",
+              "at": [
+                829,
+                1167
+              ]
+            },
+            {
+              "id": "cheese",
+              "name": "Peynir",
+              "at": [
+                787,
+                1864
+              ]
+            },
+            {
+              "id": "cherry",
+              "name": "Kiraz",
+              "at": [
+                1146,
+                1304
+              ]
+            },
+            {
+              "id": "egg",
+              "name": "Yumurta",
+              "at": [
+                162,
+                1125
+              ]
+            },
+            {
+              "id": "kitchen_scale",
+              "name": "Mutfak terazisi",
+              "at": [
+                1373,
+                401
+              ]
+            },
+            {
+              "id": "butterfly",
+              "name": "Kelebek",
+              "at": [
+                306,
+                491
+              ]
+            },
+            {
+              "id": "mouse",
+              "name": "Fare",
+              "at": [
+                1119,
+                2513
+              ]
+            },
+            {
+              "id": "old_radio",
+              "name": "Eski radyo",
+              "at": [
+                1468,
+                1880
+              ]
+            }
+          ]
         }
       ]
     },
@@ -4228,6 +4439,217 @@
             }
           ],
           "sheet_reach": 15
+        },
+        {
+          "id": "s11b",
+          "title": "Büyükannenin Mutfağı",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "objects": [
+            {
+              "id": "ball_of_yarn",
+              "name": "Yün yumağı",
+              "at": [
+                1325,
+                1780
+              ]
+            },
+            {
+              "id": "knitting_needles",
+              "name": "Örgü şişleri",
+              "at": [
+                243,
+                2471
+              ]
+            },
+            {
+              "id": "sleeping_cat",
+              "name": "Uyuyan kedi",
+              "at": [
+                792,
+                2312
+              ]
+            },
+            {
+              "id": "reading_glasses",
+              "name": "Okuma gözlüğü",
+              "at": [
+                1130,
+                965
+              ]
+            },
+            {
+              "id": "egg_whisk",
+              "name": "Yumurta çırpıcı",
+              "at": [
+                892,
+                417
+              ]
+            },
+            {
+              "id": "star_cookie_cutter",
+              "name": "Yıldız kurabiye kalıbı",
+              "at": [
+                359,
+                887
+              ]
+            },
+            {
+              "id": "egg_timer",
+              "name": "Kum saati",
+              "at": [
+                813,
+                898
+              ]
+            },
+            {
+              "id": "salt_shaker",
+              "name": "Tuzluk",
+              "at": [
+                174,
+                1146
+              ]
+            },
+            {
+              "id": "honey_dipper",
+              "name": "Bal kaşığı",
+              "at": [
+                1400,
+                950
+              ]
+            },
+            {
+              "id": "teapot",
+              "name": "Demlik",
+              "at": [
+                824,
+                1214
+              ]
+            },
+            {
+              "id": "coffee_grinder",
+              "name": "Kahve değirmeni",
+              "at": [
+                1420,
+                1293
+              ]
+            },
+            {
+              "id": "oven_mitt",
+              "name": "Fırın eldiveni",
+              "at": [
+                839,
+                1457
+              ]
+            },
+            {
+              "id": "thimble",
+              "name": "Yüksük",
+              "at": [
+                296,
+                1146
+              ]
+            },
+            {
+              "id": "recipe_box",
+              "name": "Tarif kutusu",
+              "at": [
+                1241,
+                1283
+              ]
+            },
+            {
+              "id": "lemon_squeezer",
+              "name": "Limon sıkacağı",
+              "at": [
+                1300,
+                1615
+              ]
+            },
+            {
+              "id": "walnut",
+              "name": "Ceviz",
+              "at": [
+                1120,
+                2505
+              ]
+            },
+            {
+              "id": "carrot",
+              "name": "Havuç",
+              "at": [
+                454,
+                1975
+              ]
+            },
+            {
+              "id": "milk_bottle",
+              "name": "Süt şişesi",
+              "at": [
+                1460,
+                1835
+              ]
+            },
+            {
+              "id": "cheese",
+              "name": "Peynir",
+              "at": [
+                1352,
+                744
+              ]
+            },
+            {
+              "id": "cherry",
+              "name": "Kiraz",
+              "at": [
+                42,
+                1183
+              ]
+            },
+            {
+              "id": "egg",
+              "name": "Yumurta",
+              "at": [
+                781,
+                1864
+              ]
+            },
+            {
+              "id": "kitchen_scale",
+              "name": "Mutfak terazisi",
+              "at": [
+                1088,
+                1214
+              ]
+            },
+            {
+              "id": "butterfly",
+              "name": "Kelebek",
+              "at": [
+                1051,
+                333
+              ]
+            },
+            {
+              "id": "mouse",
+              "name": "Fare",
+              "at": [
+                855,
+                1758
+              ]
+            },
+            {
+              "id": "old_radio",
+              "name": "Eski radyo",
+              "at": [
+                1373,
+                412
+              ]
+            }
+          ]
         }
       ]
     }

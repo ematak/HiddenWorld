@@ -28,7 +28,7 @@ class _TapRecorder {
 void main() {
   final level = testLevel();
   // flame_test sizes the game 800 x 600; the scene is 100 x 50, so
-  // covering the screen needs zoom max(800/100, 600/50) = 12.
+  // fitting its height to the screen needs zoom 600/50 = 12.
   const minZoom = 12.0;
   final screenCenter = Vector2(400, 300);
   late _TapRecorder recorder;
@@ -61,6 +61,18 @@ void main() {
       recorder.tolerance,
       closeTo(HiddenObjectGame.touchTolerance / minZoom, 1e-4),
     );
+  });
+
+  testWithGame('a tap beside the picture is no tap at all', createGame, (
+    game,
+  ) async {
+    // A wide screen: the 1200 px wide scene leaves bands at the sides.
+    game.onGameResize(Vector2(2000, 600));
+
+    expect(game.zoom, minZoom);
+    expect(game.tapAt(Vector2(100, 300)), isNull);
+    expect(recorder.point, isNull);
+    expect(game.tapAt(Vector2(1000, 300)), isA<Miss>());
   });
 
   testWithGame(
@@ -110,6 +122,143 @@ void main() {
     expect(game.cameraCenter.x, closeTo(100 - 400 / 24, 1e-4));
     expect(game.cameraCenter.y, closeTo(50 - 300 / 24, 1e-4));
   });
+
+  testWithGame('a hint zooms in and glides to the object', createGame, (
+    game,
+  ) async {
+    final key = level.objects.firstWhere((o) => o.id == 'key');
+
+    final spot = game.showHint(key);
+    // It glides: nothing jumps at once.
+    expect(game.zoom, minZoom);
+    game.update(HiddenObjectGame.hintGlideSeconds + 0.1);
+    await game.ready();
+
+    expect(game.zoom, closeTo(minZoom * HiddenObjectGame.hintZoomFactor, 1e-4));
+    // The object, on the left, came towards the middle of the screen.
+    final before = (spot.center.x - 50) * minZoom + 400;
+    expect(game.screenOf(spot.center).dx, greaterThan(before));
+    expect(game.world.children.whereType<HintMarker>(), hasLength(1));
+  });
+
+  testWithGame('a pinch stops the hint glide', createGame, (game) async {
+    game.showHint(level.objects.first);
+    game.update(0.1);
+    game.zoomBy(0.5, screenCenter);
+    game.update(1);
+
+    expect(game.zoom, minZoom);
+  });
+
+  /// Runs the game loop for [seconds] in small steps, as frames would.
+  void run(HiddenObjectGame game, double seconds) {
+    for (var t = 0.0; t < seconds; t += 0.05) {
+      game.update(0.05);
+    }
+  }
+
+  testWithGame('after a hint the camera goes back', createGame, (game) async {
+    game.showHint(level.objects.firstWhere((o) => o.id == 'key'));
+    run(game, 1);
+    expect(game.zoom, greaterThan(minZoom));
+
+    game.endHint();
+    run(game, 1);
+
+    expect(game.zoom, closeTo(minZoom, 1e-4));
+    expect(game.cameraCenter.x, closeTo(50, 1e-4));
+    expect(game.cameraCenter.y, closeTo(25, 1e-4));
+  });
+
+  testWithGame('a view the player chose during a hint is kept', createGame, (
+    game,
+  ) async {
+    game.showHint(level.objects.firstWhere((o) => o.id == 'key'));
+    run(game, 1);
+    game.zoomBy(1.5, screenCenter);
+    final chosen = game.zoom;
+
+    game.endHint();
+    run(game, 1);
+
+    expect(game.zoom, closeTo(chosen, 1e-4));
+  });
+
+  testWithGame('the tour looks round the scene and comes back', createGame, (
+    game,
+  ) async {
+    game.toggleTour();
+    expect(game.touring.value, isTrue);
+
+    var left = 50.0, right = 50.0, top = 25.0, bottom = 25.0;
+    for (var t = 0.0; t < 30 && game.touring.value; t += 0.05) {
+      game.update(0.05);
+      final c = game.cameraCenter;
+      left = c.x < left ? c.x : left;
+      right = c.x > right ? c.x : right;
+      top = c.y < top ? c.y : top;
+      bottom = c.y > bottom ? c.y : bottom;
+      if (t > 1.3 && t < 1.7) {
+        expect(
+          game.zoom,
+          closeTo(minZoom * HiddenObjectGame.tourZoomFactor, 1e-4),
+        );
+      }
+    }
+
+    // It reached every side of the scene.
+    final halfW = 400 / (minZoom * HiddenObjectGame.tourZoomFactor);
+    final halfH = 300 / (minZoom * HiddenObjectGame.tourZoomFactor);
+    expect(left, closeTo(halfW, 1e-3));
+    expect(right, closeTo(100 - halfW, 1e-3));
+    expect(top, closeTo(halfH, 1e-3));
+    expect(bottom, closeTo(50 - halfH, 1e-3));
+    // Then back to the start, zoomed out again.
+    expect(game.touring.value, isFalse);
+    expect(game.zoom, closeTo(minZoom, 1e-4));
+    expect(game.cameraCenter, Vector2(50, 25));
+  });
+
+  testWithGame('stopping the tour goes back to the start', createGame, (
+    game,
+  ) async {
+    game.toggleTour();
+    run(game, 2);
+    game.toggleTour();
+    expect(game.touring.value, isFalse);
+    run(game, 1);
+
+    expect(game.zoom, closeTo(minZoom, 1e-4));
+    expect(game.cameraCenter, Vector2(50, 25));
+  });
+
+  testWithGame('a drag stops the tour where it is', createGame, (game) async {
+    game.toggleTour();
+    run(game, 2);
+    game.panBy(Vector2(1, 0));
+    final zoomed = game.zoom;
+    run(game, 2);
+
+    expect(game.touring.value, isFalse);
+    expect(game.zoom, zoomed);
+    expect(zoomed, greaterThan(minZoom));
+  });
+
+  testWithGame(
+    'a hint during the tour comes back to the tour\'s start',
+    createGame,
+    (game) async {
+      game.toggleTour();
+      run(game, 2);
+      game.showHint(level.objects.first);
+      expect(game.touring.value, isFalse);
+      run(game, 1);
+      game.endHint();
+      run(game, 1);
+
+      expect(game.zoom, closeTo(minZoom, 1e-4));
+    },
+  );
 
   testWithGame('a find shows a lasting marker', createGame, (game) async {
     recorder.outcome = ObjectFound(level.objects.first, completesLevel: false);

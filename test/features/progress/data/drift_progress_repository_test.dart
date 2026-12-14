@@ -42,9 +42,9 @@ void main() {
   });
 
   test('a first clear saves the record and pays the reward', () async {
-    final reward = await complete(misses: 4, seconds: 75);
+    final reward = await complete(misses: 1, seconds: 75);
 
-    expect(reward, rules.rewardFor(misses: 4));
+    expect(reward, rules.rewardFor(misses: 1));
     expect(reward.stars, 2);
     expect(await repository.watchProgress().first, {
       level.id: LevelProgress(
@@ -52,6 +52,7 @@ void main() {
         bestStars: 2,
         completions: 1,
         bestTime: const Duration(seconds: 75),
+        bestScore: 0,
       ),
     });
     expect(await repository.watchBalance(Currency.gold).first, reward.gold);

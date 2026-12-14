@@ -74,12 +74,12 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # Fredoka (SIL Open Font License 1.1, see assets/fonts/Fredoka-OFL.txt),
+  # Nunito (SIL Open Font License 1.1, see assets/fonts/Nunito-OFL.txt),
   # a variable font: its weight is set with the 'wght' axis.
   fonts:
-    - family: Fredoka
+    - family: Nunito
       fonts:
-        - asset: assets/fonts/Fredoka.ttf
+        - asset: assets/fonts/Nunito.ttf
 
   # Asset folders are not recursive: list every world folder.
   assets:

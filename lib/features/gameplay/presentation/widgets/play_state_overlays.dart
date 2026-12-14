@@ -13,10 +13,10 @@ class PauseOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GameOverlayCard(
-      title: 'Duraklatıldı',
-      secondaryLabel: 'Ana menü',
+      title: 'Çay Molası',
+      secondaryLabel: 'Eve Dön',
       onSecondary: onExit,
-      primaryLabel: 'Devam et',
+      primaryLabel: 'Kaldığım Yerden',
       onPrimary: onResume,
       children: const [],
     );

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:hidden_world/features/economy/domain/currency.dart';
 import 'package:hidden_world/features/economy/domain/gifts.dart';
@@ -41,6 +42,7 @@ class FakeProgressRepository implements ProgressRepository {
   Future<LevelReward> recordCompletion({
     required Level level,
     required int misses,
+    int score = 0,
     required Duration elapsed,
     required DateTime completedAt,
     LevelDifficulty difficulty = LevelDifficulty.normal,
@@ -48,13 +50,19 @@ class FakeProgressRepository implements ProgressRepository {
     Duration? timeLimit,
   }) async {
     final previous = progress[level.id];
-    final reward = _rules.rewardFor(
-      misses: misses,
-      previous: previous,
-      difficulty: difficulty,
-      timeLeft: timeLeft,
-      timeLimit: timeLimit,
-    );
+    final scores = [for (final p in progress.values) ?p.bestScore];
+    final reward = _rules
+        .rewardFor(
+          misses: misses,
+          previous: previous,
+          difficulty: difficulty,
+          timeLeft: timeLeft,
+          timeLimit: timeLimit,
+        )
+        .withScore(
+          score,
+          previousRecord: scores.isEmpty ? null : scores.reduce(math.max),
+        );
     progress[level.id] = LevelProgress(
       levelId: level.id,
       bestStars: previous == null || reward.stars > previous.bestStars
@@ -62,6 +70,7 @@ class FakeProgressRepository implements ProgressRepository {
           : previous.bestStars,
       completions: (previous?.completions ?? 0) + 1,
       bestTime: elapsed,
+      bestScore: math.max(score, previous?.bestScore ?? 0),
     );
     gold += reward.gold;
     recorded.add(reward);

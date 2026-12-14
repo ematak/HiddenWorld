@@ -54,6 +54,17 @@ class $LevelProgressTableTable extends LevelProgressTable
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _bestScoreMeta = const VerificationMeta(
+    'bestScore',
+  );
+  @override
+  late final GeneratedColumn<int> bestScore = GeneratedColumn<int>(
+    'best_score',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _completionsMeta = const VerificationMeta(
     'completions',
   );
@@ -96,6 +107,7 @@ class $LevelProgressTableTable extends LevelProgressTable
     worldId,
     bestStars,
     bestTimeMs,
+    bestScore,
     completions,
     firstCompletedAt,
     lastCompletedAt,
@@ -143,6 +155,12 @@ class $LevelProgressTableTable extends LevelProgressTable
           data['best_time_ms']!,
           _bestTimeMsMeta,
         ),
+      );
+    }
+    if (data.containsKey('best_score')) {
+      context.handle(
+        _bestScoreMeta,
+        bestScore.isAcceptableOrUnknown(data['best_score']!, _bestScoreMeta),
       );
     }
     if (data.containsKey('completions')) {
@@ -203,6 +221,10 @@ class $LevelProgressTableTable extends LevelProgressTable
         DriftSqlType.int,
         data['${effectivePrefix}best_time_ms'],
       ),
+      bestScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}best_score'],
+      ),
       completions: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}completions'],
@@ -230,6 +252,10 @@ class LevelProgressRow extends DataClass
   final String worldId;
   final int bestStars;
   final int? bestTimeMs;
+
+  /// The play's points (added in schema v3; null for levels finished
+  /// before).
+  final int? bestScore;
   final int completions;
   final DateTime firstCompletedAt;
   final DateTime lastCompletedAt;
@@ -238,6 +264,7 @@ class LevelProgressRow extends DataClass
     required this.worldId,
     required this.bestStars,
     this.bestTimeMs,
+    this.bestScore,
     required this.completions,
     required this.firstCompletedAt,
     required this.lastCompletedAt,
@@ -250,6 +277,9 @@ class LevelProgressRow extends DataClass
     map['best_stars'] = Variable<int>(bestStars);
     if (!nullToAbsent || bestTimeMs != null) {
       map['best_time_ms'] = Variable<int>(bestTimeMs);
+    }
+    if (!nullToAbsent || bestScore != null) {
+      map['best_score'] = Variable<int>(bestScore);
     }
     map['completions'] = Variable<int>(completions);
     map['first_completed_at'] = Variable<DateTime>(firstCompletedAt);
@@ -265,6 +295,9 @@ class LevelProgressRow extends DataClass
       bestTimeMs: bestTimeMs == null && nullToAbsent
           ? const Value.absent()
           : Value(bestTimeMs),
+      bestScore: bestScore == null && nullToAbsent
+          ? const Value.absent()
+          : Value(bestScore),
       completions: Value(completions),
       firstCompletedAt: Value(firstCompletedAt),
       lastCompletedAt: Value(lastCompletedAt),
@@ -281,6 +314,7 @@ class LevelProgressRow extends DataClass
       worldId: serializer.fromJson<String>(json['worldId']),
       bestStars: serializer.fromJson<int>(json['bestStars']),
       bestTimeMs: serializer.fromJson<int?>(json['bestTimeMs']),
+      bestScore: serializer.fromJson<int?>(json['bestScore']),
       completions: serializer.fromJson<int>(json['completions']),
       firstCompletedAt: serializer.fromJson<DateTime>(json['firstCompletedAt']),
       lastCompletedAt: serializer.fromJson<DateTime>(json['lastCompletedAt']),
@@ -294,6 +328,7 @@ class LevelProgressRow extends DataClass
       'worldId': serializer.toJson<String>(worldId),
       'bestStars': serializer.toJson<int>(bestStars),
       'bestTimeMs': serializer.toJson<int?>(bestTimeMs),
+      'bestScore': serializer.toJson<int?>(bestScore),
       'completions': serializer.toJson<int>(completions),
       'firstCompletedAt': serializer.toJson<DateTime>(firstCompletedAt),
       'lastCompletedAt': serializer.toJson<DateTime>(lastCompletedAt),
@@ -305,6 +340,7 @@ class LevelProgressRow extends DataClass
     String? worldId,
     int? bestStars,
     Value<int?> bestTimeMs = const Value.absent(),
+    Value<int?> bestScore = const Value.absent(),
     int? completions,
     DateTime? firstCompletedAt,
     DateTime? lastCompletedAt,
@@ -313,6 +349,7 @@ class LevelProgressRow extends DataClass
     worldId: worldId ?? this.worldId,
     bestStars: bestStars ?? this.bestStars,
     bestTimeMs: bestTimeMs.present ? bestTimeMs.value : this.bestTimeMs,
+    bestScore: bestScore.present ? bestScore.value : this.bestScore,
     completions: completions ?? this.completions,
     firstCompletedAt: firstCompletedAt ?? this.firstCompletedAt,
     lastCompletedAt: lastCompletedAt ?? this.lastCompletedAt,
@@ -325,6 +362,7 @@ class LevelProgressRow extends DataClass
       bestTimeMs: data.bestTimeMs.present
           ? data.bestTimeMs.value
           : this.bestTimeMs,
+      bestScore: data.bestScore.present ? data.bestScore.value : this.bestScore,
       completions: data.completions.present
           ? data.completions.value
           : this.completions,
@@ -344,6 +382,7 @@ class LevelProgressRow extends DataClass
           ..write('worldId: $worldId, ')
           ..write('bestStars: $bestStars, ')
           ..write('bestTimeMs: $bestTimeMs, ')
+          ..write('bestScore: $bestScore, ')
           ..write('completions: $completions, ')
           ..write('firstCompletedAt: $firstCompletedAt, ')
           ..write('lastCompletedAt: $lastCompletedAt')
@@ -357,6 +396,7 @@ class LevelProgressRow extends DataClass
     worldId,
     bestStars,
     bestTimeMs,
+    bestScore,
     completions,
     firstCompletedAt,
     lastCompletedAt,
@@ -369,6 +409,7 @@ class LevelProgressRow extends DataClass
           other.worldId == this.worldId &&
           other.bestStars == this.bestStars &&
           other.bestTimeMs == this.bestTimeMs &&
+          other.bestScore == this.bestScore &&
           other.completions == this.completions &&
           other.firstCompletedAt == this.firstCompletedAt &&
           other.lastCompletedAt == this.lastCompletedAt);
@@ -379,6 +420,7 @@ class LevelProgressTableCompanion extends UpdateCompanion<LevelProgressRow> {
   final Value<String> worldId;
   final Value<int> bestStars;
   final Value<int?> bestTimeMs;
+  final Value<int?> bestScore;
   final Value<int> completions;
   final Value<DateTime> firstCompletedAt;
   final Value<DateTime> lastCompletedAt;
@@ -388,6 +430,7 @@ class LevelProgressTableCompanion extends UpdateCompanion<LevelProgressRow> {
     this.worldId = const Value.absent(),
     this.bestStars = const Value.absent(),
     this.bestTimeMs = const Value.absent(),
+    this.bestScore = const Value.absent(),
     this.completions = const Value.absent(),
     this.firstCompletedAt = const Value.absent(),
     this.lastCompletedAt = const Value.absent(),
@@ -398,6 +441,7 @@ class LevelProgressTableCompanion extends UpdateCompanion<LevelProgressRow> {
     required String worldId,
     required int bestStars,
     this.bestTimeMs = const Value.absent(),
+    this.bestScore = const Value.absent(),
     required int completions,
     required DateTime firstCompletedAt,
     required DateTime lastCompletedAt,
@@ -413,6 +457,7 @@ class LevelProgressTableCompanion extends UpdateCompanion<LevelProgressRow> {
     Expression<String>? worldId,
     Expression<int>? bestStars,
     Expression<int>? bestTimeMs,
+    Expression<int>? bestScore,
     Expression<int>? completions,
     Expression<DateTime>? firstCompletedAt,
     Expression<DateTime>? lastCompletedAt,
@@ -423,6 +468,7 @@ class LevelProgressTableCompanion extends UpdateCompanion<LevelProgressRow> {
       if (worldId != null) 'world_id': worldId,
       if (bestStars != null) 'best_stars': bestStars,
       if (bestTimeMs != null) 'best_time_ms': bestTimeMs,
+      if (bestScore != null) 'best_score': bestScore,
       if (completions != null) 'completions': completions,
       if (firstCompletedAt != null) 'first_completed_at': firstCompletedAt,
       if (lastCompletedAt != null) 'last_completed_at': lastCompletedAt,
@@ -435,6 +481,7 @@ class LevelProgressTableCompanion extends UpdateCompanion<LevelProgressRow> {
     Value<String>? worldId,
     Value<int>? bestStars,
     Value<int?>? bestTimeMs,
+    Value<int?>? bestScore,
     Value<int>? completions,
     Value<DateTime>? firstCompletedAt,
     Value<DateTime>? lastCompletedAt,
@@ -445,6 +492,7 @@ class LevelProgressTableCompanion extends UpdateCompanion<LevelProgressRow> {
       worldId: worldId ?? this.worldId,
       bestStars: bestStars ?? this.bestStars,
       bestTimeMs: bestTimeMs ?? this.bestTimeMs,
+      bestScore: bestScore ?? this.bestScore,
       completions: completions ?? this.completions,
       firstCompletedAt: firstCompletedAt ?? this.firstCompletedAt,
       lastCompletedAt: lastCompletedAt ?? this.lastCompletedAt,
@@ -466,6 +514,9 @@ class LevelProgressTableCompanion extends UpdateCompanion<LevelProgressRow> {
     }
     if (bestTimeMs.present) {
       map['best_time_ms'] = Variable<int>(bestTimeMs.value);
+    }
+    if (bestScore.present) {
+      map['best_score'] = Variable<int>(bestScore.value);
     }
     if (completions.present) {
       map['completions'] = Variable<int>(completions.value);
@@ -489,6 +540,7 @@ class LevelProgressTableCompanion extends UpdateCompanion<LevelProgressRow> {
           ..write('worldId: $worldId, ')
           ..write('bestStars: $bestStars, ')
           ..write('bestTimeMs: $bestTimeMs, ')
+          ..write('bestScore: $bestScore, ')
           ..write('completions: $completions, ')
           ..write('firstCompletedAt: $firstCompletedAt, ')
           ..write('lastCompletedAt: $lastCompletedAt, ')
@@ -1147,6 +1199,7 @@ typedef $$LevelProgressTableTableCreateCompanionBuilder =
       required String worldId,
       required int bestStars,
       Value<int?> bestTimeMs,
+      Value<int?> bestScore,
       required int completions,
       required DateTime firstCompletedAt,
       required DateTime lastCompletedAt,
@@ -1158,6 +1211,7 @@ typedef $$LevelProgressTableTableUpdateCompanionBuilder =
       Value<String> worldId,
       Value<int> bestStars,
       Value<int?> bestTimeMs,
+      Value<int?> bestScore,
       Value<int> completions,
       Value<DateTime> firstCompletedAt,
       Value<DateTime> lastCompletedAt,
@@ -1190,6 +1244,11 @@ class $$LevelProgressTableTableFilterComposer
 
   ColumnFilters<int> get bestTimeMs => $composableBuilder(
     column: $table.bestTimeMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get bestScore => $composableBuilder(
+    column: $table.bestScore,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1238,6 +1297,11 @@ class $$LevelProgressTableTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get bestScore => $composableBuilder(
+    column: $table.bestScore,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get completions => $composableBuilder(
     column: $table.completions,
     builder: (column) => ColumnOrderings(column),
@@ -1276,6 +1340,9 @@ class $$LevelProgressTableTableAnnotationComposer
     column: $table.bestTimeMs,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get bestScore =>
+      $composableBuilder(column: $table.bestScore, builder: (column) => column);
 
   GeneratedColumn<int> get completions => $composableBuilder(
     column: $table.completions,
@@ -1337,6 +1404,7 @@ class $$LevelProgressTableTableTableManager
                 Value<String> worldId = const Value.absent(),
                 Value<int> bestStars = const Value.absent(),
                 Value<int?> bestTimeMs = const Value.absent(),
+                Value<int?> bestScore = const Value.absent(),
                 Value<int> completions = const Value.absent(),
                 Value<DateTime> firstCompletedAt = const Value.absent(),
                 Value<DateTime> lastCompletedAt = const Value.absent(),
@@ -1346,6 +1414,7 @@ class $$LevelProgressTableTableTableManager
                 worldId: worldId,
                 bestStars: bestStars,
                 bestTimeMs: bestTimeMs,
+                bestScore: bestScore,
                 completions: completions,
                 firstCompletedAt: firstCompletedAt,
                 lastCompletedAt: lastCompletedAt,
@@ -1357,6 +1426,7 @@ class $$LevelProgressTableTableTableManager
                 required String worldId,
                 required int bestStars,
                 Value<int?> bestTimeMs = const Value.absent(),
+                Value<int?> bestScore = const Value.absent(),
                 required int completions,
                 required DateTime firstCompletedAt,
                 required DateTime lastCompletedAt,
@@ -1366,6 +1436,7 @@ class $$LevelProgressTableTableTableManager
                 worldId: worldId,
                 bestStars: bestStars,
                 bestTimeMs: bestTimeMs,
+                bestScore: bestScore,
                 completions: completions,
                 firstCompletedAt: firstCompletedAt,
                 lastCompletedAt: lastCompletedAt,

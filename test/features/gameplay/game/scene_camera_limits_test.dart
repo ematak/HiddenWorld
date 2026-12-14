@@ -10,7 +10,7 @@ void main() {
     viewportSize: Vector2(800, 600),
   );
 
-  test('min zoom makes the scene cover the screen', () {
+  test('min zoom fits the scene height to the screen', () {
     expect(limits.minZoom, 0.6);
     expect(limits.maxZoom, closeTo(1.8, 1e-9));
   });

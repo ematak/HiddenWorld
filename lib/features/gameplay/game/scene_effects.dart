@@ -226,6 +226,7 @@ class HintMarker extends CircleComponent {
     required Vector2 center,
     required double radius,
     required double strokeWidth,
+    this.delay = 0,
   }) : super(
          position: center,
          radius: radius,
@@ -239,11 +240,23 @@ class HintMarker extends CircleComponent {
 
   final String objectId;
 
-  /// How long the ring stays, in seconds.
+  /// Seconds before the ring shows: it waits while the magnifier is over
+  /// the object.
+  final double delay;
+
+  /// How long the ring stays once shown, in seconds.
   static const double lifetime = 4;
 
   @override
   Future<void> onLoad() async {
+    if (delay > 0) {
+      opacity = 0;
+      await add(
+        OpacityEffect.fadeIn(
+          EffectController(duration: 0.3, startDelay: delay),
+        ),
+      );
+    }
     await addAll([
       ScaleEffect.to(
         Vector2.all(1.25),
@@ -254,7 +267,7 @@ class HintMarker extends CircleComponent {
           curve: Curves.easeInOut,
         ),
       ),
-      RemoveEffect(delay: lifetime),
+      RemoveEffect(delay: delay + lifetime),
     ]);
   }
 }
@@ -298,15 +311,31 @@ class ScorePopup extends PositionComponent {
     if (_age >= lifetime) removeFromParent();
   }
 
+  /// The lines drawn once, shadow and all, at the screen's pixel density;
+  /// fading only changes the paint. Laying out and blurring the text anew
+  /// every frame made quick finds stutter.
+  Image? _image;
+
+  /// Space round the text for its shadow, in the image's pixels.
+  double _pad = 0;
+
+  /// Width of the widest line, in the image's pixels.
+  double _widest = 0;
+
+  /// Image pixels per logical pixel on screen.
+  double _density = 1;
+
+  final Paint _paint = Paint()..filterQuality = FilterQuality.medium;
+
   @override
   void render(Canvas canvas) {
+    final image = _image ??= _draw();
     final t = (_age / lifetime).clamp(0.0, 1.0);
     // Fully visible for the first half, then fades.
     final alpha = t < 0.5 ? 1.0 : 1 - (t - 0.5) / 0.5;
-    final painters = [
-      for (final (i, line) in lines.indexed) _painter(line, i == 0, alpha),
-    ];
-    final widest = painters.fold(0.0, (w, p) => w > p.width ? w : p.width);
+    // World units per image pixel.
+    final scale = unit / _density;
+    final widest = _widest * scale;
     // Shift sideways so the widest line stays on screen.
     var dx = 0.0;
     final bounds = this.bounds;
@@ -320,27 +349,67 @@ class ScorePopup extends PositionComponent {
         dx = bounds.right - margin - right;
       }
     }
-    var y = 0.0;
-    for (final painter in painters) {
-      painter.paint(canvas, Offset(dx - painter.width / 2, y));
-      y += painter.height;
-    }
+    final width = image.width * scale;
+    _paint.color = Color.fromRGBO(255, 255, 255, alpha);
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      Rect.fromLTWH(dx - width / 2, -_pad * scale, width, image.height * scale),
+      _paint,
+    );
   }
 
-  TextPainter _painter(String line, bool first, double alpha) {
-    final size = (first ? 26 : 18) * unit;
+  @override
+  void onRemove() {
+    _image?.dispose();
+    _image = null;
+    super.onRemove();
+  }
+
+  Image _draw() {
+    _density = PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 3;
+    _pad = 8 * _density;
+    final painters = [
+      for (final (i, line) in lines.indexed) _painter(line, i == 0),
+    ];
+    _widest = painters.fold(0.0, (w, p) => math.max(w, p.width));
+    final height = painters.fold(0.0, (h, p) => h + p.height);
+    final recorder = PictureRecorder();
+    final canvas = Canvas(recorder);
+    var y = _pad;
+    for (final painter in painters) {
+      painter.paint(canvas, Offset(_pad + (_widest - painter.width) / 2, y));
+      y += painter.height;
+      painter.dispose();
+    }
+    final picture = recorder.endRecording();
+    final image = picture.toImageSync(
+      (_widest + 2 * _pad).ceil(),
+      (height + 2 * _pad).ceil(),
+    );
+    picture.dispose();
+    return image;
+  }
+
+  TextPainter _painter(String line, bool first) {
+    final size = (first ? 26 : 18) * _density;
     return TextPainter(
       text: TextSpan(
         text: line,
         style: TextStyle(
           fontSize: size,
           fontWeight: FontWeight.w800,
-          color: SceneColors.found.withValues(alpha: alpha),
+          color: SceneColors.found,
+          // Hard dark copies under the text rather than one blurred
+          // shadow: a blur cost a dropped frame on every find.
           shadows: [
             Shadow(
-              color: const Color(0xFF000000).withValues(alpha: 0.7 * alpha),
-              blurRadius: 4 * unit,
-              offset: Offset(0, 1.5 * unit),
+              color: const Color(0xB3000000),
+              offset: Offset(0, 2 * _density),
+            ),
+            Shadow(
+              color: const Color(0x66000000),
+              offset: Offset(0, -1 * _density),
             ),
           ],
         ),

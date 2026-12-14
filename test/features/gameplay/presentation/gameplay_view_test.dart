@@ -62,6 +62,24 @@ void main() {
     expect(sessionOf(tester).misses, 1);
   });
 
+  testWidgets('three misses end the play and offer another go', (tester) async {
+    await pump(tester);
+    expect(find.bySemanticsLabel('Can: 3 / 3'), findsOneWidget);
+
+    for (var i = 0; i < 2; i++) {
+      await tap(tester, onNothing);
+    }
+    expect(find.bySemanticsLabel('Can: 1 / 3'), findsOneWidget);
+    expect(find.text('Canın Bitti!'), findsNothing);
+
+    await tap(tester, onNothing);
+
+    expect(sessionOf(tester).isOutOfLives, isTrue);
+    expect(find.text('Canın Bitti!'), findsOneWidget);
+    expect(find.text('Bir Daha!'), findsOneWidget);
+    expect(find.text('Eve Dön'), findsOneWidget);
+  });
+
   testWidgets('dragging the scene is not a tap', (tester) async {
     await pump(tester);
 
@@ -87,17 +105,19 @@ void main() {
     await tap(tester, onCup);
     await tap(tester, onKey);
 
-    expect(find.text('Tebrikler!'), findsOneWidget);
+    expect(find.text('Harikasın!'), findsOneWidget);
     expect(repository.recorded, [
       const LevelReward(
-        stars: 3,
-        gold: 50,
+        // One wrong tap costs a star.
+        stars: 2,
+        gold: 40,
         isFirstClear: true,
         isNewBest: true,
+        score: 200,
       ),
     ]);
-    expect(tester.widget<StarRating>(find.byType(StarRating)).stars, 3);
-    expect(find.text('+50 altın'), findsOneWidget);
+    expect(tester.widget<StarRating>(find.byType(StarRating)).stars, 2);
+    expect(find.text('+40 altın'), findsOneWidget);
     // Start + 3 taps, 10 s apart on the test clock.
     expect(find.textContaining('Süre: 0:30'), findsOneWidget);
     expect(find.textContaining('Hatalı dokunuş: 1'), findsOneWidget);
@@ -112,7 +132,7 @@ void main() {
     );
 
     await tap(tester, onCup);
-    expect(find.text('Tebrikler!'), findsOneWidget);
+    expect(find.text('Harikasın!'), findsOneWidget);
 
     final view = tester.widget<SceneView>(find.byType(SceneView));
     expect(view.acceptTaps, isFalse);
@@ -124,8 +144,8 @@ void main() {
     await tap(tester, onCup);
     await tap(tester, onKey);
 
-    expect(find.text('Sonraki bölüm'), findsNothing);
-    expect(find.text('Ana menü'), findsOneWidget);
+    expect(find.text('Sıradaki Sahne'), findsNothing);
+    expect(find.text('Eve Dön'), findsOneWidget);
     expect(find.text('Tekrar oyna'), findsNothing);
   });
 
@@ -148,8 +168,8 @@ void main() {
     await tap(tester, onCup);
     await tap(tester, onKey);
 
-    expect(find.text('Sonraki bölüm'), findsOneWidget);
-    expect(find.text('Ana menü'), findsOneWidget);
+    expect(find.text('Sıradaki Sahne'), findsOneWidget);
+    expect(find.text('Eve Dön'), findsOneWidget);
     // A finished level is not played again.
     expect(find.text('Tekrar oyna'), findsNothing);
   });
@@ -212,8 +232,36 @@ void main() {
     await tap(tester, onCup);
     await tap(tester, onKey);
 
-    // The stepping clock puts finds 10 s or more apart: no combo.
-    expect(find.text('Puan: 200  ·  En uzun kombo: x1'), findsOneWidget);
+    // The stepping clock puts finds 10 s or more apart: no combo. The
+    // first level's points are the record.
+    expect(find.text('Puan: 200  ·  Rekor: 200'), findsOneWidget);
+    expect(find.text('En uzun kombo: x1'), findsOneWidget);
+    expect(find.text('Yeni rekor!'), findsNothing);
+  });
+
+  testWidgets('beating the points of every level before is a new record', (
+    tester,
+  ) async {
+    repository = await pumpGameplay(
+      tester,
+      level: testLevel(),
+      clock: steppingClock(),
+      progress: {
+        'old': const LevelProgress(
+          levelId: 'old',
+          bestStars: 3,
+          completions: 1,
+          bestScore: 150,
+        ),
+      },
+    );
+
+    await tap(tester, onCup);
+    await tap(tester, onKey);
+
+    expect(repository.recorded.single.previousRecord, 150);
+    expect(find.text('Puan: 200  ·  Rekor: 200'), findsOneWidget);
+    expect(find.text('Yeni rekor!'), findsOneWidget);
   });
 
   testWidgets('a found layer flies to its card, which is ticked on landing', (

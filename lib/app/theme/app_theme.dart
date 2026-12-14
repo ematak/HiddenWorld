@@ -7,7 +7,7 @@ abstract final class AppTheme {
   static const Color seedColor = Color(0xFFC9A227);
 
   /// The game's lettering: round and friendly, with every Turkish letter.
-  static const String fontFamily = 'Fredoka';
+  static const String fontFamily = 'Nunito';
 
   static ThemeData dark() {
     final colorScheme = ColorScheme.fromSeed(

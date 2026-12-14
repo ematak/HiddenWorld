@@ -30,7 +30,7 @@ Future<void> _pumpApp(
   FakeSettingsRepository? settings,
   FakeAdService? ads,
 }) async {
-  // The menus' endless motions (the floating title, the breathing "Oyna")
+  // The menus' endless motions (the floating title, the breathing "Haydi Başlayalım!")
   // rest when animations are turned down, as here, so screens can settle.
   tester.platformDispatcher.accessibilityFeaturesTestValue =
       const FakeAccessibilityFeatures(disableAnimations: true);
@@ -101,25 +101,35 @@ void main() {
   testWidgets('splash loads content and opens the home screen', (tester) async {
     await _pumpApp(tester, FakeLevelRepository());
 
-    expect(find.text('Oyna'), findsOneWidget);
+    expect(find.text('Haydi Başlayalım!'), findsOneWidget);
     expect(find.text('Ayarlar'), findsOneWidget);
   });
 
-  testWidgets('Oyna opens the first level and back leads home', (tester) async {
-    await _pumpApp(tester, FakeLevelRepository());
-    expect(find.text('Bölüm 1 · Test Level'), findsOneWidget);
+  testWidgets(
+    'the play button opens the first level and the pause menu leads home',
+    (tester) async {
+      await _pumpApp(tester, FakeLevelRepository());
+      expect(find.text('Bölüm 1 · Test Level'), findsOneWidget);
 
-    await tester.tap(find.text('Oyna'));
-    // The game loop never settles: pump frames instead.
-    for (var i = 0; i < 30; i++) {
-      await tester.pump(const Duration(milliseconds: 50));
-    }
-    expect(find.text('0 / 2'), findsOneWidget);
-    expect(find.text('Fincan'), findsOneWidget);
+      await tester.tap(find.text('Haydi Başlayalım!'));
+      // The game loop never settles: pump frames instead.
+      for (var i = 0; i < 30; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.text('0 / 2'), findsOneWidget);
+      expect(find.text('Fincan'), findsOneWidget);
 
-    await _back(tester);
-    expect(find.text('Oyna'), findsOneWidget);
-  });
+      // The way out is the pause menu: the strip under the scene has no back
+      // button.
+      await tester.tap(find.byTooltip('Duraklat'));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await tester.tap(find.text('Eve Dön'));
+      await tester.pumpAndSettle();
+      expect(find.text('Haydi Başlayalım!'), findsOneWidget);
+    },
+  );
 
   testWidgets('a new player gets the welcome gift once', (tester) async {
     final progress = FakeProgressRepository();
@@ -186,7 +196,7 @@ void main() {
     expect(find.text('Satın alma şu an kullanılamıyor'), findsOneWidget);
 
     await _back(tester);
-    expect(find.text('Oyna'), findsOneWidget);
+    expect(find.text('Haydi Başlayalım!'), findsOneWidget);
   });
 
   testWidgets('privacy choices are offered only where needed', (tester) async {
@@ -277,7 +287,7 @@ void main() {
       findsOneWidget,
     );
     final play = tester.widget<ArtButton>(
-      find.widgetWithText(ArtButton, 'Oyna'),
+      find.widgetWithText(ArtButton, 'Haydi Başlayalım!'),
     );
     expect(play.onPressed, isNull);
   });
@@ -290,7 +300,7 @@ void main() {
     expect(find.text('Ses efektleri'), findsOneWidget);
 
     await _back(tester);
-    expect(find.text('Oyna'), findsOneWidget);
+    expect(find.text('Haydi Başlayalım!'), findsOneWidget);
   });
 
   testWidgets('splash shows an error and recovers on retry', (tester) async {
@@ -298,9 +308,9 @@ void main() {
 
     expect(find.text('Bir şeyler ters gitti.'), findsOneWidget);
 
-    await tester.tap(find.text('Tekrar dene'));
+    await tester.tap(find.text('Bir Daha!'));
     await tester.pumpAndSettle();
-    expect(find.text('Oyna'), findsOneWidget);
+    expect(find.text('Haydi Başlayalım!'), findsOneWidget);
   });
 
   testWidgets('a level missing from the content shows an error', (
@@ -308,7 +318,7 @@ void main() {
   ) async {
     await _pumpApp(tester, FakeLevelRepository(levels: []));
 
-    await tester.tap(find.text('Oyna'));
+    await tester.tap(find.text('Haydi Başlayalım!'));
     await tester.pumpAndSettle();
 
     expect(find.text('Bir şeyler ters gitti.'), findsOneWidget);
