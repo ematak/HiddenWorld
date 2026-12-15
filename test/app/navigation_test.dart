@@ -304,6 +304,7 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Oyunlar: Oyna!'));
       await tester.pumpAndSettle();
       expect(find.text('Günün Bulmacası'), findsOneWidget);
+      expect(find.textContaining('nesneyi 1 dakikada bul.'), findsOneWidget);
       expect(find.text('Hafıza Kartları'), findsOneWidget);
       expect(find.text('Kelime Tahmini'), findsOneWidget);
       expect(find.textContaining('Seri başlat'), findsOneWidget);
