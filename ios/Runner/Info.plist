@@ -82,8 +82,8 @@
 	<!-- Only standard HTTPS: no export compliance papers for each upload. -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<!-- AdMob app id: Google's TEST id; swap before release. -->
+	<!-- AdMob app id of the iOS app. -->
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-6425907894199062~6256020108</string>
 </dict>
 </plist>
