@@ -18,6 +18,9 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.afasoft.hiddenworld
+      vars:
+        # App Store Connect → the app → App Information → Apple ID (digits).
+        APP_STORE_APPLE_ID: 6847610503
     scripts:
       - name: Packages
         script: flutter pub get
@@ -29,7 +32,7 @@ workflows:
         script: |
           # One above the last TestFlight build, so each upload is new.
           LAST=$(app-store-connect get-latest-testflight-build-number \
-            --bundle-id-identifier com.afasoft.hiddenworld 2>/dev/null || echo 0)
+            "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
           flutter build ipa --release \
             --build-number=$((LAST + 1)) \
             --export-options-plist=/Users/builder/export_options.plist
