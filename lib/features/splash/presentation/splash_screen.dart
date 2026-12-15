@@ -225,7 +225,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                 children: [
                   if (!_still)
                     IgnorePointer(
-                      child: CustomPaint(painter: _Sparkles(_idle)),
+                      child: RepaintBoundary(
+                        child: CustomPaint(painter: _Sparkles(_idle)),
+                      ),
                     ),
                   SafeArea(
                     child: error != null
@@ -233,29 +235,32 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                         : Column(
                             children: [
                               const Spacer(flex: 2),
-                              AnimatedBuilder(
-                                animation: _idle,
-                                builder: (context, child) =>
-                                    Transform.translate(
-                                      offset: Offset(
-                                        0,
-                                        math.sin(_idle.value * 2 * math.pi) * 6,
+                              RepaintBoundary(
+                                child: AnimatedBuilder(
+                                  animation: _idle,
+                                  builder: (context, child) =>
+                                      Transform.translate(
+                                        offset: Offset(
+                                          0,
+                                          math.sin(_idle.value * 2 * math.pi) *
+                                              6,
+                                        ),
+                                        child: child,
                                       ),
-                                      child: child,
-                                    ),
-                                child: ScaleTransition(
-                                  scale: title,
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 32,
-                                    ),
-                                    child: Image.asset(
-                                      GameArt.logo,
-                                      filterQuality: FilterQuality.medium,
-                                      semanticLabel: 'Gizli Dünya',
-                                      errorBuilder: (_, _, _) => Text(
-                                        'Gizli Dünya',
-                                        style: gameLettering(40),
+                                  child: ScaleTransition(
+                                    scale: title,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 32,
+                                      ),
+                                      child: Image.asset(
+                                        GameArt.logo,
+                                        filterQuality: FilterQuality.medium,
+                                        semanticLabel: 'Gizli Dünya',
+                                        errorBuilder: (_, _, _) => Text(
+                                          'Gizli Dünya',
+                                          style: gameLettering(40),
+                                        ),
                                       ),
                                     ),
                                   ),

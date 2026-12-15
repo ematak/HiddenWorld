@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:hidden_world/features/monetization/domain/ad_service.dart';
 import 'package:hidden_world/features/monetization/domain/purchase_service.dart';
 import 'package:hidden_world/features/monetization/domain/store_products.dart';
@@ -12,6 +14,9 @@ class FakeAdService implements AdService {
   bool rewards;
   bool privacyRequired;
   int rewardedShown = 0;
+
+  @override
+  final ValueNotifier<bool> rewardedReady = ValueNotifier(true);
   int interstitialsShown = 0;
   int privacyFormsShown = 0;
 

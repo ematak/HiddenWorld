@@ -59,13 +59,18 @@ class GlowFlicker extends PositionComponent {
     _time += dt;
   }
 
-  @override
-  void render(Canvas canvas) {
+  /// Brightness steps a glow is drawn at; finer than the eye can tell.
+  static const int _steps = 32;
+
+  /// One gradient per brightness step, made the first time it is needed
+  /// instead of a new one on every frame.
+  late final List<Gradient?> _shaders = List.filled(_steps + 1, null);
+
+  Gradient _shaderFor(int step) => _shaders[step] ??= () {
     final radius = size.x / 2;
-    final center = Offset(radius, radius);
-    final strength = brightness;
-    _paint.shader = Gradient.radial(
-      center,
+    final strength = step / _steps;
+    return Gradient.radial(
+      Offset(radius, radius),
       radius * (0.9 + 0.1 * strength),
       [
         color.withValues(alpha: 0.55 * strength),
@@ -74,7 +79,13 @@ class GlowFlicker extends PositionComponent {
       ],
       const [0, 0.35, 1],
     );
-    canvas.drawCircle(center, radius, _paint);
+  }();
+
+  @override
+  void render(Canvas canvas) {
+    final radius = size.x / 2;
+    _paint.shader = _shaderFor((brightness * _steps).round());
+    canvas.drawCircle(Offset(radius, radius), radius, _paint);
   }
 }
 

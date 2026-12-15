@@ -127,9 +127,8 @@ void main() {
       expect(progress.gold, Gift.adGoldPerDay * 30);
       expect(find.text('Bugünlük bitti, yarın yine gel!'), findsOneWidget);
 
-      // Used up: no more ads today.
-      await tester.tap(find.text('İzle'));
-      await tester.pumpAndSettle();
+      // Used up: no more ads today, and nothing left to press.
+      expect(find.text('İzle'), findsNothing);
       expect(ads.rewardedShown, Gift.adGoldPerDay);
     });
 

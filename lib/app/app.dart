@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/audio/presentation/audio_host.dart';
 import '../features/monetization/application/monetization_providers.dart';
+import '../features/notifications/presentation/reminder_host.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 
@@ -20,7 +21,8 @@ class HiddenWorldApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(),
       routerConfig: ref.watch(appRouterProvider),
-      builder: (context, child) => AudioHost(child: child!),
+      builder: (context, child) =>
+          ReminderHost(child: AudioHost(child: child!)),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -23,9 +24,30 @@ class GoogleAdService implements AdService {
 
   static const _loadWait = Duration(seconds: 8);
 
+  /// A loaded ad stops being shown after about an hour; one this old is
+  /// swapped for a fresh one first.
+  static const _adLife = Duration(minutes: 50);
+
+  /// Waits before trying again after a rewarded ad failed to load: longer
+  /// each time, up to the last.
+  static const _retryWaits = [
+    Duration(seconds: 15),
+    Duration(seconds: 30),
+    Duration(minutes: 1),
+    Duration(minutes: 2),
+    Duration(minutes: 5),
+  ];
+
   Future<void>? _starting;
   bool _ready = false;
   RewardedAd? _rewarded;
+  DateTime? _rewardedLoadedAt;
+  int _rewardedFailures = 0;
+  Timer? _rewardedRetry;
+  final ValueNotifier<bool> _rewardedReady = ValueNotifier(false);
+
+  /// The rewarded ad on screen now; a second tap joins it.
+  Future<bool>? _showingRewarded;
   InterstitialAd? _interstitial;
   Future<RewardedAd?>? _loadingRewarded;
   Future<InterstitialAd?>? _loadingInterstitial;
@@ -76,13 +98,21 @@ class GoogleAdService implements AdService {
   }
 
   @override
-  Future<bool> showRewarded() async {
+  ValueListenable<bool> get rewardedReady => _rewardedReady;
+
+  @override
+  Future<bool> showRewarded() => _showingRewarded ??= _showRewarded()
+      .whenComplete(() => _showingRewarded = null);
+
+  Future<bool> _showRewarded() async {
     await start();
     if (!_ready) return false;
+    _dropStaleRewarded();
     final ad =
         _rewarded ??
         await _preloadRewarded().timeout(_loadWait, onTimeout: () => null);
     _rewarded = null;
+    _rewardedReady.value = false;
     if (ad == null) return false;
     final closed = Completer<bool>();
     var earned = false;
@@ -128,8 +158,19 @@ class GoogleAdService implements AdService {
     return result;
   }
 
+  /// Throws away a loaded rewarded ad that is too old to show.
+  void _dropStaleRewarded() {
+    final loadedAt = _rewardedLoadedAt;
+    if (_rewarded == null || loadedAt == null) return;
+    if (DateTime.now().difference(loadedAt) < _adLife) return;
+    _rewarded!.dispose();
+    _rewarded = null;
+    _rewardedReady.value = false;
+  }
+
   Future<RewardedAd?> _preloadRewarded() {
     if (_rewarded != null) return Future.value(_rewarded);
+    _rewardedRetry?.cancel();
     return _loadingRewarded ??= () {
       final loaded = Completer<RewardedAd?>();
       RewardedAd.load(
@@ -145,7 +186,25 @@ class GoogleAdService implements AdService {
       );
       return loaded.future.then((ad) {
         _loadingRewarded = null;
-        return _rewarded = ad;
+        _rewarded = ad;
+        _rewardedReady.value = ad != null;
+        if (ad != null) {
+          _rewardedLoadedAt = DateTime.now();
+          _rewardedFailures = 0;
+          // Fresh again before it would expire.
+          _rewardedRetry = Timer(_adLife, () {
+            _dropStaleRewarded();
+            unawaited(_preloadRewarded());
+          });
+        } else {
+          // No ad now (offline, none to fill): try again later, so the
+          // offer comes back by itself.
+          final wait =
+              _retryWaits[math.min(_rewardedFailures, _retryWaits.length - 1)];
+          _rewardedFailures++;
+          _rewardedRetry = Timer(wait, () => unawaited(_preloadRewarded()));
+        }
+        return ad;
       });
     }();
   }

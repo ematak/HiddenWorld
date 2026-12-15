@@ -76,8 +76,8 @@ void main() {
 
     expect(sessionOf(tester).isOutOfLives, isTrue);
     expect(find.text('Canın Bitti!'), findsOneWidget);
-    expect(find.text('Bir Daha!'), findsOneWidget);
-    expect(find.text('Eve Dön'), findsOneWidget);
+    expect(find.text('Baştan Başla'), findsOneWidget);
+    expect(find.text('Ana Menü'), findsOneWidget);
   });
 
   testWidgets('dragging the scene is not a tap', (tester) async {
@@ -144,8 +144,8 @@ void main() {
     await tap(tester, onCup);
     await tap(tester, onKey);
 
-    expect(find.text('Sıradaki Sahne'), findsNothing);
-    expect(find.text('Eve Dön'), findsOneWidget);
+    expect(find.text('Sonraki Bölüm'), findsNothing);
+    expect(find.text('Ana Menü'), findsOneWidget);
     expect(find.text('Tekrar oyna'), findsNothing);
   });
 
@@ -168,8 +168,8 @@ void main() {
     await tap(tester, onCup);
     await tap(tester, onKey);
 
-    expect(find.text('Sıradaki Sahne'), findsOneWidget);
-    expect(find.text('Eve Dön'), findsOneWidget);
+    expect(find.text('Sonraki Bölüm'), findsOneWidget);
+    expect(find.text('Ana Menü'), findsOneWidget);
     // A finished level is not played again.
     expect(find.text('Tekrar oyna'), findsNothing);
   });

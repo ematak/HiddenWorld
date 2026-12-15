@@ -66,10 +66,11 @@ void main() {
   testWithGame('a tap beside the picture is no tap at all', createGame, (
     game,
   ) async {
-    // A wide screen: the 1200 px wide scene leaves bands at the sides.
+    // A wide screen: the scene fills it as far as a tenth of its height may
+    // be cropped, and still leaves bands at the sides.
     game.onGameResize(Vector2(2000, 600));
 
-    expect(game.zoom, minZoom);
+    expect(game.zoom, closeTo(minZoom / 0.9, 1e-4));
     expect(game.tapAt(Vector2(100, 300)), isNull);
     expect(recorder.point, isNull);
     expect(game.tapAt(Vector2(1000, 300)), isA<Miss>());

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/game_ui.dart';
 import '../../monetization/application/monetization_providers.dart';
+import '../../notifications/application/reminder_providers.dart';
 import '../application/settings_providers.dart';
 import '../domain/app_settings.dart';
 
@@ -47,6 +48,43 @@ class SettingsScreen extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Reminders while the game is closed. Turning them on lets the phone ask
+/// first, where it does; refused there, they stay off.
+class _RemindersSwitch extends ConsumerWidget {
+  const _RemindersSwitch({required this.on, required this.set});
+
+  final bool on;
+  final void Function(String key, bool enabled) set;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return SwitchListTile(
+      secondary: const GameIcon(GameArt.gift, size: 36),
+      title: const Text('Bildirimler'),
+      subtitle: const Text('Günlük hediye ve oyun hatırlatmaları'),
+      value: on,
+      onChanged: (turnOn) async {
+        if (!turnOn) return set(SettingKeys.reminders, false);
+        final service = ref.read(reminderServiceProvider);
+        final allowed =
+            await service.allowed() || await service.askPermission();
+        set(SettingKeys.reminders, allowed);
+        if (allowed || !context.mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Bildirimler telefon ayarlarından kapalı. Açmak için '
+                'telefonun Ayarlar > Uygulamalar bölümüne bak.',
+              ),
+            ),
+          );
+      },
     );
   }
 }
@@ -104,6 +142,7 @@ class _SettingsPanel extends StatelessWidget {
                     value: settings.haptics,
                     onChanged: (on) => set(SettingKeys.haptics, on),
                   ),
+                  _RemindersSwitch(on: settings.reminders, set: set),
                   const _PrivacyOptions(),
                 ],
               ),

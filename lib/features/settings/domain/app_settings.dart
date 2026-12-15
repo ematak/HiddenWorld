@@ -6,6 +6,8 @@ class AppSettings {
     this.music = true,
     this.haptics = true,
     this.adsRemoved = false,
+    this.reminders = true,
+    this.remindersAsked = false,
   });
 
   /// Reads the stored key/value pairs.
@@ -21,6 +23,8 @@ class AppSettings {
       music: read(SettingKeys.music, defaults.music),
       haptics: read(SettingKeys.haptics, defaults.haptics),
       adsRemoved: read(SettingKeys.adsRemoved, defaults.adsRemoved),
+      reminders: read(SettingKeys.reminders, defaults.reminders),
+      remindersAsked: read(SettingKeys.remindersAsked, defaults.remindersAsked),
     );
   }
 
@@ -32,16 +36,31 @@ class AppSettings {
   /// ads stay, since the player chooses them.
   final bool adsRemoved;
 
+  /// Reminders while the game is closed: the daily gift, invitations.
+  final bool reminders;
+
+  /// The game has asked once whether it may send reminders.
+  final bool remindersAsked;
+
   @override
   bool operator ==(Object other) =>
       other is AppSettings &&
       other.soundEffects == soundEffects &&
       other.music == music &&
       other.haptics == haptics &&
-      other.adsRemoved == adsRemoved;
+      other.adsRemoved == adsRemoved &&
+      other.reminders == reminders &&
+      other.remindersAsked == remindersAsked;
 
   @override
-  int get hashCode => Object.hash(soundEffects, music, haptics, adsRemoved);
+  int get hashCode => Object.hash(
+    soundEffects,
+    music,
+    haptics,
+    adsRemoved,
+    reminders,
+    remindersAsked,
+  );
 }
 
 /// Storage keys; never rename, or players lose their choice.
@@ -50,4 +69,6 @@ abstract final class SettingKeys {
   static const String music = 'music';
   static const String haptics = 'haptics';
   static const String adsRemoved = 'ads_removed';
+  static const String reminders = 'reminders';
+  static const String remindersAsked = 'reminders_asked';
 }

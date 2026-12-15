@@ -48,7 +48,7 @@ void main() {
       final earned = repository.recorded.single.gold;
       expect(earned, greaterThan(0));
 
-      await tester.tap(find.text('2 kat altın'));
+      await tester.tap(find.textContaining('Reklam İzle: +'));
       await pumpFrames(tester);
 
       expect(ads.rewardedShown, 1);
@@ -57,8 +57,11 @@ void main() {
         repository.gifts.single,
         startsWith('${LedgerReason.adReward}/double:$testLevelId@'),
       );
-      expect(find.text('2 kat! +$earned altın daha'), findsOneWidget);
-      expect(find.text('2 kat altın'), findsNothing);
+      expect(
+        find.text('Altının ikiye katlandı: +$earned altın'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Reklam İzle: +'), findsNothing);
     });
 
     testWidgets('no ad means no extra gold', (tester) async {
@@ -71,11 +74,11 @@ void main() {
       await finish(tester);
       final earned = repository.recorded.single.gold;
 
-      await tester.tap(find.text('2 kat altın'));
+      await tester.tap(find.textContaining('Reklam İzle: +'));
       await pumpFrames(tester);
 
       expect(repository.gold, earned);
-      expect(find.text('2 kat altın'), findsOneWidget);
+      expect(find.textContaining('Reklam İzle: +'), findsOneWidget);
     });
   });
 
@@ -97,8 +100,8 @@ void main() {
       await finish(tester);
       expect(ads.interstitialsShown, 0);
 
-      await tester.ensureVisible(find.text('Eve Dön'));
-      await tester.tap(find.text('Eve Dön'));
+      await tester.ensureVisible(find.text('Ana Menü'));
+      await tester.tap(find.text('Ana Menü'));
       await pumpFrames(tester);
 
       expect(ads.interstitialsShown, 1);
@@ -116,8 +119,8 @@ void main() {
         interstitials: twoPlayed(),
       );
       await finish(tester);
-      await tester.ensureVisible(find.text('Eve Dön'));
-      await tester.tap(find.text('Eve Dön'));
+      await tester.ensureVisible(find.text('Ana Menü'));
+      await tester.tap(find.text('Ana Menü'));
       await pumpFrames(tester);
 
       expect(ads.interstitialsShown, 0);
@@ -136,8 +139,8 @@ void main() {
         settings: FakeSettingsRepository({SettingKeys.adsRemoved: 'true'}),
       );
       await finish(tester);
-      await tester.ensureVisible(find.text('Eve Dön'));
-      await tester.tap(find.text('Eve Dön'));
+      await tester.ensureVisible(find.text('Ana Menü'));
+      await tester.tap(find.text('Ana Menü'));
       await pumpFrames(tester);
 
       expect(ads.interstitialsShown, 0);

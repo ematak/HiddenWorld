@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// Shows ads. The game talks only to this, so tests and builds without ads
 /// use [NoAdService].
 abstract interface class AdService {
@@ -8,6 +10,10 @@ abstract interface class AdService {
   /// Shows a rewarded ad; true once the player has earned the reward,
   /// false if no ad could be shown or it was closed early.
   Future<bool> showRewarded();
+
+  /// Whether a rewarded ad is loaded and would show at once. Buttons that
+  /// offer one wait on this, so the player never taps into a delay.
+  ValueListenable<bool> get rewardedReady;
 
   /// Shows a full-screen ad if one is ready; true if it was shown.
   Future<bool> showInterstitial();
@@ -20,6 +26,8 @@ abstract interface class AdService {
   Future<void> showPrivacyOptions();
 }
 
+final ValueListenable<bool> _never = ValueNotifier(false);
+
 /// No ads at all: in tests, and where ads are not supported.
 class NoAdService implements AdService {
   const NoAdService();
@@ -29,6 +37,9 @@ class NoAdService implements AdService {
 
   @override
   Future<bool> showRewarded() async => false;
+
+  @override
+  ValueListenable<bool> get rewardedReady => _never;
 
   @override
   Future<bool> showInterstitial() async => false;

@@ -29,11 +29,32 @@ class FlameAudioPlayer implements AudioPlayer {
   static const double _musicVolume = 0.35;
   static const Duration _timeout = Duration(seconds: 5);
 
+  /// Players kept for each sound effect, so the same sound can overlap
+  /// itself (quick finds) this many times.
+  static const int _playersPerSound = 2;
+
+  /// Sound effects mix with the music instead of pausing it.
+  static final ap.AudioContext _effectsContext = ap.AudioContextConfig(
+    focus: ap.AudioContextConfigFocus.mixWithOthers,
+  ).build();
+
+  /// A fixed set of players for each sound effect, made once and used
+  /// again and again. A new player for each sound (what FlameAudio.play
+  /// does) is never released, and a low-latency player never reports that
+  /// it finished, so each one went on asking the platform for its position
+  /// on every frame: after a few levels hundreds of them flooded the main
+  /// thread until the game froze and Android closed it.
+  final Map<Sound, Future<List<ap.AudioPlayer>>> _effects = {};
+  final Map<Sound, int> _nextEffect = {};
+
   /// One long-lived music player. Its source is set once; afterwards music
   /// is paused and resumed, never reloaded (reloading the same file stalls
   /// on some Android devices).
   final ap.AudioPlayer _music = ap.AudioPlayer()
-    ..audioCache = FlameAudio.audioCache;
+    ..audioCache = FlameAudio.audioCache
+    // Its position is never shown; asking for it every frame costs a
+    // platform call per frame for as long as the music plays.
+    ..positionUpdater = null;
   bool _musicLoaded = false;
   bool _wantMusic = false;
   bool _inBackground = false;
@@ -42,21 +63,46 @@ class FlameAudioPlayer implements AudioPlayer {
   Future<void> _musicQueue = Future.value();
 
   @override
-  Future<void> preload() => _guard(
-    'preload',
-    () => FlameAudio.audioCache.loadAll([
+  Future<void> preload() => _guard('preload', () async {
+    await FlameAudio.audioCache.loadAll([
       for (final sound in Sound.values) sound.file,
       musicFile,
-    ]),
-  );
+    ]);
+    await Future.wait([for (final sound in Sound.values) _playersFor(sound)]);
+  });
 
   @override
   void play(Sound sound) => unawaited(
-    _guard(
-      'sound ${sound.name}',
-      () => FlameAudio.play(sound.file, volume: _effectsVolume),
-    ),
+    _guard('sound ${sound.name}', () async {
+      final players = await _playersFor(sound);
+      final i = _nextEffect[sound] ?? 0;
+      _nextEffect[sound] = (i + 1) % players.length;
+      // From the start, also if it is still playing.
+      final player = players[i];
+      await player.stop();
+      await player.resume();
+    }),
   );
+
+  Future<List<ap.AudioPlayer>> _playersFor(Sound sound) =>
+      _effects[sound] ??= Future.wait([
+        for (var i = 0; i < _playersPerSound; i++) _newEffectPlayer(sound),
+      ]);
+
+  static Future<ap.AudioPlayer> _newEffectPlayer(Sound sound) async {
+    final player = ap.AudioPlayer()
+      ..audioCache = FlameAudio.audioCache
+      // Nothing needs the position of a sound effect; without this it is
+      // asked for on every frame while the player thinks it is playing.
+      ..positionUpdater = null;
+    await player.setAudioContext(_effectsContext);
+    await player.setPlayerMode(ap.PlayerMode.lowLatency);
+    // Kept loaded after playing, ready for the next time.
+    await player.setReleaseMode(ap.ReleaseMode.stop);
+    await player.setVolume(_effectsVolume);
+    await player.setSource(ap.AssetSource(sound.file));
+    return player;
+  }
 
   @override
   Future<void> setMusicPlaying(bool playing) {

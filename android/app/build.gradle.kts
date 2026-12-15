@@ -22,10 +22,14 @@ val admobAppId = (project.findProperty("admobAppId") as String?)
 
 android {
     namespace = "com.afasoft.hiddenworld"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications compiles against API 37; targetSdk (how
+    // the app behaves on phones) stays on Flutter's default.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // flutter_local_notifications needs java.time on older Androids.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -77,4 +81,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

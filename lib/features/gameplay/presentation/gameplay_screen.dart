@@ -19,6 +19,7 @@ import '../../level/domain/level.dart';
 import '../../level/domain/level_difficulty.dart';
 import '../../level/presentation/difficulty_badge.dart';
 import '../../monetization/application/monetization_providers.dart';
+import '../../monetization/presentation/rewarded_ad_button.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../progress/domain/level_progress.dart';
 import '../application/game_session_notifier.dart';
@@ -315,11 +316,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     if (watch && !earned) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(
-          const SnackBar(
-            content: Text('Şu an reklam yok, biraz sonra tekrar dene.'),
-          ),
-        );
+        ..showSnackBar(const SnackBar(content: Text(adUnavailableMessage)));
     }
     return earned;
   }
@@ -384,6 +381,16 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
       // The camera stops looking round; the play is over.
       _game.stopTour();
       if (_spotlight != null) _closeSpotlight();
+    }
+    // Under the pause and out-of-lives windows nothing in the scene needs
+    // to move: the game loop rests, and starts again when play goes on.
+    final held = next.isPaused || next.isOutOfLives;
+    final wasHeld =
+        (previous?.isPaused ?? false) || (previous?.isOutOfLives ?? false);
+    if (held && !wasHeld) {
+      _game.pauseEngine();
+    } else if (!held && wasHeld && !next.isComplete) {
+      _game.resumeEngine();
     }
     final justCompleted = next.isComplete && !(previous?.isComplete ?? false);
     if (!justCompleted) return;
@@ -469,41 +476,49 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
         height: _topBar,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
+          // Three parts that share the width; on a narrow screen each
+          // shrinks within its share instead of running into the next.
           child: Row(
+            spacing: 8,
             children: [
+              HudIconButton(
+                size: _topButton,
+                icon: GameArt.pause,
+                tooltip: 'Duraklat',
+                onPressed: playing ? _notifier.pause : null,
+              ),
               Expanded(
-                child: Row(
-                  spacing: 8,
-                  children: [
-                    HudIconButton(
-                      size: _topButton,
-                      icon: GameArt.pause,
-                      tooltip: 'Duraklat',
-                      onPressed: playing ? _notifier.pause : null,
-                    ),
-                    Text(
-                      '${session.foundCount} / ${session.targets.length}',
-                      style: embossedLettering(20, edge: woodEdge),
-                    ),
-                  ],
+                flex: 2,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    '${session.foundCount} / ${session.targets.length}',
+                    style: embossedLettering(20, edge: woodEdge),
+                  ),
                 ),
               ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: 8,
-                children: [
-                  if (session.livesLeft case final left?)
-                    LivesHearts(left: left, total: session.lives!),
-                  DifficultyBadge(difficulty: difficulty),
-                ],
+              Expanded(
+                flex: 4,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 8,
+                    children: [
+                      if (session.livesLeft case final left?)
+                        LivesHearts(left: left, total: session.lives!),
+                      DifficultyBadge(difficulty: difficulty),
+                    ],
+                  ),
+                ),
               ),
               Expanded(
-                child: Align(
+                flex: 2,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
                   alignment: Alignment.centerRight,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: ScorePill(score: session.score),
-                  ),
+                  child: ScorePill(score: session.score),
                 ),
               ),
             ],

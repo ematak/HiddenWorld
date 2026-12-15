@@ -12,6 +12,7 @@ import '../../level/application/level_providers.dart';
 import '../../level/domain/level_catalog.dart';
 import '../../level/domain/level_difficulty.dart';
 import '../../level/presentation/difficulty_badge.dart';
+import '../../notifications/presentation/reminder_prompt.dart';
 import '../../progress/application/progress_providers.dart';
 
 /// A test build can open one level again: built with
@@ -43,11 +44,22 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
+  bool _remindersChecked = false;
+
   @override
   void initState() {
     super.initState();
     // Paid once per player; later visits find it already claimed.
     unawaited(_claim(const Gift.welcome(), 'Hoş geldin!'));
+  }
+
+  /// After the first finished level, once: may the game send reminders?
+  void _checkReminders(bool anyFinished) {
+    if (_remindersChecked || !anyFinished) return;
+    _remindersChecked = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(askForRemindersOnce(context, ref));
+    });
   }
 
   Future<void> _claim(Gift gift, String message) async {
@@ -80,6 +92,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         next == null &&
         (catalog?.worlds.isNotEmpty ?? false);
     final dailyClaimed = ref.watch(dailyGiftClaimedProvider).value ?? true;
+    _checkReminders(progress?.isNotEmpty ?? false);
     final difficulty = next == null
         ? null
         : LevelDifficulty.forNumber(next.number);
@@ -158,9 +171,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                 ),
               const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              // Onto two lines where the two buttons do not fit side by
+              // side (narrow screens, large system fonts).
+              Wrap(
+                alignment: WrapAlignment.center,
                 spacing: 12,
+                runSpacing: 10,
                 children: [
                   if (!dailyClaimed)
                     ArtButton(
@@ -244,22 +260,26 @@ class _FloatingLogoState extends State<_FloatingLogo>
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 8),
-      child: AnimatedBuilder(
-        animation: _drift,
-        builder: (context, child) => Transform.translate(
-          offset: Offset(0, Curves.easeInOut.transform(_drift.value) * 8 - 4),
-          child: child,
-        ),
-        child: Semantics(
-          header: true,
-          label: 'Gizli Dünya',
-          child: Image.asset(
-            GameArt.logo,
-            fit: BoxFit.contain,
-            filterQuality: FilterQuality.medium,
-            excludeFromSemantics: true,
-            errorBuilder: (_, _, _) =>
-                Center(child: Text('Gizli Dünya', style: gameLettering(40))),
+      // Its own layer: the drift then moves the logo without painting the
+      // rest of the screen again on every frame.
+      child: RepaintBoundary(
+        child: AnimatedBuilder(
+          animation: _drift,
+          builder: (context, child) => Transform.translate(
+            offset: Offset(0, Curves.easeInOut.transform(_drift.value) * 8 - 4),
+            child: child,
+          ),
+          child: Semantics(
+            header: true,
+            label: 'Gizli Dünya',
+            child: Image.asset(
+              GameArt.logo,
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.medium,
+              excludeFromSemantics: true,
+              errorBuilder: (_, _, _) =>
+                  Center(child: Text('Gizli Dünya', style: gameLettering(40))),
+            ),
           ),
         ),
       ),
@@ -317,12 +337,15 @@ class _BreathingState extends State<_Breathing>
 
   @override
   Widget build(BuildContext context) {
-    return ScaleTransition(
-      scale: Tween(
-        begin: 1.0,
-        end: 1.05,
-      ).animate(CurvedAnimation(parent: _pulse, curve: Curves.easeInOut)),
-      child: widget.child,
+    // Its own layer, so breathing repaints only itself.
+    return RepaintBoundary(
+      child: ScaleTransition(
+        scale: Tween(
+          begin: 1.0,
+          end: 1.05,
+        ).animate(CurvedAnimation(parent: _pulse, curve: Curves.easeInOut)),
+        child: widget.child,
+      ),
     );
   }
 }

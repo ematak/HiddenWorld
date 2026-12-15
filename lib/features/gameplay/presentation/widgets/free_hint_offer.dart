@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/game_ui.dart';
 import '../../../economy/domain/prices.dart';
+import '../../../monetization/presentation/rewarded_ad_button.dart';
 
 /// Asks whether to watch an ad for a hint when the gold is not enough.
 /// Completes with true if the player wants the ad.
@@ -37,7 +38,7 @@ class _FreeHintOffer extends StatelessWidget {
             const SizedBox(height: 8),
             const Text(
               'İpucu ${Prices.hint} altın. Kısa bir reklam izlersen '
-              'ipucu ücretsiz.',
+              'ipucunu ücretsiz alırsın.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 16),
             ),
@@ -48,17 +49,18 @@ class _FreeHintOffer extends StatelessWidget {
               runSpacing: 10,
               children: [
                 ArtButton(
-                  label: 'Boşver',
+                  label: 'Vazgeç',
                   color: ArtButtonColor.blue,
                   height: 48,
                   minWidth: 110,
                   onPressed: () => Navigator.of(context).pop(false),
                 ),
-                ArtButton(
-                  label: 'Reklam izle',
+                RewardedAdButton(
+                  label: 'Reklam İzle, İpucu Al',
+                  color: ArtButtonColor.green,
                   height: 48,
                   minWidth: 150,
-                  onPressed: () => Navigator.of(context).pop(true),
+                  onWatch: () async => Navigator.of(context).pop(true),
                 ),
               ],
             ),

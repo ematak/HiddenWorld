@@ -8,6 +8,8 @@ import 'app/app.dart';
 import 'features/monetization/application/monetization_providers.dart';
 import 'features/monetization/data/google_ad_service.dart';
 import 'features/monetization/data/store_purchase_service.dart';
+import 'features/notifications/application/reminder_providers.dart';
+import 'features/notifications/data/local_reminder_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,6 +28,7 @@ Future<void> main() async {
       overrides: [
         adServiceProvider.overrideWithValue(ads),
         purchaseServiceProvider.overrideWithValue(StorePurchaseService()),
+        reminderServiceProvider.overrideWithValue(LocalReminderService()),
       ],
       child: const HiddenWorldApp(),
     ),

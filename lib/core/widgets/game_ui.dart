@@ -291,11 +291,19 @@ class ArtButton extends StatelessWidget {
                     spacing: 8,
                     children: [
                       if (icon != null) GameIcon(icon, size: height * 0.5),
-                      Text(
-                        label,
-                        style: embossedLettering(
-                          height * 0.32,
-                          edge: color.edge,
+                      // A label too long for the room (narrow screens,
+                      // large system fonts) shrinks instead of overflowing.
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            label,
+                            maxLines: 1,
+                            style: embossedLettering(
+                              height * 0.32,
+                              edge: color.edge,
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -541,6 +549,53 @@ class MenuBackground extends StatelessWidget {
         if (dim > 0) ColoredBox(color: Colors.black.withValues(alpha: dim)),
         child,
       ],
+    );
+  }
+}
+
+/// Lays [child] out at a comfortable width and, where the screen is too
+/// small for it, shrinks it all of a piece: a window keeps its look and
+/// always leaves some of the screen around it.
+class FitOnScreen extends StatelessWidget {
+  const FitOnScreen({
+    super.key,
+    required this.child,
+    this.maxWidth = 460,
+    this.minWidth = 340,
+    this.widthShare = 0.92,
+    this.heightShare = 0.86,
+  });
+
+  final Widget child;
+
+  /// The width [child] is laid out at, at most and at least; below
+  /// [minWidth] it is shrunk instead of squeezed.
+  final double maxWidth;
+  final double minWidth;
+
+  /// How much of the screen's width and height the window may take.
+  final double widthShare;
+  final double heightShare;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final room = Size(
+          constraints.maxWidth * widthShare,
+          constraints.maxHeight * heightShare,
+        );
+        final width = room.width.clamp(minWidth, maxWidth);
+        return Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints.loose(room),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: SizedBox(width: width, child: child),
+            ),
+          ),
+        );
+      },
     );
   }
 }

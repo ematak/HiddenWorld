@@ -45,12 +45,26 @@ void main() {
 
       // A long pause costs nothing.
       await advance(tester, const Duration(minutes: 5));
-      await tester.tap(find.text('Kaldığım Yerden'));
+      await tester.tap(find.text('Devam Et'));
       await pumpFrames(tester);
 
       expect(find.text('Çay Molası'), findsNothing);
       expect(sessionOf(tester).activeTimeAt(clock.call()), Duration.zero);
       expect(acceptsTaps(tester), isTrue);
+    });
+
+    testWidgets('the game loop rests while paused', (tester) async {
+      await pumpGameplay(tester, level: testLevel(), clock: clock.call);
+      final game = tester.widget<SceneView>(find.byType(SceneView)).game;
+      expect(game.paused, isFalse);
+
+      await tester.tap(find.byTooltip('Duraklat'));
+      await pumpFrames(tester);
+      expect(game.paused, isTrue);
+
+      await tester.tap(find.text('Devam Et'));
+      await pumpFrames(tester);
+      expect(game.paused, isFalse);
     });
 
     testWidgets('leaving the app pauses the game', (tester) async {
@@ -226,7 +240,7 @@ void main() {
 
       // An ad is offered instead; saying no gives nothing.
       expect(find.text('Altının yetmiyor'), findsOneWidget);
-      await tester.tap(find.text('Boşver'));
+      await tester.tap(find.text('Vazgeç'));
       await pumpFrames(tester);
 
       expect(find.text('Altının yetmiyor'), findsNothing);
@@ -247,7 +261,7 @@ void main() {
 
       await tester.tap(find.byTooltip('İpucu'));
       await pumpFrames(tester);
-      await tester.tap(find.text('Reklam izle'));
+      await tester.tap(find.text('Reklam İzle, İpucu Al'));
       await pumpFrames(tester);
 
       expect(ads.rewardedShown, 1);
@@ -271,7 +285,7 @@ void main() {
 
       await tester.tap(find.byTooltip('İpucu'));
       await pumpFrames(tester);
-      await tester.tap(find.text('Reklam izle'));
+      await tester.tap(find.text('Reklam İzle, İpucu Al'));
       await pumpFrames(tester);
 
       expect(ads.rewardedShown, 1);

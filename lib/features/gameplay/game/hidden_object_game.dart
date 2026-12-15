@@ -70,10 +70,10 @@ class HiddenObjectGame extends FlameGame {
   );
   SceneCameraLimits? _limits;
 
-  /// Shows in the thin bars beside a scene that does not fill the view:
-  /// the dark wood of the panels round it.
+  /// Clear: beside a scene that does not fill the view, the widget behind
+  /// the game shows (a blurred copy of the scene).
   @override
-  ui.Color backgroundColor() => const ui.Color(0xFF3A2414);
+  ui.Color backgroundColor() => const ui.Color(0x00000000);
 
   Viewfinder get _viewfinder => camera.viewfinder;
 

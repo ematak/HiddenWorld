@@ -125,7 +125,7 @@ void main() {
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      await tester.tap(find.text('Eve Dön'));
+      await tester.tap(find.text('Ana Menü'));
       await tester.pumpAndSettle();
       expect(find.text('Haydi Başlayalım!'), findsOneWidget);
     },
@@ -308,7 +308,7 @@ void main() {
 
     expect(find.text('Bir şeyler ters gitti.'), findsOneWidget);
 
-    await tester.tap(find.text('Bir Daha!'));
+    await tester.tap(find.text('Tekrar Dene'));
     await tester.pumpAndSettle();
     expect(find.text('Haydi Başlayalım!'), findsOneWidget);
   });

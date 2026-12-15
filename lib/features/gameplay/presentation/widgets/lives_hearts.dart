@@ -104,3 +104,67 @@ class _HeartPainter extends CustomPainter {
   @override
   bool shouldRepaint(_HeartPainter oldDelegate) => oldDelegate.full != full;
 }
+
+/// One big full heart on a soft round glow, for windows about lives; with
+/// [bonus], a "+1" tag on its corner for a life to win back.
+class BigHeart extends StatelessWidget {
+  const BigHeart({super.key, this.size = 110, this.bonus = false});
+
+  final double size;
+  final bool bonus;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: [
+          // A warm glow behind, a shade darker than the parchment.
+          DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                colors: [
+                  const Color(0xFFE9C9A0),
+                  const Color(0xFFE9C9A0).withValues(alpha: 0),
+                ],
+              ),
+            ),
+            child: SizedBox.square(dimension: size),
+          ),
+          CustomPaint(
+            size: Size.square(size * 0.72),
+            painter: const _HeartPainter(full: true),
+          ),
+          if (bonus)
+            Positioned(
+              right: size * 0.02,
+              bottom: size * 0.1,
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: size * 0.08,
+                  vertical: size * 0.02,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF2E8B3A),
+                  borderRadius: BorderRadius.circular(size),
+                  border: Border.all(color: const Color(0xFFFFE9A8), width: 2),
+                ),
+                child: Text(
+                  '+1',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: size * 0.18,
+                    fontWeight: FontWeight.w900,
+                    height: 1.1,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

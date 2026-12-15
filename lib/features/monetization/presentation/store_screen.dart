@@ -8,6 +8,7 @@ import '../../economy/domain/gifts.dart';
 import '../../progress/application/progress_providers.dart';
 import '../application/monetization_providers.dart';
 import '../domain/store_products.dart';
+import 'rewarded_ad_button.dart';
 
 /// What the store offers now; reloaded each time the store opens.
 final storeOffersProvider = FutureProvider.autoDispose<List<StoreOffer>>(
@@ -55,18 +56,10 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
     if (!started && mounted) _say('Satın alma başlatılamadı.');
   }
 
-  bool _watching = false;
-
   Future<void> _watchAd() async {
-    setState(() => _watching = true);
     final gold = await watchAdForGold(ref);
     if (!mounted) return;
-    setState(() => _watching = false);
-    _say(
-      gold == null
-          ? 'Şu an reklam yok, biraz sonra tekrar dene.'
-          : '+$gold altın kazandın!',
-    );
+    _say(gold == null ? adUnavailableMessage : '+$gold altın kazandın!');
   }
 
   Future<void> _restore() async {
@@ -117,7 +110,6 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                             watched:
                                 ref.watch(adGoldWatchedTodayProvider).value ??
                                 Gift.adGoldPerDay,
-                            busy: _watching,
                             onWatch: _watchAd,
                           ),
                           const SizedBox(height: 12),
@@ -230,15 +222,10 @@ class _OfferRow extends StatelessWidget {
 
 /// Free gold for a rewarded ad, a few times a day.
 class _AdGoldPanel extends StatelessWidget {
-  const _AdGoldPanel({
-    required this.watched,
-    required this.busy,
-    required this.onWatch,
-  });
+  const _AdGoldPanel({required this.watched, required this.onWatch});
 
   final int watched;
-  final bool busy;
-  final VoidCallback onWatch;
+  final Future<void> Function() onWatch;
 
   @override
   Widget build(BuildContext context) {
@@ -272,13 +259,14 @@ class _AdGoldPanel extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          ArtButton(
-            label: 'İzle',
-            color: ArtButtonColor.orange,
-            height: 46,
-            minWidth: 90,
-            onPressed: left > 0 && !busy ? onWatch : null,
-          ),
+          if (left > 0)
+            RewardedAdButton(
+              label: 'İzle',
+              waitingLabel: 'Hazırlanıyor…',
+              height: 46,
+              minWidth: 90,
+              onWatch: onWatch,
+            ),
         ],
       ),
     );

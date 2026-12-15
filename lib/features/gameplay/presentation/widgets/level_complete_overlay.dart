@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/game_ui.dart';
 import '../../../../core/widgets/star_rating.dart';
+import '../../../monetization/presentation/rewarded_ad_button.dart';
 import '../../../progress/domain/level_progress.dart';
 
 /// Shown over the scene when every object has been found: a little
@@ -85,26 +86,17 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
   LevelReward? _reward;
   Object? _error;
 
-  /// The ad for double gold is showing, or has paid out.
-  bool _doubling = false;
+  /// The ad for double gold has paid out.
   bool _doubled = false;
 
   Future<void> _doubleGold(int gold) async {
-    setState(() => _doubling = true);
     final doubled = await widget.onDoubleGold!(gold);
     if (!mounted) return;
-    setState(() {
-      _doubling = false;
-      _doubled = doubled;
-    });
+    setState(() => _doubled = doubled);
     if (!doubled) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(
-          const SnackBar(
-            content: Text('Şu an reklam yok, biraz sonra tekrar dene.'),
-          ),
-        );
+        ..showSnackBar(const SnackBar(content: Text(adUnavailableMessage)));
     }
   }
 
@@ -201,145 +193,146 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
           opacity: backdrop,
           child: const ColoredBox(color: Color(0xA6000000)),
         ),
-        Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(12),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 460),
-              child: Stack(
-                clipBehavior: Clip.none,
-                alignment: Alignment.topCenter,
-                children: [
-                  // Light behind the window, turning.
-                  Positioned(
-                    top: -60,
-                    child: IgnorePointer(
-                      child: FadeTransition(
-                        opacity: panel,
-                        child: RotationTransition(
-                          turns: _rays,
-                          child: RawImage(
-                            image: _raysImage,
-                            width: _raysSize,
-                            height: _raysSize,
-                            fit: BoxFit.fill,
-                            filterQuality: FilterQuality.low,
+        // Shrinks on small screens instead of filling them.
+        FitOnScreen(
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.topCenter,
+            children: [
+              // Light behind the window, turning.
+              Positioned(
+                top: -60,
+                // Its own layer: turning it repaints nothing else.
+                child: IgnorePointer(
+                  child: RepaintBoundary(
+                    child: FadeTransition(
+                      opacity: panel,
+                      child: RotationTransition(
+                        turns: _rays,
+                        child: RawImage(
+                          image: _raysImage,
+                          width: _raysSize,
+                          height: _raysSize,
+                          fit: BoxFit.fill,
+                          filterQuality: FilterQuality.low,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 50),
+                child: ScaleTransition(
+                  scale: panel,
+                  child: ArtPanel(
+                    padding: const EdgeInsets.fromLTRB(36, 64, 36, 40),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _Result(
+                          reward: _reward,
+                          error: _error,
+                          progress: _result,
+                        ),
+                        if (canDouble) ...[
+                          const SizedBox(height: 10),
+                          FadeTransition(
+                            opacity: details,
+                            child: _doubled
+                                ? Text(
+                                    'Altının ikiye katlandı: '
+                                    '+${reward.gold} altın',
+                                    textAlign: TextAlign.center,
+                                    style: gameLettering(
+                                      20,
+                                      color: GameArt.gold,
+                                    ),
+                                  )
+                                : Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Text(
+                                        'Kısa bir reklam izlersen '
+                                        'altının ikiye katlanır.',
+                                        textAlign: TextAlign.center,
+                                      ),
+                                      const SizedBox(height: 6),
+                                      RewardedAdButton(
+                                        label:
+                                            'Reklam İzle: '
+                                            '+${reward.gold} Altın',
+                                        icon: GameArt.coin,
+                                        height: 48,
+                                        minWidth: 220,
+                                        onWatch: () => _doubleGold(reward.gold),
+                                      ),
+                                    ],
+                                  ),
+                          ),
+                        ],
+                        const SizedBox(height: 12),
+                        FadeTransition(
+                          opacity: details,
+                          child: _Details(
+                            score: widget.score,
+                            record: _reward?.record,
+                            bestCombo: widget.bestCombo,
+                            elapsed: widget.elapsed,
+                            misses: widget.misses,
                           ),
                         ),
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 50),
-                    child: ScaleTransition(
-                      scale: panel,
-                      child: ArtPanel(
-                        padding: const EdgeInsets.fromLTRB(36, 64, 36, 40),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _Result(
-                              reward: _reward,
-                              error: _error,
-                              progress: _result,
-                            ),
-                            if (canDouble) ...[
-                              const SizedBox(height: 10),
-                              FadeTransition(
-                                opacity: details,
-                                child: _doubled
-                                    ? Text(
-                                        '2 kat! +${reward.gold} altın daha',
-                                        style: gameLettering(
-                                          20,
-                                          color: GameArt.gold,
-                                        ),
-                                      )
-                                    : Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          const Text(
-                                            'Reklam izle, altının 2 katı olsun',
-                                            textAlign: TextAlign.center,
-                                          ),
-                                          const SizedBox(height: 6),
-                                          ArtButton(
-                                            label: '2 kat altın',
-                                            icon: GameArt.coin,
-                                            color: ArtButtonColor.orange,
-                                            height: 48,
-                                            minWidth: 180,
-                                            onPressed: _doubling
-                                                ? null
-                                                : () =>
-                                                      _doubleGold(reward.gold),
-                                          ),
-                                        ],
-                                      ),
+                        const SizedBox(height: 20),
+                        ScaleTransition(
+                          scale: buttons,
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: 12,
+                            runSpacing: 10,
+                            children: [
+                              if (onNext != null)
+                                ArtButton(
+                                  label: 'Ana Menü',
+                                  icon: GameArt.home,
+                                  onPressed: widget.onExit,
+                                  color: ArtButtonColor.blue,
+                                  height: 52,
+                                  minWidth: 150,
+                                ),
+                              ArtButton(
+                                label: onNext == null
+                                    ? 'Ana Menü'
+                                    : 'Sonraki Bölüm',
+                                onPressed: onNext ?? widget.onExit,
+                                height: 52,
+                                minWidth: 170,
                               ),
                             ],
-                            const SizedBox(height: 12),
-                            FadeTransition(
-                              opacity: details,
-                              child: _Details(
-                                score: widget.score,
-                                record: _reward?.record,
-                                bestCombo: widget.bestCombo,
-                                elapsed: widget.elapsed,
-                                misses: widget.misses,
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            ScaleTransition(
-                              scale: buttons,
-                              child: Wrap(
-                                alignment: WrapAlignment.center,
-                                spacing: 12,
-                                runSpacing: 10,
-                                children: [
-                                  if (onNext != null)
-                                    ArtButton(
-                                      label: 'Eve Dön',
-                                      icon: GameArt.home,
-                                      onPressed: widget.onExit,
-                                      color: ArtButtonColor.blue,
-                                      height: 52,
-                                      minWidth: 150,
-                                    ),
-                                  ArtButton(
-                                    label: onNext == null
-                                        ? 'Eve Dön'
-                                        : 'Sıradaki Sahne',
-                                    onPressed: onNext ?? widget.onExit,
-                                    height: 52,
-                                    minWidth: 170,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
+                      ],
                     ),
                   ),
-                  ScaleTransition(
-                    scale: ribbon,
-                    child: const ArtRibbon('Harikasın!', width: 320),
-                  ),
-                ],
+                ),
               ),
-            ),
+              ScaleTransition(
+                scale: ribbon,
+                child: const ArtRibbon('Harikasın!', width: 320),
+              ),
+            ],
           ),
         ),
         IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _confetti,
-            builder: (context, _) => _confetti.value == 0 || _still
-                ? const SizedBox.shrink()
-                : CustomPaint(
-                    size: Size.infinite,
-                    painter: _ConfettiPainter(_confetti.value),
-                  ),
+          child: RepaintBoundary(
+            child: AnimatedBuilder(
+              animation: _confetti,
+              builder: (context, _) => _confetti.value == 0 || _still
+                  ? const SizedBox.shrink()
+                  : CustomPaint(
+                      size: Size.infinite,
+                      painter: _ConfettiPainter(_confetti.value),
+                    ),
+            ),
           ),
         ),
       ],
@@ -402,9 +395,14 @@ class _Result extends StatelessWidget {
                 scale: 1 + math.sin(gold.value * math.pi) * 0.25,
                 child: const GameIcon(GameArt.coin, size: 34),
               ),
-              Text(
-                '+${(reward.gold * gold.value).round()} altın',
-                style: gameLettering(24, color: GameArt.gold),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '+${(reward.gold * gold.value).round()} altın',
+                    style: gameLettering(24, color: GameArt.gold),
+                  ),
+                ),
               ),
             ],
           ),
