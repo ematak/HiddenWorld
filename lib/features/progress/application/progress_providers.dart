@@ -20,6 +20,11 @@ final goldBalanceProvider = StreamProvider<int>(
   (ref) => ref.watch(progressRepositoryProvider).watchBalance(Currency.gold),
 );
 
+/// Free hints won in chests, used before gold.
+final freeHintsProvider = StreamProvider<int>(
+  (ref) => ref.watch(progressRepositoryProvider).watchBalance(Currency.hint),
+);
+
 /// Sum of the best stars of every level.
 final totalStarsProvider = Provider<int>((ref) {
   final progress = ref.watch(levelProgressProvider).value ?? const {};

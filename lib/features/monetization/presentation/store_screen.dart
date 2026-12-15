@@ -17,7 +17,11 @@ final storeOffersProvider = FutureProvider.autoDispose<List<StoreOffer>>(
 
 /// Gold packs and "remove ads", with prices from the app store.
 class StoreScreen extends ConsumerStatefulWidget {
-  const StoreScreen({super.key});
+  const StoreScreen({super.key, this.showBack = false});
+
+  /// Opened over a level: a back button leads back to it. As a tab, the
+  /// bottom bar leads away instead.
+  final bool showBack;
 
   @override
   ConsumerState<StoreScreen> createState() => _StoreScreenState();
@@ -82,7 +86,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                 padding: const EdgeInsets.fromLTRB(12, 8, 16, 0),
                 child: Row(
                   children: [
-                    const ArtBackButton(),
+                    if (widget.showBack) const ArtBackButton(),
                     const Spacer(),
                     ArtCounter(
                       icon: GameArt.coin,

@@ -3,23 +3,29 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/app/app.dart';
 import 'package:hidden_world/core/widgets/game_ui.dart';
 import 'package:hidden_world/features/audio/application/game_feedback.dart';
+import 'package:hidden_world/features/daily_cards/domain/daily_cards.dart';
 import 'package:hidden_world/features/economy/domain/gifts.dart';
 import 'package:hidden_world/features/economy/domain/ledger_reason.dart';
 import 'package:hidden_world/features/gameplay/application/scene_image_provider.dart';
+import 'package:hidden_world/features/home/presentation/home_screen.dart';
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
 import 'package:hidden_world/features/monetization/application/monetization_providers.dart';
+import 'package:hidden_world/features/monetization/presentation/rewarded_ad_button.dart';
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
 import 'package:hidden_world/features/progress/domain/level_progress.dart';
 import 'package:hidden_world/features/settings/application/settings_providers.dart';
 import 'package:hidden_world/features/settings/domain/app_settings.dart';
 import 'package:hidden_world/features/splash/presentation/splash_screen.dart';
+import 'package:hidden_world/features/treasure_road/application/treasure_road_providers.dart';
+import 'package:hidden_world/features/treasure_road/domain/treasure_road.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/fake_audio_and_settings.dart';
 import '../helpers/fake_monetization.dart';
 import '../helpers/fake_progress_repository.dart';
+import '../helpers/fake_treasure_road_repository.dart';
 import '../helpers/level_fixtures.dart';
 
 Future<void> _pumpApp(
@@ -29,6 +35,7 @@ Future<void> _pumpApp(
   FakeAudioPlayer? audio,
   FakeSettingsRepository? settings,
   FakeAdService? ads,
+  FakeTreasureRoadRepository? road,
 }) async {
   // The menus' endless motions (the floating title, the breathing "Haydi Başlayalım!")
   // rest when animations are turned down, as here, so screens can settle.
@@ -41,6 +48,9 @@ Future<void> _pumpApp(
         levelRepositoryProvider.overrideWithValue(repository),
         progressRepositoryProvider.overrideWithValue(
           progress ?? FakeProgressRepository(),
+        ),
+        treasureRoadRepositoryProvider.overrideWithValue(
+          road ?? FakeTreasureRoadRepository(),
         ),
         sceneImageProvider.overrideWith((ref, asset) => testSceneImage()),
         audioPlayerProvider.overrideWithValue(audio ?? FakeAudioPlayer()),
@@ -57,8 +67,12 @@ Future<void> _pumpApp(
   await tester.pumpAndSettle();
 }
 
+/// The home screen's button that opens the next level.
+final _play = find.byKey(HomeScreen.playKey);
+
 Future<void> _back(WidgetTester tester) async {
-  await tester.pageBack();
+  // The system back button: the tabs have none on screen.
+  await tester.binding.handlePopRoute();
   await tester.pumpAndSettle();
 }
 
@@ -101,17 +115,125 @@ void main() {
   testWidgets('splash loads content and opens the home screen', (tester) async {
     await _pumpApp(tester, FakeLevelRepository());
 
-    expect(find.text('Haydi Başlayalım!'), findsOneWidget);
+    expect(_play, findsOneWidget);
     expect(find.text('Ayarlar'), findsOneWidget);
+  });
+
+  group('treasure road', () {
+    testWidgets('home shows how far along the road the player is', (
+      tester,
+    ) async {
+      final road = FakeTreasureRoadRepository(state: const RoadState(step: 2));
+      await _pumpApp(tester, FakeLevelRepository(), road: road);
+
+      expect(find.bySemanticsLabel('Hazine Yolu: 2/10'), findsOneWidget);
+
+      // The button opens the road up the tree.
+      await tester.tap(find.bySemanticsLabel('Hazine Yolu: 2/10'));
+      await tester.pumpAndSettle();
+      expect(find.text('Hazine Yolu'), findsOneWidget);
+      expect(find.text('2 / 10'), findsOneWidget);
+      expect(find.text('40 altın'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Kurallar'));
+      await tester.pumpAndSettle();
+      expect(find.text('Anladım'), findsOneWidget);
+    });
+
+    testWidgets('a chest reached opens on the home screen and pays', (
+      tester,
+    ) async {
+      final wallet = FakeProgressRepository();
+      final road = FakeTreasureRoadRepository(
+        state: const RoadState(step: 3),
+        wallet: wallet,
+      );
+      await _pumpApp(
+        tester,
+        FakeLevelRepository(),
+        progress: wallet,
+        road: road,
+      );
+
+      expect(find.text('Tahta Sandık'), findsOneWidget);
+      await tester.tap(find.text('Sandığı Aç'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('+40 altın'), findsOneWidget);
+      // With the welcome gift of the first visit.
+      expect(wallet.gold, 100 + 40);
+      expect(road.state.ready, isEmpty);
+
+      await tester.tap(find.text('Topla'));
+      await tester.pumpAndSettle();
+      expect(find.text('Tahta Sandık'), findsNothing);
+      // Opened on the road, which the chest brought up by itself.
+      expect(find.text('Açıldı'), findsOneWidget);
+      await _back(tester);
+      expect(_play, findsOneWidget);
+      // Once: the road does not come up again.
+      expect(find.text('Açıldı'), findsNothing);
+    });
+
+    testWidgets('a chest reached during a level waits for the home screen', (
+      tester,
+    ) async {
+      final road = FakeTreasureRoadRepository(state: const RoadState(step: 2));
+      await _pumpApp(tester, FakeLevelRepository(), road: road);
+
+      await tester.tap(_play);
+      for (var i = 0; i < 30; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      // The step a finished level gives, while its screen is still up.
+      await road.advance();
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.text('Tahta Sandık'), findsNothing);
+
+      await tester.tap(find.byTooltip('Duraklat'));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await tester.tap(find.text('Ana Menü'));
+      await tester.pumpAndSettle();
+      expect(find.text('Tahta Sandık'), findsOneWidget);
+    });
+
+    testWidgets('the big chest gives free hints and a new round', (
+      tester,
+    ) async {
+      final wallet = FakeProgressRepository();
+      final road = FakeTreasureRoadRepository(
+        state: const RoadState(step: 10, opened: {0, 1}),
+        wallet: wallet,
+      );
+      await _pumpApp(
+        tester,
+        FakeLevelRepository(),
+        progress: wallet,
+        road: road,
+      );
+
+      expect(find.text('Büyük Hazine Sandığı'), findsOneWidget);
+      await tester.tap(find.text('Sandığı Aç'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('+3 ücretsiz ipucu'), findsOneWidget);
+      expect(wallet.hints, 3);
+      expect(road.state, const RoadState(round: 1));
+    });
   });
 
   testWidgets(
     'the play button opens the first level and the pause menu leads home',
     (tester) async {
       await _pumpApp(tester, FakeLevelRepository());
-      expect(find.text('Bölüm 1 · Test Level'), findsOneWidget);
+      expect(find.text('Bölüm 1'), findsOneWidget);
+      expect(find.text('Test Level'), findsOneWidget);
 
-      await tester.tap(find.text('Haydi Başlayalım!'));
+      await tester.tap(_play);
       // The game loop never settles: pump frames instead.
       for (var i = 0; i < 30; i++) {
         await tester.pump(const Duration(milliseconds: 50));
@@ -127,7 +249,7 @@ void main() {
       }
       await tester.tap(find.text('Ana Menü'));
       await tester.pumpAndSettle();
-      expect(find.text('Haydi Başlayalım!'), findsOneWidget);
+      expect(_play, findsOneWidget);
     },
   );
 
@@ -145,16 +267,111 @@ void main() {
     expect(progress.gold, 100);
   });
 
-  testWidgets('the daily gift is collected once', (tester) async {
-    final progress = FakeProgressRepository()
-      ..gifts.add('${LedgerReason.welcomeBonus}/welcome');
-    await _pumpApp(tester, FakeLevelRepository(), progress: progress);
+  group('daily cards', () {
+    Finder closed() => find.bySemanticsLabel('Kapalı kart');
 
-    await tester.tap(find.text('Günlük ödül'));
-    await tester.pumpAndSettle();
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 600));
+      }
+      await tester.pumpAndSettle();
+    }
 
-    expect(progress.gold, 25);
-    expect(find.text('Günlük ödül'), findsNothing);
+    testWidgets('the free card of the day is picked once', (tester) async {
+      final progress = FakeProgressRepository()
+        ..gifts.add('${LedgerReason.welcomeBonus}/welcome');
+      await _pumpApp(tester, FakeLevelRepository(), progress: progress);
+
+      await tester.tap(find.bySemanticsLabel('Günlük ödül: Al!'));
+      await tester.pumpAndSettle();
+      expect(find.text('Günlük Ödüller'), findsOneWidget);
+      expect(closed(), findsNWidgets(DailyCards.rewards.length));
+
+      await tester.tap(closed().first);
+      await settle(tester);
+
+      // One card's worth, and all cards shown face up.
+      final won = DailyCards.rewards.where(
+        (r) => r.gold == progress.gold && r.hints == progress.hints,
+      );
+      expect(won, hasLength(1));
+      expect(closed(), findsNothing);
+      expect(find.text('Karıştır'), findsOneWidget);
+
+      await _back(tester);
+      // Now the time until tomorrow's card.
+      expect(find.text('Al!'), findsNothing);
+      await tester.tap(find.bySemanticsLabel(RegExp('^Günlük ödül')));
+      await tester.pumpAndSettle();
+      // Open again: no free pick, the shuffle instead.
+      expect(closed(), findsNothing);
+      expect(find.text('Karıştır'), findsOneWidget);
+    });
+
+    testWidgets('a shuffle after an ad gives two more cards', (tester) async {
+      final ads = FakeAdService();
+      final progress = FakeProgressRepository()
+        ..gifts.addAll([
+          '${LedgerReason.welcomeBonus}/welcome',
+          '${LedgerReason.dailyReward}/${Gift.dayKey(DateTime.now())}',
+        ]);
+      await _pumpApp(
+        tester,
+        FakeLevelRepository(),
+        progress: progress,
+        ads: ads,
+      );
+
+      await tester.tap(find.bySemanticsLabel(RegExp('^Günlük ödül')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Karıştır'));
+      await settle(tester);
+
+      expect(ads.rewardedShown, 1);
+      expect(closed(), findsNWidgets(DailyCards.rewards.length));
+      expect(
+        find.textContaining('Kart Seç', findRichText: true),
+        findsOneWidget,
+      );
+
+      await tester.tap(closed().first);
+      await settle(tester);
+      expect(closed(), findsNWidgets(DailyCards.rewards.length - 1));
+      await tester.tap(closed().first);
+      await settle(tester);
+
+      expect(
+        progress.gifts.where((g) => g.startsWith(LedgerReason.dailyCards)),
+        hasLength(2),
+      );
+      expect(progress.gold + progress.hints, greaterThan(0));
+      expect(closed(), findsNothing);
+      expect(find.text('Karıştır'), findsOneWidget);
+    });
+
+    testWidgets('an ad closed early shuffles nothing', (tester) async {
+      final ads = FakeAdService(rewards: false);
+      final progress = FakeProgressRepository()
+        ..gifts.addAll([
+          '${LedgerReason.welcomeBonus}/welcome',
+          '${LedgerReason.dailyReward}/${Gift.dayKey(DateTime.now())}',
+        ]);
+      await _pumpApp(
+        tester,
+        FakeLevelRepository(),
+        progress: progress,
+        ads: ads,
+      );
+
+      await tester.tap(find.bySemanticsLabel(RegExp('^Günlük ödül')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Karıştır'));
+      await settle(tester);
+
+      expect(ads.rewardedShown, 1);
+      expect(closed(), findsNothing);
+      expect(find.text(adUnavailableMessage), findsOneWidget);
+    });
   });
 
   testWidgets('settings switch the music and are saved', (tester) async {
@@ -191,12 +408,13 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel('Altın: 40'));
     await tester.pumpAndSettle();
-    expect(find.text('Mağaza'), findsOneWidget);
+    // The page's title; the bar under it names the store too.
+    expect(find.widgetWithText(ArtRibbon, 'Mağaza'), findsOneWidget);
     // No store in tests: it says so instead of showing empty shelves.
     expect(find.text('Satın alma şu an kullanılamıyor'), findsOneWidget);
 
     await _back(tester);
-    expect(find.text('Haydi Başlayalım!'), findsOneWidget);
+    expect(_play, findsOneWidget);
   });
 
   testWidgets('privacy choices are offered only where needed', (tester) async {
@@ -205,6 +423,8 @@ void main() {
     await tester.tap(find.text('Ayarlar'));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Gizlilik seçenekleri'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Gizlilik seçenekleri'));
     await tester.pumpAndSettle();
     expect(ads.privacyFormsShown, 1);
@@ -249,7 +469,7 @@ void main() {
       FakeLevelRepository(catalog: _twoLevels),
       progress: progress,
     );
-    expect(find.text('Bölüm 1 · First'), findsOneWidget);
+    expect(find.text('First'), findsOneWidget);
 
     await progress.recordCompletion(
       level: testLevel(),
@@ -259,8 +479,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Bölüm 1 · First'), findsNothing);
-    expect(find.text('Bölüm 2 · Second'), findsOneWidget);
+    expect(find.text('First'), findsNothing);
+    expect(find.text('Bölüm 2'), findsOneWidget);
+    expect(find.text('Second'), findsOneWidget);
   });
 
   testWidgets('with every level done there is nothing left to play', (
@@ -286,10 +507,44 @@ void main() {
       find.text('Tüm bölümleri bitirdin. Yenileri yakında!'),
       findsOneWidget,
     );
-    final play = tester.widget<ArtButton>(
-      find.widgetWithText(ArtButton, 'Haydi Başlayalım!'),
-    );
+    final play = tester.widget<ArtButton>(_play);
     expect(play.onPressed, isNull);
+  });
+
+  testWidgets('the bar stays under the tabs; back leads home', (tester) async {
+    await _pumpApp(
+      tester,
+      FakeLevelRepository(),
+      progress: _withGiftsClaimed(FakeProgressRepository()),
+    );
+
+    await tester.tap(find.text('Mağaza'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ArtRibbon, 'Mağaza'), findsOneWidget);
+    expect(find.text('Ana Sayfa'), findsOneWidget);
+
+    await tester.tap(find.text('Ayarlar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ses efektleri'), findsOneWidget);
+    expect(find.text('Ana Sayfa'), findsOneWidget);
+
+    await _back(tester);
+    expect(_play, findsOneWidget);
+  });
+
+  testWidgets('a chest waits while another tab is shown', (tester) async {
+    final road = FakeTreasureRoadRepository(state: const RoadState(step: 2));
+    await _pumpApp(tester, FakeLevelRepository(), road: road);
+
+    await tester.tap(find.text('Ayarlar'));
+    await tester.pumpAndSettle();
+    await road.advance();
+    await tester.pumpAndSettle();
+    expect(find.text('Tahta Sandık'), findsNothing);
+
+    await tester.tap(find.text('Ana Sayfa'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tahta Sandık'), findsOneWidget);
   });
 
   testWidgets('home -> settings and back', (tester) async {
@@ -300,7 +555,7 @@ void main() {
     expect(find.text('Ses efektleri'), findsOneWidget);
 
     await _back(tester);
-    expect(find.text('Haydi Başlayalım!'), findsOneWidget);
+    expect(_play, findsOneWidget);
   });
 
   testWidgets('splash shows an error and recovers on retry', (tester) async {
@@ -310,7 +565,7 @@ void main() {
 
     await tester.tap(find.text('Tekrar Dene'));
     await tester.pumpAndSettle();
-    expect(find.text('Haydi Başlayalım!'), findsOneWidget);
+    expect(_play, findsOneWidget);
   });
 
   testWidgets('a level missing from the content shows an error', (
@@ -318,7 +573,7 @@ void main() {
   ) async {
     await _pumpApp(tester, FakeLevelRepository(levels: []));
 
-    await tester.tap(find.text('Haydi Başlayalım!'));
+    await tester.tap(_play);
     await tester.pumpAndSettle();
 
     expect(find.text('Bir şeyler ters gitti.'), findsOneWidget);

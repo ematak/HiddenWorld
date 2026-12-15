@@ -10,4 +10,13 @@ abstract final class LedgerReason {
 
   /// Gold bought in the store.
   static const String purchase = 'purchase';
+
+  /// Gold and free hints from a chest on the treasure road.
+  static const String roadChest = 'road_chest';
+
+  /// Gold paid for a pack of hints, and the hints it gave.
+  static const String hintPack = 'hint_pack';
+
+  /// A card picked after a shuffle of the daily cards.
+  static const String dailyCards = 'daily_cards';
 }

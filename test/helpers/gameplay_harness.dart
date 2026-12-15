@@ -19,10 +19,12 @@ import 'package:hidden_world/features/monetization/domain/interstitial_policy.da
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
 import 'package:hidden_world/features/progress/domain/level_progress.dart';
 import 'package:hidden_world/features/settings/application/settings_providers.dart';
+import 'package:hidden_world/features/treasure_road/application/treasure_road_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fake_audio_and_settings.dart';
 import 'fake_progress_repository.dart';
+import 'fake_treasure_road_repository.dart';
 import 'level_fixtures.dart';
 
 /// A clock that only moves when the test says so.
@@ -52,7 +54,9 @@ Future<FakeProgressRepository> pumpGameplay(
   required Level level,
   required DateTime Function() clock,
   int gold = 0,
+  int freeHints = 0,
   Map<String, LevelProgress>? progress,
+  FakeTreasureRoadRepository? road,
   FakeAudioPlayer? audio,
   FakeSettingsRepository? settings,
   LevelCatalog? catalog,
@@ -60,7 +64,11 @@ Future<FakeProgressRepository> pumpGameplay(
   AdService ads = const NoAdService(),
   InterstitialPolicy? interstitials,
 }) async {
-  final repository = FakeProgressRepository(gold: gold, progress: progress);
+  final repository = FakeProgressRepository(
+    gold: gold,
+    hints: freeHints,
+    progress: progress,
+  );
   // The celebrations show their end at once when animations are turned
   // down, so a few frames show the whole result.
   tester.platformDispatcher.accessibilityFeaturesTestValue =
@@ -70,6 +78,9 @@ Future<FakeProgressRepository> pumpGameplay(
     ProviderScope(
       overrides: [
         progressRepositoryProvider.overrideWithValue(repository),
+        treasureRoadRepositoryProvider.overrideWithValue(
+          road ?? FakeTreasureRoadRepository(),
+        ),
         clockProvider.overrideWithValue(clock),
         adServiceProvider.overrideWithValue(ads),
         if (interstitials != null)

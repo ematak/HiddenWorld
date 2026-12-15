@@ -82,24 +82,23 @@ TextStyle embossedLettering(
         stops: const [0, 0.45, 1],
       ).createShader(Rect.fromLTWH(0, 0, 0, size * 1.1)),
     shadows: [
-      // The edge: the face drawn again all round, a little out.
-      for (var i = 0; i < 16; i++)
+      // The edge: the face drawn again all round, a little out. Eight
+      // times is enough for an edge this thin; each one is a whole drawing
+      // of the text on every frame, which weak phones feel.
+      for (var i = 0; i < 8; i++)
         Shadow(
           color: edge,
           offset: Offset(
-            math.cos(i * math.pi / 8) * r,
-            math.sin(i * math.pi / 8) * r,
+            math.cos(i * math.pi / 4) * r,
+            math.sin(i * math.pi / 4) * r,
           ),
         ),
       // The depth: the edge again, lower.
       Shadow(color: edge, offset: Offset(0, r * 2.2)),
       Shadow(color: edge, offset: Offset(r * 0.7, r * 2)),
       Shadow(color: edge, offset: Offset(-r * 0.7, r * 2)),
-      Shadow(
-        color: const Color(0x66000000),
-        offset: Offset(0, r * 3),
-        blurRadius: r * 1.5,
-      ),
+      // Hard: a blurred shadow costs a blur on every frame.
+      Shadow(color: const Color(0x55000000), offset: Offset(0, r * 3)),
     ],
   );
 }

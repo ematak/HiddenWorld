@@ -12,11 +12,13 @@ import 'package:hidden_world/features/monetization/presentation/store_screen.dar
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
 import 'package:hidden_world/features/settings/application/settings_providers.dart';
 import 'package:hidden_world/features/settings/domain/app_settings.dart';
+import 'package:hidden_world/features/treasure_road/application/treasure_road_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/fake_audio_and_settings.dart';
 import '../../helpers/fake_monetization.dart';
 import '../../helpers/fake_progress_repository.dart';
+import '../../helpers/fake_treasure_road_repository.dart';
 
 void main() {
   late FakeProgressRepository progress;
@@ -31,6 +33,9 @@ void main() {
     purchaseServiceProvider.overrideWithValue(store),
     if (ads != null) adServiceProvider.overrideWithValue(ads),
     progressRepositoryProvider.overrideWithValue(progress),
+    treasureRoadRepositoryProvider.overrideWithValue(
+      FakeTreasureRoadRepository(),
+    ),
     settingsRepositoryProvider.overrideWithValue(settings),
     clockProvider.overrideWithValue(() => DateTime(2026, 1, 1)),
   ];
@@ -124,7 +129,7 @@ void main() {
       }
 
       expect(ads.rewardedShown, Gift.adGoldPerDay);
-      expect(progress.gold, Gift.adGoldPerDay * 30);
+      expect(progress.gold, Gift.adGoldPerDay * 100);
       expect(find.text('Bugünlük bitti, yarın yine gel!'), findsOneWidget);
 
       // Used up: no more ads today, and nothing left to press.

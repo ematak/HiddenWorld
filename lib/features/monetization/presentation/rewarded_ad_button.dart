@@ -78,7 +78,7 @@ class _RewardedAdButtonState extends ConsumerState<RewardedAdButton> {
             Positioned(
               top: -widget.height * 0.18,
               right: widget.height * 0.1,
-              child: _PlayBadge(size: widget.height * 0.5),
+              child: PlayBadge(size: widget.height * 0.5),
             ),
           ],
         );
@@ -88,8 +88,8 @@ class _RewardedAdButtonState extends ConsumerState<RewardedAdButton> {
 }
 
 /// A round play mark: what follows is a video.
-class _PlayBadge extends StatelessWidget {
-  const _PlayBadge({required this.size});
+class PlayBadge extends StatelessWidget {
+  const PlayBadge({super.key, required this.size});
 
   final double size;
 

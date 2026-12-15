@@ -16,6 +16,7 @@ class OutOfLivesOverlay extends StatelessWidget {
     required this.onRetry,
     required this.onExit,
     this.onExtraLife,
+    this.roadAtStake = 0,
   });
 
   final VoidCallback onRetry;
@@ -24,6 +25,9 @@ class OutOfLivesOverlay extends StatelessWidget {
   /// Shows a rewarded ad and, once watched, gives a life back; completes
   /// with whether it did. Null hides the offer (it was used already).
   final Future<bool> Function()? onExtraLife;
+
+  /// Steps on the treasure road that starting over or leaving would lose.
+  final int roadAtStake;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +57,10 @@ class OutOfLivesOverlay extends StatelessWidget {
                           : 'Üç kez yanlış yere dokundun. Bölüme baştan '
                                 'başlayabilirsin.',
                     ),
+                    if (roadAtStake > 0) ...[
+                      const SizedBox(height: 10),
+                      _RoadWarning(steps: roadAtStake),
+                    ],
                     const SizedBox(height: 20),
                     if (offer)
                       RewardedAdButton(
@@ -106,6 +114,42 @@ class OutOfLivesOverlay extends StatelessWidget {
             const ArtRibbon('Canın Bitti!', width: 300),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// What giving up costs on the treasure road.
+class _RoadWarning extends StatelessWidget {
+  const _RoadWarning({required this.steps});
+
+  final int steps;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: BoxDecoration(
+        color: const Color(0x22B3261E),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0x66B3261E)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 8,
+        children: [
+          const GameIcon(GameArt.gift, size: 28),
+          Flexible(
+            child: Text(
+              'Vazgeçersen Hazine Yolu\'nda $steps adım geri düşersin.',
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF8E2A1E),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

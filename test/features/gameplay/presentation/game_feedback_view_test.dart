@@ -42,7 +42,7 @@ void main() {
       level: testLevel(),
       clock: clock.call,
       audio: audio,
-      gold: 100,
+      freeHints: 1,
     );
 
     await tester.tap(find.byTooltip('İpucu'));

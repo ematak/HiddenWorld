@@ -59,6 +59,12 @@ class AppDatabase extends _$AppDatabase {
           .watch()
           .map((rows) => {for (final row in rows) row.key: row.value});
 
+  /// All settings, read once (e.g. inside a transaction).
+  Future<Map<String, String>> readSettings() =>
+      select(appSettingsTable)
+          .get()
+          .then((rows) => {for (final row in rows) row.key: row.value});
+
   Future<void> writeSetting(String key, String value) =>
       into(appSettingsTable)
           .insertOnConflictUpdate(AppSettingRow(key: key, value: value));

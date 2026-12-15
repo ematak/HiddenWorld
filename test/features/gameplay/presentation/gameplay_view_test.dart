@@ -5,14 +5,17 @@ import 'package:hidden_world/features/gameplay/presentation/widgets/scene_view.d
 import 'package:hidden_world/features/level/domain/level.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
 import 'package:hidden_world/features/progress/domain/level_progress.dart';
+import 'package:hidden_world/features/treasure_road/domain/treasure_road.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/fake_progress_repository.dart';
+import '../../../helpers/fake_treasure_road_repository.dart';
 import '../../../helpers/gameplay_harness.dart';
 import '../../../helpers/level_fixtures.dart';
 
 void main() {
   late FakeProgressRepository repository;
+  late FakeTreasureRoadRepository road;
 
   /// Each reading of the clock is 10 seconds after the previous one.
   DateTime Function() steppingClock() {
@@ -24,12 +27,15 @@ void main() {
     WidgetTester tester, {
     Level? of,
     LevelCatalog? catalog,
+    RoadState roadAt = const RoadState(),
   }) async {
+    road = FakeTreasureRoadRepository(state: roadAt);
     repository = await pumpGameplay(
       tester,
       level: of ?? testLevel(),
       clock: steppingClock(),
       catalog: catalog,
+      road: road,
     );
   }
 
@@ -78,6 +84,60 @@ void main() {
     expect(find.text('Canın Bitti!'), findsOneWidget);
     expect(find.text('Baştan Başla'), findsOneWidget);
     expect(find.text('Ana Menü'), findsOneWidget);
+  });
+
+  group('treasure road', () {
+    Future<void> loseAllLives(WidgetTester tester) async {
+      for (var i = 0; i < 3; i++) {
+        await tap(tester, onNothing);
+      }
+    }
+
+    testWidgets('finishing a level is one step along it', (tester) async {
+      await pump(tester, roadAt: const RoadState(step: 1));
+
+      await tap(tester, onCup);
+      await tap(tester, onKey);
+
+      expect(road.state.step, 2);
+    });
+
+    testWidgets('out of lives, the steps at stake are named', (tester) async {
+      await pump(tester, roadAt: const RoadState(step: 5));
+      await loseAllLives(tester);
+
+      expect(
+        find.textContaining("Hazine Yolu'nda 2 adım geri"),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('starting over drops back to the last chest', (tester) async {
+      await pump(tester, roadAt: const RoadState(step: 5));
+      await loseAllLives(tester);
+
+      await tester.tap(find.text('Baştan Başla'));
+      await pumpFrames(tester);
+
+      expect(road.state.step, 3);
+    });
+
+    testWidgets('leaving for home drops back too', (tester) async {
+      await pump(tester, roadAt: const RoadState(step: 8));
+      await loseAllLives(tester);
+
+      await tester.tap(find.text('Ana Menü'));
+      await pumpFrames(tester);
+
+      expect(road.state.step, 6);
+    });
+
+    testWidgets('right on a chest, nothing is at stake', (tester) async {
+      await pump(tester, roadAt: const RoadState(step: 3));
+      await loseAllLives(tester);
+
+      expect(find.textContaining('Hazine Yolu'), findsNothing);
+    });
   });
 
   testWidgets('dragging the scene is not a tap', (tester) async {

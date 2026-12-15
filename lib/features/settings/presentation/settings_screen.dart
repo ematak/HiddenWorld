@@ -28,13 +28,7 @@ class SettingsScreen extends ConsumerWidget {
         child: SafeArea(
           child: Column(
             children: [
-              const Padding(
-                padding: EdgeInsets.fromLTRB(12, 8, 12, 0),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: ArtBackButton(),
-                ),
-              ),
+              const SizedBox(height: 16),
               const ArtRibbon('Ayarlar'),
               Expanded(
                 child: AsyncValueView<AppSettings>(

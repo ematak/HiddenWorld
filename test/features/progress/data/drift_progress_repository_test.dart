@@ -120,6 +120,51 @@ void main() {
     expect(await repository.watchProgress().first, isEmpty);
     expect(await repository.watchBalance(Currency.gold).first, 0);
   });
+  test('a gift of hints alone is paid once', () async {
+    final gift = Gift.dailyCard(day2, 1, 1, hints: 2);
+
+    expect(await repository.claimGift(gift, at: day2), isTrue);
+    expect(await repository.claimGift(gift, at: day2), isFalse);
+
+    expect(await repository.watchBalance(Currency.hint).first, 2);
+    expect(await repository.watchBalance(Currency.gold).first, 0);
+    expect(await repository.watchGiftClaimed(gift).first, isTrue);
+  });
+
+  group('tryBuyHints', () {
+    Future<bool> buy() =>
+        repository.tryBuyHints(5, price: 80, referenceId: level.id, at: day2);
+
+    test('turns gold into hints in one go', () async {
+      final earned = (await complete()).gold;
+      // Enough gold for the pack, whatever the first clear paid.
+      await repository.claimGift(
+        const Gift(reason: LedgerReason.adReward, referenceId: 'x', gold: 100),
+        at: day2,
+      );
+
+      expect(await buy(), isTrue);
+
+      expect(
+        await repository.watchBalance(Currency.gold).first,
+        earned + 100 - 80,
+      );
+      expect(await repository.watchBalance(Currency.hint).first, 5);
+      expect(
+        await repository.trySpendFreeHint(referenceId: level.id, at: day2),
+        isTrue,
+      );
+      expect(await repository.watchBalance(Currency.hint).first, 4);
+    });
+
+    test('with too little gold changes nothing', () async {
+      expect(await buy(), isFalse);
+
+      expect(await repository.watchBalance(Currency.hint).first, 0);
+      expect(await db.select(db.currencyLedgerTable).get(), isEmpty);
+    });
+  });
+
   group('trySpendGold', () {
     Future<bool> spend(int amount) => repository.trySpendGold(
       amount,

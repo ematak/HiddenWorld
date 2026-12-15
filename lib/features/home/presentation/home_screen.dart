@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,7 +7,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
 import '../../../core/providers/clock_provider.dart';
+import '../../../core/widgets/event_button.dart';
 import '../../../core/widgets/game_ui.dart';
+import '../../daily_cards/presentation/daily_cards_screen.dart';
 import '../../economy/domain/gifts.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level_catalog.dart';
@@ -14,6 +17,7 @@ import '../../level/domain/level_difficulty.dart';
 import '../../level/presentation/difficulty_badge.dart';
 import '../../notifications/presentation/reminder_prompt.dart';
 import '../../progress/application/progress_providers.dart';
+import '../../treasure_road/presentation/treasure_road_button.dart';
 
 /// A test build can open one level again: built with
 /// `--dart-define=REPLAY_LEVEL=s01_r2`, "Haydi Başlayalım!" opens that level, whatever
@@ -38,6 +42,9 @@ const _replayLevel = String.fromEnvironment('REPLAY_LEVEL');
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
+
+  /// The button that opens the next level.
+  static const Key playKey = Key('home-play');
 
   @override
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
@@ -99,112 +106,167 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       body: MenuBackground(
-        child: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  spacing: 8,
+        child: Column(
+          children: [
+            Expanded(
+              child: SafeArea(
+                bottom: false,
+                child: Column(
                   children: [
-                    // The most points of any level: the bolt of the
-                    // score in play.
-                    StatChip(
-                      icon: GameArt.bolt,
-                      value: ref.watch(bestScoreProvider),
-                      label: 'Rekor',
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        spacing: 8,
+                        children: [
+                          // The most points of any level: the bolt of the
+                          // score in play.
+                          StatChip(
+                            icon: GameArt.bolt,
+                            value: ref.watch(bestScoreProvider),
+                            label: 'Rekor',
+                          ),
+                          StatChip(
+                            icon: GameArt.star,
+                            value: ref.watch(totalStarsProvider),
+                            label: 'Yıldız',
+                          ),
+                          // The gold opens the store.
+                          StatChip(
+                            icon: GameArt.coin,
+                            value: ref.watch(goldBalanceProvider).value ?? 0,
+                            label: 'Altın',
+                            onTap: () => context.go(AppRoutes.store),
+                          ),
+                        ],
+                      ),
                     ),
-                    StatChip(
-                      icon: GameArt.star,
-                      value: ref.watch(totalStarsProvider),
-                      label: 'Yıldız',
+                    const Expanded(flex: 5, child: _FloatingLogo()),
+                    // The events, down the left side over the picture.
+                    Expanded(
+                      flex: 6,
+                      child: Align(
+                        alignment: Alignment.topLeft,
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 12),
+                          child: FittedBox(
+                            alignment: Alignment.topLeft,
+                            fit: BoxFit.scaleDown,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              spacing: 12,
+                              children: [
+                                const TreasureRoadButton(),
+                                _DailyGiftButton(claimed: dailyClaimed),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
-                    // The gold opens the store.
-                    StatChip(
-                      icon: GameArt.coin,
-                      value: ref.watch(goldBalanceProvider).value ?? 0,
-                      label: 'Altın',
-                      onTap: () => context.go(AppRoutes.store),
+                    _Breathing(
+                      active: next != null,
+                      child: ArtButton(
+                        key: HomeScreen.playKey,
+                        label: next == null
+                            ? 'Haydi Başlayalım!'
+                            : 'Bölüm ${next.number}',
+                        height: 76,
+                        minWidth: 260,
+                        // A harder next level colours the button.
+                        color: accent == null
+                            ? ArtButtonColor.green
+                            : ArtButtonColor.orange,
+                        onPressed: next == null
+                            ? null
+                            : () => context.go(AppRoutes.level(next.level.id)),
+                      ),
                     ),
+                    const SizedBox(height: 10),
+                    if (next != null)
+                      _Line(
+                        child: ArtCounter(
+                          icon: difficulty == LevelDifficulty.hard
+                              ? GameArt.flame
+                              : difficulty == LevelDifficulty.challenging
+                              ? GameArt.bolt
+                              : GameArt.star,
+                          height: 44,
+                          child: Text(next.level.title),
+                        ),
+                      )
+                    else if (allDone)
+                      _Line(
+                        child: ArtCounter(
+                          icon: GameArt.star,
+                          height: 44,
+                          child: const Text(
+                            'Tüm bölümleri bitirdin. Yenileri yakında!',
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 18),
                   ],
                 ),
               ),
-              const Expanded(flex: 2, child: _FloatingLogo()),
-              const Spacer(),
-              _Breathing(
-                active: next != null,
-                child: ArtButton(
-                  label: 'Haydi Başlayalım!',
-                  height: 72,
-                  minWidth: 240,
-                  // A harder next level colours the button.
-                  color: accent == null
-                      ? ArtButtonColor.green
-                      : ArtButtonColor.orange,
-                  onPressed: next == null
-                      ? null
-                      : () => context.go(AppRoutes.level(next.level.id)),
-                ),
-              ),
-              const SizedBox(height: 12),
-              if (next != null)
-                _Line(
-                  child: ArtCounter(
-                    icon: difficulty == LevelDifficulty.hard
-                        ? GameArt.flame
-                        : difficulty == LevelDifficulty.challenging
-                        ? GameArt.bolt
-                        : GameArt.star,
-                    height: 44,
-                    child: Text('Bölüm ${next.number} · ${next.level.title}'),
-                  ),
-                )
-              else if (allDone)
-                _Line(
-                  child: ArtCounter(
-                    icon: GameArt.star,
-                    height: 44,
-                    child: const Text(
-                      'Tüm bölümleri bitirdin. Yenileri yakında!',
-                    ),
-                  ),
-                ),
-              const SizedBox(height: 20),
-              // Onto two lines where the two buttons do not fit side by
-              // side (narrow screens, large system fonts).
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 12,
-                runSpacing: 10,
-                children: [
-                  if (!dailyClaimed)
-                    ArtButton(
-                      label: 'Günlük ödül',
-                      icon: GameArt.gift,
-                      color: ArtButtonColor.orange,
-                      height: 52,
-                      minWidth: 150,
-                      onPressed: () => _claim(
-                        Gift.daily(ref.read(clockProvider)()),
-                        'Günlük ödül:',
-                      ),
-                    ),
-                  ArtButton(
-                    label: 'Ayarlar',
-                    icon: GameArt.settings,
-                    color: ArtButtonColor.blue,
-                    height: 52,
-                    minWidth: 150,
-                    onPressed: () => context.go(AppRoutes.settings),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 40),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+}
+
+/// The daily gift on the home screen: "Al!" while today's gift waits,
+/// after that the time until tomorrow's.
+class _DailyGiftButton extends ConsumerStatefulWidget {
+  const _DailyGiftButton({required this.claimed});
+
+  /// Today's free card was picked.
+  final bool claimed;
+
+  @override
+  ConsumerState<_DailyGiftButton> createState() => _DailyGiftButtonState();
+}
+
+class _DailyGiftButtonState extends ConsumerState<_DailyGiftButton> {
+  Timer? _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    // The countdown moves by the minute; at midnight the gift is back.
+    _tick = Timer.periodic(const Duration(seconds: 20), (_) {
+      if (!mounted) return;
+      if (widget.claimed && _left() <= Duration.zero) {
+        ref.invalidate(dailyGiftClaimedProvider);
+      }
+      setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  Duration _left() {
+    final now = ref.read(clockProvider)();
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    return tomorrow.difference(now);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final left = _left();
+    final minutes = math.max(0, (left.inSeconds / 60).ceil());
+    return EventButton(
+      label: 'Günlük ödül',
+      caption: widget.claimed ? '${minutes ~/ 60}s ${minutes % 60}d' : 'Al!',
+      waiting: !widget.claimed,
+      onPressed: () => showDailyCards(context),
+      picture: const FittedBox(child: GameIcon(GameArt.gift, size: 60)),
     );
   }
 }

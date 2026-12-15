@@ -13,11 +13,17 @@ import 'package:hidden_world/features/progress/domain/reward_rules.dart';
 /// where a real database's timers would misbehave. Applies the real
 /// [RewardRules], so rewards match production.
 class FakeProgressRepository implements ProgressRepository {
-  FakeProgressRepository({Map<String, LevelProgress>? progress, this.gold = 0})
-    : progress = {...?progress};
+  FakeProgressRepository({
+    Map<String, LevelProgress>? progress,
+    this.gold = 0,
+    this.hints = 0,
+  }) : progress = {...?progress};
 
   final Map<String, LevelProgress> progress;
   int gold;
+
+  /// Free hints.
+  int hints;
   final List<LevelReward> recorded = [];
 
   /// Reasons of successful spends, in order.
@@ -34,8 +40,43 @@ class FakeProgressRepository implements ProgressRepository {
 
   @override
   Stream<int> watchBalance(Currency currency) async* {
-    yield gold;
-    yield* _changes.stream.map((_) => gold);
+    int balance() => currency == Currency.hint ? hints : gold;
+    yield balance();
+    yield* _changes.stream.map((_) => balance());
+  }
+
+  @override
+  Future<bool> trySpendFreeHint({
+    String? referenceId,
+    required DateTime at,
+  }) async {
+    if (hints < 1) return false;
+    hints--;
+    spent.add('free_hint');
+    _changes.add(null);
+    return true;
+  }
+
+  @override
+  Future<bool> tryBuyHints(
+    int count, {
+    required int price,
+    String? referenceId,
+    required DateTime at,
+  }) async {
+    if (gold < price) return false;
+    gold -= price;
+    hints += count;
+    spent.add('hint_pack');
+    _changes.add(null);
+    return true;
+  }
+
+  /// Pays a chest's contents, as the road repository does.
+  void pay({int gold = 0, int hints = 0}) {
+    this.gold += gold;
+    this.hints += hints;
+    _changes.add(null);
   }
 
   @override
@@ -99,6 +140,7 @@ class FakeProgressRepository implements ProgressRepository {
   Future<bool> claimGift(Gift gift, {required DateTime at}) async {
     if (!gifts.add('${gift.reason}/${gift.referenceId}')) return false;
     gold += gift.gold;
+    hints += gift.hints;
     _changes.add(null);
     return true;
   }

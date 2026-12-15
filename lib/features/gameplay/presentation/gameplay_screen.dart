@@ -11,6 +11,7 @@ import '../../../core/providers/clock_provider.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/game_ui.dart';
 import '../../audio/application/game_feedback.dart';
+import '../../economy/domain/currency.dart';
 import '../../economy/domain/gifts.dart';
 import '../../economy/domain/ledger_reason.dart';
 import '../../economy/domain/prices.dart';
@@ -20,15 +21,17 @@ import '../../level/domain/level_difficulty.dart';
 import '../../level/presentation/difficulty_badge.dart';
 import '../../monetization/application/monetization_providers.dart';
 import '../../monetization/presentation/rewarded_ad_button.dart';
+import '../../monetization/presentation/store_screen.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../progress/domain/level_progress.dart';
+import '../../treasure_road/application/treasure_road_providers.dart';
 import '../application/game_session_notifier.dart';
 import '../application/scene_image_provider.dart';
 import '../domain/game_session.dart';
 import '../domain/scene_hit_tester.dart';
 import '../game/hidden_object_game.dart';
 import 'widgets/flying_object.dart';
-import 'widgets/free_hint_offer.dart';
+import 'widgets/hint_shop.dart';
 import 'widgets/hint_spotlight.dart';
 import 'widgets/hud_controls.dart';
 import 'widgets/level_complete_overlay.dart';
@@ -270,8 +273,16 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   /// session (the session outlives a screen that is replaced by another
   /// one of the same level).
   void _retry() {
+    _giveUp();
     ref.invalidate(gameSessionProvider(_setup));
     context.pushReplacement(AppRoutes.level(widget.level.id));
+  }
+
+  /// Out of lives and not going on: back to the last chest on the road.
+  void _giveUp() {
+    if (ref.read(gameSessionProvider(_setup)).isOutOfLives) {
+      unawaited(ref.read(treasureRoadRepositoryProvider).fall());
+    }
   }
 
   /// A life was already won back with an ad in this play: once is enough.
@@ -306,19 +317,69 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     return true;
   }
 
-  /// Not enough gold: offers a rewarded ad for the hint instead.
-  Future<bool> _freeHintFromAd() async {
+  /// Out of hints: the window with a pack for gold and a hint for an ad.
+  /// Completes with whether the player now has a hint to see, its cost
+  /// settled.
+  Future<bool> _getHint() async {
     _notifier.pause();
-    final watch = await offerFreeHint(context);
-    final earned = watch && await ref.read(adServiceProvider).showRewarded();
-    if (!mounted) return false;
-    _notifier.resume();
-    if (watch && !earned) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text(adUnavailableMessage)));
+    try {
+      final wallet = ref.read(progressRepositoryProvider);
+      while (true) {
+        // Waited for: the play screen does not keep the balance loaded.
+        final gold = await wallet.watchBalance(Currency.gold).first;
+        if (!mounted) return false;
+        final choice = await showHintShop(context, gold: gold);
+        if (!mounted) return false;
+        if (choice != HintChoice.store) return await _takeHint(choice);
+        // To the store over the level; back here, the window again.
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const StoreScreen(showBack: true),
+          ),
+        );
+        if (!mounted) return false;
+      }
+    } finally {
+      if (mounted) _notifier.resume();
     }
-    return earned;
+  }
+
+  /// Pays for a hint the way the player chose.
+  Future<bool> _takeHint(HintChoice? choice) async {
+    final wallet = ref.read(progressRepositoryProvider);
+    final now = ref.read(clockProvider)();
+    switch (choice) {
+      case HintChoice.single:
+        return wallet.trySpendGold(
+          Prices.hint,
+          reason: LedgerReason.hint,
+          referenceId: widget.level.id,
+          at: now,
+        );
+      case HintChoice.pack:
+        // The pack, then one of its hints for this object.
+        return await wallet.tryBuyHints(
+              Prices.hintPackSize,
+              price: Prices.hintPack,
+              referenceId: widget.level.id,
+              at: now,
+            ) &&
+            await wallet.trySpendFreeHint(
+              referenceId: widget.level.id,
+              at: now,
+            );
+      case HintChoice.ad:
+        final earned = await ref.read(adServiceProvider).showRewarded();
+        if (!earned && mounted) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(const SnackBar(content: Text(adUnavailableMessage)));
+        }
+        return earned;
+      case HintChoice.store:
+      case null:
+        return false;
+    }
   }
 
   void _resume() => _notifier.resume();
@@ -333,16 +394,15 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     }
     setState(() => _buyingHint = true);
     try {
-      final paid = await ref
-          .read(progressRepositoryProvider)
-          .trySpendGold(
-            Prices.hint,
-            reason: LedgerReason.hint,
-            referenceId: widget.level.id,
-            at: ref.read(clockProvider)(),
-          );
+      final wallet = ref.read(progressRepositoryProvider);
+      final now = ref.read(clockProvider)();
+      // A hint held first; with none, the window offering more.
+      final held = await wallet.trySpendFreeHint(
+        referenceId: widget.level.id,
+        at: now,
+      );
       if (!mounted) return;
-      if (!paid && !await _freeHintFromAd()) return;
+      if (!held && !await _getHint()) return;
       if (!mounted) return;
       _notifier.recordHint();
       _paidHintId = target.id;
@@ -406,6 +466,8 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     if (number != null) {
       ref.read(interstitialPolicyProvider).recordFinished(number);
     }
+    // One step along the treasure road.
+    unawaited(ref.read(treasureRoadRepositoryProvider).advance());
     setState(() {
       _reward = ref
           .read(progressRepositoryProvider)
@@ -604,10 +666,15 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
             else if (session.isOutOfLives)
               OutOfLivesOverlay(
                 onRetry: _retry,
-                onExit: () => context.pop(),
+                onExit: () {
+                  _giveUp();
+                  context.pop();
+                },
                 onExtraLife: _revived ? null : _extraLife,
+                roadAtStake: ref.watch(roadStateProvider).value?.atStake ?? 0,
               )
-            else if (session.isPaused)
+            // Paused for the hint window: the window shows, not the pause card.
+            else if (session.isPaused && !_buyingHint)
               PauseOverlay(onResume: _resume, onExit: () => context.pop()),
           ],
         ),
@@ -643,29 +710,33 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
             panel,
           ],
         ),
+        // The buttons' middles on the rim's middle: the hint in the
+        // middle, under the scene, the tour at the side.
         if (!stopped)
           Positioned(
-            right: 10,
-            // The buttons' middle on the rim's middle.
+            left: 0,
+            right: 0,
             bottom: _panelHeight - _hintSize / 2 - 1.5,
-            child: Row(
-              spacing: 10,
-              children: [
-                ValueListenableBuilder(
-                  valueListenable: _game.touring,
-                  builder: (context, touring, _) => TourButton(
-                    touring: touring,
-                    size: _tourSize,
-                    onPressed: playing ? _game.toggleTour : null,
-                  ),
-                ),
-                HintButton(
-                  cost: Prices.hint,
-                  size: _hintSize,
-                  priceBeside: true,
-                  onPressed: playing && !_buyingHint ? _buyHint : null,
-                ),
-              ],
+            child: Center(
+              heightFactor: 1,
+              child: HintButton(
+                hints: ref.watch(freeHintsProvider).value ?? 0,
+                size: _hintSize,
+                onPressed: playing && !_buyingHint ? _buyHint : null,
+              ),
+            ),
+          ),
+        if (!stopped)
+          Positioned(
+            right: 12,
+            bottom: _panelHeight - _tourSize / 2 - 1.5,
+            child: ValueListenableBuilder(
+              valueListenable: _game.touring,
+              builder: (context, touring, _) => TourButton(
+                touring: touring,
+                size: _tourSize,
+                onPressed: playing ? _game.toggleTour : null,
+              ),
             ),
           ),
       ],
@@ -674,7 +745,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
 }
 
 /// The hint and tour buttons standing on the panel's rim.
-const double _hintSize = 44;
+const double _hintSize = 52;
 const double _tourSize = 38;
 
 /// The gap between the scene and the panel: the buttons' upper half, so

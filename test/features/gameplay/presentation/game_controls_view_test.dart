@@ -1,10 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hidden_world/features/economy/domain/ledger_reason.dart';
+import 'package:hidden_world/core/widgets/game_ui.dart';
 import 'package:hidden_world/features/economy/domain/prices.dart';
 import 'package:hidden_world/features/gameplay/game/scene_effects.dart';
 import 'package:hidden_world/features/gameplay/presentation/widgets/hint_spotlight.dart';
 import 'package:hidden_world/features/gameplay/presentation/widgets/hud_controls.dart';
 import 'package:hidden_world/features/gameplay/presentation/widgets/scene_view.dart';
+import 'package:hidden_world/features/monetization/presentation/store_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/fake_monetization.dart';
@@ -108,19 +109,25 @@ void main() {
   });
 
   group('hints', () {
-    testWidgets('a hint costs gold and rings the next object', (tester) async {
+    testWidgets('a held hint is used and rings the next object', (
+      tester,
+    ) async {
       final repository = await pumpGameplay(
         tester,
         level: testLevel(),
         clock: clock.call,
         gold: 50,
+        freeHints: 2,
       );
+      // The hints held, on the button's corner.
+      expect(find.text('2'), findsOneWidget);
 
       await tester.tap(find.byTooltip('İpucu'));
       await pumpFrames(tester);
 
-      expect(repository.spent, [LedgerReason.hint]);
-      expect(repository.gold, 50 - Prices.hint);
+      expect(repository.spent, ['free_hint']);
+      expect(repository.gold, 50);
+      expect(find.text('1'), findsOneWidget);
       expect(sessionOf(tester).hintsUsed, 1);
       expect(hintMarkers(tester).map((m) => m.objectId), ['cup']);
 
@@ -136,7 +143,7 @@ void main() {
         tester,
         level: testLevel(),
         clock: clock.call,
-        gold: 50,
+        freeHints: 3,
       );
 
       await tester.tap(find.byTooltip('İpucu'));
@@ -157,7 +164,7 @@ void main() {
         tester,
         level: testLevel(),
         clock: clock.call,
-        gold: 50,
+        freeHints: 3,
       );
       final game = tester.widget<SceneView>(find.byType(SceneView)).game;
       final start = game.zoom;
@@ -178,7 +185,7 @@ void main() {
         tester,
         level: testLevel(),
         clock: clock.call,
-        gold: 50,
+        freeHints: 3,
       );
 
       await tester.tap(find.byTooltip('İpucu'));
@@ -196,7 +203,7 @@ void main() {
         tester,
         level: testLevel(),
         clock: clock.call,
-        gold: 50,
+        freeHints: 3,
       );
 
       await tester.tap(find.byTooltip('İpucu'));
@@ -205,30 +212,131 @@ void main() {
       await tester.tap(find.byTooltip('İpucu'));
       await pumpFrames(tester);
 
-      expect(repository.spent, [LedgerReason.hint]);
+      expect(repository.spent, ['free_hint']);
       expect(sessionOf(tester).hintsUsed, 1);
       expect(find.byType(HintSpotlight), findsOneWidget);
     });
 
-    testWidgets('the price tag is part of the button', (tester) async {
+    testWidgets('the badge is part of the button', (tester) async {
       final repository = await pumpGameplay(
         tester,
         level: testLevel(),
         clock: clock.call,
-        gold: 50,
+        freeHints: 1,
       );
 
-      // Bottom right: on the price tag, off the round button.
+      // Top right: on the badge, off the round button.
       await tester.tapAt(
-        tester.getBottomRight(find.byType(HintButton)) - const Offset(6, 6),
+        tester.getTopRight(find.byType(HintButton)) + const Offset(-4, 4),
       );
       await pumpFrames(tester);
 
-      expect(repository.spent, [LedgerReason.hint]);
+      expect(repository.spent, ['free_hint']);
     });
 
-    testWidgets('without enough gold nothing is charged', (tester) async {
+    testWidgets('with no hints a window offers more; closed, it gives none', (
+      tester,
+    ) async {
       final repository = await pumpGameplay(
+        tester,
+        level: testLevel(),
+        clock: clock.call,
+        gold: 100,
+      );
+      expect(find.text('+'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('İpucu'));
+      await pumpFrames(tester);
+      expect(find.text('İpucun kalmadı'), findsOneWidget);
+      // The play waits under the window.
+      expect(sessionOf(tester).isPaused, isTrue);
+
+      await tester.tap(find.text('Vazgeç'));
+      await pumpFrames(tester);
+
+      expect(find.text('İpucun kalmadı'), findsNothing);
+      expect(repository.spent, isEmpty);
+      expect(sessionOf(tester).hintsUsed, 0);
+      expect(sessionOf(tester).isPaused, isFalse);
+      expect(hintMarkers(tester), isEmpty);
+    });
+
+    testWidgets('one hint is bought with gold and used at once', (
+      tester,
+    ) async {
+      final repository = await pumpGameplay(
+        tester,
+        level: testLevel(),
+        clock: clock.call,
+        gold: Prices.hint,
+      );
+
+      await tester.tap(find.byTooltip('İpucu'));
+      await pumpFrames(tester);
+      await tester.tap(find.bySemanticsLabel('Altınla al: 1 ipucu'));
+      await pumpFrames(tester);
+
+      expect(repository.spent, ['hint']);
+      expect(repository.gold, 0);
+      expect(repository.hints, 0);
+      expect(sessionOf(tester).hintsUsed, 1);
+      expect(hintMarkers(tester).map((m) => m.objectId), ['cup']);
+    });
+
+    testWidgets('a pack is bought with gold and one of it used at once', (
+      tester,
+    ) async {
+      final repository = await pumpGameplay(
+        tester,
+        level: testLevel(),
+        clock: clock.call,
+        gold: 500,
+      );
+
+      await tester.tap(find.byTooltip('İpucu'));
+      await pumpFrames(tester);
+      await tester.tap(
+        find.bySemanticsLabel('Paket al: ${Prices.hintPackSize} ipucu'),
+      );
+      await pumpFrames(tester);
+
+      expect(repository.spent, ['hint_pack', 'free_hint']);
+      expect(repository.gold, 500 - Prices.hintPack);
+      expect(repository.hints, Prices.hintPackSize - 1);
+      expect(find.text('${Prices.hintPackSize - 1}'), findsOneWidget);
+      expect(sessionOf(tester).hintsUsed, 1);
+      expect(hintMarkers(tester).map((m) => m.objectId), ['cup']);
+    });
+
+    testWidgets('without enough gold the pack cannot be chosen', (
+      tester,
+    ) async {
+      final repository = await pumpGameplay(
+        tester,
+        level: testLevel(),
+        clock: clock.call,
+        gold: Prices.hintPack - 1,
+      );
+
+      await tester.tap(find.byTooltip('İpucu'));
+      await pumpFrames(tester);
+      // Enough for one hint: no word of the store yet.
+      expect(find.text('Mağazaya Git'), findsNothing);
+      await tester.tap(
+        find.bySemanticsLabel('Paket al: ${Prices.hintPackSize} ipucu'),
+      );
+      await pumpFrames(tester);
+
+      expect(find.text('İpucun kalmadı'), findsOneWidget);
+      expect(find.text('Mağazaya Git'), findsOneWidget);
+      expect(repository.spent, isEmpty);
+      expect(sessionOf(tester).hintsUsed, 0);
+    });
+
+    testWidgets('with too little gold the store opens over the level', (
+      tester,
+    ) async {
+      await pumpGameplay(
         tester,
         level: testLevel(),
         clock: clock.call,
@@ -237,36 +345,35 @@ void main() {
 
       await tester.tap(find.byTooltip('İpucu'));
       await pumpFrames(tester);
+      expect(find.textContaining('Altının yetmiyor'), findsOneWidget);
+      await tester.tap(find.text('Mağazaya Git'));
+      await pumpFrames(tester, 20);
+      expect(find.byType(StoreScreen), findsOneWidget);
 
-      // An ad is offered instead; saying no gives nothing.
-      expect(find.text('Altının yetmiyor'), findsOneWidget);
-      await tester.tap(find.text('Vazgeç'));
-      await pumpFrames(tester);
-
-      expect(find.text('Altının yetmiyor'), findsNothing);
-      expect(repository.spent, isEmpty);
-      expect(sessionOf(tester).hintsUsed, 0);
-      expect(hintMarkers(tester), isEmpty);
+      // Back from the store: the window again, the level still under it.
+      await tester.tap(find.byType(ArtBackButton));
+      await pumpFrames(tester, 20);
+      expect(find.byType(StoreScreen), findsNothing);
+      expect(find.text('İpucun kalmadı'), findsOneWidget);
+      expect(sessionOf(tester).isPaused, isTrue);
     });
 
-    testWidgets('a watched ad gives the hint for free', (tester) async {
+    testWidgets('a watched ad gives one hint', (tester) async {
       final ads = FakeAdService();
       final repository = await pumpGameplay(
         tester,
         level: testLevel(),
         clock: clock.call,
-        gold: Prices.hint - 1,
         ads: ads,
       );
 
       await tester.tap(find.byTooltip('İpucu'));
       await pumpFrames(tester);
-      await tester.tap(find.text('Reklam İzle, İpucu Al'));
+      await tester.tap(find.bySemanticsLabel('Reklam izle: 1 ipucu'));
       await pumpFrames(tester);
 
       expect(ads.rewardedShown, 1);
       expect(repository.spent, isEmpty);
-      expect(repository.gold, Prices.hint - 1);
       expect(sessionOf(tester).hintsUsed, 1);
       expect(hintMarkers(tester).map((m) => m.objectId), ['cup']);
       // The game goes on after the ad.
@@ -279,18 +386,18 @@ void main() {
         tester,
         level: testLevel(),
         clock: clock.call,
-        gold: 0,
         ads: ads,
       );
 
       await tester.tap(find.byTooltip('İpucu'));
       await pumpFrames(tester);
-      await tester.tap(find.text('Reklam İzle, İpucu Al'));
+      await tester.tap(find.bySemanticsLabel('Reklam izle: 1 ipucu'));
       await pumpFrames(tester);
 
       expect(ads.rewardedShown, 1);
       expect(sessionOf(tester).hintsUsed, 0);
       expect(hintMarkers(tester), isEmpty);
+      expect(acceptsTaps(tester), isTrue);
     });
   });
 }

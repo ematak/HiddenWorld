@@ -7,25 +7,63 @@ import '../../features/home/presentation/home_screen.dart';
 import '../../features/monetization/presentation/store_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
+import '../../features/treasure_road/presentation/treasure_road_screen.dart';
 import 'app_routes.dart';
+import 'main_shell.dart';
 
-/// Routes are nested so the system back button walks from a level or the
-/// settings back to home.
+/// The store, home and settings are tabs under one bar that stays put; a
+/// level and the treasure road cover the whole screen, bar and all, and the
+/// system back button walks from them back to home.
 final appRouterProvider = Provider<GoRouter>((ref) {
+  final root = GlobalKey<NavigatorState>();
   final router = GoRouter(
+    navigatorKey: root,
     initialLocation: AppRoutes.splash,
     routes: [
       GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashScreen()),
-      GoRoute(
-        path: AppRoutes.home,
-        builder: (_, _) => const HomeScreen(),
-        routes: [
-          GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
-          GoRoute(path: 'store', builder: (_, _) => const StoreScreen()),
-          GoRoute(
-            path: 'play/:levelId',
-            builder: (_, state) =>
-                GameplayScreen(levelId: state.pathParameters['levelId']!),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => MainShell(shell: shell),
+        branches: [
+          // Built up front, so the first visit to a tab does not stall.
+          StatefulShellBranch(
+            preload: true,
+            routes: [
+              GoRoute(
+                path: AppRoutes.store,
+                builder: (_, _) => const StoreScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.home,
+                builder: (_, _) => const HomeScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'road',
+                    parentNavigatorKey: root,
+                    builder: (_, _) => const TreasureRoadScreen(),
+                  ),
+                  GoRoute(
+                    path: 'play/:levelId',
+                    parentNavigatorKey: root,
+                    builder: (_, state) => GameplayScreen(
+                      levelId: state.pathParameters['levelId']!,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            preload: true,
+            routes: [
+              GoRoute(
+                path: AppRoutes.settings,
+                builder: (_, _) => const SettingsScreen(),
+              ),
+            ],
           ),
         ],
       ),

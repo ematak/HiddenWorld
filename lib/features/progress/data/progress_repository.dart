@@ -49,6 +49,18 @@ abstract interface class ProgressRepository {
     String? referenceId,
     required DateTime at,
   });
+
+  /// Uses one free hint, if the player has one; returns whether it did.
+  Future<bool> trySpendFreeHint({String? referenceId, required DateTime at});
+
+  /// Buys [count] hints for [price] gold if the balance covers it; returns
+  /// whether it did. The gold and the hints change in one transaction.
+  Future<bool> tryBuyHints(
+    int count, {
+    required int price,
+    String? referenceId,
+    required DateTime at,
+  });
 }
 
 class DriftProgressRepository implements ProgressRepository {
@@ -140,17 +152,26 @@ class DriftProgressRepository implements ProgressRepository {
       if (await _db.ledgerEntryExists(gift.reason, gift.referenceId)) {
         return false;
       }
-      await _db
-          .into(_db.currencyLedgerTable)
-          .insert(
-            CurrencyLedgerTableCompanion.insert(
-              currency: Currency.gold,
-              amount: gift.gold,
-              reason: gift.reason,
-              referenceId: Value(gift.referenceId),
-              createdAt: at,
-            ),
-          );
+      // A gold line even for hints alone: it marks the gift paid.
+      for (final (currency, amount) in [
+        (Currency.gold, gift.gold),
+        if (gift.hints > 0) (Currency.hint, gift.hints),
+      ]) {
+        if (currency == Currency.gold && amount == 0 && gift.hints > 0) {
+          continue;
+        }
+        await _db
+            .into(_db.currencyLedgerTable)
+            .insert(
+              CurrencyLedgerTableCompanion.insert(
+                currency: currency,
+                amount: amount,
+                reason: gift.reason,
+                referenceId: Value(gift.referenceId),
+                createdAt: at,
+              ),
+            );
+      }
       return true;
     });
   }
@@ -165,18 +186,76 @@ class DriftProgressRepository implements ProgressRepository {
     required String reason,
     String? referenceId,
     required DateTime at,
+  }) => _trySpend(
+    Currency.gold,
+    amount,
+    reason: reason,
+    referenceId: referenceId,
+    at: at,
+  );
+
+  @override
+  Future<bool> trySpendFreeHint({String? referenceId, required DateTime at}) =>
+      _trySpend(
+        Currency.hint,
+        1,
+        reason: LedgerReason.hint,
+        referenceId: referenceId,
+        at: at,
+      );
+
+  @override
+  Future<bool> tryBuyHints(
+    int count, {
+    required int price,
+    String? referenceId,
+    required DateTime at,
+  }) {
+    if (count <= 0) {
+      throw ArgumentError.value(count, 'count', 'must be positive');
+    }
+    return _db.transaction(() async {
+      final paid = await _trySpend(
+        Currency.gold,
+        price,
+        reason: LedgerReason.hintPack,
+        referenceId: referenceId,
+        at: at,
+      );
+      if (!paid) return false;
+      await _db
+          .into(_db.currencyLedgerTable)
+          .insert(
+            CurrencyLedgerTableCompanion.insert(
+              currency: Currency.hint,
+              amount: count,
+              reason: LedgerReason.hintPack,
+              referenceId: Value(referenceId),
+              createdAt: at,
+            ),
+          );
+      return true;
+    });
+  }
+
+  Future<bool> _trySpend(
+    Currency currency,
+    int amount, {
+    required String reason,
+    String? referenceId,
+    required DateTime at,
   }) {
     if (amount <= 0) {
       throw ArgumentError.value(amount, 'amount', 'must be positive');
     }
     return _db.transaction(() async {
-      final balance = await _db.balanceOf(Currency.gold);
+      final balance = await _db.balanceOf(currency);
       if (balance < amount) return false;
       await _db
           .into(_db.currencyLedgerTable)
           .insert(
             CurrencyLedgerTableCompanion.insert(
-              currency: Currency.gold,
+              currency: currency,
               amount: -amount,
               reason: reason,
               referenceId: Value(referenceId),

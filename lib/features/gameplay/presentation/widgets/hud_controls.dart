@@ -72,111 +72,74 @@ class HudIconButton extends StatelessWidget {
   );
 }
 
-/// Buys a hint: a big round button that floats over the scene, with the
-/// price on it so the cost is never a surprise.
+/// Asks for a hint: a round button with, on its corner, how many hints the
+/// player holds, or a "+" when there are none and a tap offers more.
 class HintButton extends StatelessWidget {
   const HintButton({
     super.key,
-    required this.cost,
     required this.onPressed,
     this.size = defaultSize,
-    this.priceBeside = false,
+    this.hints = 0,
   });
 
-  final int cost;
+  /// Hints held: from chests and packs.
+  final int hints;
   final VoidCallback? onPressed;
   final double size;
-
-  /// The price on a tag coming out from behind the button, one piece with
-  /// it, rather than on its foot: for a small button, which the tag would
-  /// cover.
-  final bool priceBeside;
 
   static const double defaultSize = 62;
 
   @override
   Widget build(BuildContext context) {
-    // The whole square takes the tap, the price tag too: a tap there
-    // used to fall through to the scene and count as a miss.
+    final badge = size * 0.46;
+    // The badge stands out over the corner; the box is as wide on both
+    // sides, so the button is in its middle.
+    final out = badge * 0.3;
+    // The whole square takes the tap, the badge too: a tap there would
+    // otherwise fall through to the scene and count as a miss.
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onPressed,
-      child: _buildFace(),
-    );
-  }
-
-  Widget _buildFace() {
-    final button = ArtIconButton(
-      icon: GameArt.hint,
-      tooltip: 'İpucu',
-      green: true,
-      size: size,
-      onPressed: onPressed,
-    );
-    if (priceBeside) {
-      return Stack(
-        alignment: Alignment.centerLeft,
-        children: [
-          Padding(
-            padding: EdgeInsets.only(left: size / 2),
-            child: IgnorePointer(
-              child: Container(
-                height: size * 0.62,
-                padding: EdgeInsets.only(left: size / 2 + 4, right: 9),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF5A3A22),
-                  borderRadius: BorderRadius.horizontal(
-                    right: Radius.circular(size),
+      child: SizedBox(
+        width: size + 2 * out,
+        height: size + out,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: out,
+              bottom: 0,
+              child: ArtIconButton(
+                icon: GameArt.hint,
+                tooltip: 'İpucu',
+                green: true,
+                size: size,
+                onPressed: onPressed,
+              ),
+            ),
+            Positioned(
+              right: 0,
+              top: 0,
+              child: IgnorePointer(
+                child: Container(
+                  constraints: BoxConstraints(minWidth: badge),
+                  height: badge,
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: hints > 0
+                        ? const Color(0xFFD84315)
+                        : const Color(0xFF2E7D32),
+                    borderRadius: BorderRadius.circular(badge),
+                    border: Border.all(color: Colors.white, width: 2),
                   ),
-                  border: Border.all(color: const Color(0xFFE0B84E), width: 2),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 3,
-                  children: [
-                    const GameIcon(GameArt.coin, size: 16),
-                    Text(
-                      '$cost',
-                      style: gameLettering(14, color: GameArt.gold),
-                    ),
-                  ],
+                  child: Text(
+                    hints > 0 ? '$hints' : '+',
+                    style: gameLettering(badge * 0.6),
+                  ),
                 ),
               ),
             ),
-          ),
-          button,
-        ],
-      );
-    }
-    return SizedBox(
-      width: size + 8,
-      height: size + 8,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Positioned(left: 0, top: 0, child: button),
-          // The price, on a coin tag at the button's foot.
-          Positioned(right: -6, bottom: 0, child: _priceTag()),
-        ],
-      ),
-    );
-  }
-
-  Widget _priceTag() {
-    return IgnorePointer(
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(3, 1, 7, 1),
-        decoration: BoxDecoration(
-          color: const Color(0xFF5A3A22),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFFE0B84E), width: 2),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 2,
-          children: [
-            const GameIcon(GameArt.coin, size: 16),
-            Text('$cost', style: gameLettering(13, color: GameArt.gold)),
           ],
         ),
       ),

@@ -35,6 +35,11 @@ abstract final class AdUnits {
         : 'ca-app-pub-3940256099942544/1033173712',
   );
 
+  /// A release build for testing on our own phones: built with
+  /// `--dart-define=TEST_ADS=true`, it shows Google's test ads, never real
+  /// ones, which we must not see or tap ourselves.
+  static const bool _testAds = bool.fromEnvironment('TEST_ADS');
+
   static String _pick({required String real, required String test}) =>
-      kReleaseMode && real.isNotEmpty ? real : test;
+      kReleaseMode && !_testAds && real.isNotEmpty ? real : test;
 }
