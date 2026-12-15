@@ -218,7 +218,7 @@ class HiddenObjectGame extends FlameGame {
         ]);
         if (layer != null) _collect(object.id, layer);
       case Miss():
-        world.add(MissMarker(center: scene, radius: 18 * screenUnit));
+        world.add(MissMarker(center: scene, radius: 16 * screenUnit));
       case AlreadyFound() || SessionOver():
         break;
     }

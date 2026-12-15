@@ -18,6 +18,7 @@ import '../../level/presentation/difficulty_badge.dart';
 import '../../notifications/presentation/reminder_prompt.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../treasure_road/presentation/treasure_road_button.dart';
+import '../../update/app_update.dart';
 
 /// A test build can open one level again: built with
 /// `--dart-define=REPLAY_LEVEL=s01_r2`, "Haydi Başlayalım!" opens that level, whatever
@@ -58,6 +59,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.initState();
     // Paid once per player; later visits find it already claimed.
     unawaited(_claim(const Gift.welcome(), 'Hoş geldin!'));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(offerUpdateOnce(context, ref));
+    });
   }
 
   /// After the first finished level, once: may the game send reminders?

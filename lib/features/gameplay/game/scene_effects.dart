@@ -193,28 +193,85 @@ class SparkleBurst extends PositionComponent {
   }
 }
 
-/// Short red ring where a tap hit nothing.
-class MissMarker extends CircleComponent {
-  MissMarker({required Vector2 center, required double radius})
+/// A soft round cross where a tap hit nothing: it pops up, shakes its
+/// head "no", then floats up a little and fades away.
+class MissMarker extends PositionComponent {
+  MissMarker({required Vector2 center, required this.radius})
     : super(
         position: center,
-        radius: radius,
+        size: Vector2.all(radius * 2),
         anchor: Anchor.center,
         priority: _feedbackPriority,
-        paint: Paint()
-          ..color = SceneColors.miss
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = radius / 5,
       );
 
+  final double radius;
+
+  static const double _pop = 0.16;
+  static const double _shake = 0.34;
+  static const double _fade = 0.36;
+
+  static const Color _face = Color(0xFFF08A7E);
+  static const Color _edge = Color(0xFFB9534A);
+  static const Color _mark = Color(0xFFFFF6E8);
+
+  double _age = 0;
+
+  final Paint _paint = Paint()..isAntiAlias = true;
+
   @override
-  Future<void> onLoad() async {
-    await add(
-      OpacityEffect.fadeOut(
-        EffectController(duration: 0.4),
-        onComplete: removeFromParent,
-      ),
+  void update(double dt) {
+    super.update(dt);
+    _age += dt;
+    if (_age >= _pop + _shake + _fade) removeFromParent();
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final grow = (_age / _pop).clamp(0.0, 1.0);
+    final shook = ((_age - _pop) / _shake).clamp(0.0, 1.0);
+    final gone = ((_age - _pop - _shake) / _fade).clamp(0.0, 1.0);
+    // Pops a little past full size, and shrinks a little as it goes.
+    final scale =
+        (grow < 1 ? Curves.easeOutBack.transform(grow) : 1.0) *
+        (1 - 0.3 * gone);
+    final alpha = 1 - Curves.easeIn.transform(gone);
+    if (alpha <= 0 || scale <= 0) return;
+    // Two quick turns each way, dying down.
+    final tilt = shook > 0 && shook < 1
+        ? math.sin(shook * math.pi * 4) * 0.32 * (1 - shook)
+        : 0.0;
+
+    Color a(Color c) => c.withValues(alpha: c.a * alpha);
+    final r = radius * scale;
+    canvas
+      ..save()
+      ..translate(radius, radius - radius * 0.6 * gone)
+      ..rotate(tilt);
+    canvas.drawCircle(
+      Offset(0, r * 0.1),
+      r,
+      _paint
+        ..style = PaintingStyle.fill
+        ..color = a(const Color(0x40000000)),
     );
+    canvas.drawCircle(Offset.zero, r, _paint..color = a(_edge));
+    canvas.drawCircle(Offset.zero, r * 0.84, _paint..color = a(_face));
+    // A little shine, top left.
+    canvas.drawCircle(
+      Offset(-r * 0.36, -r * 0.4),
+      r * 0.14,
+      _paint..color = a(const Color(0x99FFFFFF)),
+    );
+    final arm = r * 0.34;
+    _paint
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = r * 0.24
+      ..color = a(_mark);
+    canvas
+      ..drawLine(Offset(-arm, -arm), Offset(arm, arm), _paint)
+      ..drawLine(Offset(arm, -arm), Offset(-arm, arm), _paint)
+      ..restore();
   }
 }
 

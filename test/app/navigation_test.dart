@@ -20,6 +20,7 @@ import 'package:hidden_world/features/settings/domain/app_settings.dart';
 import 'package:hidden_world/features/splash/presentation/splash_screen.dart';
 import 'package:hidden_world/features/treasure_road/application/treasure_road_providers.dart';
 import 'package:hidden_world/features/treasure_road/domain/treasure_road.dart';
+import 'package:hidden_world/features/update/app_update.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/fake_audio_and_settings.dart';
@@ -36,6 +37,7 @@ Future<void> _pumpApp(
   FakeSettingsRepository? settings,
   FakeAdService? ads,
   FakeTreasureRoadRepository? road,
+  AppUpdates? updates,
 }) async {
   // The menus' endless motions (the floating title, the breathing "Haydi Başlayalım!")
   // rest when animations are turned down, as here, so screens can settle.
@@ -58,6 +60,7 @@ Future<void> _pumpApp(
           settings ?? FakeSettingsRepository(),
         ),
         if (ads != null) adServiceProvider.overrideWithValue(ads),
+        if (updates != null) appUpdatesProvider.overrideWithValue(updates),
         // Pictures never finish decoding in widget tests.
         imagePreloaderProvider.overrideWithValue((_, _) async {}),
       ],
@@ -265,6 +268,32 @@ void main() {
     await tester.pumpAndSettle();
     await _back(tester);
     expect(progress.gold, 100);
+  });
+
+  group('update', () {
+    testWidgets('a newer version is offered once and installed', (
+      tester,
+    ) async {
+      resetUpdateCheck();
+      final updates = _FakeUpdates(hasUpdate: true);
+      await _pumpApp(tester, FakeLevelRepository(), updates: updates);
+
+      expect(find.text('Yeni sürüm hazır!'), findsOneWidget);
+      await tester.tap(find.text('Güncelle'));
+      await tester.pumpAndSettle();
+      expect(updates.installs, 1);
+    });
+
+    testWidgets('later closes the offer without installing', (tester) async {
+      resetUpdateCheck();
+      final updates = _FakeUpdates(hasUpdate: true);
+      await _pumpApp(tester, FakeLevelRepository(), updates: updates);
+
+      await tester.tap(find.text('Sonra'));
+      await tester.pumpAndSettle();
+      expect(find.text('Yeni sürüm hazır!'), findsNothing);
+      expect(updates.installs, 0);
+    });
   });
 
   group('daily cards', () {
@@ -587,4 +616,17 @@ void main() {
 
     expect(find.text('Sayfa bulunamadı'), findsOneWidget);
   });
+}
+
+class _FakeUpdates implements AppUpdates {
+  _FakeUpdates({required this.hasUpdate});
+
+  final bool hasUpdate;
+  int installs = 0;
+
+  @override
+  Future<bool> available() async => hasUpdate;
+
+  @override
+  Future<void> install() async => installs++;
 }

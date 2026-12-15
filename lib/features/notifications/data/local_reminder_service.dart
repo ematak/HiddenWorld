@@ -29,10 +29,21 @@ class LocalReminderService implements ReminderService {
         AndroidFlutterLocalNotificationsPlugin
       >();
 
+  IOSFlutterLocalNotificationsPlugin? get _ios => _plugin
+      .resolvePlatformSpecificImplementation<
+        IOSFlutterLocalNotificationsPlugin
+      >();
+
   Future<bool> _init() => _ready ??= _plugin
       .initialize(
         settings: const InitializationSettings(
           android: AndroidInitializationSettings('ic_notification'),
+          // Permission is asked later, by askPermission, never at start.
+          iOS: DarwinInitializationSettings(
+            requestAlertPermission: false,
+            requestBadgePermission: false,
+            requestSoundPermission: false,
+          ),
         ),
       )
       .then((ok) => ok ?? false);
@@ -40,12 +51,20 @@ class LocalReminderService implements ReminderService {
   @override
   Future<bool> allowed() async {
     if (!await _init()) return false;
+    final ios = _ios;
+    if (ios != null) {
+      return (await ios.checkPermissions())?.isEnabled ?? false;
+    }
     return await _android?.areNotificationsEnabled() ?? false;
   }
 
   @override
   Future<bool> askPermission() async {
     if (!await _init()) return false;
+    final ios = _ios;
+    if (ios != null) {
+      return await ios.requestPermissions(alert: true, sound: true) ?? false;
+    }
     return await _android?.requestNotificationsPermission() ?? false;
   }
 
@@ -59,7 +78,10 @@ class LocalReminderService implements ReminderService {
           id: reminder.id,
           // An instant: the plan is already in the player's local time.
           scheduledDate: tz.TZDateTime.from(reminder.at, tz.UTC),
-          notificationDetails: const NotificationDetails(android: _channel),
+          notificationDetails: const NotificationDetails(
+            android: _channel,
+            iOS: DarwinNotificationDetails(),
+          ),
           // A few minutes late is fine; exact alarms need a permission.
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
           title: reminder.title,

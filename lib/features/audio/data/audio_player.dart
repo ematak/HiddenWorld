@@ -85,9 +85,15 @@ class FlameAudioPlayer implements AudioPlayer {
   );
 
   Future<List<ap.AudioPlayer>> _playersFor(Sound sound) =>
-      _effects[sound] ??= Future.wait([
-        for (var i = 0; i < _playersPerSound; i++) _newEffectPlayer(sound),
-      ]);
+      _effects[sound] ??= _newEffectPlayers(sound);
+
+  /// One after another, never together: on Android a low-latency player
+  /// takes the loaded sound of the first player of the same file. Made
+  /// together, the second came before the first had loaded, took nothing,
+  /// and stayed silent: every other find made no sound.
+  static Future<List<ap.AudioPlayer>> _newEffectPlayers(Sound sound) async => [
+    for (var i = 0; i < _playersPerSound; i++) await _newEffectPlayer(sound),
+  ];
 
   static Future<ap.AudioPlayer> _newEffectPlayer(Sound sound) async {
     final player = ap.AudioPlayer()

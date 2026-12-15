@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:vibration/vibration.dart';
 
 import '../../settings/application/settings_providers.dart';
 import '../../settings/domain/app_settings.dart';
@@ -28,7 +29,7 @@ class GameFeedback {
 
   void found() => _emit(Sound.find, HapticFeedback.selectionClick);
 
-  void missed() => _emit(Sound.miss, HapticFeedback.lightImpact);
+  void missed() => _emit(Sound.miss, _buzz);
 
   void hint() => _emit(Sound.hint, null);
 
@@ -39,5 +40,15 @@ class GameFeedback {
   void _emit(Sound sound, Future<void> Function()? haptic) {
     if (settings.soundEffects) player.play(sound);
     if (settings.haptics && haptic != null) unawaited(haptic());
+  }
+
+  /// A short buzz that is felt: the system's light tap is too faint on
+  /// many phones, or off with their touch feedback.
+  static Future<void> _buzz() async {
+    try {
+      await Vibration.vibrate(duration: 45, amplitude: 140);
+    } on Object {
+      // No vibrator, or none in tests: nothing to feel.
+    }
   }
 }
