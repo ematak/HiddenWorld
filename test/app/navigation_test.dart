@@ -296,6 +296,22 @@ void main() {
     });
   });
 
+  group('games corner', () {
+    testWidgets('opens from home with its games and the streak', (
+      tester,
+    ) async {
+      await _pumpApp(tester, FakeLevelRepository());
+      await tester.tap(find.bySemanticsLabel('Oyunlar: Oyna!'));
+      await tester.pumpAndSettle();
+      expect(find.text('Günün Bulmacası'), findsOneWidget);
+      expect(find.text('Hafıza Kartları'), findsOneWidget);
+      expect(find.text('Kelime Tahmini'), findsOneWidget);
+      expect(find.textContaining('Seri başlat'), findsOneWidget);
+      await _back(tester);
+      expect(_play, findsOneWidget);
+    });
+  });
+
   group('daily cards', () {
     Finder closed() => find.bySemanticsLabel('Kapalı kart');
 

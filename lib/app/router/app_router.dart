@@ -4,6 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/gameplay/presentation/gameplay_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/mini_games/presentation/daily_puzzle_screen.dart';
+import '../../features/mini_games/presentation/memory_game_screen.dart';
+import '../../features/mini_games/presentation/mini_games_screen.dart';
+import '../../features/mini_games/presentation/word_game_screen.dart';
 import '../../features/monetization/presentation/store_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
@@ -44,6 +48,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     path: 'road',
                     parentNavigatorKey: root,
                     builder: (_, _) => const TreasureRoadScreen(),
+                  ),
+                  GoRoute(
+                    path: 'games',
+                    parentNavigatorKey: root,
+                    builder: (_, _) => const MiniGamesScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'daily',
+                        parentNavigatorKey: root,
+                        builder: (_, _) => const DailyPuzzleScreen(),
+                      ),
+                      GoRoute(
+                        path: 'memory',
+                        parentNavigatorKey: root,
+                        builder: (_, _) => const MemoryGameScreen(),
+                      ),
+                      GoRoute(
+                        path: 'words',
+                        parentNavigatorKey: root,
+                        builder: (_, _) => const WordGameScreen(),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'play/:levelId',

@@ -24,3 +24,31 @@ class PauseOverlay extends StatelessWidget {
     );
   }
 }
+
+/// Covers the scene once the clock of a timed play has run out.
+class TimeUpOverlay extends StatelessWidget {
+  const TimeUpOverlay({
+    super.key,
+    required this.onRetry,
+    required this.onExit,
+    this.exitLabel = 'Ana Menü',
+  });
+
+  final VoidCallback onRetry;
+  final VoidCallback onExit;
+  final String exitLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return GameOverlayCard(
+      title: 'Süre Doldu',
+      secondaryLabel: exitLabel,
+      onSecondary: onExit,
+      primaryLabel: 'Tekrar Dene',
+      onPrimary: onRetry,
+      children: const [
+        OverlayParagraph('Bu sefer yetişemedin. Bir daha dene, bu kez olur!'),
+      ],
+    );
+  }
+}

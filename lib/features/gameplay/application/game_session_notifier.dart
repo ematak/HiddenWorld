@@ -20,9 +20,26 @@ class GameSessionNotifier extends Notifier<GameSession> {
   /// Wrong taps a play allows: the next one after the last life ends it.
   static const int lives = 3;
 
+  /// Seconds a wrong tap takes off the clock of a timed level.
+  static const Duration missPenalty = Duration(seconds: 5);
+
   @override
-  GameSession build() =>
-      GameSession.start(level, startedAt: _now(), lives: lives);
+  GameSession build() {
+    final seconds = level.timeLimitSeconds;
+    return GameSession.start(
+      level,
+      startedAt: _now(),
+      lives: lives,
+      timeLimit: seconds == null ? null : Duration(seconds: seconds),
+      missPenalty: seconds == null ? Duration.zero : missPenalty,
+    );
+  }
+
+  /// Ends a timed play whose clock has run out.
+  void expire() {
+    final next = state.expireIfDue(_now());
+    if (!identical(next, state)) state = next;
+  }
 
   TapOutcome tap(ScenePoint point, {required double tolerance}) {
     final (next, outcome) = state.tap(point, tolerance: tolerance, at: _now());

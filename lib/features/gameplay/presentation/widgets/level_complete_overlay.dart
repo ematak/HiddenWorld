@@ -26,6 +26,7 @@ class LevelCompleteOverlay extends StatefulWidget {
     required this.onExit,
     this.onNext,
     this.onDoubleGold,
+    this.exitLabel = 'Ana Menü',
   });
 
   final int misses;
@@ -41,6 +42,9 @@ class LevelCompleteOverlay extends StatefulWidget {
 
   /// Opens the next level; null after the last one.
   final VoidCallback? onNext;
+
+  /// The button that leaves.
+  final String exitLabel;
 
   /// Shows a rewarded ad and, once watched, adds the level's gold again;
   /// completes with whether it did. Null hides the offer.
@@ -292,7 +296,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                             children: [
                               if (onNext != null)
                                 ArtButton(
-                                  label: 'Ana Menü',
+                                  label: widget.exitLabel,
                                   icon: GameArt.home,
                                   onPressed: widget.onExit,
                                   color: ArtButtonColor.blue,
@@ -301,7 +305,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                                 ),
                               ArtButton(
                                 label: onNext == null
-                                    ? 'Ana Menü'
+                                    ? widget.exitLabel
                                     : 'Sonraki Bölüm',
                                 onPressed: onNext ?? widget.onExit,
                                 height: 52,

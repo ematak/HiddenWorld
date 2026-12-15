@@ -15,6 +15,7 @@ import '../../level/application/level_providers.dart';
 import '../../level/domain/level_catalog.dart';
 import '../../level/domain/level_difficulty.dart';
 import '../../level/presentation/difficulty_badge.dart';
+import '../../mini_games/presentation/mini_games_screen.dart';
 import '../../notifications/presentation/reminder_prompt.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../treasure_road/presentation/treasure_road_button.dart';
@@ -162,6 +163,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               children: [
                                 const TreasureRoadButton(),
                                 _DailyGiftButton(claimed: dailyClaimed),
+                                const MiniGamesButton(),
                               ],
                             ),
                           ),

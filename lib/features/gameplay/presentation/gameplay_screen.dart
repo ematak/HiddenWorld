@@ -76,6 +76,26 @@ class GameplayScreen extends ConsumerWidget {
   }
 }
 
+/// A play outside the levels of the game, such as the daily puzzle: it
+/// pays its own reward, never moves the treasure road, and has no next
+/// level.
+class SpecialPlay {
+  const SpecialPlay({
+    required this.route,
+    required this.finish,
+    this.exitLabel = 'Ana Menü',
+  });
+
+  /// Where playing again starts.
+  final String route;
+
+  /// Pays the reward of a finish.
+  final Future<LevelReward> Function(GameSession session) finish;
+
+  /// The button that leaves.
+  final String exitLabel;
+}
+
 /// The game itself: scene, HUD and overlays.
 class GameplayView extends ConsumerStatefulWidget {
   const GameplayView({
@@ -83,10 +103,14 @@ class GameplayView extends ConsumerStatefulWidget {
     required this.level,
     required this.sceneImage,
     this.objectSprites = const {},
+    this.special,
   });
 
   final Level level;
   final ui.Image sceneImage;
+
+  /// Set for a play outside the game's levels.
+  final SpecialPlay? special;
 
   /// Decoded object layers, by object id (see [HiddenObjectGame]).
   final Map<String, ui.Image> objectSprites;
@@ -140,6 +164,23 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   LevelDifficulty get _difficulty =>
       ref.read(levelCatalogProvider).value?.difficultyOf(widget.level.id) ??
       LevelDifficulty.normal;
+
+  /// Checks the clock of a timed play, and redraws its seconds.
+  Timer? _clock;
+
+  /// Seconds last shown on the clock.
+  int? _secondsShown;
+
+  void _tick() {
+    final session = ref.read(gameSessionProvider(_setup));
+    if (session.isOver) return;
+    _notifier.expire();
+    final left = session.timeLeftAt(ref.read(clockProvider)());
+    final seconds = left == null ? null : (left.inMilliseconds / 1000).ceil();
+    if (seconds != _secondsShown && mounted) {
+      setState(() => _secondsShown = seconds);
+    }
+  }
 
   GameSessionNotifier get _notifier =>
       ref.read(gameSessionProvider(_setup).notifier);
@@ -233,11 +274,18 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     super.initState();
     // Leaving the app pauses the game, so the clock never runs unseen.
     _lifecycle = AppLifecycleListener(onHide: () => _notifier.pause());
+    if (_setup.timeLimitSeconds != null) {
+      _clock = Timer.periodic(
+        const Duration(milliseconds: 250),
+        (_) => _tick(),
+      );
+    }
   }
 
   @override
   void dispose() {
     _stillTimer?.cancel();
+    _clock?.cancel();
     _sceneStill?.dispose();
     _lifecycle.dispose();
     _trayScroll.dispose();
@@ -246,6 +294,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
 
   /// Goes to the level after this one; null after the last level.
   VoidCallback? _nextLevelAction() {
+    if (widget.special != null) return null;
     final next = ref
         .watch(levelCatalogProvider)
         .value
@@ -275,11 +324,14 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   void _retry() {
     _giveUp();
     ref.invalidate(gameSessionProvider(_setup));
-    context.pushReplacement(AppRoutes.level(widget.level.id));
+    context.pushReplacement(
+      widget.special?.route ?? AppRoutes.level(widget.level.id),
+    );
   }
 
   /// Out of lives and not going on: back to the last chest on the road.
   void _giveUp() {
+    if (widget.special != null) return;
     if (ref.read(gameSessionProvider(_setup)).isOutOfLives) {
       unawaited(ref.read(treasureRoadRepositoryProvider).fall());
     }
@@ -452,12 +504,22 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     } else if (!held && wasHeld && !next.isComplete) {
       _game.resumeEngine();
     }
+    if (next.isTimeUp && !(previous?.isTimeUp ?? false)) {
+      ref.read(gameFeedbackProvider).timeUp();
+    }
     final justCompleted = next.isComplete && !(previous?.isComplete ?? false);
     if (!justCompleted) return;
     // Once the last find's sparkle has mostly played, under the darkening
     // backdrop.
     _stillTimer = Timer(_stillDelay, _freezeScene);
     ref.read(gameFeedbackProvider).levelComplete();
+    if (widget.special case final special?) {
+      final reward = special.finish(next);
+      setState(() {
+        _reward = reward;
+      });
+      return;
+    }
     final completedAt = next.completedAt!;
     final number = ref
         .read(levelCatalogProvider)
@@ -570,7 +632,13 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                     children: [
                       if (session.livesLeft case final left?)
                         LivesHearts(left: left, total: session.lives!),
-                      DifficultyBadge(difficulty: difficulty),
+                      if (session.timeLimit != null)
+                        _ClockPill(
+                          seconds:
+                              _secondsShown ?? session.timeLimit!.inSeconds,
+                        )
+                      else
+                        DifficultyBadge(difficulty: difficulty),
                     ],
                   ),
                 ),
@@ -662,6 +730,13 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                 onExit: () => _leaveFinished(() => context.pop()),
                 onNext: _nextLevelAction(),
                 onDoubleGold: _doubleGold,
+                exitLabel: widget.special?.exitLabel ?? 'Ana Menü',
+              )
+            else if (session.isTimeUp)
+              TimeUpOverlay(
+                onRetry: _retry,
+                onExit: () => context.pop(),
+                exitLabel: widget.special?.exitLabel ?? 'Ana Menü',
               )
             else if (session.isOutOfLives)
               OutOfLivesOverlay(
@@ -671,7 +746,9 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                   context.pop();
                 },
                 onExtraLife: _revived ? null : _extraLife,
-                roadAtStake: ref.watch(roadStateProvider).value?.atStake ?? 0,
+                roadAtStake: widget.special != null
+                    ? 0
+                    : ref.watch(roadStateProvider).value?.atStake ?? 0,
               )
             // Paused for the hint window: the window shows, not the pause card.
             else if (session.isPaused && !_buyingHint)
@@ -740,6 +817,40 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// The seconds left of a timed play; red in the last ones.
+class _ClockPill extends StatelessWidget {
+  const _ClockPill({required this.seconds});
+
+  final int seconds;
+
+  @override
+  Widget build(BuildContext context) {
+    final late = seconds <= 15;
+    final text =
+        '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+    return Semantics(
+      label: 'Kalan süre $text',
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        decoration: BoxDecoration(
+          color: late ? const Color(0xFFC62828) : const Color(0x66000000),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: const Color(0xFFFFD66B), width: 1.5),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 4,
+          children: [
+            const Icon(Icons.timer_outlined, color: Colors.white, size: 18),
+            Text(text, style: embossedLettering(18, edge: woodEdge)),
+          ],
+        ),
+      ),
     );
   }
 }

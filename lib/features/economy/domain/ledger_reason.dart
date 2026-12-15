@@ -19,4 +19,10 @@ abstract final class LedgerReason {
 
   /// A card picked after a shuffle of the daily cards.
   static const String dailyCards = 'daily_cards';
+
+  /// The reward of a mini game, once per play up to a daily limit.
+  static const String miniGame = 'mini_game';
+
+  /// The reward for another day in a row of the daily puzzle.
+  static const String streak = 'streak';
 }
