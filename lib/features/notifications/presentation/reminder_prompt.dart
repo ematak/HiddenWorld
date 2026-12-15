@@ -17,8 +17,15 @@ Future<void> askForRemindersOnce(BuildContext context, WidgetRef ref) async {
   if (settings == null || settings.remindersAsked) return;
   final repository = ref.read(settingsRepositoryProvider);
   final service = ref.read(reminderServiceProvider);
+  if (await service.allowed()) {
+    await repository.setFlag(SettingKeys.remindersAsked, enabled: true);
+    return;
+  }
+  if (!context.mounted) return;
+  // Marked once the question is really on screen: a try that could not
+  // show it comes back the next time.
   await repository.setFlag(SettingKeys.remindersAsked, enabled: true);
-  if (await service.allowed() || !context.mounted) return;
+  if (!context.mounted) return;
 
   final wanted = await showDialog<bool>(
     context: context,

@@ -9,6 +9,10 @@ abstract final class AppRoutes {
   static const String dailyPuzzle = '/home/games/daily';
   static const String memoryGame = '/home/games/memory';
   static const String wordGame = '/home/games/words';
+  static const String sudoku = '/home/games/sudoku';
+  static const String missingObject = '/home/games/missing';
+  static const String treasureHunt = '/home/games/treasure';
+  static const String shadowMatch = '/home/games/shadows';
 
   static String level(String levelId) => '/home/play/$levelId';
 }

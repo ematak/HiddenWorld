@@ -11,17 +11,13 @@ import '../../../core/providers/clock_provider.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/game_ui.dart';
 import '../../audio/application/game_feedback.dart';
-import '../../economy/domain/currency.dart';
 import '../../economy/domain/gifts.dart';
 import '../../economy/domain/ledger_reason.dart';
-import '../../economy/domain/prices.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level.dart';
 import '../../level/domain/level_difficulty.dart';
 import '../../level/presentation/difficulty_badge.dart';
 import '../../monetization/application/monetization_providers.dart';
-import '../../monetization/presentation/rewarded_ad_button.dart';
-import '../../monetization/presentation/store_screen.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../progress/domain/level_progress.dart';
 import '../../treasure_road/application/treasure_road_providers.dart';
@@ -31,7 +27,7 @@ import '../domain/game_session.dart';
 import '../domain/scene_hit_tester.dart';
 import '../game/hidden_object_game.dart';
 import 'widgets/flying_object.dart';
-import 'widgets/hint_shop.dart';
+import 'widgets/hint_buying.dart';
 import 'widgets/hint_spotlight.dart';
 import 'widgets/hud_controls.dart';
 import 'widgets/level_complete_overlay.dart';
@@ -369,68 +365,13 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     return true;
   }
 
-  /// Out of hints: the window with a pack for gold and a hint for an ad.
-  /// Completes with whether the player now has a hint to see, its cost
-  /// settled.
+  /// Out of hints: the shop, with the play paused meanwhile.
   Future<bool> _getHint() async {
     _notifier.pause();
     try {
-      final wallet = ref.read(progressRepositoryProvider);
-      while (true) {
-        // Waited for: the play screen does not keep the balance loaded.
-        final gold = await wallet.watchBalance(Currency.gold).first;
-        if (!mounted) return false;
-        final choice = await showHintShop(context, gold: gold);
-        if (!mounted) return false;
-        if (choice != HintChoice.store) return await _takeHint(choice);
-        // To the store over the level; back here, the window again.
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => const StoreScreen(showBack: true),
-          ),
-        );
-        if (!mounted) return false;
-      }
+      return await getHintFromShop(context, ref, referenceId: widget.level.id);
     } finally {
       if (mounted) _notifier.resume();
-    }
-  }
-
-  /// Pays for a hint the way the player chose.
-  Future<bool> _takeHint(HintChoice? choice) async {
-    final wallet = ref.read(progressRepositoryProvider);
-    final now = ref.read(clockProvider)();
-    switch (choice) {
-      case HintChoice.single:
-        return wallet.trySpendGold(
-          Prices.hint,
-          reason: LedgerReason.hint,
-          referenceId: widget.level.id,
-          at: now,
-        );
-      case HintChoice.pack:
-        // The pack, then one of its hints for this object.
-        return await wallet.tryBuyHints(
-              Prices.hintPackSize,
-              price: Prices.hintPack,
-              referenceId: widget.level.id,
-              at: now,
-            ) &&
-            await wallet.trySpendFreeHint(
-              referenceId: widget.level.id,
-              at: now,
-            );
-      case HintChoice.ad:
-        final earned = await ref.read(adServiceProvider).showRewarded();
-        if (!earned && mounted) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(const SnackBar(content: Text(adUnavailableMessage)));
-        }
-        return earned;
-      case HintChoice.store:
-      case null:
-        return false;
     }
   }
 

@@ -43,7 +43,7 @@ final objectPicturesProvider = FutureProvider<List<ObjectPicture>>((ref) async {
 const int dailyPuzzleObjects = 8;
 
 /// Seconds the daily puzzle gives.
-const int dailyPuzzleSeconds = 120;
+const int dailyPuzzleSeconds = 60;
 
 /// The daily puzzle of the day [day] (a [dayNumber]): a scene of the game
 /// picked by the date, with [dailyPuzzleObjects] of its objects to find
@@ -80,3 +80,18 @@ final miniGamesStatusProvider = FutureProvider.autoDispose<MiniGamesStatus>(
   ),
   retry: noRetry,
 );
+
+/// Each scene picture of the game once, for the treasure hunt.
+final scenePicturesProvider = FutureProvider<List<SceneImage>>((ref) async {
+  final repository = ref.watch(levelRepositoryProvider);
+  final catalog = await ref.watch(levelCatalogProvider.future);
+  final byAsset = <String, String>{};
+  for (final world in catalog.worlds) {
+    for (final level in world.levels) {
+      byAsset.putIfAbsent(level.asset, () => level.id);
+    }
+  }
+  return [
+    for (final id in byAsset.values) (await repository.loadLevel(id)).scene,
+  ];
+}, retry: noRetry);

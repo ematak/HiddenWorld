@@ -10,8 +10,16 @@ import 'package:hidden_world/features/level/domain/level.dart';
 import 'package:hidden_world/features/mini_games/application/mini_games_providers.dart';
 import 'package:hidden_world/features/mini_games/domain/memory_game.dart';
 import 'package:hidden_world/features/mini_games/domain/mini_games.dart';
+import 'package:hidden_world/features/mini_games/domain/missing_object.dart';
+import 'package:hidden_world/features/mini_games/domain/picture_sudoku.dart';
+import 'package:hidden_world/features/mini_games/domain/shadow_match.dart';
+import 'package:hidden_world/features/mini_games/domain/treasure_hunt.dart';
 import 'package:hidden_world/features/mini_games/presentation/daily_puzzle_screen.dart';
 import 'package:hidden_world/features/mini_games/presentation/memory_game_screen.dart';
+import 'package:hidden_world/features/mini_games/presentation/missing_object_screen.dart';
+import 'package:hidden_world/features/mini_games/presentation/shadow_match_screen.dart';
+import 'package:hidden_world/features/mini_games/presentation/sudoku_screen.dart';
+import 'package:hidden_world/features/mini_games/presentation/treasure_hunt_screen.dart';
 import 'package:hidden_world/features/mini_games/presentation/word_game_screen.dart';
 import 'package:hidden_world/features/monetization/application/monetization_providers.dart';
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
@@ -39,6 +47,24 @@ Level _pictureLevel() => testLevel(
       ).copyWith(icon: 'icon_$i.png'),
   ],
 );
+
+/// Enough pictures for every game: twenty objects.
+const _manyIcons = 20;
+
+Level _manyPictures() => testLevel(
+  objects: [
+    for (var i = 0; i < _manyIcons; i++)
+      testObject(
+        'p$i',
+        name: 'Nesne $i',
+        left: 0.02 + i * 0.045,
+      ).copyWith(icon: 'pic_$i.png'),
+  ],
+);
+
+List<String> get _manyPool => [
+  for (var i = 0; i < _manyIcons; i++) 'pic_$i.png',
+];
 
 Future<FakeProgressRepository> _pump(
   WidgetTester tester,
@@ -163,7 +189,7 @@ void main() {
       clock: clock.call,
     );
     // The clock of the daily puzzle.
-    expect(find.text('2:00'), findsOneWidget);
+    expect(find.text('1:00'), findsOneWidget);
     await tapScene(tester, onCup.x, onCup.y);
     await tapScene(tester, onKey.x, onKey.y);
     await pumpFrames(tester, 20);
@@ -185,5 +211,173 @@ void main() {
     await pumpFrames(tester, 10);
     expect(find.text('Süre Doldu'), findsOneWidget);
     expect(wallet.gold, 0);
+  });
+
+  testWidgets('picture sudoku: a grid solved without mistakes pays 120', (
+    tester,
+  ) async {
+    const seed = 5;
+    final wallet = await _pump(
+      tester,
+      SudokuScreen(random: math.Random(seed)),
+      level: _manyPictures(),
+    );
+    // The same puzzle as the screen's.
+    final random = math.Random(seed);
+    [..._manyPool].shuffle(random);
+    final puzzle = PictureSudoku.generate(random);
+    final empty = find.bySemanticsLabel('Boş kutu');
+    expect(empty, findsNWidgets(puzzle.cells.where((c) => c == null).length));
+    for (var cell = 0; cell < puzzle.cells.length; cell++) {
+      if (puzzle.cells[cell] != null) continue;
+      await tester.tap(empty.first);
+      await tester.pump();
+      await tester.tap(
+        find.bySemanticsLabel('Resim ${puzzle.solution[cell] + 1}'),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('Tabloyu tamamladın!'), findsOneWidget);
+    expect(wallet.gold, PictureSudoku.prizeFor(3).gold);
+  });
+
+  testWidgets('picture sudoku: three wrong pictures end it with no gold', (
+    tester,
+  ) async {
+    const seed = 5;
+    final wallet = await _pump(
+      tester,
+      SudokuScreen(random: math.Random(seed)),
+      level: _manyPictures(),
+    );
+    final random = math.Random(seed);
+    [..._manyPool].shuffle(random);
+    final puzzle = PictureSudoku.generate(random);
+    final cell = puzzle.cells.indexOf(null);
+    final wrong = (puzzle.solution[cell] + 1) % PictureSudoku.size;
+    for (var i = 0; i < PictureSudoku.lives; i++) {
+      await tester.tap(find.bySemanticsLabel('Boş kutu').first);
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('Resim ${wrong + 1}'));
+      await tester.pump(const Duration(seconds: 1));
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Hata hakkın bitti'), findsOneWidget);
+    expect(wallet.gold, 0);
+  });
+
+  testWidgets('missing object: two right then a wrong answer pays 50', (
+    tester,
+  ) async {
+    const seed = 11;
+    final wallet = await _pump(
+      tester,
+      MissingObjectScreen(random: math.Random(seed)),
+      level: _manyPictures(),
+    );
+    final random = math.Random(seed);
+    Future<void> answer(int level, {required bool right}) async {
+      final question = MissingObject.question(_manyPool, level, random);
+      await tester.pump(MissingObject.lookAt(level));
+      await tester.pump(const Duration(milliseconds: 600));
+      final pick = right
+          ? question.missing
+          : question.choices.firstWhere((c) => c != question.missing);
+      await tester.tap(
+        find
+            .ancestor(
+              of: find.image(AssetImage(pick)),
+              matching: find.byType(GestureDetector),
+            )
+            .first,
+      );
+      await tester.pump(const Duration(milliseconds: 1200));
+    }
+
+    await answer(0, right: true);
+    await answer(1, right: true);
+    await answer(2, right: false);
+    await tester.pumpAndSettle();
+    expect(find.text('Tur bitti!'), findsOneWidget);
+    expect(find.text('2 soruyu bildin.'), findsOneWidget);
+    expect(wallet.gold, MissingObject.prizeFor(2).gold);
+  });
+
+  testWidgets('treasure hunt: found on the second tap pays 110', (
+    tester,
+  ) async {
+    const seed = 2;
+    final level = _manyPictures();
+    final wallet = await _pump(
+      tester,
+      TreasureHuntScreen(random: math.Random(seed)),
+      level: level,
+    );
+    final random = math.Random(seed)..nextInt(1);
+    final scene = level.scene;
+    final hunt = TreasureHunt.hide(random, aspect: scene.height / scene.width);
+    final field = tester.getRect(find.bySemanticsLabel('Hazine sahnesi'));
+    // A corner first: far from the treasure.
+    await tester.tapAt(field.topLeft + const Offset(2, 2));
+    await tester.pump();
+    expect(find.text('Kalan: ${TreasureHunt.tapsAllowed - 1}'), findsOneWidget);
+    await tester.tapAt(
+      field.topLeft +
+          Offset(hunt.spotX * field.width, hunt.spotY * field.height),
+    );
+    await tester.pump();
+    expect(find.text('Buldun!'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('Hazineyi buldun!'), findsOneWidget);
+    expect(wallet.gold, TreasureHunt.prizeFor(found: true, taps: 2).gold);
+  });
+
+  testWidgets('shadow match: three rounds with one mistake pay 80', (
+    tester,
+  ) async {
+    final wallet = await _pump(
+      tester,
+      ShadowMatchScreen(random: math.Random(4)),
+      level: _manyPictures(),
+    );
+    Finder piece(String picture) => find.byWidgetPredicate(
+      (w) => w is Draggable<String> && w.data == picture,
+    );
+    Future<void> dragTo(String picture, String shadow) async {
+      final from = tester.getCenter(piece(picture));
+      final to = tester.getCenter(find.byKey(ValueKey('shadow:$shadow')));
+      final gesture = await tester.startGesture(from);
+      await tester.pump(const Duration(milliseconds: 50));
+      await gesture.moveTo(Offset.lerp(from, to, 0.5)!);
+      await tester.pump(const Duration(milliseconds: 50));
+      await gesture.moveTo(to);
+      await tester.pump(const Duration(milliseconds: 50));
+      await gesture.up();
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    List<String> pieces() => [
+      for (final element
+          in find.byWidgetPredicate((w) => w is Draggable<String>).evaluate())
+        (element.widget as Draggable<String>).data!,
+    ];
+
+    for (var round = 0; round < 3; round++) {
+      final round0 = pieces();
+      if (round == 0) {
+        await dragTo(round0[0], round0[1]);
+        await tester.pump(const Duration(seconds: 1));
+      }
+      for (final picture in round0) {
+        await dragTo(picture, picture);
+      }
+      await tester.pump(const Duration(seconds: 1));
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Hepsini eşleştirdin!'), findsOneWidget);
+    expect(wallet.gold, ShadowMatch.prizeFor(1).gold);
   });
 }

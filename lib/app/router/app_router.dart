@@ -7,6 +7,10 @@ import '../../features/home/presentation/home_screen.dart';
 import '../../features/mini_games/presentation/daily_puzzle_screen.dart';
 import '../../features/mini_games/presentation/memory_game_screen.dart';
 import '../../features/mini_games/presentation/mini_games_screen.dart';
+import '../../features/mini_games/presentation/missing_object_screen.dart';
+import '../../features/mini_games/presentation/shadow_match_screen.dart';
+import '../../features/mini_games/presentation/sudoku_screen.dart';
+import '../../features/mini_games/presentation/treasure_hunt_screen.dart';
 import '../../features/mini_games/presentation/word_game_screen.dart';
 import '../../features/monetization/presentation/store_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
@@ -68,6 +72,26 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         path: 'words',
                         parentNavigatorKey: root,
                         builder: (_, _) => const WordGameScreen(),
+                      ),
+                      GoRoute(
+                        path: 'sudoku',
+                        parentNavigatorKey: root,
+                        builder: (_, _) => const SudokuScreen(),
+                      ),
+                      GoRoute(
+                        path: 'missing',
+                        parentNavigatorKey: root,
+                        builder: (_, _) => const MissingObjectScreen(),
+                      ),
+                      GoRoute(
+                        path: 'treasure',
+                        parentNavigatorKey: root,
+                        builder: (_, _) => const TreasureHuntScreen(),
+                      ),
+                      GoRoute(
+                        path: 'shadows',
+                        parentNavigatorKey: root,
+                        builder: (_, _) => const ShadowMatchScreen(),
                       ),
                     ],
                   ),

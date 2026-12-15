@@ -47,3 +47,6 @@ const List<String> teasers = [
   'Görmek bakmaktan fazlasıdır. Gel, farkı göster.',
   'Zihnin uyanık mı? Yeni sahneler bunu ölçmek için hazır.',
 ];
+
+/// The title of the streak reminders.
+const String streakTitle = 'Serin seni bekliyor 🔥';

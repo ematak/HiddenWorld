@@ -28,8 +28,8 @@ class _TapRecorder {
 void main() {
   final level = testLevel();
   // flame_test sizes the game 800 x 600; the scene is 100 x 50, so
-  // fitting its height to the screen needs zoom 600/50 = 12.
-  const minZoom = 12.0;
+  // showing all of it needs zoom 800/100 = 8.
+  const minZoom = 8.0;
   final screenCenter = Vector2(400, 300);
   late _TapRecorder recorder;
 
@@ -52,10 +52,10 @@ void main() {
   testWithGame('a tap reaches the rules in scene coordinates', createGame, (
     game,
   ) async {
-    // 120 screen px right of centre = 10 scene px at zoom 12.
+    // 120 screen px right of centre = 15 scene px at zoom 8.
     game.tapAt(screenCenter + Vector2(120, 0));
 
-    expect(recorder.point!.x, closeTo(60, 1e-4));
+    expect(recorder.point!.x, closeTo(65, 1e-4));
     expect(recorder.point!.y, closeTo(25, 1e-4));
     expect(
       recorder.tolerance,
@@ -66,11 +66,10 @@ void main() {
   testWithGame('a tap beside the picture is no tap at all', createGame, (
     game,
   ) async {
-    // A wide screen: the scene fills it as far as a tenth of its height may
-    // be cropped, and still leaves bands at the sides.
+    // A wide screen: the whole scene, 1200 px wide, with bands at the sides.
     game.onGameResize(Vector2(2000, 600));
 
-    expect(game.zoom, closeTo(minZoom / 0.9, 1e-4));
+    expect(game.zoom, closeTo(12, 1e-4));
     expect(game.tapAt(Vector2(100, 300)), isNull);
     expect(recorder.point, isNull);
     expect(game.tapAt(Vector2(1000, 300)), isA<Miss>());
@@ -114,14 +113,14 @@ void main() {
   testWithGame('panning moves the view but never past the scene', createGame, (
     game,
   ) async {
-    game.zoomBy(2, screenCenter); // view is now 33.3 x 25 scene px
+    game.zoomBy(2, screenCenter); // view is now 50 x 37.5 scene px
 
-    game.panBy(Vector2(-120, 0)); // drag left: view moves right 5 px
-    expect(game.cameraCenter.x, closeTo(55, 1e-4));
+    game.panBy(Vector2(-120, 0)); // drag left: view moves right 7.5 px
+    expect(game.cameraCenter.x, closeTo(57.5, 1e-4));
 
     game.panBy(Vector2(-100000, -100000));
-    expect(game.cameraCenter.x, closeTo(100 - 400 / 24, 1e-4));
-    expect(game.cameraCenter.y, closeTo(50 - 300 / 24, 1e-4));
+    expect(game.cameraCenter.x, closeTo(100 - 400 / 16, 1e-4));
+    expect(game.cameraCenter.y, closeTo(50 - 300 / 16, 1e-4));
   });
 
   testWithGame('a hint zooms in and glides to the object', createGame, (
@@ -377,10 +376,10 @@ void main() {
         await game.ready();
 
         expect(game.world.children.whereType<ObjectLayer>(), isEmpty);
-        // The layer covers scene x 40..60, y 20..30; zoomed 12 times around
-        // the scene centre that is screen x 280..520, y 240..360.
+        // The layer covers scene x 40..60, y 20..30; zoomed 8 times around
+        // the scene centre that is screen x 320..480, y 260..340.
         expect(collected.single.$1, 'cup');
-        expect(collected.single.$2, const Rect.fromLTRB(280, 240, 520, 360));
+        expect(collected.single.$2, const Rect.fromLTRB(320, 260, 480, 340));
       },
     );
 

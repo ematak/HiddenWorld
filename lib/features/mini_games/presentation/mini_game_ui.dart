@@ -96,6 +96,7 @@ Future<void> showMiniGameResult(
   required String text,
   required Gift? paid,
   required VoidCallback onAgain,
+  String unpaidText = 'Bugünkü ödüllü oyunların bitti. Yarın yine gel!',
 }) => showDialog<void>(
   context: context,
   barrierDismissible: false,
@@ -106,6 +107,7 @@ Future<void> showMiniGameResult(
     text: text,
     paid: paid,
     onAgain: onAgain,
+    unpaidText: unpaidText,
   ),
 );
 
@@ -116,9 +118,11 @@ class _Result extends ConsumerStatefulWidget {
     required this.text,
     required this.paid,
     required this.onAgain,
+    required this.unpaidText,
   });
 
   final String title;
+  final String unpaidText;
   final int stars;
   final String text;
   final Gift? paid;
@@ -193,10 +197,10 @@ class _ResultState extends ConsumerState<_Result> {
                 ),
                 const SizedBox(height: 8),
                 if (paid == null)
-                  const Text(
-                    'Bugünkü ödüllü oyunların bitti. Yarın yine gel!',
+                  Text(
+                    widget.unpaidText,
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 15, color: GameArt.ink),
+                    style: const TextStyle(fontSize: 15, color: GameArt.ink),
                   )
                 else ...[
                   Row(

@@ -283,7 +283,7 @@ class _Unavailable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Padding(
-      padding: EdgeInsets.symmetric(vertical: 16),
+      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

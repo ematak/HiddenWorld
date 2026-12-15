@@ -47,7 +47,9 @@ class SettingsScreen extends ConsumerWidget {
 }
 
 /// Reminders while the game is closed. Turning them on lets the phone ask
-/// first, where it does; refused there, they stay off.
+/// first, where it does; refused there, they stay off. It shows on only
+/// while the phone allows them too: on an iPhone that was never asked, it
+/// is off, and turning it on asks.
 class _RemindersSwitch extends ConsumerWidget {
   const _RemindersSwitch({required this.on, required this.set});
 
@@ -56,17 +58,19 @@ class _RemindersSwitch extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final allowed = ref.watch(remindersAllowedProvider).value ?? true;
     return SwitchListTile(
       secondary: const GameIcon(GameArt.gift, size: 36),
       title: const Text('Bildirimler'),
       subtitle: const Text('Günlük hediye ve oyun hatırlatmaları'),
-      value: on,
+      value: on && allowed,
       onChanged: (turnOn) async {
         if (!turnOn) return set(SettingKeys.reminders, false);
         final service = ref.read(reminderServiceProvider);
         final allowed =
             await service.allowed() || await service.askPermission();
         set(SettingKeys.reminders, allowed);
+        ref.invalidate(remindersAllowedProvider);
         if (allowed || !context.mounted) return;
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()

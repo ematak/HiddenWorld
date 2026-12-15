@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/providers/clock_provider.dart';
 import '../../../core/widgets/game_ui.dart';
 import '../../audio/application/game_feedback.dart';
+import '../../gameplay/presentation/widgets/hint_buying.dart';
 import '../../progress/application/progress_providers.dart';
 import '../application/mini_games_providers.dart';
 import '../domain/mini_games.dart';
@@ -40,6 +41,9 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> {
   /// The word was found; the next one comes after a moment.
   bool _solved = false;
   bool _finished = false;
+
+  /// A hint being paid for: a second tap waits.
+  bool _buying = false;
 
   void _start(List<ObjectPicture> pictures) {
     final words = [
@@ -102,29 +106,21 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> {
   /// A letter given away for a hint.
   Future<void> _hint() async {
     final puzzle = _puzzle;
-    if (puzzle == null || _solved || _wrong) return;
+    if (puzzle == null || _solved || _wrong || _buying) return;
     final next = puzzle.reveal();
     if (next == null) return;
-    final spent = await ref
-        .read(progressRepositoryProvider)
-        .trySpendFreeHint(
-          referenceId: 'words:${puzzle.answer}',
-          at: ref.read(clockProvider)(),
-        );
-    if (!mounted) return;
-    if (!spent) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          const SnackBar(
-            content: Text(
-              'İpucun kalmadı. Bölümlerden ve günlük ödüllerden ipucu '
-              'kazanabilirsin.',
-            ),
-          ),
-        );
-      return;
+    _buying = true;
+    final bool spent;
+    try {
+      spent = await spendHintOrShop(
+        context,
+        ref,
+        referenceId: 'words:${puzzle.answer}',
+      );
+    } finally {
+      _buying = false;
     }
+    if (!mounted || !spent) return;
     ref.read(gameFeedbackProvider).hint();
     setState(() => _puzzle = next);
     unawaited(_check(next));

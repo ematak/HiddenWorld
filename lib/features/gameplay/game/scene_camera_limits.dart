@@ -10,7 +10,6 @@ class SceneCameraLimits {
     required this.sceneSize,
     required this.viewportSize,
     this.maxZoomFactor = 3,
-    this.maxCrop = 0.1,
   });
 
   final Vector2 sceneSize;
@@ -20,22 +19,11 @@ class SceneCameraLimits {
   /// about as far as the scene pictures stay sharp.
   final double maxZoomFactor;
 
-  /// How much of the scene's height may be left off screen, fully zoomed
-  /// out, so that the picture fills the screen from side to side.
-  final double maxCrop;
-
-  /// Fully zoomed out.
-  ///
-  /// On a screen relatively wider than the scene the picture fills the
-  /// width, cropping at most [maxCrop] of its height (top and bottom, in
-  /// reach by dragging); a still wider screen keeps narrower bands at the
-  /// sides. On a relatively narrower screen the whole height fills it and
-  /// a thin band of the sides is cropped, in reach by zooming in.
-  double get minZoom {
-    final fitHeight = viewportSize.y / sceneSize.y;
-    final fitWidth = viewportSize.x / sceneSize.x;
-    return math.max(fitHeight, math.min(fitWidth, fitHeight / (1 - maxCrop)));
-  }
+  /// Fully zoomed out: the whole scene in view, on any screen. Bands left
+  /// beside or above it show a blurred copy of the scene (SceneBackdrop),
+  /// and nothing of the scene needs dragging into view.
+  double get minZoom =>
+      math.min(viewportSize.x / sceneSize.x, viewportSize.y / sceneSize.y);
 
   double get maxZoom => minZoom * maxZoomFactor;
 
@@ -44,7 +32,7 @@ class SceneCameraLimits {
   /// Keeps the camera centre where the view stays inside the scene.
   ///
   /// On an axis the whole scene fits in, it stays centred; fully zoomed
-  /// out only the cropped part, if any, can be dragged into view.
+  /// out the scene does not move.
   Vector2 clampCenter(Vector2 center, double zoom) {
     final halfVisible = viewportSize / (2 * zoom);
     return Vector2(

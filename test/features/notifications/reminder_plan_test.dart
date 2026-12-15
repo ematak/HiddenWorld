@@ -63,4 +63,64 @@ void main() {
       expect(line.length, lessThanOrEqualTo(90), reason: line);
     }
   });
+
+  group('streak reminders', () {
+    test('a streak not kept today: a reminder at 18:00 today', () {
+      final plan = planStreakReminders(
+        now: DateTime(2026, 12, 15, 9),
+        streak: 3,
+        doneToday: false,
+      );
+      expect(plan.single.at, DateTime(2026, 12, 15, 18));
+      expect(plan.single.title, streakTitle);
+      expect(plan.single.body, contains('3 günlük serin'));
+    });
+
+    test('kept today: a reminder at 18:00 tomorrow', () {
+      final plan = planStreakReminders(
+        now: DateTime(2026, 12, 15, 20),
+        streak: 4,
+        doneToday: true,
+      );
+      expect(plan.single.at, DateTime(2026, 12, 16, 18));
+      expect(plan.single.body, contains('5. güne'));
+    });
+
+    test('too late today, or no streak: nothing', () {
+      expect(
+        planStreakReminders(
+          now: DateTime(2026, 12, 15, 17, 30),
+          streak: 2,
+          doneToday: false,
+        ),
+        isEmpty,
+      );
+      expect(
+        planStreakReminders(
+          now: DateTime(2026, 12, 15, 9),
+          streak: 0,
+          doneToday: false,
+        ),
+        isEmpty,
+      );
+    });
+
+    test('its ids stay apart from the other reminders', () {
+      final ids = {
+        for (final r in planReminders(
+          now: DateTime(2026, 12, 15, 8),
+          giftTakenToday: false,
+        ))
+          r.id,
+      };
+      for (final done in [false, true]) {
+        final streak = planStreakReminders(
+          now: DateTime(2026, 12, 15, 8),
+          streak: 1,
+          doneToday: done,
+        );
+        expect(ids, isNot(contains(streak.single.id)));
+      }
+    });
+  });
 }

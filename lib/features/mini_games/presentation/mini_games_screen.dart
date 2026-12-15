@@ -8,6 +8,10 @@ import '../../../core/widgets/game_ui.dart';
 import '../application/mini_games_providers.dart';
 import '../domain/memory_game.dart';
 import '../domain/mini_games.dart';
+import '../domain/missing_object.dart';
+import '../domain/picture_sudoku.dart';
+import '../domain/shadow_match.dart';
+import '../domain/treasure_hunt.dart';
 import '../domain/word_game.dart';
 import 'mini_game_ui.dart';
 
@@ -15,6 +19,10 @@ import 'mini_game_ui.dart';
 const String _magnifier = 'assets/images/objects/s01_magnifier.webp';
 const String _dice = 'assets/images/objects/s01_dice.webp';
 const String _postcard = 'assets/images/objects/s03_postcard.webp';
+const String _abacus = 'assets/images/objects/s10_abacus.webp';
+const String _binoculars = 'assets/images/objects/s03_binoculars.webp';
+const String _goldBag = 'assets/images/objects/s08_gold_bag.webp';
+const String _mask = 'assets/images/objects/s04_mask.webp';
 
 /// The games corner: the daily puzzle with its streak, and the small games
 /// that pay a few times a day.
@@ -49,41 +57,109 @@ class MiniGamesScreen extends ConsumerWidget {
                     onTap: () => context.go(AppRoutes.dailyPuzzle),
                   ),
                   const SizedBox(height: 12),
-                  _GameCard(
-                    picture: _dice,
-                    title: MiniGame.memory.title,
-                    text: 'Kartları çevir, aynı resimleri eşleştir.',
-                    prize:
-                        '${MemoryGame.prizeFor(1).gold}–'
-                        '${MemoryGame.prizeFor(3).gold} altın',
-                    done: status.paidLeft(MiniGame.memory) == 0,
-                    doneText: 'Bugünkü ödüller alındı ✓',
-                    left: _left(status, MiniGame.memory),
-                    onTap: () => context.go(AppRoutes.memoryGame),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 12,
+                      children: [
+                        Expanded(
+                          child: _SmallCard(
+                            picture: _dice,
+                            title: MiniGame.memory.title,
+                            text: 'Kartları çevir, eşleri bul.',
+                            prize:
+                                '${MemoryGame.prizeFor(1).gold}–${MemoryGame.prizeFor(3).gold} altın',
+                            left: status.paidLeft(MiniGame.memory),
+                            of: MiniGame.memory.paidPlaysPerDay,
+                            onTap: () => context.go(AppRoutes.memoryGame),
+                          ),
+                        ),
+                        Expanded(
+                          child: _SmallCard(
+                            picture: _postcard,
+                            title: MiniGame.words.title,
+                            text: 'Nesnenin adını harflerden kur.',
+                            prize:
+                                '${WordPuzzle.prizeFor(0).gold}–${WordPuzzle.prizeFor(WordPuzzle.perRound).gold} altın',
+                            left: status.paidLeft(MiniGame.words),
+                            of: MiniGame.words.paidPlaysPerDay,
+                            onTap: () => context.go(AppRoutes.wordGame),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 12),
-                  _GameCard(
-                    picture: _postcard,
-                    title: MiniGame.words.title,
-                    text:
-                        'Resimdeki nesnenin adını harflerden kur. '
-                        'Bir turda ${WordPuzzle.perRound} kelime.',
-                    prize:
-                        '${WordPuzzle.prizeFor(0).gold}–'
-                        '${WordPuzzle.prizeFor(WordPuzzle.perRound).gold} altın',
-                    done: status.paidLeft(MiniGame.words) == 0,
-                    doneText: 'Bugünkü ödüller alındı ✓',
-                    left: _left(status, MiniGame.words),
-                    onTap: () => context.go(AppRoutes.wordGame),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 12,
+                      children: [
+                        Expanded(
+                          child: _SmallCard(
+                            picture: _abacus,
+                            title: MiniGame.sudoku.title,
+                            text: 'Resimlerle 4×4 sudoku.',
+                            prize:
+                                '${PictureSudoku.prizeFor(1).gold}–${PictureSudoku.prizeFor(3).gold} altın',
+                            left: status.paidLeft(MiniGame.sudoku),
+                            of: MiniGame.sudoku.paidPlaysPerDay,
+                            onTap: () => context.go(AppRoutes.sudoku),
+                          ),
+                        ),
+                        Expanded(
+                          child: _SmallCard(
+                            picture: _binoculars,
+                            title: MiniGame.missing.title,
+                            text: 'Hangi nesne kayboldu?',
+                            prize:
+                                '${MissingObject.prizeFor(0).gold}–${MissingObject.prizeFor(MissingObject.best).gold} altın',
+                            left: status.paidLeft(MiniGame.missing),
+                            of: MiniGame.missing.paidPlaysPerDay,
+                            onTap: () => context.go(AppRoutes.missingObject),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 12,
+                      children: [
+                        Expanded(
+                          child: _SmallCard(
+                            picture: _goldBag,
+                            title: MiniGame.treasure.title,
+                            text: 'Sıcak mı soğuk mu? Hazineyi bul.',
+                            prize:
+                                '${TreasureHunt.prizeFor(found: true, taps: TreasureHunt.tapsAllowed).gold}–${TreasureHunt.prizeFor(found: true, taps: 1).gold} altın',
+                            left: status.paidLeft(MiniGame.treasure),
+                            of: MiniGame.treasure.paidPlaysPerDay,
+                            onTap: () => context.go(AppRoutes.treasureHunt),
+                          ),
+                        ),
+                        Expanded(
+                          child: _SmallCard(
+                            picture: _mask,
+                            title: MiniGame.shadows.title,
+                            text: 'Her resmi kendi gölgesine koy.',
+                            prize:
+                                '${ShadowMatch.prizeFor(5).gold}–${ShadowMatch.prizeFor(0).gold} altın',
+                            left: status.paidLeft(MiniGame.shadows),
+                            of: MiniGame.shadows.paidPlaysPerDay,
+                            onTap: () => context.go(AppRoutes.shadowMatch),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
     );
   }
-
-  static String _left(MiniGamesStatus status, MiniGame game) =>
-      'Bugün ${status.paidLeft(game)}/${game.paidPlaysPerDay} ödüllü oyun';
 }
 
 /// The days in a row and the rewards of this week of the streak.
@@ -235,7 +311,6 @@ class _GameCard extends StatelessWidget {
     required this.done,
     required this.doneText,
     required this.onTap,
-    this.left,
   });
 
   final String picture;
@@ -244,7 +319,6 @@ class _GameCard extends StatelessWidget {
   final String prize;
   final bool done;
   final String doneText;
-  final String? left;
   final VoidCallback onTap;
 
   @override
@@ -310,7 +384,7 @@ class _GameCard extends StatelessWidget {
                         const GameIcon(GameArt.coin, size: 18),
                         Flexible(
                           child: Text(
-                            done ? doneText : (left ?? prize),
+                            done ? doneText : prize,
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w800,
@@ -322,14 +396,6 @@ class _GameCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    if (!done && left != null)
-                      Text(
-                        'Ödül: $prize',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Color(0xFF6D4C2E),
-                        ),
-                      ),
                   ],
                 ),
               ),
@@ -365,6 +431,109 @@ class MiniGamesButton extends ConsumerWidget {
           fit: BoxFit.contain,
           excludeFromSemantics: true,
           errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
+      ),
+    );
+  }
+}
+
+/// A small game of the corner: picture, name, a line, and today's state.
+class _SmallCard extends StatelessWidget {
+  const _SmallCard({
+    required this.picture,
+    required this.title,
+    required this.text,
+    required this.prize,
+    required this.left,
+    required this.of,
+    required this.onTap,
+  });
+
+  final String picture;
+  final String title;
+  final String text;
+  final String prize;
+  final int left;
+  final int of;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final done = left == 0;
+    return Semantics(
+      button: true,
+      label: title,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(10, 10, 10, 12),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFFFFF8E6), Color(0xFFEBD8B0)],
+            ),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: const Color(0xFF8A5A14), width: 3),
+            boxShadow: const [
+              BoxShadow(color: Color(0x88000000), offset: Offset(0, 4)),
+            ],
+          ),
+          child: Column(
+            spacing: 4,
+            children: [
+              Container(
+                width: 64,
+                height: 64,
+                padding: const EdgeInsets.all(7),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFE9A8),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: const Color(0xFFE0B84E), width: 3),
+                ),
+                child: Image.asset(
+                  picture,
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              ),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w900,
+                  color: GameArt.ink,
+                ),
+              ),
+              Text(
+                text,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 13, color: GameArt.ink),
+              ),
+              const Spacer(),
+              Text(
+                done ? 'Bugünkü ödüller alındı ✓' : prize,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                  color: done
+                      ? const Color(0xFF2E7D32)
+                      : const Color(0xFF8A5A14),
+                ),
+              ),
+              if (!done)
+                Text(
+                  'Bugün $left/$of ödüllü',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFF6D4C2E),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

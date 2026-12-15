@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers/clock_provider.dart';
 import '../../economy/domain/gifts.dart';
+import '../../mini_games/domain/mini_games.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../settings/application/settings_providers.dart';
 import '../../settings/domain/app_settings.dart';
@@ -51,10 +52,9 @@ class _ReminderHostState extends ConsumerState<ReminderHost> {
       return;
     }
     final now = ref.read(clockProvider)();
-    final giftTaken = await ref
-        .read(progressRepositoryProvider)
-        .watchGiftClaimed(Gift.daily(now))
-        .first;
+    final wallet = ref.read(progressRepositoryProvider);
+    final giftTaken = await wallet.watchGiftClaimed(Gift.daily(now)).first;
+    final games = await MiniGamesStatus.load(wallet, now);
     await service.replan([
       if (_demo) ...[
         PlannedReminder(
@@ -71,6 +71,11 @@ class _ReminderHostState extends ConsumerState<ReminderHost> {
         ),
       ],
       ...planReminders(now: now, giftTakenToday: giftTaken),
+      ...planStreakReminders(
+        now: now,
+        streak: games.streak,
+        doneToday: games.dailyDone,
+      ),
     ]);
   }
 

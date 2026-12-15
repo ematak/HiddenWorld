@@ -8,7 +8,11 @@ import '../../progress/data/progress_repository.dart';
 enum MiniGame {
   dailyPuzzle('daily', 'Günün Bulmacası', 1),
   memory('memory', 'Hafıza Kartları', 3),
-  words('words', 'Kelime Tahmini', 3);
+  words('words', 'Kelime Tahmini', 3),
+  sudoku('sudoku', 'Resimli Sudoku', 3),
+  missing('missing', 'Kayıp Nesne', 3),
+  treasure('treasure', 'Hazine Avı', 3),
+  shadows('shadows', 'Gölge Eşleştirme', 3);
 
   const MiniGame(this.key, this.title, this.paidPlaysPerDay);
 

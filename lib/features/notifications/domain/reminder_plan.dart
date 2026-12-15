@@ -77,3 +77,41 @@ int _daySerial(DateTime date) => DateTime.utc(
   date.month,
   date.day,
 ).difference(DateTime.utc(2026)).inDays;
+
+/// The hour of the streak reminder: before the evening gift reminder, early
+/// enough to play the daily puzzle.
+const int streakHour = 18;
+
+/// Ids of the streak reminders, apart from [planReminders]' ids.
+const int _streakTodayId = 100;
+const int _streakTomorrowId = 101;
+
+/// Keeps a streak of daily puzzles going. [streak] counts the days in a
+/// row so far, today included if [doneToday].
+///
+/// Not done today, with a streak: today at [streakHour], that the streak
+/// ends tonight. Done today: tomorrow at [streakHour], that it can grow.
+/// No streak, nothing; and like the rest, not sooner than an hour after
+/// the player left.
+List<PlannedReminder> planStreakReminders({
+  required DateTime now,
+  required int streak,
+  required bool doneToday,
+}) {
+  if (streak <= 0) return const [];
+  final day = doneToday ? 1 : 0;
+  final at = DateTime(now.year, now.month, now.day + day, streakHour);
+  if (at.isBefore(now.add(const Duration(hours: 1)))) return const [];
+  return [
+    PlannedReminder(
+      id: doneToday ? _streakTomorrowId : _streakTodayId,
+      at: at,
+      title: streakTitle,
+      body: doneToday
+          ? '$streak gün üst üste! Bugünkü Günün Bulmacası ile serini '
+                '${streak + 1}. güne taşı.'
+          : '$streak günlük serin bu gece bitmesin: Günün Bulmacası seni '
+                'bekliyor.',
+    ),
+  ];
+}
