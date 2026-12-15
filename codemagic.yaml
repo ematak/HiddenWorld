@@ -1,0 +1,42 @@
+# Codemagic: builds the iOS app on a Mac in the cloud and sends it to
+# TestFlight. Started by hand from the Codemagic web page.
+#
+# Needed once in Codemagic (Team settings → Integrations → Developer
+# Portal): an App Store Connect API key named "HiddenWorld ASC". With it
+# Codemagic makes the signing certificate and profile by itself.
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: HiddenWorld ASC
+    environment:
+      flutter: 3.50.3
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.afasoft.hiddenworld
+    scripts:
+      - name: Packages
+        script: flutter pub get
+      - name: Tests
+        script: flutter test
+      - name: Signing
+        script: xcode-project use-profiles
+      - name: Build the ipa
+        script: |
+          # One above the last TestFlight build, so each upload is new.
+          LAST=$(app-store-connect get-latest-testflight-build-number \
+            --bundle-id-identifier com.afasoft.hiddenworld 2>/dev/null || echo 0)
+          flutter build ipa --release \
+            --build-number=$((LAST + 1)) \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
