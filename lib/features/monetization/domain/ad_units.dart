@@ -10,14 +10,14 @@ import 'package:flutter/foundation.dart';
 /// The AdMob app id lives in android/gradle.properties (admobAppId) and
 /// ios/Runner/Info.plist (GADApplicationIdentifier).
 abstract final class AdUnits {
-  // The game's own ids from the AdMob console ("ca-app-pub-…/…"). The iOS
-  // ones stay empty until an iOS app exists in AdMob.
+  // The game's own ids from the AdMob console ("ca-app-pub-…/…").
   static const String _androidRewarded =
       'ca-app-pub-6425907894199062/4782658895';
   static const String _androidInterstitial =
       'ca-app-pub-6425907894199062/2483798612';
-  static const String _iosRewarded = '';
-  static const String _iosInterstitial = '';
+  static const String _iosRewarded = 'ca-app-pub-6425907894199062/9644600777';
+  static const String _iosInterstitial =
+      'ca-app-pub-6425907894199062/1297180772';
 
   static bool get _ios => defaultTargetPlatform == TargetPlatform.iOS;
 
