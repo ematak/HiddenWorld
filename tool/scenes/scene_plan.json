@@ -95,5 +95,62 @@
       "a": ["incense holder", "origami crane", "kokeshi doll", "lucky cat figurine", "wooden sandal", "paper parasol", "calligraphy brush", "wind chime", "cicada", "turtle", "rice ball", "chopsticks", "daruma figure", "kendama", "bento box", "tea whisk", "pruning scissors", "heron", "persimmon", "hand drum", "hairpin", "small bronze bell", "squirrel", "zen rake", "sushi roll"],
       "b": ["bamboo flute", "carp streamer", "temari ball", "tanuki figurine", "fox mask", "bamboo basket", "mochi", "shamisen", "wooden comb", "ink stone", "bamboo dragonfly toy", "goldfish in a bag", "bamboo shoot", "tea tin", "yuzu", "wooden sword", "samurai helmet", "water ladle", "bamboo cup", "rice paddle", "dango skewer", "omamori charm", "ginkgo leaf", "wooden bucket", "rain chain"]
     }
+  ],
+  "old": [
+    {
+      "id": "S06",
+      "place": "a wooden treehouse high in a leafy forest: decks, rope bridge, hammock, barrels, crates, lanterns",
+      "b": ["chameleon", "bird nest", "chestnut", "periscope", "tin can phone", "comic book", "toolbox", "pulley", "ant farm", "bluebird", "stag beetle", "pencil case", "explorer hat", "backpack", "peanut butter jar", "cookie tin", "board game", "recorder", "bird feeder", "magnet", "honey pot", "hobby horse", "secret diary", "lemonade jug", "blackberry"]
+    },
+    {
+      "id": "S01",
+      "place": "a neighborhood corner grocery shop: wooden shelves of jars, cans and bottles, sacks, baskets of bread and fruit, a counter with a scale",
+      "b": ["bar of soap", "toothpaste tube", "egg carton", "juice box", "price tag", "feather duster", "rubber band ball", "box of tissues", "battery", "chewing gum", "seed packet", "popsicle", "notepad", "calculator", "hand truck", "pickle jar", "newspaper", "wall calendar", "coffee tin", "wallet", "flyswatter", "paper towel roll", "dog leash", "cat food bowl", "keychain"]
+    },
+    {
+      "id": "S07",
+      "place": "a pastel candy shop: striped walls, shelves of candy jars and gift boxes, cakes in a glass counter, ribbon spools, a cash register",
+      "b": ["gingerbread house", "candy cane", "macaron", "chocolate egg", "caramel apple", "gumball machine", "heart pillow", "fortune cookie", "paper doily", "party hat", "confetti popper", "piñata", "poodle", "hair clip", "milkshake", "pancake stack", "swan figurine", "pacifier", "toy airship", "toy pram", "measuring cup", "cake topper", "cake slice", "cookie jar", "ice cream sundae"]
+    },
+    {
+      "id": "S05",
+      "place": "a bright cartoon studio: drawing desks, a light table, pegboards of made-up character sketches, shelves of art supplies, a big window",
+      "b": ["paint palette", "flip book", "film canister", "joystick", "sticky notes", "push pin", "glue stick", "protractor", "soda can", "noodle cup", "goldfish bowl", "hamster", "plush monster", "hoodie", "scooter", "basketball", "boxing glove", "drawing tablet", "keyboard", "computer mouse", "lava lamp", "taco", "origami star", "sticker sheet", "highlighter"]
+    },
+    {
+      "id": "S04",
+      "place": "a grand old cinema lobby: red carpet, golden rope barriers, a ticket booth, a popcorn counter, made-up film posters, a chandelier",
+      "b": ["nachos", "director's chair", "spotlight", "autograph book", "feather headband", "cufflinks", "video tape", "alien figurine", "cowboy hat", "sheriff badge", "lasso", "astronaut helmet", "ticket roll", "licorice", "curly wig", "fake mustache", "makeup brush", "nail polish", "high heel", "ghost plush", "metronome", "conductor's baton", "sheet music", "rubber chicken", "cupcake"]
+    },
+    {
+      "id": "S08",
+      "place": "a sunken ship deep underwater: broken planks, sand, coral and seaweed, treasure chests and spilled coins, portholes with light from above",
+      "b": ["angelfish", "clownfish", "pufferfish", "swordfish", "shark tooth", "nautilus shell", "hermit crab", "sea cucumber", "sponge", "fossil", "gold bar", "emerald", "jeweled egg", "oxygen tank", "mermaid comb", "sceptre", "porcelain vase", "clay amphora", "captain's logbook", "sea slug", "gold medallion", "candelabra", "golden mask", "copper pot", "lyre"]
+    },
+    {
+      "id": "S09",
+      "place": "a cozy log cabin on a snowy mountain: stone fireplace with a fire, a plaid armchair, skis, shelves of books, a frosty window",
+      "b": ["snowshoe", "hot water bottle", "fireplace bellows", "snowflake ornament", "nutcracker", "polar bear plush", "husky puppy", "hockey stick", "snow shovel", "embroidery hoop", "fondue pot", "holly sprig", "bullfinch", "alpine horn", "carved bear", "barometer", "photo frame", "lip balm", "carabiner", "snow hare", "maple syrup", "knitted sweater", "snowboard", "banjo", "snow boot"]
+    },
+    {
+      "id": "S10",
+      "place": "a bazaar street at sunset: stone arches, striped awnings, stacked carpets, sacks of spices, brass trays, clay pots, hanging lanterns",
+      "b": ["box of Turkish delight", "sesame bread ring", "fig", "apricot", "baklava", "worry beads", "ceramic tile", "lute", "darbuka", "donkey", "rooster", "carnation", "gold anklet", "marbled paper", "shadow puppet", "quince", "melon", "leather belt", "sandal", "backgammon board", "turquoise stone", "tea strainer", "canary", "tassel", "rosewater bottle"]
+    },
+    {
+      "id": "S03",
+      "place": "a bamboo beach shop and cafe: shelves of towels and souvenirs, shells, surfboards, swim rings, a sea view through the door",
+      "b": ["sandcastle", "sun visor", "inflatable flamingo", "smoothie", "surf wax", "hula skirt", "dolphin figurine", "beach mat", "papaya", "tiki mask", "bongo drum", "maracas", "deck chair", "cotton candy", "hot dog", "volleyball", "water balloon", "aloe plant", "toucan", "gecko", "mango", "beach bag", "toy submarine", "lighthouse model", "glass float"]
+    },
+    {
+      "id": "S11",
+      "place": "grandmother's country kitchen: a black iron stove, a wooden dresser of plates, a checked tablecloth, a pie and bread, hanging herbs",
+      "b": ["potato masher", "colander", "butter churn", "pin cushion", "crochet hook", "photo album", "duckling", "pumpkin", "radish", "leek", "cabbage", "grapefruit", "almond", "rolling pin", "bread bin", "gravy boat", "jelly mold", "funnel", "can opener", "tea cosy", "trivet", "clothespin", "hair roller", "muffin", "jam tart"]
+    },
+    {
+      "id": "S02",
+      "place": "an outdoor greengrocer stall: a striped awning, crates and baskets of vegetables and fruit, a hanging scale, chalkboards, cobblestones",
+      "b": ["artichoke", "dragon fruit", "kiwi", "watermelon slice", "garden hose", "wheelbarrow", "pitchfork", "rake", "scarecrow doll", "cash box", "pruning shears", "net bag", "robin", "tortoise", "bunch of tulips", "hen", "honeycomb", "hazelnut", "pepper grinder", "jar of olives", "clipboard", "dandelion", "pea pod", "folding stool", "bicycle pump"]
+    }
   ]
 }

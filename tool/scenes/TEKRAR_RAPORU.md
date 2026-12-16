@@ -2,23 +2,23 @@
 
 `dart run tool/scenes/scene_plan.dart --write` ile üretilir; elle düzenlemeyin.
 
-Sahne başına iki liste vardır: A ilk çizimde, B ikinci çizimde saklanır. Çizilmiş eski sahnelerde (S01–S11) iki çizim de aynı listeyi kullanır. Kural: bir nesne en çok 3 sahnede.
+Sahne başına iki liste vardır: A ilk çizimde, B ikinci çizimde saklanır. Çizilmiş eski sahnelerde (S01–S11) iki çizim de aynı listeyi kullanır; yeni B listesi yazılanlarınki (GEMINI_ESKI_B.md) burada sayılır. Kural: bir nesne en çok 3 sahnede.
 
 ## Sahneler
 
 | Sahne | Konu | Farklı nesne | Başka sahnede de olan | Sınırı aşan |
 |---|---|---|---|---|
-| S01 | Mahalle bakkalı | 25 | 19 | 10 |
-| S02 | Manav | 25 | 11 | 0 |
-| S03 | Plaj dükkânı ve kafe | 25 | 12 | 1 |
-| S04 | Sinema lobisi (uydurma afişler) | 25 | 12 | 6 |
-| S05 | Çizgi film stüdyosu (uydurma karakterler) | 25 | 14 | 6 |
-| S06 | Orman ağaç evi | 25 | 22 | 11 |
-| S07 | Şekerci dükkânı | 25 | 15 | 9 |
-| S08 | Batık gemi, su altı | 25 | 14 | 4 |
-| S09 | Karlı dağ evi | 25 | 13 | 4 |
-| S10 | Gün batımında çarşı | 25 | 5 | 4 |
-| S11 | Büyükannenin mutfağı | 25 | 12 | 0 |
+| S01 | Mahalle bakkalı | 50 | 19 | 10 |
+| S02 | Manav | 50 | 11 | 0 |
+| S03 | Plaj dükkânı ve kafe | 50 | 12 | 1 |
+| S04 | Sinema lobisi (uydurma afişler) | 50 | 12 | 6 |
+| S05 | Çizgi film stüdyosu (uydurma karakterler) | 50 | 14 | 6 |
+| S06 | Orman ağaç evi | 50 | 22 | 11 |
+| S07 | Şekerci dükkânı | 50 | 15 | 9 |
+| S08 | Batık gemi, su altı | 50 | 14 | 4 |
+| S09 | Karlı dağ evi | 50 | 13 | 4 |
+| S10 | Gün batımında çarşı | 50 | 5 | 4 |
+| S11 | Büyükannenin mutfağı | 50 | 12 | 0 |
 | S12 | Eski kütüphane | 50 | 2 | 0 |
 | S13 | Büyücü kulesi | 50 | 1 | 0 |
 | S14 | Korsan limanı | 50 | 6 | 0 |
@@ -106,18 +106,18 @@ Sahne başına iki liste vardır: A ilk çizimde, B ikinci çizimde saklanır. �
 
 ## Eski sahnelerde yenileme sırası
 
-İkinci çizimi (FULL B) yeni bir B listesiyle yeniden çizilecek sahneler, tekrarı en çok olandan başlayarak. Puan: sahnedeki her nesnenin geçtiği diğer sahne sayılarının toplamı.
+İkinci çizimi (FULL B) yeni bir B listesiyle yeniden çizilecek sahneler, tekrarı en çok olandan başlayarak. Puan: sahnedeki her nesnenin (A listesi) geçtiği diğer sahne sayılarının toplamı.
 
-| Sıra | Sahne | Konu | Puan | En çok tekrar edenler |
-|---|---|---|---|---|
-| 1 | S06 | Orman ağaç evi | 56 | compass (7), pocket watch (6), harmonica (5), alarm clock (5), yo-yo (5) |
-| 2 | S01 | Mahalle bakkalı | 51 | compass (7), pocket watch (6), alarm clock (5), harmonica (5), yo-yo (5) |
-| 3 | S07 | Şekerci dükkânı | 46 | compass (7), pocket watch (6), magnifying glass (5), rubber duck (5), yo-yo (5) |
-| 4 | S05 | Çizgi film stüdyosu (uydurma karakterler) | 33 | rubber duck (5), alarm clock (5), magnifying glass (5), yo-yo (5), golden key (5) |
-| 5 | S04 | Sinema lobisi (uydurma afişler) | 30 | pocket watch (6), yo-yo (5), golden key (5), harmonica (5), teddy bear (4) |
-| 6 | S08 | Batık gemi, su altı | 29 | compass (7), pocket watch (6), rubber duck (5), crown (4), teacup (3) |
-| 7 | S09 | Karlı dağ evi | 29 | compass (7), harmonica (5), golden key (5), alarm clock (5), snow globe (3) |
-| 8 | S10 | Gün batımında çarşı | 19 | compass (7), pocket watch (6), magnifying glass (5), crown (4), pair of dice (2) |
-| 9 | S03 | Plaj dükkânı ve kafe | 17 | compass (7), pineapple (2), ukulele (2), straw hat (2), ice cream cone (2) |
-| 10 | S11 | Büyükannenin mutfağı | 14 | teapot (3), butterfly (3), ball of yarn (2), knitting needles (2), reading glasses (2) |
-| 11 | S02 | Manav | 12 | teacup (3), frog (2), straw hat (2), wooden spoon (2), copper kettle (2) |
+| Sıra | Sahne | Konu | Puan | En çok tekrar edenler | Yeni B listesi |
+|---|---|---|---|---|---|
+| 1 | S06 | Orman ağaç evi | 56 | compass (7), pocket watch (6), harmonica (5), alarm clock (5), yo-yo (5) | var |
+| 2 | S01 | Mahalle bakkalı | 51 | compass (7), pocket watch (6), alarm clock (5), harmonica (5), yo-yo (5) | var |
+| 3 | S07 | Şekerci dükkânı | 46 | compass (7), pocket watch (6), magnifying glass (5), rubber duck (5), yo-yo (5) | var |
+| 4 | S05 | Çizgi film stüdyosu (uydurma karakterler) | 33 | rubber duck (5), alarm clock (5), magnifying glass (5), yo-yo (5), golden key (5) | var |
+| 5 | S04 | Sinema lobisi (uydurma afişler) | 30 | pocket watch (6), yo-yo (5), golden key (5), harmonica (5), teddy bear (4) | var |
+| 6 | S08 | Batık gemi, su altı | 29 | compass (7), pocket watch (6), rubber duck (5), crown (4), teacup (3) | var |
+| 7 | S09 | Karlı dağ evi | 29 | compass (7), harmonica (5), golden key (5), alarm clock (5), snow globe (3) | var |
+| 8 | S10 | Gün batımında çarşı | 19 | compass (7), pocket watch (6), magnifying glass (5), crown (4), pair of dice (2) | var |
+| 9 | S03 | Plaj dükkânı ve kafe | 17 | compass (7), pineapple (2), ukulele (2), straw hat (2), ice cream cone (2) | var |
+| 10 | S11 | Büyükannenin mutfağı | 14 | teapot (3), butterfly (3), ball of yarn (2), knitting needles (2), reading glasses (2) | var |
+| 11 | S02 | Manav | 12 | teacup (3), frog (2), straw hat (2), wooden spoon (2), copper kettle (2) | var |

@@ -5,9 +5,11 @@
 //   dart run tool/scenes/scene_plan.dart --write  # check, then write files
 //
 // Scenes S01-S11 are already drawn: their one list (used by both pictures)
-// is read from GEMINI_PROMPT_V4.md. Scenes from S12 on come from
-// scene_plan.json, each with list A (first picture) and list B (second
-// picture). Rules for new scenes:
+// is read from GEMINI_PROMPT_V4.md. The "old" part of scene_plan.json gives
+// them a new list B, for a second picture drawn on their empty picture
+// (GEMINI_ESKI_B.md). Scenes from S12 on come from scene_plan.json, each
+// with list A (first picture) and list B (second picture). Rules for new
+// scenes, and for the new B lists of old ones:
 //   - each list has exactly `objectsPerList` different objects;
 //   - A and B share no object;
 //   - no two objects of the same kind in one list (same last word);
@@ -26,7 +28,8 @@ class Scene {
       {this.brief = '',
       this.palette = '',
       this.look = const {},
-      this.drawn = false});
+      this.drawn = false,
+      this.place = ''});
 
   final String id;
   final String title;
@@ -39,6 +42,12 @@ class Scene {
   final List<String> a;
   final List<String> b;
   final bool drawn;
+
+  /// For an old scene with a new list B: what its empty picture shows.
+  final String place;
+
+  /// An old scene whose second picture gets a list of its own.
+  bool get newB => drawn && place.isNotEmpty;
 
   int get number => int.parse(id.substring(1));
   Set<String> get all => {...a.map(key), ...b.map(key)};
@@ -91,8 +100,19 @@ void main(List<String> args) {
   final maxScenes = rules['maxScenesPerObject'] as int;
   final banned = (rules['banned'] as List).cast<String>();
 
+  final oldPlan = [
+    for (final o in ((plan['old'] ?? []) as List).cast<Map<String, dynamic>>())
+      (o['id'] as String, o['place'] as String, (o['b'] as List).cast<String>()),
+  ];
+  final drawn = {for (final s in _drawnScenes()) s.id: s};
+  for (final (id, place, b) in oldPlan) {
+    final s = drawn[id];
+    if (s == null) throw StateError('$id is not a drawn scene');
+    drawn[id] = Scene(s.id, s.title, s.a, b, drawn: true, place: place);
+  }
+
   final scenes = [
-    ..._drawnScenes(),
+    ...drawn.values,
     for (final s in (plan['scenes'] as List).cast<Map<String, dynamic>>())
       Scene(
         s['id'] as String,
@@ -114,23 +134,8 @@ void main(List<String> args) {
   }
 
   final errors = <String>[];
-  final newScenes = scenes.where((s) => !s.drawn).toList();
-  for (var i = 0; i < newScenes.length; i++) {
-    final s = newScenes[i];
-    for (final field in _lookFields) {
-      if ((s.look[field] ?? '').trim().isEmpty) {
-        errors.add('${s.id}: görünümde "$field" yok');
-      }
-    }
-    if (i > 0) {
-      final prev = newScenes[i - 1];
-      for (final field in _lookFields) {
-        if (s.look[field] != null && s.look[field] == prev.look[field]) {
-          errors.add('${prev.id} ile ${s.id}: "$field" aynı');
-        }
-      }
-    }
-    for (final (name, list) in [('A', s.a), ('B', s.b)]) {
+  void checkLists(Scene s, List<(String, List<String>)> lists) {
+    for (final (name, list) in lists) {
       if (list.length != perList) {
         errors.add('${s.id} $name: ${list.length} nesne, $perList olmalı');
       }
@@ -149,18 +154,42 @@ void main(List<String> args) {
           }
         }
       }
+      for (final o in list.map(key)) {
+        final n = usedIn[o]!.length;
+        if (n > maxScenes) {
+          errors.add('${s.id} $name: "$o" $n sahnede '
+              '(${usedIn[o]!.join(' ')}), en çok $maxScenes');
+        }
+      }
     }
     final shared = s.a.map(key).toSet().intersection(s.b.map(key).toSet());
     if (shared.isNotEmpty) {
       errors.add('${s.id}: A ve B ortak: ${shared.join(', ')}');
     }
-    for (final o in s.all) {
-      final n = usedIn[o]!.length;
-      if (n > maxScenes) {
-        errors.add('${s.id}: "$o" $n sahnede (${usedIn[o]!.join(' ')}), '
-            'en çok $maxScenes');
+  }
+
+  final newScenes = scenes.where((s) => !s.drawn).toList();
+  for (var i = 0; i < newScenes.length; i++) {
+    final s = newScenes[i];
+    for (final field in _lookFields) {
+      if ((s.look[field] ?? '').trim().isEmpty) {
+        errors.add('${s.id}: görünümde "$field" yok');
       }
     }
+    if (i > 0) {
+      final prev = newScenes[i - 1];
+      for (final field in _lookFields) {
+        if (s.look[field] != null && s.look[field] == prev.look[field]) {
+          errors.add('${prev.id} ile ${s.id}: "$field" aynı');
+        }
+      }
+    }
+    checkLists(s, [('A', s.a), ('B', s.b)]);
+  }
+  // An old scene keeps its list A as drawn; only its new list B is held to
+  // the rules.
+  for (final s in scenes.where((s) => s.newB)) {
+    checkLists(s, [('B', s.b)]);
   }
 
   if (errors.isEmpty) {
@@ -183,7 +212,12 @@ void main(List<String> args) {
         .writeAsStringSync(_report(scenes, usedIn, maxScenes));
     File('$_dir/GEMINI_PROMPT_V5.md').writeAsStringSync(
         _prompt(scenes.where((s) => !s.drawn).toList(), perList));
-    stdout.writeln('Yazıldı: TEKRAR_RAPORU.md, GEMINI_PROMPT_V5.md');
+    final order = [for (final (id, _, _) in oldPlan) id];
+    File('$_dir/GEMINI_ESKI_B.md').writeAsStringSync(_promptOld(
+        [for (final id in order) scenes.firstWhere((s) => s.id == id)],
+        perList));
+    stdout.writeln(
+        'Yazıldı: TEKRAR_RAPORU.md, GEMINI_PROMPT_V5.md, GEMINI_ESKI_B.md');
   } else if (errors.isNotEmpty) {
     exitCode = 1;
   }
@@ -199,7 +233,8 @@ String _report(
     ..writeln()
     ..writeln('Sahne başına iki liste vardır: A ilk çizimde, B ikinci çizimde '
         'saklanır. Çizilmiş eski sahnelerde (S01–S11) iki çizim de aynı '
-        'listeyi kullanır. Kural: bir nesne en çok $maxScenes sahnede.')
+        'listeyi kullanır; yeni B listesi yazılanlarınki (GEMINI_ESKI_B.md) '
+        'burada sayılır. Kural: bir nesne en çok $maxScenes sahnede.')
     ..writeln()
     ..writeln('## Sahneler')
     ..writeln()
@@ -230,13 +265,14 @@ String _report(
     ..writeln()
     ..writeln('İkinci çizimi (FULL B) yeni bir B listesiyle yeniden çizilecek '
         'sahneler, tekrarı en çok olandan başlayarak. Puan: sahnedeki her '
-        'nesnenin geçtiği diğer sahne sayılarının toplamı.')
+        'nesnenin (A listesi) geçtiği diğer sahne sayılarının toplamı.')
     ..writeln()
-    ..writeln('| Sıra | Sahne | Konu | Puan | En çok tekrar edenler |')
-    ..writeln('|---|---|---|---|---|');
+    ..writeln('| Sıra | Sahne | Konu | Puan | En çok tekrar edenler | '
+        'Yeni B listesi |')
+    ..writeln('|---|---|---|---|---|---|');
   for (var i = 0; i < old.length; i++) {
     final s = old[i];
-    final worst = s.all.toList()
+    final worst = s.a.map(key).toList()
       ..sort((x, y) => usedIn[y]!.length - usedIn[x]!.length);
     final names = worst
         .where((o) => usedIn[o]!.length > 1)
@@ -244,13 +280,13 @@ String _report(
         .map((o) => '$o (${usedIn[o]!.length})')
         .join(', ');
     b.writeln('| ${i + 1} | ${s.id} | ${s.title} | '
-        '${_repeatScore(s, usedIn)} | $names |');
+        '${_repeatScore(s, usedIn)} | $names | ${s.newB ? 'var' : 'yok'} |');
   }
   return b.toString();
 }
 
 int _repeatScore(Scene s, Map<String, List<String>> usedIn) =>
-    s.all.fold(0, (sum, o) => sum + usedIn[o]!.length - 1);
+    s.a.map(key).fold(0, (sum, o) => sum + usedIn[o]!.length - 1);
 
 String _numbered(List<String> list) =>
     [for (var i = 0; i < list.length; i++) '${i + 1} ${list[i]}'].join(', ');
@@ -319,9 +355,17 @@ String _prompt(List<Scene> scenes, int n) {
         'sayın, kavanoz ve çerçevelerin içine de bakın. `There are two walnuts. '
         'Remove the one on the upper shelf, keep the other. Change nothing '
         'else.`')
-    ..writeln('- **İki nesne birbirine değiyor mu?** `The astrolabe touches '
-        'the rolled carpet. Move the astrolabe a little away so they do not '
-        'touch. Change nothing else.`')
+    ..writeln('- **İki nesne birbirine değiyor ya da çok mu yakın?** Aynı '
+        'rafta, basamakta ya da sandıkta iki nesne olmamalı. `The astrolabe '
+        'is too close to the rolled carpet. Move the astrolabe to another '
+        'place, far from every other hidden object. Change nothing else.`')
+    ..writeln('- **Bir nesnenin üstünde yazı var mı?** `Remove the word on '
+        'the honey pot: no letters or words on any hidden object. Change '
+        'nothing else.`')
+    ..writeln('- **Bir nesne dağınık mı?** Fazla parça ya da başka şeylere '
+        'uzanan uzun ip, kablo varsa: `The tin can phone must be only two '
+        'cans joined by one short string, in one place. Remove the extra '
+        'can and the long strings. Change nothing else.`')
     ..writeln('- **FULL B\'de A listesinden bir nesne mi var?** `Remove the '
         'teddy bear: it is not on this list. Change nothing else.` (Oyuncu o '
         'turda onu aramaz ama yine de kafa karıştırır.)')
@@ -407,26 +451,7 @@ background or on a picture. No people, text, letters, numbers, logos or
 watermark. No real brands, real characters or real posters: anything
 like that is made up and has no readable text.
 The place: draw exactly the place in the brief, not a different one.
-Hidden objects, painted INTO the scene, never pasted on top:
-- All $n, each EXACTLY ONCE, resting on or leaning against something.
-- Same light as the scene, casting its own shadow.
-- Hidden with craft, a mix: a third easy, a third medium, a third hard.
-  Ways: colors close to the surroundings; partly behind other things
-  with two thirds still visible; in shadow; lying on the side, tilted or
-  upside down; squeezed between clutter of a similar size.
-- Varied sizes: a few tiny (1/25 of the picture's width), most medium
-  (1/14), a few larger (up to 1/8).
-- Spread over the whole picture. Apart: no two hidden objects touch,
-  overlap or stand side by side; keep at least 1/15 of the picture's
-  width of plain scene between any two of them.
-- Unique: nothing else in the picture is of the same kind as a hidden
-  object, not even small, far away, on a poster or inside a jar, a box
-  or a frame. The clutter never repeats a hidden object.
-- Count: as the last step, count each listed object in the picture.
-  Every count is exactly 1; paint out any extra copy. A second copy is
-  the most common mistake: check twice.
-- Complete: before drawing, pick a spot for every object of the list.
-  An image missing even one of the $n is wrong.
+${_hiddenRules(n)}
 
 EMPTY RULES
 An edit, never a new drawing: the SNN FULL image pixel for pixel, with
@@ -456,15 +481,6 @@ Do not draw anything now. If you understand, reply only with: Ready.''';
 List<String> _blocks(Scene s, int n) {
   final a = _numbered(s.a);
   final bl = _numbered(s.b);
-  const apart = 'Keep every hidden object clear of the others: none '
-      'touching or overlapping another, at least 1/15 of the picture\'s '
-      'width apart.';
-  const unique = 'Exactly one of each: nothing else in the picture of the '
-      'same kind as a hidden object (no second pair, no second copy, no '
-      'look-alike, none inside a jar, a box or a frame). The clutter never repeats a hidden object: no bowl or '
-      'pile of the same fruit or nut, no row of the same bottles, no spare '
-      'one on another shelf. Last step before you finish: count each listed '
-      'object in the picture; every count must be exactly 1.';
   return [
     '${s.id} FULL\n'
         'Scene brief: ${s.brief} Palette: ${s.palette}.\n'
@@ -474,7 +490,7 @@ List<String> _blocks(Scene s, int n) {
         'Tall vertical 9:16 portrait. Vivid saturated colors. Hide all $n '
         'objects with craft in this exact place, never side by side.\n'
         'Before drawing, choose a spot for each of the $n objects; skip '
-        'none. $apart $unique\n'
+        'none. $apart $noText $unique\n'
         'Checklist, all $n must be in the picture, once each: $a.',
     '${s.id} EMPTY\n'
         'Edit the ${s.id} FULL image you just drew: remove every one of these '
@@ -496,7 +512,226 @@ List<String> _blocks(Scene s, int n) {
         'None of the list A objects of ${s.id} FULL may appear. Hide the $n '
         'with craft, never side by side, lit and shaded like the room, spread '
         'over the whole picture, a third easy, a third medium, a third hard. '
-        '$apart $unique\n'
+        '$apart $noText $unique\n'
+        'Checklist, all $n must be in the picture, once each: $bl.',
+    '${s.id} ICONS B\n'
+        'An icon sheet, not a scene: the $n hidden objects of ${s.id} FULL B '
+        '(list B), each alone, whole and upright, looking exactly as in that '
+        'picture, on one flat pure magenta (#FF00FF) background, in a grid of '
+        '5 columns and 5 rows in this order: $bl. Wide magenta gaps, no text, '
+        'no floor, no shadows.',
+  ];
+}
+
+const apart = 'Keep every hidden object far from the others: none '
+    'touching or overlapping another, never two on the same shelf, step, '
+    'crate or seat, at least 1/10 of the picture\'s width apart. Each '
+    'hidden object is one compact piece in one spot, with only the parts '
+    'it needs (a tin can phone is two cans), and no long string, cord or '
+    'rope reaching other things. Last step: look around each hidden '
+    'object; if another hidden object is near it, move one of them away.';
+const noText = 'No writing on any hidden object: no letters or words on '
+    'a book, a jar, a box, a label or a sign.';
+const unique = 'Exactly one of each: nothing else in the picture of the '
+    'same kind as a hidden object (no second pair, no second copy, no '
+    'look-alike, none inside a jar, a box or a frame). The clutter never repeats a hidden object: no bowl or '
+    'pile of the same fruit or nut, no row of the same bottles, no spare '
+    'one on another shelf. Last step before you finish: count each listed '
+    'object in the picture; every count must be exactly 1.';
+
+String _hiddenRules(int n) => '''
+Hidden objects, painted INTO the scene, never pasted on top:
+- All $n, each EXACTLY ONCE, resting on or leaning against something.
+- Same light as the scene, casting its own shadow.
+- Hidden with craft, a mix: a third easy, a third medium, a third hard.
+  Ways: colors close to the surroundings; partly behind other things
+  with two thirds still visible; in shadow; lying on the side, tilted or
+  upside down; squeezed between clutter of a similar size.
+- Varied sizes: a few tiny (1/25 of the picture's width), most medium
+  (1/14), a few larger (up to 1/8).
+- Spread over the whole picture. Apart: no two hidden objects touch,
+  overlap or stand side by side, and never two on the same shelf, step,
+  crate or seat; keep at least 1/10 of the picture's width of plain
+  scene between any two of them.
+- Compact: each hidden object is one compact piece in one spot, with
+  only the parts it needs (a tin can phone is two cans, not three), and
+  no long string, cord, rope or chain reaching over other things.
+- Neighbours: as a last step, look around each hidden object; if another
+  hidden object is near it, move one of them far away.
+- No writing: no letters or words on any hidden object, not on a book
+  cover, a jar, a box, a label or a sign.
+- Unique: nothing else in the picture is of the same kind as a hidden
+  object, not even small, far away, on a poster or inside a jar, a box
+  or a frame. The clutter never repeats a hidden object.
+- Count: as the last step, count each listed object in the picture.
+  Every count is exactly 1; paint out any extra copy. A second copy is
+  the most common mistake: check twice.
+- Complete: before drawing, pick a spot for every object of the list.
+  An image missing even one of the $n is wrong.''';
+
+String _promptOld(List<Scene> scenes, int n) {
+  final b = StringBuffer()
+    ..writeln('# Gemini: eski sahnelere yeni nesne listesi (B)')
+    ..writeln()
+    ..writeln('Bu dosya `tool/scenes/scene_plan.json` dosyasının "old" '
+        'kısmından `dart run tool/scenes/scene_plan.dart --write` ile '
+        'üretilir. Nesneleri orada değiştirin, burada değil.')
+    ..writeln()
+    ..writeln('Eski sahnelerin (S01–S11) ikinci çizimi bugün aynı $n nesneyi '
+        'başka yerlerde saklıyor. Burada her eski sahnenin **boş resmine** '
+        '$n **yeni** nesne saklanır; oyunun 3. ve 4. turunda oyuncu bu '
+        'yeni nesneleri arar. Boş resim zaten var, bu yüzden her sahne için '
+        'yalnızca **iki görsel** çizilir.')
+    ..writeln()
+    ..writeln('## Nasıl kullanılır')
+    ..writeln()
+    ..writeln('1. Gemini\'de **yeni bir sohbet** açın ve görsel üreten en iyi '
+        'modeli seçin.')
+    ..writeln('2. Aşağıdaki **kurulum mesajını** gönderin. Gemini yalnızca '
+        '"Ready" demeli.')
+    ..writeln('3. Her sahne için iki mesaj gönderin:')
+    ..writeln('   1. Sahnenin boş resmini yükleyin '
+        '(`images\\eski_bos\\sNN_bos.jpg`) ve **aynı mesaja** `SNN FULL B` '
+        'bloğunu yapıştırın. Çıkan resmi kaydedin.')
+    ..writeln('   2. `SNN ICONS B` bloğunu gönderin. Çıkan ikon sayfasını '
+        'kaydedin.')
+    ..writeln('4. İki görseli bu sırayla (önce FULL B, sonra ICONS B) '
+        '`images\\deneme1` klasörüne kaydedin. Adlar önemli değil, sıra '
+        'önemli. Birkaç sahneyi birlikte verebilirsiniz; hangi sahneler '
+        'olduğunu yazmanız yeter.')
+    ..writeln('5. Her 3 sahnede bir yeni sohbet açın ve kurulum mesajını '
+        'yeniden gönderin.')
+    ..writeln()
+    ..writeln('**Çözünürlük:** Görseli "indir / tam boyut" ile kaydedin, '
+        'ekran görüntüsü almayın.')
+    ..writeln()
+    ..writeln('**FULL B gelince bakın:**')
+    ..writeln('- **Oda aynı oda mı?** En önemli kontrol bu. Oda, eşyalar, '
+        'açı, ışık ve renkler yüklediğiniz resimle aynı olmalı; yalnızca '
+        'nesneler eklenmiş olmalı. Değiştiyse: `You changed the room. Edit '
+        'the picture I uploaded instead: keep everything exactly as it is, '
+        'only add the $n hidden objects. Redraw SNN FULL B.`')
+    ..writeln('- **Nesneler var mı?** Çoğu yoksa: `Many listed objects are '
+        'missing. Redraw it with all $n objects hidden in the picture.`')
+    ..writeln('- **Fazla mı belli?** `Hide the objects better: tuck some half '
+        'behind other things, match their colors to what is around them, put '
+        'some in shadow.`')
+    ..writeln('- **Bir nesne iki kez mi?** En sık hata bu; her nesneyi '
+        'sayın, kavanoz ve çerçevelerin içine de bakın. `There are two '
+        'hazelnuts. Remove the one on the upper shelf, keep the other. Change '
+        'nothing else.`')
+    ..writeln('- **İki nesne birbirine değiyor ya da çok mu yakın?** Aynı '
+        'rafta, basamakta ya da sandıkta iki nesne olmamalı. `The magnet is '
+        'too close to the periscope. Move the magnet to another place, far '
+        'from every other hidden object. Change nothing else.`')
+    ..writeln('- **Bir nesnenin üstünde yazı var mı?** `Remove the word on '
+        'the honey pot: no letters or words on any hidden object. Change '
+        'nothing else.`')
+    ..writeln('- **Bir nesne dağınık mı?** Fazla parça ya da başka şeylere '
+        'uzanan uzun ip, kablo varsa: `The tin can phone must be only two '
+        'cans joined by one short string, in one place. Remove the extra '
+        'can and the long strings. Change nothing else.`')
+    ..writeln('- **Sahnenin eski nesnelerinden biri mi var?** Bloğun '
+        '"None of these old objects" kısmındaki bir nesne çizildiyse: '
+        '`Remove the teddy bear: it is not on this list. Change nothing '
+        'else.`')
+    ..writeln()
+    ..writeln('**ICONS B gelince bakın:** Zemin düz macenta mı, nesneler tek '
+        'tek ve ayrı mı, sayı $n mi? Gemini yine bir sahne çizdiyse aynı '
+        'bloğu tekrar gönderin.')
+    ..writeln()
+    ..writeln('**Telif hakkı:** Gerçek karakterler, gerçek film afişleri, '
+        'markalar ve logolar kullanılmaz. Oyunda domuz yoktur.')
+    ..writeln()
+    ..writeln('## Kurulum mesajı (tamamını kopyalayın)')
+    ..writeln()
+    ..writeln('```')
+    ..writeln(_setupOld(n))
+    ..writeln('```')
+    ..writeln()
+    ..writeln('## Sahneler, çizim sırasıyla')
+    ..writeln()
+    ..writeln('Sıra, en çok tekrar eden nesneleri olan sahneden başlar.')
+    ..writeln()
+    ..writeln('| Sıra | Sahne | Konu | Yüklenecek boş resim |')
+    ..writeln('|---|---|---|---|');
+  for (var i = 0; i < scenes.length; i++) {
+    final s = scenes[i];
+    b.writeln('| ${i + 1} | ${s.id} | ${s.title} | '
+        '`images\\eski_bos\\${s.id.toLowerCase()}_bos.jpg` |');
+  }
+  for (final s in scenes) {
+    b
+      ..writeln()
+      ..writeln('### ${s.id} · ${s.title} · boş resim '
+          '`${s.id.toLowerCase()}_bos.jpg`')
+      ..writeln();
+    final blocks = _blocksOld(s, n);
+    for (var i = 0; i < blocks.length; i++) {
+      b
+        ..writeln(i == 0
+            ? '1. mesaj (boş resmi de ekleyin):'
+            : '${i + 1}. mesaj:')
+        ..writeln()
+        ..writeln('```')
+        ..writeln(blocks[i])
+        ..writeln('```')
+        ..writeln();
+    }
+  }
+  return b.toString();
+}
+
+String _setupOld(int n) => '''
+You are my illustrator for a mobile hidden-object game. For each scene I
+upload its EMPTY picture: a finished place with no hidden objects in it.
+Then I send two commands, one per message, and you draw exactly one image
+per command. NN is the scene number.
+
+- "SNN FULL B" (sent with the uploaded EMPTY picture and a numbered list B
+  of $n objects): edit the uploaded picture and hide the $n list B objects
+  in it.
+- "SNN ICONS B": draw each of the $n list B objects alone on a flat magenta
+  background, as a grid: an icon sheet, never a scene.
+
+FULL B RULES
+An edit of the uploaded picture, never a new drawing: the same place, the
+same framing and size (tall vertical 9:16 portrait), the same camera,
+colors, light and style, and every piece of clutter exactly where it is.
+Only the hidden objects are added; nothing else changes.
+The hidden objects are painted in the picture's own style: hand-painted
+2D, bold clean dark outlines, vivid saturated colors.
+No pigs anywhere: no pig, piglet, boar or piggy bank. No people, text,
+letters, numbers, logos or watermark. No real brands or real characters.
+${_hiddenRules(n)}
+- Old objects: each command names objects the scene had before; none of
+  them may appear.
+
+ICONS B RULES
+Not a scene: no room, no floor, no furniture. Background one flat pure
+magenta (#FF00FF) everywhere, no gradient, no shadows. The $n objects of
+the list, each looking exactly as in its picture in FULL B
+but whole, upright and unobstructed, in a grid of 5 columns
+and 5 rows in list order, left to right, top to bottom, with wide magenta
+gaps so none touch. No text, numbers, labels or frames.
+
+Do not draw anything now. If you understand, reply only with: Ready.''';
+
+List<String> _blocksOld(Scene s, int n) {
+  final a = s.a.join(', ');
+  final bl = _numbered(s.b);
+  return [
+    '${s.id} FULL B\n'
+        'The picture I uploaded is the empty picture of this place: '
+        '${s.place}. Edit it: keep the '
+        'place, the camera, the light, the colors, the size and every piece '
+        'of clutter exactly as they are, and hide these $n NEW objects in '
+        'it, list B ($n): $bl.\n'
+        'None of these old objects of this scene may appear: $a.\n'
+        'Hide the $n with craft, never side by side, lit and shaded like the '
+        'place, spread over the whole picture, a third easy, a third medium, '
+        'a third hard. Before drawing, choose a spot for each of the $n '
+        'objects; skip none. $apart $noText $unique\n'
         'Checklist, all $n must be in the picture, once each: $bl.',
     '${s.id} ICONS B\n'
         'An icon sheet, not a scene: the $n hidden objects of ${s.id} FULL B '
