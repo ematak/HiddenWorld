@@ -2745,6 +2745,1694 @@
               ]
             }
           ]
+        },
+        {
+          "id": "s14",
+          "title": "Korsan Limanı",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "sheet_unused": [
+            20
+          ],
+          "objects": [
+            {
+              "id": "parrot",
+              "name": "Papağan",
+              "at": [
+                283,
+                223
+              ]
+            },
+            {
+              "id": "tricorn_hat",
+              "name": "Korsan şapkası",
+              "at": [
+                913,
+                819
+              ]
+            },
+            {
+              "id": "eye_patch",
+              "name": "Göz bandı",
+              "at": [
+                124,
+                1038
+              ]
+            },
+            {
+              "id": "spyglass",
+              "name": "Dürbün",
+              "at": [
+                482,
+                1450
+              ]
+            },
+            {
+              "id": "treasure_map",
+              "name": "Hazine haritası",
+              "at": [
+                651,
+                1131
+              ]
+            },
+            {
+              "id": "powder_horn",
+              "name": "Barut boynuzu",
+              "at": [
+                1075,
+                1416
+              ]
+            },
+            {
+              "id": "anchor",
+              "name": "Çapa",
+              "at": [
+                153,
+                1904
+              ]
+            },
+            {
+              "id": "ships_wheel",
+              "name": "Dümen",
+              "at": [
+                1105,
+                996
+              ]
+            },
+            {
+              "id": "cannonball",
+              "name": "Gülle",
+              "at": [
+                991,
+                1554
+              ]
+            },
+            {
+              "id": "gold_coin",
+              "name": "Altın para",
+              "at": [
+                1047,
+                2016
+              ]
+            },
+            {
+              "id": "ship_in_bottle",
+              "name": "Şişede gemi",
+              "at": [
+                1251,
+                649
+              ]
+            },
+            {
+              "id": "cutlass",
+              "name": "Pala",
+              "at": [
+                194,
+                1284
+              ]
+            },
+            {
+              "id": "black_flag",
+              "name": "Kara bayrak",
+              "at": [
+                409,
+                431
+              ]
+            },
+            {
+              "id": "treasure_chest",
+              "name": "Hazine sandığı",
+              "at": [
+                1378,
+                2191
+              ]
+            },
+            {
+              "id": "flying_fish",
+              "name": "Uçan balık",
+              "at": [
+                438,
+                2118
+              ]
+            },
+            {
+              "id": "pirate_earring",
+              "name": "Korsan küpesi",
+              "at": [
+                652,
+                2137
+              ]
+            },
+            {
+              "id": "oar",
+              "name": "Kürek",
+              "at": [
+                413,
+                1002
+              ]
+            },
+            {
+              "id": "seashell",
+              "name": "Deniz kabuğu",
+              "at": [
+                891,
+                2238
+              ]
+            },
+            {
+              "id": "dice_cup",
+              "name": "Zar kabı",
+              "at": [
+                1386,
+                1555
+              ],
+              "also": [
+                [
+                  1312,
+                  1577
+                ]
+              ]
+            },
+            {
+              "id": "hook",
+              "name": "Kanca",
+              "at": [
+                200,
+                1531
+              ]
+            },
+            {
+              "id": "peg_leg",
+              "name": "Tahta bacak",
+              "at": [
+                1439,
+                1193
+              ]
+            },
+            {
+              "id": "monkey",
+              "name": "Maymun",
+              "at": [
+                1428,
+                375
+              ]
+            },
+            {
+              "id": "banana",
+              "name": "Muz",
+              "at": [
+                721,
+                2601
+              ]
+            },
+            {
+              "id": "sea_turtle",
+              "name": "Deniz kaplumbağası",
+              "at": [
+                244,
+                2415
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s15",
+          "title": "Göl Kenarında Kamp",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "objects": [
+            {
+              "id": "flashlight",
+              "name": "El feneri",
+              "at": [
+                345,
+                1930
+              ],
+              "box": [
+                270,
+                1885,
+                420,
+                1980
+              ]
+            },
+            {
+              "id": "marshmallow",
+              "name": "Çubukta lokum",
+              "at": [
+                657,
+                1749
+              ]
+            },
+            {
+              "id": "tin_mug",
+              "name": "Emaye kupa",
+              "at": [
+                1155,
+                1095
+              ],
+              "box": [
+                1115,
+                1050,
+                1200,
+                1135
+              ]
+            },
+            {
+              "id": "walkie_talkie",
+              "name": "Telsiz",
+              "at": [
+                493,
+                1319
+              ]
+            },
+            {
+              "id": "fishing_hat",
+              "name": "Balıkçı şapkası",
+              "at": [
+                653,
+                682
+              ]
+            },
+            {
+              "id": "beaver",
+              "name": "Kunduz",
+              "at": [
+                105,
+                1960
+              ],
+              "box": [
+                0,
+                1868,
+                210,
+                2050
+              ]
+            },
+            {
+              "id": "raccoon",
+              "name": "Rakun",
+              "at": [
+                1008,
+                409
+              ]
+            },
+            {
+              "id": "pinecone",
+              "name": "Çam kozalağı",
+              "at": [
+                742,
+                929
+              ]
+            },
+            {
+              "id": "hedgehog",
+              "name": "Kirpi",
+              "at": [
+                1456,
+                1397
+              ]
+            },
+            {
+              "id": "hiking_boot",
+              "name": "Yürüyüş botu",
+              "at": [
+                470,
+                1615
+              ],
+              "box": [
+                390,
+                1560,
+                548,
+                1667
+              ]
+            },
+            {
+              "id": "trail_map",
+              "name": "Patika haritası",
+              "at": [
+                1160,
+                1283
+              ]
+            },
+            {
+              "id": "kettle",
+              "name": "Çaydanlık",
+              "at": [
+                1168,
+                1508
+              ]
+            },
+            {
+              "id": "sleeping_bag",
+              "name": "Uyku tulumu",
+              "at": [
+                776,
+                1254
+              ]
+            },
+            {
+              "id": "butterfly_net",
+              "name": "Kelebek filesi",
+              "at": [
+                878,
+                734
+              ]
+            },
+            {
+              "id": "corn_cob",
+              "name": "Mısır koçanı",
+              "at": [
+                1418,
+                1245
+              ]
+            },
+            {
+              "id": "dragonfly",
+              "name": "Yusufçuk",
+              "at": [
+                247,
+                2443
+              ]
+            },
+            {
+              "id": "tent_peg",
+              "name": "Çadır kazığı",
+              "at": [
+                575,
+                1570
+              ],
+              "box": [
+                550,
+                1523,
+                610,
+                1625
+              ]
+            },
+            {
+              "id": "granola_bar",
+              "name": "Tahıl bar",
+              "at": [
+                1228,
+                2185
+              ]
+            },
+            {
+              "id": "fishing_lure",
+              "name": "Olta yemi",
+              "at": [
+                823,
+                2233
+              ]
+            },
+            {
+              "id": "playing_card",
+              "name": "İskambil kâğıdı",
+              "at": [
+                1042,
+                1876
+              ]
+            },
+            {
+              "id": "mallard_duck",
+              "name": "Yeşilbaş ördek",
+              "at": [
+                316,
+                857
+              ]
+            },
+            {
+              "id": "rabbit",
+              "name": "Tavşan",
+              "at": [
+                1350,
+                952
+              ]
+            },
+            {
+              "id": "ukulele",
+              "name": "Ukulele",
+              "at": [
+                1240,
+                1870
+              ],
+              "box": [
+                1180,
+                1630,
+                1350,
+                1965
+              ]
+            },
+            {
+              "id": "frisbee",
+              "name": "Frizbi",
+              "at": [
+                281,
+                1798
+              ]
+            },
+            {
+              "id": "bug_spray",
+              "name": "Sinek spreyi",
+              "at": [
+                1443,
+                1965
+              ],
+              "box": [
+                1405,
+                1885,
+                1480,
+                2047
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s16",
+          "title": "Oyuncakçı",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "objects": [
+            {
+              "id": "plush_giraffe",
+              "name": "Peluş zürafa",
+              "at": [
+                179,
+                709
+              ]
+            },
+            {
+              "id": "marionette",
+              "name": "Kukla",
+              "at": [
+                404,
+                816
+              ]
+            },
+            {
+              "id": "slinky",
+              "name": "Yay oyuncak",
+              "at": [
+                142,
+                1544
+              ]
+            },
+            {
+              "id": "jack_in_the_box",
+              "name": "Kutudan çıkan palyaço",
+              "at": [
+                800,
+                1000
+              ],
+              "box": [
+                715,
+                850,
+                888,
+                1090
+              ]
+            },
+            {
+              "id": "toy_tractor",
+              "name": "Oyuncak traktör",
+              "at": [
+                430,
+                1740
+              ],
+              "box": [
+                355,
+                1650,
+                508,
+                1800
+              ]
+            },
+            {
+              "id": "wind_up_mouse",
+              "name": "Kurmalı fare",
+              "at": [
+                290,
+                2169
+              ]
+            },
+            {
+              "id": "marble",
+              "name": "Bilye",
+              "at": [
+                219,
+                1038
+              ]
+            },
+            {
+              "id": "toy_soldier",
+              "name": "Kurşun asker",
+              "at": [
+                628,
+                1437
+              ]
+            },
+            {
+              "id": "plush_octopus",
+              "name": "Peluş ahtapot",
+              "at": [
+                1400,
+                1048
+              ]
+            },
+            {
+              "id": "jigsaw_piece",
+              "name": "Yapboz parçası",
+              "at": [
+                890,
+                2285
+              ],
+              "box": [
+                825,
+                2245,
+                955,
+                2330
+              ]
+            },
+            {
+              "id": "building_block",
+              "name": "Oyuncak küp",
+              "at": [
+                1208,
+                2081
+              ]
+            },
+            {
+              "id": "toy_drum",
+              "name": "Oyuncak davul",
+              "at": [
+                985,
+                1430
+              ],
+              "box": [
+                890,
+                1310,
+                1085,
+                1465
+              ]
+            },
+            {
+              "id": "xylophone",
+              "name": "Ksilofon",
+              "at": [
+                620,
+                1710
+              ],
+              "box": [
+                505,
+                1630,
+                750,
+                1770
+              ]
+            },
+            {
+              "id": "kaleidoscope",
+              "name": "Kaleydoskop",
+              "at": [
+                1135,
+                1803
+              ]
+            },
+            {
+              "id": "hand_puppet",
+              "name": "El kuklası",
+              "at": [
+                223,
+                1888
+              ]
+            },
+            {
+              "id": "toy_car",
+              "name": "Oyuncak araba",
+              "at": [
+                1050,
+                2320
+              ],
+              "box": [
+                955,
+                2240,
+                1145,
+                2385
+              ]
+            },
+            {
+              "id": "toy_ufo",
+              "name": "Oyuncak uçan daire",
+              "at": [
+                688,
+                435
+              ]
+            },
+            {
+              "id": "toy_helicopter",
+              "name": "Oyuncak helikopter",
+              "at": [
+                1384,
+                573
+              ]
+            },
+            {
+              "id": "skipping_rope",
+              "name": "Atlama ipi",
+              "at": [
+                237,
+                2547
+              ]
+            },
+            {
+              "id": "rag_doll",
+              "name": "Bez bebek",
+              "at": [
+                990,
+                1050
+              ],
+              "box": [
+                910,
+                925,
+                1090,
+                1155
+              ]
+            },
+            {
+              "id": "toy_sailboat",
+              "name": "Oyuncak yelkenli",
+              "at": [
+                1337,
+                2399
+              ]
+            },
+            {
+              "id": "toy_trumpet",
+              "name": "Oyuncak trompet",
+              "at": [
+                1330,
+                1400
+              ],
+              "box": [
+                1245,
+                1355,
+                1435,
+                1455
+              ]
+            },
+            {
+              "id": "toy_piano",
+              "name": "Oyuncak piyano",
+              "at": [
+                790,
+                1420
+              ],
+              "box": [
+                685,
+                1320,
+                900,
+                1505
+              ]
+            },
+            {
+              "id": "bubble_wand",
+              "name": "Köpük çubuğu",
+              "at": [
+                1331,
+                1937
+              ]
+            },
+            {
+              "id": "domino",
+              "name": "Domino taşı",
+              "at": [
+                1001,
+                2011
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17",
+          "title": "Antikacı",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "objects": [
+            {
+              "id": "thimble",
+              "name": "Gümüş yüksük",
+              "at": [
+                117,
+                838
+              ]
+            },
+            {
+              "id": "gramophone",
+              "name": "Gramofon",
+              "at": [
+                172,
+                1753
+              ]
+            },
+            {
+              "id": "cameo_brooch",
+              "name": "Kamel broş",
+              "at": [
+                317,
+                844
+              ]
+            },
+            {
+              "id": "projector",
+              "name": "Eski projektör",
+              "at": [
+                163,
+                1151
+              ]
+            },
+            {
+              "id": "porcelain_doll",
+              "name": "Porselen bebek",
+              "at": [
+                537,
+                1091
+              ]
+            },
+            {
+              "id": "trinket_box",
+              "name": "Mücevher kutusu",
+              "at": [
+                693,
+                1289
+              ]
+            },
+            {
+              "id": "fountain_pen",
+              "name": "Dolma kalem",
+              "at": [
+                1376,
+                2008
+              ]
+            },
+            {
+              "id": "skeleton_key",
+              "name": "Eski anahtar",
+              "at": [
+                299,
+                1333
+              ]
+            },
+            {
+              "id": "monocle",
+              "name": "Monokl",
+              "at": [
+                1267,
+                1464
+              ]
+            },
+            {
+              "id": "bowler_hat",
+              "name": "Melon şapka",
+              "at": [
+                400,
+                1485
+              ]
+            },
+            {
+              "id": "lace_fan",
+              "name": "Dantel yelpaze",
+              "at": [
+                730,
+                1560
+              ],
+              "box": [
+                615,
+                1460,
+                885,
+                1645
+              ]
+            },
+            {
+              "id": "hat_pin",
+              "name": "Şapka iğnesi",
+              "at": [
+                1300,
+                1095
+              ]
+            },
+            {
+              "id": "wind_up_bird",
+              "name": "Kurmalı kuş",
+              "at": [
+                1422,
+                1194
+              ]
+            },
+            {
+              "id": "silver_spoon",
+              "name": "Gümüş kaşık",
+              "at": [
+                1362,
+                1729
+              ]
+            },
+            {
+              "id": "carousel_horse",
+              "name": "Atlıkarınca atı",
+              "at": [
+                1400,
+                829
+              ]
+            },
+            {
+              "id": "rotary_phone",
+              "name": "Çevirmeli telefon",
+              "at": [
+                976,
+                1987
+              ]
+            },
+            {
+              "id": "chess_queen",
+              "name": "Satranç veziri",
+              "at": [
+                590,
+                1660
+              ],
+              "box": [
+                545,
+                1550,
+                632,
+                1740
+              ]
+            },
+            {
+              "id": "ring_case",
+              "name": "Yüzük kutusu",
+              "at": [
+                1144,
+                1675
+              ]
+            },
+            {
+              "id": "tea_caddy",
+              "name": "Çay kutusu",
+              "at": [
+                638,
+                727
+              ]
+            },
+            {
+              "id": "slide_rule",
+              "name": "Sürgülü cetvel",
+              "at": [
+                1319,
+                2282
+              ]
+            },
+            {
+              "id": "birdcage",
+              "name": "Kuş kafesi",
+              "at": [
+                975,
+                501
+              ]
+            },
+            {
+              "id": "hand_bell",
+              "name": "El çanı",
+              "at": [
+                447,
+                1918
+              ]
+            },
+            {
+              "id": "walking_cane",
+              "name": "Baston",
+              "at": [
+                176,
+                2364
+              ]
+            },
+            {
+              "id": "medal",
+              "name": "Madalya",
+              "at": [
+                1230,
+                904
+              ]
+            },
+            {
+              "id": "lion_statuette",
+              "name": "Aslan heykelciği",
+              "at": [
+                935,
+                2492
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s18",
+          "title": "Mahalle Fırını",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "objects": [
+            {
+              "id": "oven_mitt",
+              "name": "Fırın eldiveni",
+              "at": [
+                734,
+                351
+              ]
+            },
+            {
+              "id": "whisk",
+              "name": "Çırpma teli",
+              "at": [
+                180,
+                609
+              ]
+            },
+            {
+              "id": "piping_tube",
+              "name": "Krema ucu",
+              "at": [
+                326,
+                912
+              ]
+            },
+            {
+              "id": "measuring_spoon",
+              "name": "Ölçü kaşığı",
+              "at": [
+                336,
+                781
+              ]
+            },
+            {
+              "id": "gingerbread_man",
+              "name": "Zencefilli kurabiye",
+              "at": [
+                1371,
+                1049
+              ]
+            },
+            {
+              "id": "cookie_cutter",
+              "name": "Kurabiye kalıbı",
+              "at": [
+                125,
+                1600
+              ],
+              "box": [
+                50,
+                1550,
+                200,
+                1660
+              ]
+            },
+            {
+              "id": "strawberry",
+              "name": "Çilek",
+              "at": [
+                1252,
+                1634
+              ]
+            },
+            {
+              "id": "butter_dish",
+              "name": "Tereyağlık",
+              "at": [
+                519,
+                1367
+              ]
+            },
+            {
+              "id": "milk_jug",
+              "name": "Süt sürahisi",
+              "at": [
+                170,
+                1450
+              ],
+              "box": [
+                115,
+                1370,
+                262,
+                1540
+              ]
+            },
+            {
+              "id": "bakers_hat",
+              "name": "Aşçı şapkası",
+              "at": [
+                972,
+                1015
+              ]
+            },
+            {
+              "id": "spatula",
+              "name": "Spatula",
+              "at": [
+                402,
+                1107
+              ]
+            },
+            {
+              "id": "sugar_bowl",
+              "name": "Şekerlik",
+              "at": [
+                1389,
+                1877
+              ]
+            },
+            {
+              "id": "cinnamon_stick",
+              "name": "Tarçın çubuğu",
+              "at": [
+                1427,
+                1644
+              ]
+            },
+            {
+              "id": "wheat_sheaf",
+              "name": "Buğday demeti",
+              "at": [
+                1411,
+                504
+              ]
+            },
+            {
+              "id": "vanilla_pod",
+              "name": "Vanilya çubuğu",
+              "at": [
+                914,
+                1510
+              ]
+            },
+            {
+              "id": "chocolate_bar",
+              "name": "Çikolata",
+              "at": [
+                1118,
+                1824
+              ]
+            },
+            {
+              "id": "pastry_brush",
+              "name": "Pasta fırçası",
+              "at": [
+                400,
+                1515
+              ],
+              "box": [
+                205,
+                1455,
+                462,
+                1552
+              ]
+            },
+            {
+              "id": "kitchen_timer",
+              "name": "Mutfak saati",
+              "at": [
+                1175,
+                760
+              ],
+              "box": [
+                1120,
+                695,
+                1232,
+                828
+              ]
+            },
+            {
+              "id": "shop_bell",
+              "name": "Tezgâh zili",
+              "at": [
+                830,
+                2172
+              ]
+            },
+            {
+              "id": "sparrow",
+              "name": "Serçe",
+              "at": [
+                364,
+                246
+              ]
+            },
+            {
+              "id": "flour_scoop",
+              "name": "Un kepçesi",
+              "at": [
+                391,
+                1766
+              ]
+            },
+            {
+              "id": "paper_bag",
+              "name": "Kese kâğıdı",
+              "at": [
+                154,
+                2427
+              ]
+            },
+            {
+              "id": "coffee_cup",
+              "name": "Kahve fincanı",
+              "at": [
+                1102,
+                2259
+              ]
+            },
+            {
+              "id": "sunflower",
+              "name": "Ayçiçeği",
+              "at": [
+                1290,
+                830
+              ],
+              "box": [
+                1215,
+                758,
+                1382,
+                914
+              ]
+            },
+            {
+              "id": "dustpan",
+              "name": "Faraş",
+              "at": [
+                458,
+                2064
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19",
+          "title": "Balıkçı İskelesi",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "erase": [
+            [
+              648,
+              807
+            ]
+          ],
+          "objects": [
+            {
+              "id": "fishing_rod",
+              "name": "Olta kamışı",
+              "at": [
+                425,
+                750
+              ],
+              "box": [
+                290,
+                495,
+                575,
+                1020
+              ]
+            },
+            {
+              "id": "fishing_hook",
+              "name": "Olta iğnesi",
+              "at": [
+                272,
+                1213
+              ]
+            },
+            {
+              "id": "tackle_box",
+              "name": "Olta kutusu",
+              "at": [
+                1058,
+                1755
+              ]
+            },
+            {
+              "id": "crab",
+              "name": "Yengeç",
+              "at": [
+                187,
+                2467
+              ]
+            },
+            {
+              "id": "lobster",
+              "name": "Istakoz",
+              "at": [
+                210,
+                2153
+              ]
+            },
+            {
+              "id": "sea_urchin",
+              "name": "Deniz kestanesi",
+              "at": [
+                615,
+                925
+              ],
+              "box": [
+                555,
+                875,
+                672,
+                975
+              ]
+            },
+            {
+              "id": "octopus",
+              "name": "Ahtapot",
+              "at": [
+                769,
+                2261
+              ]
+            },
+            {
+              "id": "clam",
+              "name": "Tarak kabuğu",
+              "at": [
+                1277,
+                1616
+              ]
+            },
+            {
+              "id": "rain_boot",
+              "name": "Yağmur çizmesi",
+              "at": [
+                540,
+                1340
+              ],
+              "box": [
+                490,
+                1258,
+                592,
+                1402
+              ]
+            },
+            {
+              "id": "fisherman_hat",
+              "name": "Balıkçı şapkası",
+              "at": [
+                1079,
+                863
+              ]
+            },
+            {
+              "id": "oyster",
+              "name": "İstiridye",
+              "at": [
+                880,
+                1594
+              ]
+            },
+            {
+              "id": "life_ring",
+              "name": "Can simidi",
+              "at": [
+                908,
+                736
+              ]
+            },
+            {
+              "id": "thermos",
+              "name": "Termos",
+              "at": [
+                1214,
+                597
+              ]
+            },
+            {
+              "id": "jellyfish",
+              "name": "Denizanası",
+              "at": [
+                98,
+                1393
+              ]
+            },
+            {
+              "id": "sardine_tin",
+              "name": "Sardalya kutusu",
+              "at": [
+                1456,
+                1532
+              ]
+            },
+            {
+              "id": "weighing_scale",
+              "name": "Kantar",
+              "at": [
+                1289,
+                1439
+              ]
+            },
+            {
+              "id": "ginger_cat",
+              "name": "Sarman kedi",
+              "at": [
+                1272,
+                775
+              ]
+            },
+            {
+              "id": "pelican",
+              "name": "Pelikan",
+              "at": [
+                476,
+                444
+              ]
+            },
+            {
+              "id": "seahorse",
+              "name": "Denizatı",
+              "at": [
+                575,
+                1826
+              ]
+            },
+            {
+              "id": "shrimp",
+              "name": "Karides",
+              "at": [
+                464,
+                2010
+              ]
+            },
+            {
+              "id": "message_bottle",
+              "name": "Şişede mektup",
+              "at": [
+                1396,
+                2213
+              ]
+            },
+            {
+              "id": "foghorn",
+              "name": "Sis düdüğü",
+              "at": [
+                1068,
+                1348
+              ]
+            },
+            {
+              "id": "paddle",
+              "name": "Kürek",
+              "at": [
+                450,
+                1300
+              ],
+              "box": [
+                405,
+                1100,
+                497,
+                1418
+              ]
+            },
+            {
+              "id": "bait_bucket",
+              "name": "Yem kovası",
+              "at": [
+                690,
+                2017
+              ]
+            },
+            {
+              "id": "flip_flop",
+              "name": "Terlik",
+              "at": [
+                1210,
+                2468
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s20",
+          "title": "Eski Tren Garı",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "objects": [
+            {
+              "id": "train_ticket",
+              "name": "Tren bileti",
+              "at": [
+                119,
+                2312
+              ]
+            },
+            {
+              "id": "conductor_cap",
+              "name": "Kondüktör şapkası",
+              "at": [
+                590,
+                1475
+              ],
+              "box": [
+                518,
+                1435,
+                640,
+                1512
+              ]
+            },
+            {
+              "id": "railway_lantern",
+              "name": "Demiryolu feneri",
+              "at": [
+                358,
+                1339
+              ]
+            },
+            {
+              "id": "ticket_punch",
+              "name": "Bilet zımbası",
+              "at": [
+                1286,
+                1440
+              ]
+            },
+            {
+              "id": "rain_cape",
+              "name": "Yağmur pelerini",
+              "at": [
+                665,
+                1353
+              ]
+            },
+            {
+              "id": "hat_box",
+              "name": "Şapka kutusu",
+              "at": [
+                280,
+                1650
+              ],
+              "box": [
+                168,
+                1568,
+                402,
+                1738
+              ]
+            },
+            {
+              "id": "bouquet",
+              "name": "Çiçek buketi",
+              "at": [
+                1060,
+                1530
+              ],
+              "box": [
+                980,
+                1475,
+                1240,
+                1615
+              ]
+            },
+            {
+              "id": "signal_flag",
+              "name": "İşaret bayrağı",
+              "at": [
+                150,
+                1901
+              ]
+            },
+            {
+              "id": "pigeon",
+              "name": "Güvercin",
+              "at": [
+                680,
+                311
+              ]
+            },
+            {
+              "id": "sandwich",
+              "name": "Sandviç",
+              "at": [
+                520,
+                1525
+              ],
+              "box": [
+                482,
+                1485,
+                568,
+                1570
+              ]
+            },
+            {
+              "id": "glove",
+              "name": "Eldiven",
+              "at": [
+                449,
+                1943
+              ]
+            },
+            {
+              "id": "bow_tie",
+              "name": "Papyon",
+              "at": [
+                1400,
+                1512
+              ]
+            },
+            {
+              "id": "postcard",
+              "name": "Kartpostal",
+              "at": [
+                1445,
+                1627
+              ]
+            },
+            {
+              "id": "postage_stamp",
+              "name": "Pul",
+              "at": [
+                1094,
+                1369
+              ]
+            },
+            {
+              "id": "saxophone",
+              "name": "Saksafon",
+              "at": [
+                1048,
+                2333
+              ]
+            },
+            {
+              "id": "dachshund",
+              "name": "Sosis köpek",
+              "at": [
+                450,
+                2400
+              ],
+              "box": [
+                275,
+                2300,
+                615,
+                2510
+              ]
+            },
+            {
+              "id": "oil_can",
+              "name": "Yağdanlık",
+              "at": [
+                220,
+                1520
+              ],
+              "box": [
+                88,
+                1435,
+                265,
+                1565
+              ]
+            },
+            {
+              "id": "coal_shovel",
+              "name": "Kömür küreği",
+              "at": [
+                420,
+                2255
+              ],
+              "box": [
+                252,
+                2022,
+                490,
+                2300
+              ]
+            },
+            {
+              "id": "luggage_tag",
+              "name": "Bavul etiketi",
+              "at": [
+                380,
+                1829
+              ]
+            },
+            {
+              "id": "apple",
+              "name": "Elma",
+              "at": [
+                1408,
+                1983
+              ]
+            },
+            {
+              "id": "baby_rattle",
+              "name": "Bebek çıngırağı",
+              "at": [
+                969,
+                1786
+              ]
+            },
+            {
+              "id": "trilby_hat",
+              "name": "Fötr şapka",
+              "at": [
+                1220,
+                1769
+              ]
+            },
+            {
+              "id": "lipstick",
+              "name": "Ruj",
+              "at": [
+                1471,
+                1464
+              ]
+            },
+            {
+              "id": "souvenir_plate",
+              "name": "Hatıra tabağı",
+              "at": [
+                1154,
+                1112
+              ]
+            },
+            {
+              "id": "travel_pillow",
+              "name": "Boyun yastığı",
+              "at": [
+                1371,
+                2403
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5566,6 +7254,1700 @@
               ],
               "keep": true,
               "off_sheet": true
+            }
+          ]
+        },
+        {
+          "id": "s14b",
+          "title": "Korsan Limanı",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "objects": [
+            {
+              "id": "bandana",
+              "name": "Bandana",
+              "at": [
+                329,
+                291
+              ]
+            },
+            {
+              "id": "coconut",
+              "name": "Hindistancevizi",
+              "at": [
+                980,
+                570
+              ]
+            },
+            {
+              "id": "pineapple",
+              "name": "Ananas",
+              "at": [
+                909,
+                794
+              ]
+            },
+            {
+              "id": "brass_button",
+              "name": "Pirinç düğme",
+              "at": [
+                468,
+                891
+              ]
+            },
+            {
+              "id": "mop",
+              "name": "Paspas",
+              "at": [
+                667,
+                1402
+              ]
+            },
+            {
+              "id": "scrubbing_brush",
+              "name": "Fırça",
+              "at": [
+                471,
+                1662
+              ]
+            },
+            {
+              "id": "harpoon",
+              "name": "Zıpkın",
+              "at": [
+                1086,
+                947
+              ]
+            },
+            {
+              "id": "sea_biscuit",
+              "name": "Gemici bisküvisi",
+              "at": [
+                499,
+                1451
+              ]
+            },
+            {
+              "id": "eel",
+              "name": "Yılan balığı",
+              "at": [
+                150,
+                2255
+              ],
+              "box": [
+                40,
+                2180,
+                226,
+                2292
+              ]
+            },
+            {
+              "id": "stingray",
+              "name": "Vatoz",
+              "at": [
+                493,
+                2208
+              ]
+            },
+            {
+              "id": "seal_pup",
+              "name": "Fok yavrusu",
+              "at": [
+                240,
+                2400
+              ],
+              "box": [
+                40,
+                2285,
+                392,
+                2514
+              ]
+            },
+            {
+              "id": "mermaid_figurehead",
+              "name": "Deniz kızı heykeli",
+              "at": [
+                1442,
+                1191
+              ]
+            },
+            {
+              "id": "big_ruby",
+              "name": "Büyük yakut",
+              "at": [
+                1474,
+                1996
+              ]
+            },
+            {
+              "id": "sextant",
+              "name": "Sekstant",
+              "at": [
+                653,
+                1109
+              ]
+            },
+            {
+              "id": "fiddle",
+              "name": "Keman",
+              "at": [
+                987,
+                917
+              ]
+            },
+            {
+              "id": "pirate_cat",
+              "name": "Korsan kedi",
+              "at": [
+                1250,
+                664
+              ]
+            },
+            {
+              "id": "rolled_hammock",
+              "name": "Hamak",
+              "at": [
+                695,
+                823
+              ]
+            },
+            {
+              "id": "dried_fish",
+              "name": "Kuru balık",
+              "at": [
+                178,
+                1144
+              ]
+            },
+            {
+              "id": "tin_plate",
+              "name": "Teneke tabak",
+              "at": [
+                1049,
+                1559
+              ]
+            },
+            {
+              "id": "torch",
+              "name": "Meşale",
+              "at": [
+                1159,
+                944
+              ]
+            },
+            {
+              "id": "sand_dollar",
+              "name": "Kum doları",
+              "at": [
+                1001,
+                2329
+              ]
+            },
+            {
+              "id": "coral_branch",
+              "name": "Mercan",
+              "at": [
+                1373,
+                2196
+              ]
+            },
+            {
+              "id": "pirate_drum",
+              "name": "Davul",
+              "at": [
+                1232,
+                1776
+              ]
+            },
+            {
+              "id": "pocket_knife",
+              "name": "Çakı",
+              "at": [
+                856,
+                2214
+              ]
+            },
+            {
+              "id": "cheese_wedge",
+              "name": "Peynir",
+              "at": [
+                699,
+                2586
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s15b",
+          "title": "Göl Kenarında Kamp",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "erase": [
+            [
+              1320,
+              1102
+            ]
+          ],
+          "objects": [
+            {
+              "id": "camping_lantern",
+              "name": "Kamp feneri",
+              "at": [
+                1170,
+                1488
+              ]
+            },
+            {
+              "id": "hatchet",
+              "name": "Balta",
+              "at": [
+                673,
+                1747
+              ],
+              "box": [
+                565,
+                1690,
+                750,
+                1862
+              ]
+            },
+            {
+              "id": "canteen",
+              "name": "Matara",
+              "at": [
+                636,
+                735
+              ]
+            },
+            {
+              "id": "chipmunk",
+              "name": "Sincap",
+              "at": [
+                715,
+                923
+              ]
+            },
+            {
+              "id": "moth",
+              "name": "Güve",
+              "at": [
+                546,
+                959
+              ]
+            },
+            {
+              "id": "firefly_jar",
+              "name": "Ateşböceği kavanozu",
+              "at": [
+                1190,
+                1075
+              ],
+              "box": [
+                1160,
+                1030,
+                1222,
+                1120
+              ]
+            },
+            {
+              "id": "deer_antler",
+              "name": "Geyik boynuzu",
+              "at": [
+                1275,
+                955
+              ],
+              "box": [
+                1215,
+                905,
+                1335,
+                1000
+              ]
+            },
+            {
+              "id": "skunk",
+              "name": "Kokarca",
+              "at": [
+                1423,
+                953
+              ]
+            },
+            {
+              "id": "fox",
+              "name": "Tilki",
+              "at": [
+                157,
+                642
+              ]
+            },
+            {
+              "id": "woodpecker",
+              "name": "Ağaçkakan",
+              "at": [
+                951,
+                366
+              ]
+            },
+            {
+              "id": "blueberries",
+              "name": "Yaban mersini",
+              "at": [
+                1355,
+                1065
+              ],
+              "box": [
+                1300,
+                1040,
+                1402,
+                1088
+              ]
+            },
+            {
+              "id": "frying_pan",
+              "name": "Tava",
+              "at": [
+                770,
+                1690
+              ],
+              "box": [
+                700,
+                1640,
+                870,
+                1725
+              ]
+            },
+            {
+              "id": "cooler_box",
+              "name": "Buzluk",
+              "at": [
+                520,
+                1376
+              ]
+            },
+            {
+              "id": "swim_goggles",
+              "name": "Yüzücü gözlüğü",
+              "at": [
+                344,
+                1919
+              ]
+            },
+            {
+              "id": "life_jacket",
+              "name": "Can yeleği",
+              "at": [
+                440,
+                2020
+              ]
+            },
+            {
+              "id": "fishing_bobber",
+              "name": "Olta mantarı",
+              "at": [
+                849,
+                2079
+              ]
+            },
+            {
+              "id": "water_bottle",
+              "name": "Su şişesi",
+              "at": [
+                699,
+                1590
+              ]
+            },
+            {
+              "id": "pocket_mirror",
+              "name": "Cep aynası",
+              "at": [
+                1113,
+                1930
+              ]
+            },
+            {
+              "id": "guitar",
+              "name": "Gitar",
+              "at": [
+                1434,
+                1330
+              ]
+            },
+            {
+              "id": "slingshot",
+              "name": "Sapan",
+              "at": [
+                798,
+                1897
+              ]
+            },
+            {
+              "id": "caterpillar",
+              "name": "Tırtıl",
+              "at": [
+                446,
+                1670
+              ]
+            },
+            {
+              "id": "first_aid_kit",
+              "name": "İlk yardım çantası",
+              "at": [
+                1174,
+                1272
+              ]
+            },
+            {
+              "id": "sunscreen",
+              "name": "Güneş kremi",
+              "at": [
+                1275,
+                1145
+              ],
+              "box": [
+                1228,
+                1112,
+                1322,
+                1172
+              ]
+            },
+            {
+              "id": "wool_beanie",
+              "name": "Yün bere",
+              "at": [
+                1316,
+                1783
+              ]
+            },
+            {
+              "id": "toothbrush",
+              "name": "Diş fırçası",
+              "at": [
+                963,
+                2164
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s16b",
+          "title": "Oyuncakçı",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "objects": [
+            {
+              "id": "fire_truck",
+              "name": "İtfaiye arabası",
+              "at": [
+                159,
+                1772
+              ]
+            },
+            {
+              "id": "toy_castle",
+              "name": "Oyuncak şato",
+              "at": [
+                180,
+                730
+              ]
+            },
+            {
+              "id": "nesting_dolls",
+              "name": "Matruşka",
+              "at": [
+                400,
+                550
+              ],
+              "box": [
+                305,
+                480,
+                502,
+                618
+              ]
+            },
+            {
+              "id": "toy_telephone",
+              "name": "Oyuncak telefon",
+              "at": [
+                790,
+                1430
+              ],
+              "box": [
+                695,
+                1365,
+                885,
+                1500
+              ]
+            },
+            {
+              "id": "stacking_rings",
+              "name": "Halka kule",
+              "at": [
+                212,
+                1019
+              ]
+            },
+            {
+              "id": "finger_paints",
+              "name": "Parmak boyası",
+              "at": [
+                600,
+                1680
+              ],
+              "box": [
+                515,
+                1630,
+                745,
+                1725
+              ]
+            },
+            {
+              "id": "toy_shovel",
+              "name": "Oyuncak kürek",
+              "at": [
+                491,
+                2402
+              ]
+            },
+            {
+              "id": "crayon_box",
+              "name": "Boya kalemi kutusu",
+              "at": [
+                176,
+                1523
+              ]
+            },
+            {
+              "id": "chalk",
+              "name": "Tebeşir",
+              "at": [
+                1088,
+                2025
+              ]
+            },
+            {
+              "id": "play_dough",
+              "name": "Oyun hamuru",
+              "at": [
+                430,
+                1720
+              ],
+              "box": [
+                370,
+                1635,
+                512,
+                1790
+              ]
+            },
+            {
+              "id": "watering_can",
+              "name": "Oyuncak sulama kabı",
+              "at": [
+                629,
+                1470
+              ]
+            },
+            {
+              "id": "plush_penguin",
+              "name": "Peluş penguen",
+              "at": [
+                1410,
+                1040
+              ],
+              "box": [
+                1355,
+                955,
+                1470,
+                1095
+              ]
+            },
+            {
+              "id": "plush_bunny",
+              "name": "Peluş tavşan",
+              "at": [
+                1300,
+                1030
+              ],
+              "box": [
+                1250,
+                945,
+                1358,
+                1095
+              ]
+            },
+            {
+              "id": "pull_duck",
+              "name": "Çekmeli ördek",
+              "at": [
+                617,
+                2590
+              ]
+            },
+            {
+              "id": "kazoo",
+              "name": "Kazu düdüğü",
+              "at": [
+                1323,
+                2412
+              ]
+            },
+            {
+              "id": "tambourine",
+              "name": "Tef",
+              "at": [
+                980,
+                1430
+              ],
+              "box": [
+                890,
+                1380,
+                1062,
+                1475
+              ]
+            },
+            {
+              "id": "tiara",
+              "name": "Prenses tacı",
+              "at": [
+                1007,
+                1163
+              ]
+            },
+            {
+              "id": "knight_helmet",
+              "name": "Şövalye miğferi",
+              "at": [
+                920,
+                747
+              ]
+            },
+            {
+              "id": "puzzle_cube",
+              "name": "Zekâ küpü",
+              "at": [
+                1186,
+                1768
+              ]
+            },
+            {
+              "id": "balloon_dog",
+              "name": "Balon köpek",
+              "at": [
+                768,
+                1014
+              ]
+            },
+            {
+              "id": "toy_parachute",
+              "name": "Oyuncak paraşüt",
+              "at": [
+                420,
+                760
+              ],
+              "box": [
+                340,
+                618,
+                500,
+                1000
+              ]
+            },
+            {
+              "id": "boomerang",
+              "name": "Bumerang",
+              "at": [
+                396,
+                1185
+              ]
+            },
+            {
+              "id": "toy_microphone",
+              "name": "Oyuncak mikrofon",
+              "at": [
+                985,
+                2304
+              ]
+            },
+            {
+              "id": "plush_whale",
+              "name": "Peluş balina",
+              "at": [
+                1400,
+                1414
+              ]
+            },
+            {
+              "id": "plush_turtle",
+              "name": "Peluş kaplumbağa",
+              "at": [
+                164,
+                1956
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17b",
+          "title": "Antikacı",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 8,
+          "objects": [
+            {
+              "id": "typewriter",
+              "name": "Daktilo",
+              "at": [
+                1070,
+                1625
+              ],
+              "box": [
+                1050,
+                1570,
+                1205,
+                1700
+              ]
+            },
+            {
+              "id": "sewing_machine",
+              "name": "Dikiş makinesi",
+              "at": [
+                189,
+                1845
+              ]
+            },
+            {
+              "id": "silver_tray",
+              "name": "Gümüş tepsi",
+              "at": [
+                414,
+                2521
+              ]
+            },
+            {
+              "id": "decanter",
+              "name": "Kristal sürahi",
+              "at": [
+                706,
+                1265
+              ]
+            },
+            {
+              "id": "carpet_beater",
+              "name": "Halı döveci",
+              "at": [
+                1160,
+                1730
+              ],
+              "box": [
+                1095,
+                1650,
+                1245,
+                2005
+              ]
+            },
+            {
+              "id": "washboard",
+              "name": "Çamaşır tahtası",
+              "at": [
+                987,
+                2404
+              ]
+            },
+            {
+              "id": "flat_iron",
+              "name": "Eski ütü",
+              "at": [
+                402,
+                1483
+              ]
+            },
+            {
+              "id": "coffee_grinder",
+              "name": "Kahve değirmeni",
+              "at": [
+                150,
+                1158
+              ]
+            },
+            {
+              "id": "darning_egg",
+              "name": "Çorap yumurtası",
+              "at": [
+                1428,
+                2023
+              ]
+            },
+            {
+              "id": "porcelain_bird",
+              "name": "Porselen kuş",
+              "at": [
+                1416,
+                1218
+              ]
+            },
+            {
+              "id": "leather_suitcase",
+              "name": "Deri bavul",
+              "at": [
+                846,
+                1879
+              ]
+            },
+            {
+              "id": "top_hat",
+              "name": "Silindir şapka",
+              "at": [
+                548,
+                1120
+              ]
+            },
+            {
+              "id": "feather_boa",
+              "name": "Tüy şal",
+              "at": [
+                319,
+                739
+              ]
+            },
+            {
+              "id": "hairbrush",
+              "name": "Gümüş saç fırçası",
+              "at": [
+                1286,
+                1984
+              ]
+            },
+            {
+              "id": "shaving_brush",
+              "name": "Tıraş fırçası",
+              "at": [
+                1385,
+                1715
+              ]
+            },
+            {
+              "id": "doorknocker",
+              "name": "Kapı tokmağı",
+              "at": [
+                299,
+                1348
+              ]
+            },
+            {
+              "id": "telegraph_key",
+              "name": "Telgraf maniplesi",
+              "at": [
+                984,
+                2019
+              ]
+            },
+            {
+              "id": "fringed_cushion",
+              "name": "Püsküllü yastık",
+              "at": [
+                123,
+                2182
+              ]
+            },
+            {
+              "id": "porcelain_cat",
+              "name": "Porselen kedi",
+              "at": [
+                759,
+                1068
+              ]
+            },
+            {
+              "id": "duck_decoy",
+              "name": "Tahta ördek",
+              "at": [
+                394,
+                1209
+              ]
+            },
+            {
+              "id": "pewter_mug",
+              "name": "Kalay maşrapa",
+              "at": [
+                1126,
+                1149
+              ]
+            },
+            {
+              "id": "fur_stole",
+              "name": "Kürk etol",
+              "at": [
+                869,
+                1315
+              ]
+            },
+            {
+              "id": "enamel_pin",
+              "name": "Arma rozeti",
+              "at": [
+                318,
+                889
+              ]
+            },
+            {
+              "id": "silver_locket",
+              "name": "Gümüş madalyon",
+              "at": [
+                1001,
+                660
+              ],
+              "box": [
+                960,
+                450,
+                1045,
+                712
+              ]
+            },
+            {
+              "id": "carved_elephant",
+              "name": "Oyma fil",
+              "at": [
+                1347,
+                865
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s18b",
+          "title": "Mahalle Fırını",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "objects": [
+            {
+              "id": "flour_sifter",
+              "name": "Un eleği",
+              "at": [
+                149,
+                1456
+              ]
+            },
+            {
+              "id": "pretzel",
+              "name": "Pretzel",
+              "at": [
+                376,
+                898
+              ]
+            },
+            {
+              "id": "apron",
+              "name": "Önlük",
+              "at": [
+                597,
+                641
+              ]
+            },
+            {
+              "id": "broom",
+              "name": "Süpürge",
+              "at": [
+                766,
+                1119
+              ],
+              "also": [
+                [
+                  696,
+                  743
+                ]
+              ]
+            },
+            {
+              "id": "cherry",
+              "name": "Kiraz",
+              "at": [
+                1355,
+                1540
+              ],
+              "box": [
+                1285,
+                1475,
+                1420,
+                1592
+              ]
+            },
+            {
+              "id": "jam_jar",
+              "name": "Reçel kavanozu",
+              "at": [
+                680,
+                1670
+              ],
+              "box": [
+                632,
+                1600,
+                728,
+                1735
+              ]
+            },
+            {
+              "id": "salt_shaker",
+              "name": "Tuzluk",
+              "at": [
+                630,
+                1450
+              ],
+              "box": [
+                595,
+                1382,
+                662,
+                1500
+              ]
+            },
+            {
+              "id": "teaspoon",
+              "name": "Çay kaşığı",
+              "at": [
+                1431,
+                1645
+              ]
+            },
+            {
+              "id": "birthday_candle",
+              "name": "Doğum günü mumu",
+              "at": [
+                1405,
+                1779
+              ]
+            },
+            {
+              "id": "sprinkles_tin",
+              "name": "Şeker serpme kutusu",
+              "at": [
+                1055,
+                1800
+              ],
+              "box": [
+                1012,
+                1740,
+                1098,
+                1862
+              ]
+            },
+            {
+              "id": "orange",
+              "name": "Portakal",
+              "at": [
+                805,
+                1700
+              ],
+              "box": [
+                755,
+                1655,
+                850,
+                1745
+              ]
+            },
+            {
+              "id": "sugar_cubes",
+              "name": "Kesme şeker kutusu",
+              "at": [
+                1175,
+                1815
+              ],
+              "box": [
+                1100,
+                1765,
+                1247,
+                1865
+              ]
+            },
+            {
+              "id": "wooden_peel",
+              "name": "Fırın küreği",
+              "at": [
+                1158,
+                563
+              ]
+            },
+            {
+              "id": "grater",
+              "name": "Rende",
+              "at": [
+                977,
+                1506
+              ]
+            },
+            {
+              "id": "mixing_bowl",
+              "name": "Karıştırma kâsesi",
+              "at": [
+                723,
+                1856
+              ]
+            },
+            {
+              "id": "hand_mixer",
+              "name": "El mikseri",
+              "at": [
+                570,
+                1340
+              ],
+              "box": [
+                380,
+                1280,
+                655,
+                1428
+              ]
+            },
+            {
+              "id": "ice_cream_cone",
+              "name": "Dondurma külahı",
+              "at": [
+                1407,
+                998
+              ]
+            },
+            {
+              "id": "pear",
+              "name": "Armut",
+              "at": [
+                403,
+                237
+              ]
+            },
+            {
+              "id": "honey_dipper",
+              "name": "Bal kaşığı",
+              "at": [
+                950,
+                1750
+              ],
+              "box": [
+                885,
+                1710,
+                1032,
+                1830
+              ]
+            },
+            {
+              "id": "waffle_iron",
+              "name": "Waffle makinesi",
+              "at": [
+                953,
+                1097
+              ]
+            },
+            {
+              "id": "sugar_tongs",
+              "name": "Şeker maşası",
+              "at": [
+                1265,
+                1640
+              ],
+              "box": [
+                1188,
+                1592,
+                1342,
+                1690
+              ]
+            },
+            {
+              "id": "coffee_bag",
+              "name": "Kahve paketi",
+              "at": [
+                260,
+                2208
+              ]
+            },
+            {
+              "id": "thermometer",
+              "name": "Termometre",
+              "at": [
+                1395,
+                512
+              ]
+            },
+            {
+              "id": "dish_towel",
+              "name": "Kurulama bezi",
+              "at": [
+                1086,
+                2225
+              ]
+            },
+            {
+              "id": "flower_vase",
+              "name": "Çiçekli vazo",
+              "at": [
+                1301,
+                710
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19b",
+          "title": "Balıkçı İskelesi",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "sheet_unused": [
+            11,
+            13
+          ],
+          "objects": [
+            {
+              "id": "lobster_trap",
+              "name": "Istakoz kapanı",
+              "at": [
+                571,
+                944
+              ]
+            },
+            {
+              "id": "fillet_knife",
+              "name": "Fileto bıçağı",
+              "at": [
+                337,
+                1885
+              ]
+            },
+            {
+              "id": "raincoat",
+              "name": "Yağmurluk",
+              "at": [
+                569,
+                1820
+              ]
+            },
+            {
+              "id": "flounder",
+              "name": "Kalkan balığı",
+              "at": [
+                472,
+                2013
+              ]
+            },
+            {
+              "id": "squid",
+              "name": "Kalamar",
+              "at": [
+                204,
+                2162
+              ]
+            },
+            {
+              "id": "mussel",
+              "name": "Midye",
+              "at": [
+                935,
+                1605
+              ],
+              "box": [
+                895,
+                1575,
+                975,
+                1645
+              ]
+            },
+            {
+              "id": "cormorant",
+              "name": "Karabatak",
+              "at": [
+                473,
+                464
+              ]
+            },
+            {
+              "id": "fishing_reel",
+              "name": "Olta makarası",
+              "at": [
+                570,
+                1140
+              ]
+            },
+            {
+              "id": "bait_worms",
+              "name": "Solucan kutusu",
+              "at": [
+                1037,
+                1347
+              ]
+            },
+            {
+              "id": "ice_pick",
+              "name": "Buz kıracağı",
+              "at": [
+                850,
+                1595
+              ],
+              "box": [
+                819,
+                1555,
+                903,
+                1652
+              ]
+            },
+            {
+              "id": "rubber_gloves",
+              "name": "Lastik eldiven",
+              "at": [
+                629,
+                1272
+              ]
+            },
+            {
+              "id": "sea_otter",
+              "name": "Su samuru",
+              "at": [
+                174,
+                1342
+              ]
+            },
+            {
+              "id": "kingfisher",
+              "name": "Yalıçapkını",
+              "at": [
+                992,
+                580
+              ]
+            },
+            {
+              "id": "fries",
+              "name": "Patates kızartması",
+              "at": [
+                1272,
+                1611
+              ]
+            },
+            {
+              "id": "paint_can",
+              "name": "Boya kutusu",
+              "at": [
+                1099,
+                1750
+              ]
+            },
+            {
+              "id": "wrench",
+              "name": "İngiliz anahtarı",
+              "at": [
+                344,
+                1181
+              ]
+            },
+            {
+              "id": "flippers",
+              "name": "Palet",
+              "at": [
+                1138,
+                1971
+              ]
+            },
+            {
+              "id": "pearl",
+              "name": "İnci",
+              "at": [
+                1461,
+                1517
+              ]
+            },
+            {
+              "id": "terrier",
+              "name": "Terrier köpek",
+              "at": [
+                1264,
+                749
+              ]
+            },
+            {
+              "id": "clam_shovel",
+              "name": "Kum küreği",
+              "at": [
+                680,
+                2111
+              ]
+            },
+            {
+              "id": "weather_vane",
+              "name": "Rüzgâr gülü",
+              "at": [
+                1365,
+                1053
+              ]
+            },
+            {
+              "id": "ship_lantern",
+              "name": "Gemi feneri",
+              "at": [
+                1296,
+                1378
+              ]
+            },
+            {
+              "id": "seaweed",
+              "name": "Deniz yosunu",
+              "at": [
+                645,
+                2462
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s20b",
+          "title": "Eski Tren Garı",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "sheet_unused": [
+            6
+          ],
+          "objects": [
+            {
+              "id": "railway_spike",
+              "name": "Ray çivisi",
+              "at": [
+                75,
+                1530
+              ],
+              "box": [
+                50,
+                1490,
+                165,
+                1556
+              ]
+            },
+            {
+              "id": "coal",
+              "name": "Kömür parçası",
+              "at": [
+                636,
+                1730
+              ]
+            },
+            {
+              "id": "stopwatch",
+              "name": "Kronometre",
+              "at": [
+                1430,
+                1525
+              ],
+              "box": [
+                1382,
+                1488,
+                1482,
+                1558
+              ]
+            },
+            {
+              "id": "geranium",
+              "name": "Saksıda sardunya",
+              "at": [
+                1076,
+                881
+              ]
+            },
+            {
+              "id": "cat_carrier",
+              "name": "Kedi taşıma sepeti",
+              "at": [
+                200,
+                1600
+              ],
+              "box": [
+                90,
+                1495,
+                300,
+                1690
+              ]
+            },
+            {
+              "id": "handbag",
+              "name": "El çantası",
+              "at": [
+                576,
+                1472
+              ]
+            },
+            {
+              "id": "earmuffs",
+              "name": "Kulaklık",
+              "at": [
+                501,
+                1848
+              ]
+            },
+            {
+              "id": "powder_compact",
+              "name": "Pudriyer",
+              "at": [
+                1300,
+                1437
+              ]
+            },
+            {
+              "id": "paper_cup",
+              "name": "Karton bardak",
+              "at": [
+                1096,
+                1281
+              ]
+            },
+            {
+              "id": "lollipop",
+              "name": "Lolipop",
+              "at": [
+                1455,
+                1608
+              ]
+            },
+            {
+              "id": "balloon",
+              "name": "Balon",
+              "at": [
+                575,
+                1178
+              ]
+            },
+            {
+              "id": "tennis_racket",
+              "name": "Tenis raketi",
+              "at": [
+                1259,
+                1887
+              ]
+            },
+            {
+              "id": "violin_case",
+              "name": "Keman kutusu",
+              "at": [
+                690,
+                1480
+              ],
+              "box": [
+                620,
+                1362,
+                772,
+                1610
+              ]
+            },
+            {
+              "id": "drumsticks",
+              "name": "Baget",
+              "at": [
+                481,
+                2423
+              ]
+            },
+            {
+              "id": "boater_hat",
+              "name": "Hasır şapka",
+              "at": [
+                330,
+                1670
+              ],
+              "box": [
+                235,
+                1612,
+                442,
+                1738
+              ]
+            },
+            {
+              "id": "coin_purse",
+              "name": "Bozuk para kesesi",
+              "at": [
+                1490,
+                1460
+              ],
+              "box": [
+                1452,
+                1415,
+                1508,
+                1497
+              ]
+            },
+            {
+              "id": "mailbag",
+              "name": "Posta çantası",
+              "at": [
+                1134,
+                1463
+              ]
+            },
+            {
+              "id": "grapes",
+              "name": "Üzüm salkımı",
+              "at": [
+                1178,
+                1151
+              ]
+            },
+            {
+              "id": "plum",
+              "name": "Erik",
+              "at": [
+                1411,
+                2005
+              ]
+            },
+            {
+              "id": "candy_bag",
+              "name": "Şeker paketi",
+              "at": [
+                1196,
+                1278
+              ]
+            },
+            {
+              "id": "pocket_radio",
+              "name": "Cep radyosu",
+              "at": [
+                705,
+                1340
+              ],
+              "box": [
+                670,
+                1290,
+                745,
+                1365
+              ]
+            },
+            {
+              "id": "wristwatch",
+              "name": "Kol saati",
+              "at": [
+                1145,
+                1613
+              ]
+            },
+            {
+              "id": "beret",
+              "name": "Bere",
+              "at": [
+                130,
+                2310
+              ]
+            },
+            {
+              "id": "dog_bone",
+              "name": "Köpek kemiği",
+              "at": [
+                519,
+                2237
+              ]
             }
           ]
         }

@@ -1,9 +1,8 @@
 """Builds assets/levels/catalog.json: the game's levels, made from the scenes.
 
 Each scene (a drawn picture with its hidden objects, see import_drawn.py)
-is played in four rounds. Round 1 shows every scene once, in scene order
-after the OPENING scenes;
-rounds 2 to 4 bring them back in a shuffled order, never sooner than
+is played in four rounds. Round 1 shows every scene once, in the mixed
+order of FIRST_ROUND; rounds 2 to 4 bring them back in a shuffled order, never sooner than
 MIN_GAP levels after the scene was last played. Each round asks for more
 objects (ROUND_COUNTS) and for a different choice of them, so a scene that
 comes back is a new search; what a level does not ask for stays in the
@@ -45,17 +44,25 @@ ROUND_COUNTS = (15, 18, 21, 25)
 CHALLENGING, HARD = 21, 25
 # Levels that must pass before a scene comes back.
 MIN_GAP = 20
-# Scenes (1-based numbers) that open round 1, before the others in order.
-OPENING = (12, 1, 13)
+# Round 1, by scene number: the newer scenes (12 on, drawn with two object
+# lists) take turns with the older ones, and scenes that look alike (shops,
+# places by the water, places with food) are kept apart. Scene 21 is not
+# drawn yet; scenes not listed here follow in number order.
+FIRST_ROUND = (12, 1, 15, 4, 17, 8, 13, 2, 19, 11, 20, 7, 14, 5, 21, 16, 9, 18, 6, 3, 10)
 SEED = 20261213
 
 
+def first_round(count):
+    """Round 1: FIRST_ROUND, then the scenes it does not list."""
+    order = [n for n in FIRST_ROUND if n <= count]
+    return order + [n for n in range(1, count + 1) if n not in order]
+
+
 def round_orders(count, rounds, gap, seed):
-    """Scene numbers (1-based) of each round: round 1 in order, the others
+    """Scene numbers (1-based) of each round: round 1 as first_round lays it out, the others
     shuffled so a scene is never played again within gap levels."""
     rng = random.Random(seed)
-    first = [n for n in OPENING if n <= count]
-    orders = [first + [n for n in range(1, count + 1) if n not in first]]
+    orders = [first_round(count)]
     last = {n: i for i, n in enumerate(orders[0])}  # level index, 0-based
     position = count
     for _ in range(rounds - 1):
@@ -147,7 +154,8 @@ def main():
         for i, need in enumerate(needs):
             if len(drawing(order[i], r, need)[0]) >= need:
                 continue
-            for j in range(len(order)):
+            # The nearest such scene, so the order moves as little as it can.
+            for j in sorted(range(len(order)), key=lambda j: abs(j - i)):
                 if len(drawing(order[j], r, need)[0]) >= need and len(
                     drawing(order[i], r, needs[j])[0]
                 ) >= needs[j]:
