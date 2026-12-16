@@ -1,0 +1,89 @@
+{
+  "rules": {
+    "objectsPerList": 25,
+    "maxScenesPerObject": 3,
+    "banned": ["pig", "piglet", "boar", "piggy bank", "skull", "cigar", "pipe", "wine", "beer", "pistol", "gun"]
+  },
+  "scenes": [
+    {
+      "id": "S12",
+      "title": "Eski kütüphane",
+      "brief": "An old wooden library: tall bookcases full of books, rolling ladders, reading tables with green lamps, armchairs, a fireplace, piles of books on the floor, a spiral staircase.",
+      "palette": "walnut brown, emerald green, burgundy, warm lamp light",
+      "a": ["feather quill", "ink bottle", "card catalog drawer", "small globe", "owl figurine", "candle snuffer", "brass telescope", "chess knight", "wax seal stamp", "rolled map", "letter opener", "desk bell", "glass paperweight", "sealed envelope", "biscuit", "tabby kitten", "knitted scarf", "slipper", "lion bookend", "candlestick", "pencil", "ribbon bookmark", "spectacles case", "folded paper boat", "pressed leaf"],
+      "b": ["rubber stamp", "ink pad", "paper clip", "pencil sharpener", "pink eraser", "wooden ruler", "bookworm plush", "wooden pointer", "tape dispenser", "stapler", "hole punch", "cardigan", "knitting needles", "tin of buttons", "potted cactus", "basset hound", "crumpled paper ball", "dried rose", "butterfly specimen frame", "wooden reading stand", "toy theater", "porcelain bust", "lunch box", "woolen mitten", "wooden puzzle"]
+    },
+    {
+      "id": "S13",
+      "title": "Büyücü kulesi",
+      "brief": "A wizard's tower room: shelves of potion bottles, glowing crystals, piles of old books, candles, a bubbling cauldron, star charts, a round window with the night sky, a curved staircase.",
+      "palette": "deep purple, midnight blue, glowing green, candle gold",
+      "a": ["magic wand", "wizard hat", "crystal ball", "rolled scroll", "owl", "toad", "dragon egg", "moon amulet", "mortar and pestle", "magic lamp", "phoenix feather", "silver goblet", "tiny dragon figurine", "star charm", "iron key", "bat", "mushroom", "spider", "leather pouch", "magic ring", "four-leaf clover", "tiny treasure chest", "glowing beetle", "unicorn horn", "sock"],
+      "b": ["broomstick", "ladle", "black cat", "wizard staff", "rolled magic carpet", "horseshoe", "raven", "salamander", "rune stone", "golden harp", "goblin mask", "enchanted teapot", "magic boots", "folded cloak", "dragon scale", "star-shaped cookie", "mandrake root", "astrolabe", "magic beans", "patched pillow", "pocket sundial", "dream catcher", "gnome figurine", "spool of silver thread", "tiny wooden door"]
+    },
+    {
+      "id": "S14",
+      "title": "Korsan limanı",
+      "brief": "A busy pirate harbor: wooden docks, moored ships with sails, barrels, crates, coils of rope, fishing nets, seagulls, lanterns on posts, a tavern front, water in the gaps.",
+      "palette": "sea blue, weathered brown, sail white, sunset orange",
+      "a": ["parrot", "tricorn hat", "eye patch", "spyglass", "treasure map", "powder horn", "anchor", "ship's wheel", "cannonball", "gold coin", "ship in a bottle", "cutlass", "black flag", "small treasure chest", "flying fish", "pirate earring", "oar", "seashell", "dice cup", "gold bracelet", "hook", "peg leg", "monkey", "banana", "sea turtle"],
+      "b": ["bandana", "coconut", "pineapple", "brass button", "mop", "scrubbing brush", "harpoon", "sea biscuit", "eel", "stingray", "seal pup", "mermaid figurehead", "big ruby", "sextant", "fiddle", "pirate cat", "rolled hammock", "dried fish", "tin plate", "torch", "sand dollar", "coral branch", "pirate drum", "pocket knife", "cheese wedge"]
+    },
+    {
+      "id": "S15",
+      "title": "Gölde kamp alanı, akşam",
+      "brief": "A lakeside forest camp at dusk: tents, a campfire with logs, backpacks, folding chairs, a canoe on the shore, pine trees, string lights, a picnic table, the lake reflecting the sky.",
+      "palette": "deep teal, pine green, fire orange, purple dusk",
+      "a": ["flashlight", "marshmallow on a stick", "tin mug", "walkie-talkie", "fishing hat", "beaver", "raccoon", "pinecone", "hedgehog", "hiking boot", "trail map", "kettle", "sleeping bag", "butterfly net", "corn cob", "dragonfly", "tent peg", "granola bar", "fishing lure", "playing card", "mallard duck", "rabbit", "ukulele", "frisbee", "bug spray"],
+      "b": ["camping lantern", "hatchet", "canteen", "chipmunk", "moth", "firefly jar", "deer antler", "skunk", "fox", "woodpecker", "bowl of blueberries", "frying pan", "cooler box", "swim goggles", "life jacket", "fishing bobber", "water bottle", "pocket mirror", "guitar", "slingshot", "caterpillar", "first aid kit", "sunscreen tube", "wool beanie", "toothbrush"]
+    },
+    {
+      "id": "S16",
+      "title": "Oyuncakçı dükkânı",
+      "brief": "A cheerful toy shop: shelves of boxed toys, dolls' houses, rocking horses, model trains on a track, hanging kites and planes, a counter with a cash box, balloons.",
+      "palette": "red, royal blue, sunshine yellow, grass green",
+      "a": ["plush giraffe", "marionette", "slinky spring", "jack-in-the-box", "toy tractor", "wind-up mouse", "marble", "toy soldier", "plush octopus", "jigsaw piece", "building block", "toy drum", "xylophone", "kaleidoscope", "hand puppet", "toy car", "toy ufo", "toy helicopter", "skipping rope", "rag doll", "toy sailboat", "toy trumpet", "toy piano", "bubble wand", "dominoes"],
+      "b": ["toy fire truck", "toy castle", "nesting dolls", "toy telephone", "stacking rings", "finger paints", "toy shovel", "crayon box", "chalk", "play dough", "toy watering can", "plush penguin", "plush bunny", "pull-along duck", "kazoo", "toy tambourine", "princess tiara", "knight helmet", "puzzle cube", "balloon dog", "toy parachute", "toy boomerang", "toy microphone", "plush whale", "plush turtle"]
+    },
+    {
+      "id": "S17",
+      "title": "Antikacı dükkânı",
+      "brief": "A dusty antique shop: grandfather clocks, old furniture, paintings in gold frames, shelves of porcelain, lamps with fringed shades, rugs, chests and trunks.",
+      "palette": "deep green, burgundy, brass gold, dusty cream",
+      "a": ["silver thimble", "gramophone", "cameo brooch", "magic lantern projector", "porcelain doll", "trinket box", "fountain pen", "skeleton key", "monocle", "bowler hat", "lace fan", "hat pin", "wind-up bird", "silver spoon", "carousel horse figurine", "rotary telephone", "chess queen", "velvet ring case", "tea caddy", "slide rule", "birdcage", "hand bell", "walking cane", "medal", "lion statuette"],
+      "b": ["typewriter", "sewing machine", "silver tray", "crystal decanter", "carpet beater", "washboard", "flat iron", "coffee grinder", "darning egg", "porcelain bird", "leather suitcase", "top hat", "feather boa", "silver hairbrush", "shaving brush", "brass doorknocker", "telegraph key", "fringed cushion", "porcelain cat", "wooden duck decoy", "pewter mug", "fur stole", "enamel pin", "silver locket", "carved elephant"]
+    },
+    {
+      "id": "S18",
+      "title": "Mahalle fırını",
+      "brief": "A neighborhood bakery early in the morning: a big oven, racks of bread and pastries, flour sacks, a counter with cakes, rolling pins, baskets, warm light through the window.",
+      "palette": "golden crust brown, cream, cherry red, soft blue",
+      "a": ["oven mitt", "whisk", "piping tube", "measuring spoon", "gingerbread man", "cookie cutter", "strawberry", "butter dish", "milk jug", "baker's hat", "spatula", "sugar bowl", "cinnamon stick", "wheat sheaf", "vanilla pod", "chocolate bar", "pastry brush", "kitchen timer", "shop bell", "sparrow", "flour scoop", "paper bag", "coffee cup", "sunflower", "dustpan"],
+      "b": ["flour sifter", "pretzel", "apron", "broom", "cherry", "jam jar", "salt shaker", "teaspoon", "birthday candle", "sprinkles tin", "orange", "sugar cube box", "wooden peel", "grater", "mixing bowl", "hand mixer", "ice cream cone", "pear", "honey dipper", "waffle iron", "sugar tongs", "coffee bean bag", "thermometer", "dish towel", "flower vase"]
+    },
+    {
+      "id": "S19",
+      "title": "Balıkçı iskelesi",
+      "brief": "A fishing pier and fish stall by the sea: wooden boardwalk, boats, crates of fish on ice, nets, buoys, rope coils, seagulls, a little lighthouse, sparkling water.",
+      "palette": "ocean blue, white, coral red, sandy yellow",
+      "a": ["fishing rod", "fishing hook", "tackle box", "crab", "lobster", "sea urchin", "octopus", "clam", "rain boot", "fisherman's hat", "oyster", "life ring", "thermos", "jellyfish", "sardine tin", "weighing scale", "ginger cat", "pelican", "seahorse", "shrimp", "message in a bottle", "foghorn", "paddle", "bait bucket", "flip-flop"],
+      "b": ["lobster trap", "fillet knife", "raincoat", "flounder", "squid", "mussel", "cormorant", "fishing reel", "can of bait worms", "ice pick", "net mending needle", "rubber gloves", "mackerel", "sea otter", "kingfisher", "paper cone of fries", "paint can", "wrench", "flippers", "pearl", "terrier", "clam shovel", "weather vane", "ship's lantern", "seaweed bundle"]
+    },
+    {
+      "id": "S20",
+      "title": "Eski tren garı",
+      "brief": "An old railway station: a steam train at the platform, iron pillars, a big station clock, benches, luggage carts piled with suitcases, a ticket window, hanging lamps, a newsstand.",
+      "palette": "iron blue, brick red, brass, soft morning light",
+      "a": ["train ticket", "conductor's cap", "railway lantern", "ticket punch", "rain cape", "hat box", "bouquet of flowers", "signal flag", "pigeon", "sandwich", "glove", "bow tie", "postcard", "postage stamp", "saxophone", "dachshund", "oil can", "coal shovel", "luggage tag", "apple", "baby rattle", "trilby hat", "lipstick", "souvenir plate", "travel pillow"],
+      "b": ["railway spike", "lump of coal", "stopwatch", "geranium pot", "cat carrier", "parcel box", "handbag", "earmuffs", "powder compact", "paper cup", "lollipop", "balloon", "tennis racket", "violin case", "drumsticks", "straw boater hat", "coin purse", "mailbag", "bunch of grapes", "plum", "candy bag", "pocket radio", "wristwatch", "beret", "dog bone"]
+    },
+    {
+      "id": "S21",
+      "title": "Japon çay bahçesi",
+      "brief": "A Japanese tea garden: a wooden tea house with paper screens, a koi pond with a little red bridge, stone lanterns, bonsai trees, cherry blossoms, bamboo, low tables with tea sets.",
+      "palette": "cherry pink, moss green, lacquer red, soft cream",
+      "a": ["incense holder", "origami crane", "kokeshi doll", "lucky cat figurine", "wooden sandal", "paper parasol", "calligraphy brush", "wind chime", "cicada", "turtle", "rice ball", "chopsticks", "daruma figure", "kendama", "bento box", "tea whisk", "pruning scissors", "heron", "persimmon", "hand drum", "hairpin", "small bronze bell", "squirrel", "zen rake", "sushi roll"],
+      "b": ["bamboo flute", "carp streamer", "temari ball", "tanuki figurine", "fox mask", "bamboo basket", "mochi", "shamisen", "wooden comb", "ink stone", "bamboo dragonfly toy", "goldfish in a bag", "bamboo shoot", "tea tin", "yuzu", "wooden sword", "samurai helmet", "water ladle", "bamboo cup", "rice paddle", "dango skewer", "omamori charm", "ginkgo leaf", "wooden bucket", "rain chain"]
+    }
+  ]
+}
