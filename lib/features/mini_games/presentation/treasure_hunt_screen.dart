@@ -73,12 +73,13 @@ class _TreasureHuntScreenState extends ConsumerState<TreasureHuntScreen> {
     if (!mounted) return;
     await showMiniGameResult(
       context,
+      game: MiniGame.treasure,
       title: hunt.found ? 'Hazineyi buldun!' : 'Hazine kaçtı!',
       stars: TreasureHunt.starsFor(found: hunt.found, taps: taps),
       text: hunt.found
           ? '$taps dokunuşta buldun.'
           : 'Hazine parlayan yerdeydi. Bir daha dene!',
-      paid: paid?.gift,
+      paid: paid,
       onAgain: () {
         final scenes = ref.read(scenePicturesProvider).value;
         if (scenes != null) _start(scenes);

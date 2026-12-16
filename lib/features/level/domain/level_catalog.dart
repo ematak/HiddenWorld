@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'level_difficulty.dart';
+import 'play_style.dart';
 
 part 'level_catalog.freezed.dart';
 part 'level_catalog.g.dart';
@@ -64,6 +65,12 @@ abstract class LevelCatalog with _$LevelCatalog {
     return number == null
         ? LevelDifficulty.normal
         : LevelDifficulty.forNumber(number);
+  }
+
+  /// How [levelId] asks for its objects, from its place in the game.
+  PlayStyle styleOf(String levelId) {
+    final number = numberOf(levelId);
+    return number == null ? PlayStyle.normal : PlayStyle.forNumber(number);
   }
 
   LevelEntry? levelById(String levelId) {

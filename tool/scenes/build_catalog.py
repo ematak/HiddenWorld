@@ -35,8 +35,6 @@ CATALOG = os.path.join(ROOT, "assets", "levels", "catalog.json")
 SCENE_WORLD = "scenes"
 # The world in levels_drawn.json that holds the second drawings.
 VARIANT_WORLD = "variants"
-# Scenes planned in all; the order is laid out for all of them.
-PLANNED = 50
 # Objects asked for in each round, out of a scene's 25.
 ROUND_COUNTS = (15, 18, 21, 25)
 # Every 5th level is Zorlu and every 10th Usta (LevelDifficulty in the
@@ -52,29 +50,36 @@ FIRST_ROUND = (12, 1, 15, 4, 17, 8, 13, 2, 19, 11, 20, 7, 14, 5, 21, 16, 9, 18, 
 SEED = 20261213
 
 
-def first_round(count):
+def first_round(numbers):
     """Round 1: FIRST_ROUND, then the scenes it does not list."""
-    order = [n for n in FIRST_ROUND if n <= count]
-    return order + [n for n in range(1, count + 1) if n not in order]
+    order = [n for n in FIRST_ROUND if n in numbers]
+    return order + [n for n in sorted(numbers) if n not in order]
 
 
-def round_orders(count, rounds, gap, seed):
-    """Scene numbers (1-based) of each round: round 1 as first_round lays it out, the others
-    shuffled so a scene is never played again within gap levels."""
+def round_orders(numbers, rounds, gap, seed):
+    """Scene numbers (1-based) of each round, out of the drawn ones in
+    numbers: round 1 as first_round lays it out, the others shuffled so a
+    scene is never played again within gap levels."""
     rng = random.Random(seed)
-    orders = [first_round(count)]
+    count = len(numbers)
+    orders = [first_round(numbers)]
     last = {n: i for i, n in enumerate(orders[0])}  # level index, 0-based
     position = count
     for _ in range(rounds - 1):
         for _attempt in range(1000):
-            pool = list(range(1, count + 1))
+            pool = list(numbers)
             rng.shuffle(pool)
             order, ok = [], True
             at = position
             for _ in range(count):
                 # The scene played longest ago among those allowed, with a
                 # little chance, keeps the order from looking mechanical.
-                allowed = [n for n in pool if at - last[n] > gap]
+                # A scene that was a Zorlu or Usta level last time is not
+                # one again: it would ask for all its objects twice.
+                allowed = [
+                    n for n in pool
+                    if at - last[n] > gap and ((at + 1) % 5 or (last[n] + 1) % 5)
+                ]
                 if not allowed:
                     ok = False
                     break
@@ -103,15 +108,23 @@ def wanted(round_index, number):
     return count
 
 
-def choice(object_ids, round_index, count, seed):
-    """The ids asked for in a round: the scene's objects in a fixed shuffled
-    order, each round starting where the one before stopped, so objects
-    left out once are asked for next time."""
+def least(number):
+    """Fewest objects the level played number-th (from 1) may ask for."""
+    if number % 10 == 0:
+        return HARD
+    if number % 5 == 0:
+        return CHALLENGING
+    return ROUND_COUNTS[0]
+
+
+def choice(object_ids, asked, count, seed):
+    """count of the drawing's ids, those asked for least often before (asked
+    counts them) first, so a drawing seen again asks for what was left
+    out; ties go by a fixed shuffle of the drawing."""
     ids = list(object_ids)
     random.Random(seed).shuffle(ids)
-    start = sum(ROUND_COUNTS[:round_index]) % len(ids)
-    count = min(count, len(ids))
-    return [ids[(start + i) % len(ids)] for i in range(count)]
+    ids.sort(key=lambda i: asked[i])  # stable: the shuffle breaks ties
+    return ids[: min(count, len(ids))]
 
 
 def main():
@@ -137,39 +150,47 @@ def main():
 
     def drawing(n, r, need):
         """(ids, asset) a round plays scene n with: the second drawing from
-        round 3 on, unless it lacks objects a level needs and the first has
+        round 3 on, unless it has fewer than need objects and the first has
         them."""
         level, searched, asset, again, second = scenes[n]
         if r >= 2 and (len(again) >= need or len(searched) < need):
             return again, second
         return searched, asset
 
+    def enough(n, r, i):
+        """Scene n can be the round's i-th level."""
+        return len(drawing(n, r, least(first + i))[0]) >= least(first + i)
+
     levels = []
-    for r, order in enumerate(round_orders(PLANNED, len(ROUND_COUNTS), MIN_GAP, SEED)):
-        order = [n for n in order if n in scenes]
+    asked = {}  # asset -> id -> times asked for so far
+    numbers = sorted(scenes)
+    # A gap as long as the scenes allow: a round reorders all of them.
+    gap = min(MIN_GAP, len(numbers) - 6)
+    for r, order in enumerate(round_orders(numbers, len(ROUND_COUNTS), gap, SEED)):
         first = len(levels) + 1
         needs = [wanted(r, first + i) for i in range(len(order))]
-        # A drawing may lack a few objects; a level that asks for more than
-        # it has trades places with a scene of the round that has them.
-        for i, need in enumerate(needs):
-            if len(drawing(order[i], r, need)[0]) >= need:
+        # A drawing may lack a few objects; a Zorlu or Usta level it cannot
+        # fill trades places with the nearest scene of the round that can.
+        for i in range(len(order)):
+            if enough(order[i], r, i):
                 continue
-            # The nearest such scene, so the order moves as little as it can.
             for j in sorted(range(len(order)), key=lambda j: abs(j - i)):
-                if len(drawing(order[j], r, need)[0]) >= need and len(
-                    drawing(order[i], r, needs[j])[0]
-                ) >= needs[j]:
+                if enough(order[j], r, i) and enough(order[i], r, j):
                     order[i], order[j] = order[j], order[i]
                     break
         for i, need in enumerate(needs):
             n = order[i]
             level = scenes[n][0]
-            ids, asset = drawing(n, r, need)
+            ids, asset = drawing(n, r, least(first + i))
+            seen = asked.setdefault(asset, {k: 0 for k in ids})
+            find = choice(ids, seen, need, f"{SEED}/{level['id']}")
+            for k in find:
+                seen[k] += 1
             entry = {
                 "id": f"{level['id']}_r{r + 1}",
                 "title": level["title"],
                 "asset": asset,
-                "find": choice(ids, r, need, f"{SEED}/{level['id']}"),
+                "find": find,
             }
             if r % 2 == 1:
                 entry["mirror"] = True
@@ -179,7 +200,14 @@ def main():
     with open(CATALOG, "w", encoding="utf-8", newline="\n") as f:
         json.dump(catalog, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"{len(levels)} levels from {len(scenes)} scenes")
+    # The closest a scene comes back, as a check on the order.
+    seen_at, closest = {}, len(levels)
+    for i, entry in enumerate(levels):
+        scene = entry["id"].rsplit("_r", 1)[0]
+        if scene in seen_at:
+            closest = min(closest, i - seen_at[scene])
+        seen_at[scene] = i
+    print(f"{len(levels)} levels from {len(scenes)} scenes; a scene comes back after {closest} levels at the soonest")
 
 
 if __name__ == "__main__":

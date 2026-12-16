@@ -11,19 +11,26 @@ import '../application/treasure_road_providers.dart';
 import '../domain/treasure_road.dart';
 import 'chest_picture.dart';
 
-/// Shows the first chest ready on the road and lets the player open it.
-Future<void> showChestOpening(BuildContext context, {required int chest}) =>
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      barrierColor: const Color(0xB3000000),
-      builder: (context) => _ChestOpening(chest: chest),
-    );
+/// Shows the first chest ready on the road and lets the player open it;
+/// with [autoOpen] it opens by itself, and the player only collects it.
+Future<void> showChestOpening(
+  BuildContext context, {
+  required int chest,
+  bool autoOpen = false,
+}) => showDialog<void>(
+  context: context,
+  barrierDismissible: false,
+  barrierColor: const Color(0xB3000000),
+  builder: (context) => _ChestOpening(chest: chest, autoOpen: autoOpen),
+);
 
 class _ChestOpening extends ConsumerStatefulWidget {
-  const _ChestOpening({required this.chest});
+  const _ChestOpening({required this.chest, this.autoOpen = false});
 
   final int chest;
+
+  /// Opens without waiting for a tap, once the chest has been seen.
+  final bool autoOpen;
 
   @override
   ConsumerState<_ChestOpening> createState() => _ChestOpeningState();
@@ -68,6 +75,21 @@ class _ChestOpeningState extends ConsumerState<_ChestOpening>
 
   bool get _big => widget.chest == TreasureRoad.chestSteps.length - 1;
 
+  @override
+  void initState() {
+    super.initState();
+    if (widget.autoOpen) {
+      // A moment to see the chest shut, then it opens.
+      _autoOpen = Timer(_autoOpenDelay, () {
+        if (mounted) unawaited(_openChest());
+      });
+    }
+  }
+
+  static const Duration _autoOpenDelay = Duration(milliseconds: 700);
+
+  Timer? _autoOpen;
+
   Future<void> _openChest() async {
     if (_opening) return;
     setState(() => _opening = true);
@@ -93,6 +115,7 @@ class _ChestOpeningState extends ConsumerState<_ChestOpening>
 
   @override
   void dispose() {
+    _autoOpen?.cancel();
     _rock.dispose();
     _open.dispose();
     _rays.dispose();

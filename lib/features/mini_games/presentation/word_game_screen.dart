@@ -153,6 +153,7 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> {
     if (!mounted) return;
     await showMiniGameResult(
       context,
+      game: MiniGame.words,
       title: _right == _round.length ? 'Hepsini bildin!' : 'Tur bitti!',
       stars: _right >= _round.length
           ? 3
@@ -160,7 +161,7 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> {
           ? 2
           : 1,
       text: '${_round.length} kelimeden $_right tanesini buldun.',
-      paid: paid?.gift,
+      paid: paid,
       onAgain: () {
         final pictures = ref.read(objectPicturesProvider).value;
         if (pictures != null) _start(pictures);

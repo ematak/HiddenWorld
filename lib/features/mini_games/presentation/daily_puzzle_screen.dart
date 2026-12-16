@@ -85,7 +85,8 @@ class DailyPuzzleScreen extends ConsumerWidget {
               duration: const Duration(seconds: 5),
               content: Text(
                 '$days gün üst üste! Seri ödülün: '
-                '${Streak.prizeFor(days).text}',
+                '${Streak.prizeFor(days).text}\n'
+                'Bugünkü görev tamam, yarın yine bekleriz!',
               ),
             ),
           );

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../level/domain/play_style.dart';
+
 import 'game_overlay_card.dart';
 
 /// Covers the scene while the game is paused, so nobody can search with
@@ -49,6 +51,29 @@ class TimeUpOverlay extends StatelessWidget {
       children: const [
         OverlayParagraph('Bu sefer yetişemedin. Bir daha dene, bu kez olur!'),
       ],
+    );
+  }
+}
+
+/// Covers the scene at the start of a level with a [PlayStyle] of its own,
+/// saying how this one is played; the clock waits for it.
+class StyleIntroOverlay extends StatelessWidget {
+  const StyleIntroOverlay({
+    super.key,
+    required this.style,
+    required this.onStart,
+  });
+
+  final PlayStyle style;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    return GameOverlayCard(
+      title: '${style.label} Bölümü',
+      primaryLabel: 'Başla',
+      onPrimary: onStart,
+      children: [OverlayParagraph(style.intro)],
     );
   }
 }

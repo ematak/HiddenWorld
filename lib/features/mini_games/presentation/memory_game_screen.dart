@@ -83,10 +83,11 @@ class _MemoryGameScreenState extends ConsumerState<MemoryGameScreen> {
     if (!mounted) return;
     await showMiniGameResult(
       context,
+      game: MiniGame.memory,
       title: 'Hepsini eşleştirdin!',
       stars: stars,
       text: '${game.moves} hamlede bitirdin.',
-      paid: paid?.gift,
+      paid: paid,
       onAgain: () {
         final pictures = ref.read(objectPicturesProvider).value;
         if (pictures != null) _deal(pictures);

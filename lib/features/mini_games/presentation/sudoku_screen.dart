@@ -122,15 +122,14 @@ class _SudokuScreenState extends ConsumerState<SudokuScreen> {
     if (!mounted) return;
     await showMiniGameResult(
       context,
+      game: MiniGame.sudoku,
       title: won ? 'Tabloyu tamamladın!' : 'Hata hakkın bitti',
       stars: stars,
       text: won
           ? '${puzzle.mistakes} hatayla bitirdin.'
           : 'Bir daha dene, bu kez olur!',
-      paid: paid?.gift,
-      unpaidText: won
-          ? 'Bugünkü ödüllü oyunların bitti. Yarın yine gel!'
-          : 'Bitirince altın kazanırsın.',
+      paid: paid,
+      unpaidText: won ? null : 'Bitirince altın kazanırsın.',
       onAgain: () {
         final pool = ref.read(objectPicturesProvider).value;
         if (pool != null) _start(pool);

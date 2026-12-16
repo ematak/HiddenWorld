@@ -133,10 +133,11 @@ class _MissingObjectScreenState extends ConsumerState<MissingObjectScreen> {
     if (!mounted) return;
     await showMiniGameResult(
       context,
+      game: MiniGame.missing,
       title: right >= MissingObject.best ? 'Kusursuz hafıza!' : 'Tur bitti!',
       stars: MissingObject.starsFor(right),
       text: '$right soruyu bildin.',
-      paid: paid?.gift,
+      paid: paid,
       onAgain: () => _start([for (final icon in _pool) (name: '', icon: icon)]),
     );
   }

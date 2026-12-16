@@ -102,6 +102,36 @@ void main() {
       expect(road.state.step, 2);
     });
 
+    testWidgets('a chest the finish reaches opens by itself', (tester) async {
+      await pump(tester, roadAt: const RoadState(step: 2));
+
+      await tap(tester, onCup);
+      await tap(tester, onKey);
+      expect(find.text('Tahta Sandık'), findsNothing);
+
+      // Once the result has been seen.
+      await pumpFrames(tester, 80);
+      expect(find.text('Tahta Sandık'), findsOneWidget);
+      expect(find.text('Topla'), findsOneWidget);
+      expect(road.state.ready, isEmpty);
+    });
+
+    testWidgets('leaving at once still opens the chest first', (tester) async {
+      await pump(tester, roadAt: const RoadState(step: 2));
+
+      await tap(tester, onCup);
+      await tap(tester, onKey);
+      await tester.tap(find.text('Ana Menü'));
+      await pumpFrames(tester, 30);
+      expect(find.text('Tahta Sandık'), findsOneWidget);
+      expect(find.text('Ana ekran'), findsNothing);
+
+      await tester.tap(find.text('Topla'));
+      await pumpFrames(tester, 10);
+      expect(find.text('Ana ekran'), findsOneWidget);
+      expect(road.state.ready, isEmpty);
+    });
+
     testWidgets('out of lives, the steps at stake are named', (tester) async {
       await pump(tester, roadAt: const RoadState(step: 5));
       await loseAllLives(tester);

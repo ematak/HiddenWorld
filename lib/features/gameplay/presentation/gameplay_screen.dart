@@ -16,16 +16,19 @@ import '../../economy/domain/ledger_reason.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level.dart';
 import '../../level/domain/level_difficulty.dart';
+import '../../level/domain/play_style.dart';
 import '../../level/presentation/difficulty_badge.dart';
 import '../../monetization/application/monetization_providers.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../progress/domain/level_progress.dart';
 import '../../treasure_road/application/treasure_road_providers.dart';
+import '../../treasure_road/presentation/chest_opening.dart';
 import '../application/game_session_notifier.dart';
 import '../application/scene_image_provider.dart';
 import '../domain/game_session.dart';
 import '../domain/scene_hit_tester.dart';
 import '../game/hidden_object_game.dart';
+import 'widgets/flashlight.dart';
 import 'widgets/flying_object.dart';
 import 'widgets/hint_buying.dart';
 import 'widgets/hint_spotlight.dart';
@@ -161,6 +164,20 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
       ref.read(levelCatalogProvider).value?.difficultyOf(widget.level.id) ??
       LevelDifficulty.normal;
 
+  /// How this level asks for its objects; a special play is plain.
+  late final PlayStyle _style = widget.special != null
+      ? PlayStyle.normal
+      : ref.read(levelCatalogProvider).value?.styleOf(widget.level.id) ??
+            PlayStyle.normal;
+
+  /// The card saying how a styled level is played is up; the game waits.
+  late bool _introducing = _style != PlayStyle.normal;
+
+  void _startStyled() {
+    setState(() => _introducing = false);
+    _notifier.resume();
+  }
+
   /// Checks the clock of a timed play, and redraws its seconds.
   Timer? _clock;
 
@@ -270,6 +287,11 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     super.initState();
     // Leaving the app pauses the game, so the clock never runs unseen.
     _lifecycle = AppLifecycleListener(onHide: () => _notifier.pause());
+    if (_introducing) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _introducing) _notifier.pause();
+      });
+    }
     if (_setup.timeLimitSeconds != null) {
       _clock = Timer.periodic(
         const Duration(milliseconds: 250),
@@ -281,6 +303,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   @override
   void dispose() {
     _stillTimer?.cancel();
+    _chestTimer?.cancel();
     _clock?.cancel();
     _sceneStill?.dispose();
     _lifecycle.dispose();
@@ -300,10 +323,36 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
         _leaveFinished(() => context.go(AppRoutes.level(next.level.id)));
   }
 
-  /// Leaves a finished level, after a full-screen ad when one is due.
+  /// The step along the treasure road this level's finish takes.
+  Future<void>? _roadStep;
+
+  /// The chest this finish reached, opened and collected; once.
+  Future<void>? _chest;
+
+  /// Opens that chest once the result has been seen.
+  Timer? _chestTimer;
+
+  /// How long the result window plays (stars, gold) before a chest the
+  /// finish reached opens over it.
+  static const Duration _chestDelay = Duration(milliseconds: 3200);
+
+  Future<void> _openReachedChest() => _chest ??= _showReachedChest();
+
+  Future<void> _showReachedChest() async {
+    await _roadStep;
+    final ready =
+        (await ref.read(treasureRoadRepositoryProvider).watch().first).ready;
+    if (ready.isEmpty || !mounted) return;
+    await showChestOpening(context, chest: ready.first, autoOpen: true);
+  }
+
+  /// Leaves a finished level, after a full-screen ad when one is due, and
+  /// after the chest the finish reached, if the player leaves before it
+  /// opened.
   Future<void> _leaveFinished(VoidCallback go) async {
     if (_leaving) return;
     _leaving = true;
+    if (widget.special == null) await _openReachedChest();
     final policy = ref.read(interstitialPolicyProvider);
     final now = ref.read(clockProvider)();
     if (!ref.read(adsRemovedProvider) && policy.shouldShow(now)) {
@@ -469,8 +518,12 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     if (number != null) {
       ref.read(interstitialPolicyProvider).recordFinished(number);
     }
-    // One step along the treasure road.
-    unawaited(ref.read(treasureRoadRepositoryProvider).advance());
+    // One step along the treasure road; a chest it reaches opens once the
+    // result has been seen.
+    _roadStep = ref.read(treasureRoadRepositoryProvider).advance();
+    _chestTimer = Timer(_chestDelay, () {
+      if (mounted && !_leaving) unawaited(_openReachedChest());
+    });
     setState(() {
       _reward = ref
           .read(progressRepositoryProvider)
@@ -616,31 +669,34 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            KeyedSubtree(
-              key: _sceneKey,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  // Kept in the tree, only no longer painted, once the
-                  // still takes its place.
-                  Offstage(
-                    offstage: _sceneStill != null,
-                    child: RepaintBoundary(
-                      key: _sceneBoundaryKey,
-                      child: SceneView(
-                        key: ObjectKey(_game),
-                        game: _game,
-                        acceptTaps: playing,
+            Flashlight(
+              on: _style == PlayStyle.flashlight && playing,
+              child: KeyedSubtree(
+                key: _sceneKey,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    // Kept in the tree, only no longer painted, once the
+                    // still takes its place.
+                    Offstage(
+                      offstage: _sceneStill != null,
+                      child: RepaintBoundary(
+                        key: _sceneBoundaryKey,
+                        child: SceneView(
+                          key: ObjectKey(_game),
+                          game: _game,
+                          acceptTaps: playing,
+                        ),
                       ),
                     ),
-                  ),
-                  if (_sceneStill case final still?)
-                    RawImage(
-                      image: still,
-                      fit: BoxFit.fill,
-                      filterQuality: FilterQuality.low,
-                    ),
-                ],
+                    if (_sceneStill case final still?)
+                      RawImage(
+                        image: still,
+                        fit: BoxFit.fill,
+                        filterQuality: FilterQuality.low,
+                      ),
+                  ],
+                ),
               ),
             ),
             if (_spotlight case final spot? when playing)
@@ -691,6 +747,8 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                     ? 0
                     : ref.watch(roadStateProvider).value?.atStake ?? 0,
               )
+            else if (_introducing)
+              StyleIntroOverlay(style: _style, onStart: _startStyled)
             // Paused for the hint window: the window shows, not the pause card.
             else if (session.isPaused && !_buyingHint)
               PauseOverlay(onResume: _resume, onExit: () => context.pop()),

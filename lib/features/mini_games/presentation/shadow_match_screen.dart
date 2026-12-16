@@ -98,6 +98,7 @@ class _ShadowMatchScreenState extends ConsumerState<ShadowMatchScreen> {
     if (!mounted) return;
     await showMiniGameResult(
       context,
+      game: MiniGame.shadows,
       title: !won
           ? 'Hata hakkın bitti'
           : game.mistakes == 0
@@ -107,10 +108,8 @@ class _ShadowMatchScreenState extends ConsumerState<ShadowMatchScreen> {
       text: won
           ? '${game.mistakes} hatayla bitirdin.'
           : 'Gölgelere iyi bak: bazıları ters, bazıları eğik!',
-      paid: paid?.gift,
-      unpaidText: won
-          ? 'Bugünkü ödüllü oyunların bitti. Yarın yine gel!'
-          : 'Bitirince altın kazanırsın.',
+      paid: paid,
+      unpaidText: won ? null : 'Bitirince altın kazanırsın.',
       onAgain: () {
         final pool = ref.read(objectPicturesProvider).value;
         if (pool != null) _start(pool);

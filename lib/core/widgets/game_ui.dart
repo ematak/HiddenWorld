@@ -246,6 +246,7 @@ class ArtButton extends StatelessWidget {
     required this.onPressed,
     this.color = ArtButtonColor.green,
     this.icon,
+    this.flipIcon = false,
     this.height = 58,
     this.minWidth = 200,
   });
@@ -256,6 +257,9 @@ class ArtButton extends StatelessWidget {
 
   /// An optional picture before the label.
   final String? icon;
+
+  /// The picture drawn mirrored: the back arrow then points forward.
+  final bool flipIcon;
   final double height;
   final double minWidth;
 
@@ -289,7 +293,11 @@ class ArtButton extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     spacing: 8,
                     children: [
-                      if (icon != null) GameIcon(icon, size: height * 0.5),
+                      if (icon != null)
+                        Transform.flip(
+                          flipX: flipIcon,
+                          child: GameIcon(icon, size: height * 0.5),
+                        ),
                       // A label too long for the room (narrow screens,
                       // large system fonts) shrinks instead of overflowing.
                       Flexible(
