@@ -2335,6 +2335,416 @@
               ]
             }
           ]
+        },
+        {
+          "id": "s12",
+          "title": "Eski Kütüphane",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "objects": [
+            {
+              "id": "feather_quill",
+              "name": "Tüy kalem",
+              "at": [
+                452,
+                176
+              ]
+            },
+            {
+              "id": "ink_bottle",
+              "name": "Mürekkep şişesi",
+              "at": [
+                1050,
+                497
+              ]
+            },
+            {
+              "id": "card_drawer",
+              "name": "Fiş çekmecesi",
+              "at": [
+                495,
+                380
+              ]
+            },
+            {
+              "id": "small_globe",
+              "name": "Küçük küre",
+              "at": [
+                1069,
+                108
+              ]
+            },
+            {
+              "id": "owl_figurine",
+              "name": "Baykuş biblosu",
+              "at": [
+                763,
+                529
+              ]
+            },
+            {
+              "id": "candle_snuffer",
+              "name": "Mum söndürücü",
+              "at": [
+                92,
+                1214
+              ]
+            },
+            {
+              "id": "brass_telescope",
+              "name": "Pirinç teleskop",
+              "at": [
+                1041,
+                800
+              ]
+            },
+            {
+              "id": "chess_knight",
+              "name": "Satranç atı",
+              "at": [
+                464,
+                791
+              ]
+            },
+            {
+              "id": "wax_seal",
+              "name": "Mühür",
+              "at": [
+                633,
+                1018
+              ]
+            },
+            {
+              "id": "rolled_map",
+              "name": "Rulo harita",
+              "at": [
+                512,
+                1199
+              ]
+            },
+            {
+              "id": "letter_opener",
+              "name": "Mektup açacağı",
+              "at": [
+                1285,
+                1174
+              ]
+            },
+            {
+              "id": "desk_bell",
+              "name": "Masa zili",
+              "at": [
+                414,
+                1316
+              ]
+            },
+            {
+              "id": "paperweight",
+              "name": "Cam prespapye",
+              "at": [
+                755,
+                1926
+              ]
+            },
+            {
+              "id": "sealed_envelope",
+              "name": "Mühürlü zarf",
+              "at": [
+                522,
+                1546
+              ]
+            },
+            {
+              "id": "biscuit",
+              "name": "Bisküvi",
+              "at": [
+                157,
+                2288
+              ]
+            },
+            {
+              "id": "tabby_kitten",
+              "name": "Tekir yavru kedi",
+              "at": [
+                292,
+                2506
+              ]
+            },
+            {
+              "id": "knitted_scarf",
+              "name": "Örgü atkı",
+              "at": [
+                274,
+                1746
+              ]
+            },
+            {
+              "id": "slipper",
+              "name": "Terlik",
+              "at": [
+                580,
+                2542
+              ]
+            },
+            {
+              "id": "lion_bookend",
+              "name": "Aslanlı kitap desteği",
+              "at": [
+                1071,
+                1358
+              ]
+            },
+            {
+              "id": "candlestick",
+              "name": "Şamdan",
+              "at": [
+                1319,
+                1517
+              ]
+            },
+            {
+              "id": "pencil",
+              "name": "Kurşun kalem",
+              "at": [
+                1023,
+                2134
+              ]
+            },
+            {
+              "id": "ribbon_bookmark",
+              "name": "Kurdele ayraç",
+              "at": [
+                421,
+                1424
+              ]
+            },
+            {
+              "id": "spectacles_case",
+              "name": "Gözlük kılıfı",
+              "at": [
+                1221,
+                2032
+              ]
+            },
+            {
+              "id": "paper_boat",
+              "name": "Kâğıt gemi",
+              "at": [
+                888,
+                2431
+              ]
+            },
+            {
+              "id": "pressed_leaf",
+              "name": "Kuru yaprak",
+              "at": [
+                1142,
+                2135
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s13",
+          "title": "Büyücü Kulesi",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "sheet_unused": [
+            4,
+            21
+          ],
+          "objects": [
+            {
+              "id": "magic_wand",
+              "name": "Sihirli değnek",
+              "at": [
+                413,
+                2440
+              ]
+            },
+            {
+              "id": "wizard_hat",
+              "name": "Büyücü şapkası",
+              "at": [
+                339,
+                819
+              ]
+            },
+            {
+              "id": "crystal_ball",
+              "name": "Kristal küre",
+              "at": [
+                132,
+                1261
+              ]
+            },
+            {
+              "id": "owl",
+              "name": "Baykuş",
+              "at": [
+                1339,
+                649
+              ]
+            },
+            {
+              "id": "toad",
+              "name": "Kurbağa",
+              "at": [
+                176,
+                2282
+              ]
+            },
+            {
+              "id": "dragon_egg",
+              "name": "Ejderha yumurtası",
+              "at": [
+                152,
+                1752
+              ]
+            },
+            {
+              "id": "moon_amulet",
+              "name": "Ay kolye",
+              "at": [
+                517,
+                1155
+              ]
+            },
+            {
+              "id": "mortar_and_pestle",
+              "name": "Havan",
+              "at": [
+                997,
+                2003
+              ]
+            },
+            {
+              "id": "magic_lamp",
+              "name": "Sihirli lamba",
+              "at": [
+                1350,
+                1095
+              ]
+            },
+            {
+              "id": "phoenix_feather",
+              "name": "Anka tüyü",
+              "at": [
+                1009,
+                942
+              ]
+            },
+            {
+              "id": "silver_goblet",
+              "name": "Gümüş kadeh",
+              "at": [
+                1444,
+                1273
+              ]
+            },
+            {
+              "id": "dragon_figurine",
+              "name": "Ejderha biblosu",
+              "at": [
+                860,
+                660
+              ]
+            },
+            {
+              "id": "star_charm",
+              "name": "Yıldız tılsım",
+              "at": [
+                691,
+                1487
+              ]
+            },
+            {
+              "id": "iron_key",
+              "name": "Demir anahtar",
+              "at": [
+                1136,
+                1622
+              ]
+            },
+            {
+              "id": "bat",
+              "name": "Yarasa",
+              "at": [
+                408,
+                215
+              ]
+            },
+            {
+              "id": "mushroom",
+              "name": "Mantar",
+              "at": [
+                1242,
+                2227
+              ]
+            },
+            {
+              "id": "spider",
+              "name": "Örümcek",
+              "at": [
+                386,
+                1542
+              ]
+            },
+            {
+              "id": "leather_pouch",
+              "name": "Deri kese",
+              "at": [
+                617,
+                2043
+              ]
+            },
+            {
+              "id": "magic_ring",
+              "name": "Sihirli yüzük",
+              "at": [
+                846,
+                2093
+              ]
+            },
+            {
+              "id": "treasure_chest",
+              "name": "Hazine sandığı",
+              "at": [
+                1208,
+                2440
+              ]
+            },
+            {
+              "id": "glowing_beetle",
+              "name": "Parlak böcek",
+              "at": [
+                908,
+                1305
+              ]
+            },
+            {
+              "id": "unicorn_horn",
+              "name": "Tek boynuz",
+              "at": [
+                577,
+                1731
+              ]
+            },
+            {
+              "id": "sock",
+              "name": "Çorap",
+              "at": [
+                786,
+                2453
+              ]
+            }
+          ]
         }
       ]
     },
@@ -4648,6 +5058,514 @@
                 1373,
                 412
               ]
+            }
+          ]
+        },
+        {
+          "id": "s12b",
+          "title": "Eski Kütüphane",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "objects": [
+            {
+              "id": "rubber_stamp",
+              "name": "Kaşe",
+              "at": [
+                474,
+                814
+              ]
+            },
+            {
+              "id": "ink_pad",
+              "name": "Istampa",
+              "at": [
+                440,
+                1185
+              ],
+              "box": [
+                391,
+                1120,
+                496,
+                1240
+              ]
+            },
+            {
+              "id": "paper_clip",
+              "name": "Ataç",
+              "at": [
+                990,
+                2109
+              ]
+            },
+            {
+              "id": "pencil_sharpener",
+              "name": "Kalemtıraş",
+              "at": [
+                577,
+                1210
+              ],
+              "box": [
+                540,
+                1175,
+                620,
+                1240
+              ]
+            },
+            {
+              "id": "eraser",
+              "name": "Silgi",
+              "at": [
+                413,
+                1329
+              ]
+            },
+            {
+              "id": "ruler",
+              "name": "Cetvel",
+              "at": [
+                440,
+                1530
+              ],
+              "box": [
+                399,
+                1445,
+                478,
+                1610
+              ]
+            },
+            {
+              "id": "bookworm",
+              "name": "Kitap kurdu",
+              "at": [
+                632,
+                1027
+              ]
+            },
+            {
+              "id": "pointer_stick",
+              "name": "İşaret çubuğu",
+              "at": [
+                390,
+                1726
+              ]
+            },
+            {
+              "id": "tape_dispenser",
+              "name": "Bantlık",
+              "at": [
+                530,
+                1560
+              ],
+              "box": [
+                482,
+                1500,
+                575,
+                1610
+              ]
+            },
+            {
+              "id": "stapler",
+              "name": "Zımba",
+              "at": [
+                760,
+                1936
+              ]
+            },
+            {
+              "id": "hole_punch",
+              "name": "Delgeç",
+              "at": [
+                684,
+                1694
+              ]
+            },
+            {
+              "id": "cardigan",
+              "name": "Hırka",
+              "at": [
+                375,
+                2006
+              ]
+            },
+            {
+              "id": "knitting_needles",
+              "name": "Örgü şişleri",
+              "at": [
+                1295,
+                1602
+              ]
+            },
+            {
+              "id": "button_tin",
+              "name": "Düğme kutusu",
+              "at": [
+                920,
+                1972
+              ]
+            },
+            {
+              "id": "potted_cactus",
+              "name": "Saksıda kaktüs",
+              "at": [
+                1468,
+                1570
+              ]
+            },
+            {
+              "id": "basset_hound",
+              "name": "Uykucu köpek",
+              "at": [
+                285,
+                2581
+              ]
+            },
+            {
+              "id": "paper_ball",
+              "name": "Buruşuk kâğıt",
+              "at": [
+                797,
+                2321
+              ]
+            },
+            {
+              "id": "dried_rose",
+              "name": "Kuru gül",
+              "at": [
+                1084,
+                1110
+              ]
+            },
+            {
+              "id": "butterfly_frame",
+              "name": "Kelebek çerçevesi",
+              "at": [
+                752,
+                1319
+              ]
+            },
+            {
+              "id": "reading_stand",
+              "name": "Kitap sehpası",
+              "at": [
+                1082,
+                1374
+              ]
+            },
+            {
+              "id": "toy_theater",
+              "name": "Oyuncak tiyatro",
+              "at": [
+                1069,
+                759
+              ]
+            },
+            {
+              "id": "marble_bust",
+              "name": "Büst",
+              "at": [
+                42,
+                1363
+              ]
+            },
+            {
+              "id": "lunch_box",
+              "name": "Beslenme kutusu",
+              "at": [
+                67,
+                2066
+              ]
+            },
+            {
+              "id": "wool_mitten",
+              "name": "Yün eldiven",
+              "at": [
+                885,
+                2447
+              ]
+            },
+            {
+              "id": "wooden_puzzle",
+              "name": "Tahta bulmaca",
+              "at": [
+                164,
+                2277
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s13b",
+          "title": "Büyücü Kulesi",
+          "threshold": 0.12,
+          "motes": 10,
+          "use_sheet": true,
+          "sharpen": 2,
+          "sheet_reach": 15,
+          "erase": [
+            [
+              230,
+              2648
+            ]
+          ],
+          "objects": [
+            {
+              "id": "broomstick",
+              "name": "Süpürge",
+              "at": [
+                271,
+                613
+              ]
+            },
+            {
+              "id": "ladle",
+              "name": "Kepçe",
+              "at": [
+                373,
+                1549
+              ]
+            },
+            {
+              "id": "black_cat",
+              "name": "Kara kedi",
+              "at": [
+                1415,
+                1881
+              ]
+            },
+            {
+              "id": "wizard_staff",
+              "name": "Büyücü asası",
+              "at": [
+                687,
+                1735
+              ],
+              "box": [
+                608,
+                1460,
+                730,
+                2092
+              ]
+            },
+            {
+              "id": "magic_carpet",
+              "name": "Uçan halı",
+              "at": [
+                1000,
+                1010
+              ],
+              "box": [
+                892,
+                930,
+                1100,
+                1074
+              ]
+            },
+            {
+              "id": "horseshoe",
+              "name": "Nal",
+              "at": [
+                388,
+                712
+              ]
+            },
+            {
+              "id": "raven",
+              "name": "Kuzgun",
+              "at": [
+                903,
+                656
+              ]
+            },
+            {
+              "id": "salamander",
+              "name": "Semender",
+              "at": [
+                399,
+                2218
+              ]
+            },
+            {
+              "id": "rune_stone",
+              "name": "Rün taşı",
+              "at": [
+                933,
+                1287
+              ]
+            },
+            {
+              "id": "golden_harp",
+              "name": "Altın arp",
+              "at": [
+                1363,
+                1096
+              ]
+            },
+            {
+              "id": "goblin_mask",
+              "name": "Cin maskesi",
+              "at": [
+                513,
+                1213
+              ]
+            },
+            {
+              "id": "enchanted_teapot",
+              "name": "Büyülü çaydanlık",
+              "at": [
+                257,
+                2374
+              ]
+            },
+            {
+              "id": "boots",
+              "name": "Çizme",
+              "at": [
+                932,
+                2585
+              ]
+            },
+            {
+              "id": "folded_cloak",
+              "name": "Pelerin",
+              "at": [
+                338,
+                967
+              ]
+            },
+            {
+              "id": "dragon_scale",
+              "name": "Ejderha pulu",
+              "at": [
+                127,
+                1330
+              ]
+            },
+            {
+              "id": "star_cookie",
+              "name": "Yıldız kurabiye",
+              "at": [
+                1006,
+                2000
+              ]
+            },
+            {
+              "id": "mandrake_root",
+              "name": "Adamotu kökü",
+              "at": [
+                848,
+                2089
+              ]
+            },
+            {
+              "id": "astrolabe",
+              "name": "Usturlap",
+              "at": [
+                1130,
+                930
+              ],
+              "box": [
+                1075,
+                845,
+                1180,
+                992
+              ]
+            },
+            {
+              "id": "magic_beans",
+              "name": "Sihirli fasulye",
+              "at": [
+                1351,
+                713
+              ]
+            },
+            {
+              "id": "patched_pillow",
+              "name": "Yamalı yastık",
+              "at": [
+                1384,
+                1530
+              ]
+            },
+            {
+              "id": "pocket_sundial",
+              "name": "Güneş saati",
+              "at": [
+                1018,
+                2140
+              ]
+            },
+            {
+              "id": "dream_catcher",
+              "name": "Düş kapanı",
+              "at": [
+                642,
+                585
+              ]
+            },
+            {
+              "id": "gnome",
+              "name": "Cüce biblosu",
+              "at": [
+                577,
+                1720
+              ],
+              "box": [
+                545,
+                1645,
+                592,
+                1790
+              ]
+            },
+            {
+              "id": "silver_thread",
+              "name": "Gümüş iplik",
+              "at": [
+                1430,
+                1327
+              ]
+            },
+            {
+              "id": "tiny_door",
+              "name": "Minik kapı",
+              "at": [
+                1091,
+                2427
+              ]
+            },
+            {
+              "id": "amber_gem",
+              "name": "Kehribar taş",
+              "at": [
+                505,
+                1790
+              ],
+              "box": [
+                460,
+                1755,
+                552,
+                1828
+              ],
+              "keep": true,
+              "off_sheet": true
+            },
+            {
+              "id": "pink_crystal",
+              "name": "Pembe kristal",
+              "at": [
+                620,
+                1775
+              ],
+              "box": [
+                588,
+                1732,
+                652,
+                1812
+              ],
+              "keep": true,
+              "off_sheet": true
             }
           ]
         }

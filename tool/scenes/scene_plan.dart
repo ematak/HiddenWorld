@@ -19,15 +19,23 @@ import 'dart:convert';
 import 'dart:io';
 
 const _dir = 'tool/scenes';
+const _lookFields = ['light', 'colors', 'camera'];
 
 class Scene {
   Scene(this.id, this.title, this.a, this.b,
-      {this.brief = '', this.palette = '', this.drawn = false});
+      {this.brief = '',
+      this.palette = '',
+      this.look = const {},
+      this.drawn = false});
 
   final String id;
   final String title;
   final String brief;
   final String palette;
+
+  /// How the picture looks: its light, main colors and camera, so scenes
+  /// do not all come out as the same warm wooden room.
+  final Map<String, String> look;
   final List<String> a;
   final List<String> b;
   final bool drawn;
@@ -93,6 +101,8 @@ void main(List<String> args) {
         (s['b'] as List).cast<String>(),
         brief: s['brief'] as String,
         palette: s['palette'] as String,
+        look: ((s['look'] ?? <String, dynamic>{}) as Map)
+            .cast<String, String>(),
       ),
   ]..sort((x, y) => x.number.compareTo(y.number));
 
@@ -104,7 +114,22 @@ void main(List<String> args) {
   }
 
   final errors = <String>[];
-  for (final s in scenes.where((s) => !s.drawn)) {
+  final newScenes = scenes.where((s) => !s.drawn).toList();
+  for (var i = 0; i < newScenes.length; i++) {
+    final s = newScenes[i];
+    for (final field in _lookFields) {
+      if ((s.look[field] ?? '').trim().isEmpty) {
+        errors.add('${s.id}: görünümde "$field" yok');
+      }
+    }
+    if (i > 0) {
+      final prev = newScenes[i - 1];
+      for (final field in _lookFields) {
+        if (s.look[field] != null && s.look[field] == prev.look[field]) {
+          errors.add('${prev.id} ile ${s.id}: "$field" aynı');
+        }
+      }
+    }
     for (final (name, list) in [('A', s.a), ('B', s.b)]) {
       if (list.length != perList) {
         errors.add('${s.id} $name: ${list.length} nesne, $perList olmalı');
@@ -245,6 +270,11 @@ String _prompt(List<Scene> scenes, int n) {
         'geldiğinde oyuncu başka nesneler arar. Yeni nesnelerin ikonları için '
         'beşinci bir mesaj (ICONS B) var. Diğer kurallar V4.3 ile aynı.')
     ..writeln()
+    ..writeln('**Görünüm:** Sahneler birbirine benzemesin diye her sahnenin '
+        'kendi ışığı, ana renkleri ve kamera açısı var (FULL mesajındaki '
+        '"Look" satırı). Art arda iki sahnede bunlar aynı olamaz; araç '
+        'denetler.')
+    ..writeln()
     ..writeln('**Nesne kuralları** (araç denetler): her listede $n farklı nesne; '
         'A ve B ortak nesne içermez; bir listede aynı türden iki nesne '
         'olmaz; bir nesne en çok 3 sahnede geçer.')
@@ -285,16 +315,25 @@ String _prompt(List<Scene> scenes, int n) {
     ..writeln('- **Fazla mı belli?** `Hide the objects better: tuck some half '
         'behind other things, match their colors to what is around them, put '
         'some in shadow.`')
-    ..writeln('- **Bir nesne iki kez mi?** `There are two walnuts. Remove the '
-        'one on the upper shelf, keep the other. Change nothing else.`')
+    ..writeln('- **Bir nesne iki kez mi?** En sık hata bu; her nesneyi '
+        'sayın, kavanoz ve çerçevelerin içine de bakın. `There are two walnuts. '
+        'Remove the one on the upper shelf, keep the other. Change nothing '
+        'else.`')
+    ..writeln('- **İki nesne birbirine değiyor mu?** `The astrolabe touches '
+        'the rolled carpet. Move the astrolabe a little away so they do not '
+        'touch. Change nothing else.`')
     ..writeln('- **FULL B\'de A listesinden bir nesne mi var?** `Remove the '
         'teddy bear: it is not on this list. Change nothing else.` (Oyuncu o '
         'turda onu aramaz ama yine de kafa karıştırır.)')
     ..writeln('- **Renkler soluk mu?** `Make the colors vivid and saturated, '
         'like a polished mobile game.`')
+    ..writeln('- **Yine kahverengi ahşap bir oda mı?** Sahnenin "Look" '
+        'satırındaki ışık, renk ve açı tutmuyorsa: `Redraw SNN FULL with the '
+        'Look of the scene: its light, its main colors and its camera. Brown '
+        'wood must not fill the picture.`')
     ..writeln()
-    ..writeln('**EMPTY gelince bakın:** Oda aynı oda mı, nesneler silinmiş mi? '
-        'Değilse: `Edit the SNN FULL image instead: remove only the hidden '
+    ..writeln('**EMPTY gelince bakın:** Oda aynı oda mı, listedeki her nesne '
+        'silinmiş mi? Tek bir nesne kalsa bile: `Edit the SNN FULL image instead: remove only the hidden '
         'objects, change nothing else.`')
     ..writeln()
     ..writeln('**ICONS ve ICONS B gelince bakın:** Zemin düz macenta mı, '
@@ -356,8 +395,13 @@ square or landscape. Highest resolution.
 Colors: vivid, saturated, high-contrast, rich shadows, like a polished
 casual mobile game; never sepia, faded, pastel or one brown tone.
 Style: hand-painted 2D illustration, bold clean dark outlines, crisp.
-Composition: seen from slightly above, close in, the place fills the
-frame; densely packed with clutter that fits the place.
+Composition: the camera the scene's Look gives (else slightly above,
+close in); the place fills the frame, densely packed with clutter that
+fits the place.
+Look: every scene has its own Look: light, main colors, camera. Follow
+it over your habits, so no two scenes look alike. Brown wood never fills
+a picture unless the Look's colors say so: walls, floors and furniture
+take the scene's main colors.
 No pigs anywhere: no pig, piglet, boar or piggy bank, not even in the
 background or on a picture. No people, text, letters, numbers, logos or
 watermark. No real brands, real characters or real posters: anything
@@ -372,12 +416,15 @@ Hidden objects, painted INTO the scene, never pasted on top:
   upside down; squeezed between clutter of a similar size.
 - Varied sizes: a few tiny (1/25 of the picture's width), most medium
   (1/14), a few larger (up to 1/8).
-- Spread over the whole picture; never two hidden objects side by side.
+- Spread over the whole picture. Apart: no two hidden objects touch,
+  overlap or stand side by side; keep at least 1/15 of the picture's
+  width of plain scene between any two of them.
 - Unique: nothing else in the picture is of the same kind as a hidden
-  object, not even small, far away or on a poster. The clutter never
-  repeats a hidden object.
+  object, not even small, far away, on a poster or inside a jar, a box
+  or a frame. The clutter never repeats a hidden object.
 - Count: as the last step, count each listed object in the picture.
-  Every count is exactly 1; paint out any extra copy.
+  Every count is exactly 1; paint out any extra copy. A second copy is
+  the most common mistake: check twice.
 - Complete: before drawing, pick a spot for every object of the list.
   An image missing even one of the $n is wrong.
 
@@ -385,14 +432,16 @@ EMPTY RULES
 An edit, never a new drawing: the SNN FULL image pixel for pixel, with
 only the $n objects removed and their spots filled with what would be
 behind them. Every one of the $n goes, the small and half-hidden ones
-too. Same framing, colors and light; everything else unchanged.
+too. Before finishing, go down the list one by one and check each one
+is gone; one left behind spoils the game. Same framing, colors and light; everything else unchanged.
 
 FULL B RULES
 An edit of the SNN EMPTY image, never a new drawing: the same room, the
 same camera, the same clutter. Hide the $n objects of list B in it, each
 once, with the FULL SCENE RULES. List B objects are NEW: none of the list A
 objects appears in FULL B. Add no clutter of the same kind as a list B
-object. Count each one at the end: exactly 1. Everything else unchanged.
+object. Keep them apart as in FULL: none touching another. Count each
+one at the end: exactly 1, never two. Everything else unchanged.
 
 ICONS RULES (ICONS and ICONS B)
 Not a scene: no room, no floor, no furniture. Background one flat pure
@@ -407,26 +456,32 @@ Do not draw anything now. If you understand, reply only with: Ready.''';
 List<String> _blocks(Scene s, int n) {
   final a = _numbered(s.a);
   final bl = _numbered(s.b);
+  const apart = 'Keep every hidden object clear of the others: none '
+      'touching or overlapping another, at least 1/15 of the picture\'s '
+      'width apart.';
   const unique = 'Exactly one of each: nothing else in the picture of the '
       'same kind as a hidden object (no second pair, no second copy, no '
-      'look-alike). The clutter never repeats a hidden object: no bowl or '
+      'look-alike, none inside a jar, a box or a frame). The clutter never repeats a hidden object: no bowl or '
       'pile of the same fruit or nut, no row of the same bottles, no spare '
       'one on another shelf. Last step before you finish: count each listed '
       'object in the picture; every count must be exactly 1.';
   return [
     '${s.id} FULL\n'
         'Scene brief: ${s.brief} Palette: ${s.palette}.\n'
+        'Look: light: ${s.look['light']}. Main colors: '
+        '${s.look['colors']}. Camera: ${s.look['camera']}.\n'
         'Hidden objects, list A ($n): $a.\n'
         'Tall vertical 9:16 portrait. Vivid saturated colors. Hide all $n '
         'objects with craft in this exact place, never side by side.\n'
         'Before drawing, choose a spot for each of the $n objects; skip '
-        'none. $unique\n'
+        'none. $apart $unique\n'
         'Checklist, all $n must be in the picture, once each: $a.',
     '${s.id} EMPTY\n'
         'Edit the ${s.id} FULL image you just drew: remove every one of these '
         '$n hidden objects, the small and half-hidden ones too, none left '
         'behind: $a. Fill each spot with what is behind it. Remove nothing '
-        'else and change nothing else.',
+        'else and change nothing else. Before you finish, go down the list '
+        'one by one and check each one is gone.',
     '${s.id} ICONS\n'
         'An icon sheet, not a scene: the $n hidden objects of ${s.id} FULL, '
         'each alone, whole and upright, looking exactly as in that picture, '
@@ -435,13 +490,13 @@ List<String> _blocks(Scene s, int n) {
         'no floor, no shadows.',
     '${s.id} FULL B\n'
         'Edit the ${s.id} EMPTY image, which has none of the list A objects: '
-        'keep the room, the camera, the size and every piece of clutter '
-        'exactly as they are, and hide these $n NEW objects in it, list B '
+        'keep the room, the camera, the light, the colors, the size and every '
+        'piece of clutter exactly as they are, and hide these $n NEW objects in it, list B '
         '($n): $bl.\n'
         'None of the list A objects of ${s.id} FULL may appear. Hide the $n '
         'with craft, never side by side, lit and shaded like the room, spread '
         'over the whole picture, a third easy, a third medium, a third hard. '
-        '$unique\n'
+        '$apart $unique\n'
         'Checklist, all $n must be in the picture, once each: $bl.',
     '${s.id} ICONS B\n'
         'An icon sheet, not a scene: the $n hidden objects of ${s.id} FULL B '

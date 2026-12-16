@@ -1,7 +1,8 @@
 """Builds assets/levels/catalog.json: the game's levels, made from the scenes.
 
 Each scene (a drawn picture with its hidden objects, see import_drawn.py)
-is played in four rounds. Round 1 shows every scene once, in scene order;
+is played in four rounds. Round 1 shows every scene once, in scene order
+after the OPENING scenes;
 rounds 2 to 4 bring them back in a shuffled order, never sooner than
 MIN_GAP levels after the scene was last played. Each round asks for more
 objects (ROUND_COUNTS) and for a different choice of them, so a scene that
@@ -44,6 +45,8 @@ ROUND_COUNTS = (15, 18, 21, 25)
 CHALLENGING, HARD = 21, 25
 # Levels that must pass before a scene comes back.
 MIN_GAP = 20
+# Scenes (1-based numbers) that open round 1, before the others in order.
+OPENING = (12, 1, 13)
 SEED = 20261213
 
 
@@ -51,8 +54,9 @@ def round_orders(count, rounds, gap, seed):
     """Scene numbers (1-based) of each round: round 1 in order, the others
     shuffled so a scene is never played again within gap levels."""
     rng = random.Random(seed)
-    orders = [list(range(1, count + 1))]
-    last = {n: n - 1 for n in range(1, count + 1)}  # level index, 0-based
+    first = [n for n in OPENING if n <= count]
+    orders = [first + [n for n in range(1, count + 1) if n not in first]]
+    last = {n: i for i, n in enumerate(orders[0])}  # level index, 0-based
     position = count
     for _ in range(rounds - 1):
         for _attempt in range(1000):
