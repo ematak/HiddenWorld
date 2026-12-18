@@ -23,6 +23,11 @@ enum MiniGame {
   /// Plays a day that pay; later plays are for fun.
   final int paidPlaysPerDay;
 
+  /// Whether the [play]th play (from 1) of today's round is opened with
+  /// an ad: the first is free, the later paid ones need one each. Plays
+  /// after the round, for fun, are free again.
+  bool needsAdFor(int play) => play >= 2 && play <= paidPlaysPerDay;
+
   /// The reward of the [play]th play (from 1) on the local day of [now].
   Gift gift(DateTime now, int play, {int gold = 0, int hints = 0}) => Gift(
     reason: LedgerReason.miniGame,

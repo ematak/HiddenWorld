@@ -31,6 +31,7 @@ import '../game/hidden_object_game.dart';
 import 'widgets/flashlight.dart';
 import 'widgets/flying_object.dart';
 import 'widgets/hint_buying.dart';
+import 'widgets/hint_nudge.dart';
 import 'widgets/hint_spotlight.dart';
 import 'widgets/hud_controls.dart';
 import 'widgets/level_complete_overlay.dart';
@@ -136,6 +137,24 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   /// The magnifier over a hinted object, while it shows.
   ({Key key, String id, ScenePoint center, double reach})? _spotlight;
 
+  /// Offers a hint to a player who has found nothing for a while.
+  final HintNudgeRules _nudge = HintNudgeRules();
+  Timer? _nudgeTimer;
+
+  /// A second of play went by: the hint offer may come or go. Only time
+  /// spent searching counts, not windows, the tour or a shown hint.
+  void _nudgeTick() {
+    final session = ref.read(gameSessionProvider(_setup));
+    final searching =
+        !session.isOver &&
+        !session.isPaused &&
+        !_introducing &&
+        !_buyingHint &&
+        _spotlight == null &&
+        !_game.touring.value;
+    if (searching && _nudge.tick() && mounted) setState(() {});
+  }
+
   /// The finished level is being left (maybe after an ad).
   bool _leaving = false;
 
@@ -170,8 +189,13 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
       : ref.read(levelCatalogProvider).value?.styleOf(widget.level.id) ??
             PlayStyle.normal;
 
-  /// The card saying how a styled level is played is up; the game waits.
-  late bool _introducing = _style != PlayStyle.normal;
+  /// A Zorlu or Usta level of the game that races the clock.
+  late final bool _clocked =
+      widget.special == null && widget.level.timeLimitSeconds != null;
+
+  /// The card saying how a styled or clocked level is played is up; the
+  /// game waits.
+  late bool _introducing = _style != PlayStyle.normal || _clocked;
 
   void _startStyled() {
     setState(() => _introducing = false);
@@ -292,6 +316,12 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
         if (mounted && _introducing) _notifier.pause();
       });
     }
+    if (widget.special == null) {
+      _nudgeTimer = Timer.periodic(
+        const Duration(seconds: 1),
+        (_) => _nudgeTick(),
+      );
+    }
     if (_setup.timeLimitSeconds != null) {
       _clock = Timer.periodic(
         const Duration(milliseconds: 250),
@@ -305,6 +335,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     _stillTimer?.cancel();
     _chestTimer?.cancel();
     _clock?.cancel();
+    _nudgeTimer?.cancel();
     _sceneStill?.dispose();
     _lifecycle.dispose();
     _trayScroll.dispose();
@@ -395,6 +426,19 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     return true;
   }
 
+  /// More time was already won with an ad in this play: once is enough.
+  bool _extended = false;
+
+  /// Shows a rewarded ad; once watched, the clock gets
+  /// [GameSessionNotifier.extraTime] more. Completes with whether it did.
+  Future<bool> _extraTime() async {
+    if (!await ref.read(adServiceProvider).showRewarded()) return false;
+    if (!mounted) return false;
+    setState(() => _extended = true);
+    _notifier.addExtraTime();
+    return true;
+  }
+
   /// Shows a rewarded ad; once watched, pays [gold] again for this play.
   Future<bool> _doubleGold(int gold) async {
     if (!await ref.read(adServiceProvider).showRewarded()) return false;
@@ -429,6 +473,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   Future<void> _buyHint() async {
     final target = ref.read(gameSessionProvider(_setup)).hintTarget;
     if (target == null || _buyingHint) return;
+    if (_nudge.progress()) setState(() {});
     // Already paid for and still hidden: shown again, free.
     if (target.id == _paidHintId) {
       _showHint(target);
@@ -479,6 +524,9 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   }
 
   void _onSessionChanged(GameSession? previous, GameSession next) {
+    if (next.foundCount != (previous?.foundCount ?? 0) && _nudge.progress()) {
+      setState(() {});
+    }
     if (next.isOver && !(previous?.isOver ?? false)) {
       // The camera stops looking round; the play is over.
       _game.stopTour();
@@ -733,6 +781,8 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
               TimeUpOverlay(
                 onRetry: _retry,
                 onExit: () => context.pop(),
+                onExtraTime: _clocked && !_extended ? _extraTime : null,
+                extraSeconds: GameSessionNotifier.extraTime.inSeconds,
                 exitLabel: widget.special?.exitLabel ?? 'Ana Menü',
               )
             else if (session.isOutOfLives)
@@ -748,7 +798,13 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                     : ref.watch(roadStateProvider).value?.atStake ?? 0,
               )
             else if (_introducing)
-              StyleIntroOverlay(style: _style, onStart: _startStyled)
+              _style != PlayStyle.normal
+                  ? StyleIntroOverlay(style: _style, onStart: _startStyled)
+                  : ClockIntroOverlay(
+                      difficulty: _difficulty,
+                      seconds: widget.level.timeLimitSeconds!,
+                      onStart: _startStyled,
+                    )
             // Paused for the hint window: the window shows, not the pause card.
             else if (session.isPaused && !_buyingHint)
               PauseOverlay(onResume: _resume, onExit: () => context.pop()),
@@ -795,12 +851,22 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
             bottom: _panelHeight - _hintSize / 2 - 1.5,
             child: Center(
               heightFactor: 1,
-              child: HintButton(
-                hints: ref.watch(freeHintsProvider).value ?? 0,
-                size: _hintSize,
-                onPressed: playing && !_buyingHint ? _buyHint : null,
+              child: Pulse(
+                active: _nudge.showing,
+                child: HintButton(
+                  hints: ref.watch(freeHintsProvider).value ?? 0,
+                  size: _hintSize,
+                  onPressed: playing && !_buyingHint ? _buyHint : null,
+                ),
               ),
             ),
+          ),
+        if (!stopped && _nudge.showing)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: _panelHeight + _hintSize / 2 + 14,
+            child: Center(child: HintNudgeBubble(onTap: _buyHint)),
           ),
         if (!stopped)
           Positioned(

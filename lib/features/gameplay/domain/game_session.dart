@@ -316,6 +316,45 @@ class GameSession {
     );
   }
 
+  /// [extra] more on the clock after it ran out, at [at]: play goes on, and
+  /// the time spent with the clock out does not count.
+  GameSession withExtraTime(Duration extra, DateTime at) {
+    final ended = endedAt;
+    if (!isTimeUp || ended == null) return this;
+    // The clock may have gone below zero before it was seen: start again
+    // from exactly [extra] left.
+    final left = timeLimit! + timeBonus - missPenalty * misses -
+        activeTimeAt(ended);
+    return _copy(
+      timeBonus: timeBonus + extra - left,
+      pausedTotal: pausedTotal + at.difference(ended),
+      isTimeUp: false,
+    )._reopened();
+  }
+
+  /// This session with no end: [_copy] cannot clear [endedAt].
+  GameSession _reopened() => GameSession._(
+    level: level,
+    hitTester: _hitTester,
+    timeLimit: timeLimit,
+    lives: lives,
+    missPenalty: missPenalty,
+    comboRules: comboRules,
+    foundIds: foundIds,
+    score: score,
+    combo: combo,
+    bestCombo: bestCombo,
+    lastFindAt: lastFindAt,
+    timeBonus: timeBonus,
+    misses: misses,
+    hintsUsed: hintsUsed,
+    startedAt: startedAt,
+    pausedAt: pausedAt,
+    pausedTotal: pausedTotal,
+    endedAt: null,
+    isTimeUp: isTimeUp,
+  );
+
   static const Object _unchanged = Object();
 
   GameSession _copy({

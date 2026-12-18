@@ -1,12 +1,13 @@
 /// When a full-screen ad may follow a finished level.
 ///
-/// Pure rules, so they are unit-testable: no ad in the first levels, one
-/// after every few finished levels at most, and never two close together.
+/// Pure rules, so they are unit-testable: the first after the second
+/// finished level, then one every second level at most, and never two
+/// close together.
 class InterstitialPolicy {
   InterstitialPolicy({
-    this.freeLevels = 5,
-    this.levelsBetween = 3,
-    this.minGap = const Duration(minutes: 3),
+    this.freeLevels = 0,
+    this.levelsBetween = 2,
+    this.minGap = const Duration(seconds: 90),
   });
 
   /// Levels up to this number never show an ad.

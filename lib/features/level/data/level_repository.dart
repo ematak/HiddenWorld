@@ -116,7 +116,12 @@ class AssetLevelRepository implements LevelRepository {
       for (final id in find)
         if (!known.contains(id)) 'level "$levelId" asks for unknown "$id"',
     ]);
-    final level = sceneLevel(file, id: levelId, title: entry.title, find: find);
+    final level = sceneLevel(
+      file,
+      id: levelId,
+      title: entry.title,
+      find: find,
+    ).copyWith(timeLimitSeconds: catalog.timeLimitOf(levelId, find.length));
     _throwIfInvalid(entry.asset, _validator.validateLevel(level));
     return entry.mirror ? mirroredLevel(level) : level;
   }

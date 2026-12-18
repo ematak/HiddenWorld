@@ -83,11 +83,9 @@ void main() {
   });
 
   group('ads between levels', () {
-    InterstitialPolicy twoPlayed() => InterstitialPolicy()
-      ..recordFinished(6)
-      ..recordFinished(7);
+    InterstitialPolicy onePlayed() => InterstitialPolicy()..recordFinished(4);
 
-    testWidgets('the third level past the free ones shows one', (tester) async {
+    testWidgets('the second level past the free ones shows one', (tester) async {
       final ads = FakeAdService();
       await pumpGameplay(
         tester,
@@ -95,7 +93,7 @@ void main() {
         clock: clock.call,
         ads: ads,
         catalog: asLevel(8),
-        interstitials: twoPlayed(),
+        interstitials: onePlayed(),
       );
       await finish(tester);
       expect(ads.interstitialsShown, 0);
@@ -108,15 +106,14 @@ void main() {
       expect(find.text('Ana ekran'), findsOneWidget);
     });
 
-    testWidgets('a free level shows none', (tester) async {
+    testWidgets('the first level shows none', (tester) async {
       final ads = FakeAdService();
       await pumpGameplay(
         tester,
         level: testLevel(),
         clock: clock.call,
         ads: ads,
-        catalog: asLevel(5),
-        interstitials: twoPlayed(),
+        catalog: asLevel(1),
       );
       await finish(tester);
       await tester.ensureVisible(find.text('Ana Menü'));
@@ -135,7 +132,7 @@ void main() {
         clock: clock.call,
         ads: ads,
         catalog: asLevel(8),
-        interstitials: twoPlayed(),
+        interstitials: onePlayed(),
         settings: FakeSettingsRepository({SettingKeys.adsRemoved: 'true'}),
       );
       await finish(tester);

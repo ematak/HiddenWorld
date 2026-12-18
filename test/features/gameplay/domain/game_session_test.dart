@@ -257,6 +257,44 @@ void main() {
     });
   });
 
+  group('extra time', () {
+    DateTime after(int seconds) => t0.add(Duration(seconds: seconds));
+
+    GameSession timedOut() => GameSession.start(
+      testLevel(),
+      startedAt: t0,
+      timeLimit: const Duration(seconds: 10),
+    ).expireIfDue(after(12));
+
+    test('reopens a play whose clock ran out, with exactly that long', () {
+      final more = timedOut().withExtraTime(
+        const Duration(seconds: 60),
+        after(30),
+      );
+      expect(more.isTimeUp, isFalse);
+      expect(more.isOver, isFalse);
+      expect(more.timeLeftAt(after(30)), const Duration(seconds: 60));
+      expect(more.timeLeftAt(after(50)), const Duration(seconds: 40));
+      expect(
+        more.expireIfDue(after(91)).isTimeUp,
+        isTrue,
+        reason: 'the new time runs out too',
+      );
+    });
+
+    test('changes nothing while the clock still runs', () {
+      final running = GameSession.start(
+        testLevel(),
+        startedAt: t0,
+        timeLimit: const Duration(seconds: 10),
+      );
+      expect(
+        running.withExtraTime(const Duration(seconds: 60), after(5)),
+        same(running),
+      );
+    });
+  });
+
   group('hints', () {
     test('point at the first object not yet found', () {
       expect(start().hintTarget?.id, 'cup');

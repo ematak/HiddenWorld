@@ -72,6 +72,20 @@ final dailyPuzzleProvider = FutureProvider.autoDispose.family<Level, int>((
   );
 }, retry: noRetry);
 
+/// Plays of today's rounds already opened with an ad, by the reference
+/// of their reward ([MiniGame.gift]): leaving one before its end does not
+/// cost another ad. Kept while the app runs.
+final unlockedPlaysProvider = NotifierProvider<UnlockedPlays, Set<String>>(
+  UnlockedPlays.new,
+);
+
+class UnlockedPlays extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => const {};
+
+  void add(String reference) => state = {...state, reference};
+}
+
 /// Today in the games corner. Invalidate it after a play.
 final miniGamesStatusProvider = FutureProvider.autoDispose<MiniGamesStatus>(
   (ref) => MiniGamesStatus.load(

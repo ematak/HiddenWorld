@@ -55,4 +55,10 @@ class GameSessionNotifier extends Notifier<GameSession> {
 
   /// Gives back a life after the last one went (paid for with an ad).
   void extraLife() => state = state.withExtraLife(_now());
+
+  /// Clock time given back after it ran out (paid for with an ad).
+  static const Duration extraTime = Duration(seconds: 60);
+
+  /// Puts [extraTime] on the clock after it ran out.
+  void addExtraTime() => state = state.withExtraTime(extraTime, _now());
 }

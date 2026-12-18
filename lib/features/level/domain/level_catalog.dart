@@ -73,6 +73,14 @@ abstract class LevelCatalog with _$LevelCatalog {
     return number == null ? PlayStyle.normal : PlayStyle.forNumber(number);
   }
 
+  /// Seconds on the clock for [levelId] with [objects] to find: Zorlu and
+  /// Usta levels race the clock, unless the level already has a style of
+  /// its own (one challenge at a time). Null when it has no clock.
+  int? timeLimitOf(String levelId, int objects) {
+    if (styleOf(levelId) != PlayStyle.normal) return null;
+    return difficultyOf(levelId).timeLimitFor(objects);
+  }
+
   LevelEntry? levelById(String levelId) {
     for (final world in worlds) {
       for (final level in world.levels) {

@@ -32,6 +32,15 @@ class MiniGamesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final status = ref.watch(miniGamesStatusProvider).value;
+
+    /// Goes to [game] at [route], once its next play may start: the 2nd
+    /// and 3rd of the day are opened with an ad.
+    Future<void> open(MiniGame game, String route) async {
+      final play = (status?.playedOf(game) ?? 0) + 1;
+      if (!await unlockPlay(context, ref, game, play)) return;
+      if (context.mounted) context.go(route);
+    }
+
     return MiniGamePage(
       title: 'Oyunlar',
       subtitle: 'Her gün oyna, serini büyüt, ödülleri topla!',
@@ -71,7 +80,7 @@ class MiniGamesScreen extends ConsumerWidget {
                                 '${MemoryGame.prizeFor(1).gold}–${MemoryGame.prizeFor(3).gold} altın',
                             left: status.paidLeft(MiniGame.memory),
                             of: MiniGame.memory.paidPlaysPerDay,
-                            onTap: () => context.go(AppRoutes.memoryGame),
+                            onTap: () => open(MiniGame.memory, AppRoutes.memoryGame),
                           ),
                         ),
                         Expanded(
@@ -83,7 +92,7 @@ class MiniGamesScreen extends ConsumerWidget {
                                 '${WordPuzzle.prizeFor(0).gold}–${WordPuzzle.prizeFor(WordPuzzle.perRound).gold} altın',
                             left: status.paidLeft(MiniGame.words),
                             of: MiniGame.words.paidPlaysPerDay,
-                            onTap: () => context.go(AppRoutes.wordGame),
+                            onTap: () => open(MiniGame.words, AppRoutes.wordGame),
                           ),
                         ),
                       ],
@@ -104,7 +113,7 @@ class MiniGamesScreen extends ConsumerWidget {
                                 '${PictureSudoku.prizeFor(1).gold}–${PictureSudoku.prizeFor(3).gold} altın',
                             left: status.paidLeft(MiniGame.sudoku),
                             of: MiniGame.sudoku.paidPlaysPerDay,
-                            onTap: () => context.go(AppRoutes.sudoku),
+                            onTap: () => open(MiniGame.sudoku, AppRoutes.sudoku),
                           ),
                         ),
                         Expanded(
@@ -116,7 +125,7 @@ class MiniGamesScreen extends ConsumerWidget {
                                 '${MissingObject.prizeFor(0).gold}–${MissingObject.prizeFor(MissingObject.best).gold} altın',
                             left: status.paidLeft(MiniGame.missing),
                             of: MiniGame.missing.paidPlaysPerDay,
-                            onTap: () => context.go(AppRoutes.missingObject),
+                            onTap: () => open(MiniGame.missing, AppRoutes.missingObject),
                           ),
                         ),
                       ],
@@ -137,7 +146,7 @@ class MiniGamesScreen extends ConsumerWidget {
                                 '${TreasureHunt.prizeFor(found: true, taps: TreasureHunt.tapsAllowed).gold}–${TreasureHunt.prizeFor(found: true, taps: 1).gold} altın',
                             left: status.paidLeft(MiniGame.treasure),
                             of: MiniGame.treasure.paidPlaysPerDay,
-                            onTap: () => context.go(AppRoutes.treasureHunt),
+                            onTap: () => open(MiniGame.treasure, AppRoutes.treasureHunt),
                           ),
                         ),
                         Expanded(
@@ -149,7 +158,7 @@ class MiniGamesScreen extends ConsumerWidget {
                                 '${ShadowMatch.prizeFor(5).gold}–${ShadowMatch.prizeFor(0).gold} altın',
                             left: status.paidLeft(MiniGame.shadows),
                             of: MiniGame.shadows.paidPlaysPerDay,
-                            onTap: () => context.go(AppRoutes.shadowMatch),
+                            onTap: () => open(MiniGame.shadows, AppRoutes.shadowMatch),
                           ),
                         ),
                       ],

@@ -88,6 +88,112 @@ class MiniGamePage extends ConsumerWidget {
   }
 }
 
+/// Whether the [play]th play (from 1) of [game] today may start. The
+/// first is free; the 2nd and 3rd are opened with an ad, asked for here
+/// unless it was already watched for this play. Completes with false when
+/// the player turned it down or no ad could be shown.
+Future<bool> unlockPlay(
+  BuildContext context,
+  WidgetRef ref,
+  MiniGame game,
+  int play,
+) async {
+  if (!game.needsAdFor(play)) return true;
+  final reference = game.gift(ref.read(clockProvider)(), play).referenceId;
+  if (ref.read(unlockedPlaysProvider).contains(reference)) return true;
+  final opened = await showDialog<bool>(
+    context: context,
+    barrierColor: const Color(0xA6000000),
+    builder: (_) => _UnlockPlay(game: game, play: play, reference: reference),
+  );
+  return opened ?? false;
+}
+
+/// Asks for an ad before the [play]th play of today's round.
+class _UnlockPlay extends ConsumerWidget {
+  const _UnlockPlay({
+    required this.game,
+    required this.play,
+    required this.reference,
+  });
+
+  final MiniGame game;
+  final int play;
+  final String reference;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final total = game.paidPlaysPerDay;
+    return Material(
+      type: MaterialType.transparency,
+      child: FitOnScreen(
+        maxWidth: 420,
+        child: ArtPanel(
+          padding: const EdgeInsets.fromLTRB(28, 28, 28, 26),
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '$play. Bölüm',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w900,
+                    color: GameArt.ink,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                RoundProgress(played: play - 1, total: total),
+                const SizedBox(height: 10),
+                Text(
+                  '${game.title}: bugünkü $play. bölümü açmak için kısa bir '
+                  'reklam izle. Bitirince ödülünü al!',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 17, color: GameArt.ink),
+                ),
+                const SizedBox(height: 18),
+                RewardedAdButton(
+                  label: 'Reklam İzle ve Oyna',
+                  color: ArtButtonColor.green,
+                  height: 52,
+                  minWidth: 240,
+                  adBadge: true,
+                  onWatch: () async {
+                    final watched = await ref
+                        .read(adServiceProvider)
+                        .showRewarded();
+                    if (!context.mounted) return;
+                    if (!watched) {
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          const SnackBar(content: Text(adUnavailableMessage)),
+                        );
+                      return;
+                    }
+                    ref.read(unlockedPlaysProvider.notifier).add(reference);
+                    Navigator.of(context).pop(true);
+                  },
+                ),
+                const SizedBox(height: 12),
+                ArtButton(
+                  label: 'Vazgeç',
+                  color: ArtButtonColor.blue,
+                  height: 46,
+                  minWidth: 160,
+                  onPressed: () => Navigator.of(context).pop(false),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// The end of a game: its stars, what it paid, the offer to double the
 /// gold for an ad, how far today's round of [game] has come, and the ways
 /// on.
@@ -281,7 +387,19 @@ class _ResultState extends ConsumerState<_Result> {
                       flipIcon: more,
                       height: 50,
                       minWidth: 160,
-                      onPressed: () {
+                      onPressed: () async {
+                        // The next paid play of the round is opened with
+                        // an ad first.
+                        if (more &&
+                            !await unlockPlay(
+                              context,
+                              ref,
+                              widget.game,
+                              played + 1,
+                            )) {
+                          return;
+                        }
+                        if (!context.mounted) return;
                         Navigator.of(context).pop();
                         widget.onAgain();
                       },
