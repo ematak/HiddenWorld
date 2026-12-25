@@ -1,0 +1,13 @@
+T04B ICONS
+
+Draw a new image: an icon sheet, not a scene. The 25 hidden objects of the last picture (T04B FULL), each one alone, looking exactly as in that picture: the same colors, the same material, the same shape and the same side turned to the viewer. But each one is whole, with nothing covering it, in full even light, like a product photo.
+
+Tall vertical 3:4, highest resolution. The background is one flat pure magenta (#FF00FF) everywhere, also seen through gaps in the objects: no gradient, no floor, no shadows, no frames, no pink light on the objects. A grid of 5 columns and 5 rows, every object in the middle of its own cell, about the same size in every cell, with wide magenta gaps, so that none touches another or the edge. In this order, left to right:
+
+Row 1: grey brown sloth hanging, straw broom, string of red brown sausages, blue green hummingbird, penguin figurine
+Row 2: dull blue ribbon bow, brown wooden skateboard, stack of pancakes, round pizza, hatchet with a wooden handle
+Row 3: brown basketball, old brown and brass camera, small blue and white chessboard, cupcake with blue cream, cauliflower with pale green leaves
+Row 4: bar of chocolate, ochre and white hamster, blue and white toy whale, beige white seal pup, ice cream cone
+Row 5: brown kangaroo figurine, brown armadillo, round eyeglasses with a turquoise frame, zebra figurine, turquoise puzzle piece
+
+Every object is one single connected piece. The sloth is shown without the beam. The camera has no letters. The objects stand alone: nothing of the scene around them. No text, no letters, no numbers, no labels. Exactly 25 objects, each once. Before you finish, count them: 5 rows of 5, in this order.

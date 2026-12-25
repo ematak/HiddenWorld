@@ -10462,6 +10462,495 @@
           ]
         },
         {
+          "id": "t04a",
+          "title": "Arasta Çarşısı",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "keep_empty": true,
+          "intro": "Sultanahmet Camii'nin hemen altındaki çarşı sokağındasın. Başını kaldır: caminin kubbeleri ve minareleri dükkânların üstünden görünüyor.",
+          "outroTitle": "Arasta Çarşısı",
+          "outro": "Buradaki dükkânların kirası caminin bakımına gidiyordu. Külliyelerin yanına kurulan bu dükkân sıralarına \"arasta\" denirdi.",
+          "close": 14,
+          "era": "17. yüzyıl",
+          "builder": "Yaptıran: Sultan I. Ahmed",
+          "teaser": "Koca caminin bakım masrafını bir sokak karşılıyordu. Nasıl?",
+          "more": "1930'larda çarşının çevresinde yapılan kazılarda Bizans'ın Büyük Saray'ından kalma mozaikler bulundu.",
+          "objects": [
+            {
+              "id": "raccoon",
+              "name": "Rakun",
+              "at": [
+                1346,
+                568
+              ]
+            },
+            {
+              "id": "white_stork",
+              "name": "Leylek",
+              "at": [
+                548,
+                1028
+              ]
+            },
+            {
+              "id": "paper_kite",
+              "name": "Uçurtma",
+              "at": [
+                1164,
+                963
+              ]
+            },
+            {
+              "id": "cucumber",
+              "name": "Salatalık",
+              "at": [
+                1008,
+                1130
+              ]
+            },
+            {
+              "id": "dragonfly",
+              "name": "Yusufçuk",
+              "at": [
+                416,
+                1254
+              ]
+            },
+            {
+              "id": "wooden_giraffe",
+              "name": "Zürafa",
+              "at": [
+                1430,
+                1560
+              ],
+              "box": [
+                1395,
+                1480,
+                1495,
+                1705
+              ],
+              "only_box": true
+            },
+            {
+              "id": "cheese",
+              "name": "Peynir",
+              "at": [
+                245,
+                1518
+              ]
+            },
+            {
+              "id": "tambourine",
+              "name": "Tef",
+              "at": [
+                264,
+                1673
+              ]
+            },
+            {
+              "id": "garlic_braid",
+              "name": "Sarımsak",
+              "at": [
+                482,
+                1616
+              ]
+            },
+            {
+              "id": "pumpkin",
+              "name": "Balkabağı",
+              "at": [
+                748,
+                1713
+              ]
+            },
+            {
+              "id": "brown_goat",
+              "name": "Keçi",
+              "at": [
+                1113,
+                1626
+              ]
+            },
+            {
+              "id": "ship_wheel",
+              "name": "Gemi dümeni",
+              "at": [
+                1370,
+                1544
+              ],
+              "box": [
+                1335,
+                1425,
+                1372,
+                1655
+              ],
+              "only_box": true,
+              "threshold": 0.035
+            },
+            {
+              "id": "beaver",
+              "name": "Kunduz",
+              "at": [
+                1116,
+                1818
+              ]
+            },
+            {
+              "id": "baseball_bat",
+              "name": "Beyzbol sopası",
+              "at": [
+                1209,
+                1942
+              ]
+            },
+            {
+              "id": "meerkat",
+              "name": "Mirket",
+              "at": [
+                1374,
+                1923
+              ],
+              "box": [
+                1338,
+                1865,
+                1410,
+                1985
+              ],
+              "only_box": true
+            },
+            {
+              "id": "watermelon",
+              "name": "Karpuz",
+              "at": [
+                468,
+                1789
+              ]
+            },
+            {
+              "id": "brown_duck",
+              "name": "Ördek",
+              "at": [
+                142,
+                1765
+              ]
+            },
+            {
+              "id": "gingerbread_man",
+              "name": "Kurabiye adam",
+              "at": [
+                164,
+                1894
+              ],
+              "box": [
+                125,
+                1840,
+                210,
+                1955
+              ],
+              "only_box": true
+            },
+            {
+              "id": "rolling_pin",
+              "name": "Merdane",
+              "at": [
+                298,
+                2148
+              ],
+              "box": [
+                215,
+                2110,
+                392,
+                2162
+              ],
+              "only_box": true
+            },
+            {
+              "id": "corn_cob",
+              "name": "Mısır",
+              "at": [
+                345,
+                2250
+              ],
+              "box": [
+                288,
+                2236,
+                402,
+                2290
+              ],
+              "only_box": true
+            },
+            {
+              "id": "stone_crocodile",
+              "name": "Timsah",
+              "at": [
+                725,
+                2124
+              ]
+            },
+            {
+              "id": "pocket_watch",
+              "name": "Cep saati",
+              "at": [
+                1259,
+                2211
+              ]
+            },
+            {
+              "id": "ladybug",
+              "name": "Uğur böceği",
+              "at": [
+                996,
+                2361
+              ]
+            },
+            {
+              "id": "old_telephone",
+              "name": "Eski telefon",
+              "at": [
+                387,
+                2535
+              ]
+            },
+            {
+              "id": "pine_cone",
+              "name": "Çam kozalağı",
+              "at": [
+                1293,
+                2463
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t04b",
+          "title": "Çini Dükkânı",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "keep_empty": true,
+          "intro": "Arastada bir çini dükkânındasın. Duvarlardaki lalelere ve karanfillere iyi bak: aralarında çok özel bir kırmızı var.",
+          "outroTitle": "Çini Dükkânı",
+          "outro": "Aranan renk mercan kırmızısıydı. İznik'te çinicilik sönünce tarifi unutuldu; ustalar onu yeniden elde etmek için yıllarca uğraştı.",
+          "close": 14,
+          "era": "17. yüzyıl",
+          "builder": "Ustalık: İznik çinisi",
+          "teaser": "İznikli ustalar bir rengin sırrını yanlarında götürdü. Hangi rengin?",
+          "more": "Sultanahmet Camii'nin içi 20 binden fazla İznik çinisiyle kaplı. \"Mavi Cami\" adı da bu çinilerden geliyor.",
+          "objects": [
+            {
+              "id": "sloth",
+              "name": "Tembel hayvan",
+              "at": [
+                637,
+                746
+              ]
+            },
+            {
+              "id": "straw_broom",
+              "name": "Süpürge",
+              "at": [
+                1298,
+                536
+              ]
+            },
+            {
+              "id": "sausages",
+              "name": "Sucuk",
+              "at": [
+                806,
+                1117
+              ]
+            },
+            {
+              "id": "hummingbird",
+              "name": "Sinek kuşu",
+              "at": [
+                132,
+                1081
+              ]
+            },
+            {
+              "id": "penguin",
+              "name": "Penguen",
+              "at": [
+                366,
+                1415
+              ]
+            },
+            {
+              "id": "blue_bow",
+              "name": "Mavi fiyonk",
+              "at": [
+                1359,
+                939
+              ]
+            },
+            {
+              "id": "skateboard",
+              "name": "Kaykay",
+              "at": [
+                451,
+                1455
+              ]
+            },
+            {
+              "id": "pancakes",
+              "name": "Pankek",
+              "at": [
+                1161,
+                1458
+              ]
+            },
+            {
+              "id": "pizza",
+              "name": "Pizza",
+              "at": [
+                1317,
+                1458
+              ]
+            },
+            {
+              "id": "hatchet",
+              "name": "Balta",
+              "at": [
+                782,
+                1536
+              ]
+            },
+            {
+              "id": "basketball",
+              "name": "Basketbol topu",
+              "at": [
+                817,
+                1687
+              ]
+            },
+            {
+              "id": "old_camera",
+              "name": "Eski kamera",
+              "at": [
+                1172,
+                1758
+              ]
+            },
+            {
+              "id": "chessboard",
+              "name": "Satranç tahtası",
+              "at": [
+                163,
+                1587
+              ]
+            },
+            {
+              "id": "cupcake",
+              "name": "Kek",
+              "at": [
+                289,
+                1628
+              ]
+            },
+            {
+              "id": "cauliflower",
+              "name": "Karnabahar",
+              "at": [
+                403,
+                1536
+              ]
+            },
+            {
+              "id": "chocolate",
+              "name": "Çikolata",
+              "at": [
+                142,
+                1976
+              ],
+              "box": [
+                62,
+                1935,
+                212,
+                2012
+              ],
+              "only_box": true,
+              "threshold": 0.03
+            },
+            {
+              "id": "hamster",
+              "name": "Hamster",
+              "at": [
+                439,
+                1842
+              ]
+            },
+            {
+              "id": "toy_whale",
+              "name": "Balina",
+              "at": [
+                621,
+                1995
+              ]
+            },
+            {
+              "id": "seal_pup",
+              "name": "Yavru fok",
+              "at": [
+                935,
+                1837
+              ]
+            },
+            {
+              "id": "ice_cream",
+              "name": "Dondurma",
+              "at": [
+                1201,
+                1939
+              ]
+            },
+            {
+              "id": "kangaroo",
+              "name": "Kanguru",
+              "at": [
+                1322,
+                2213
+              ]
+            },
+            {
+              "id": "armadillo",
+              "name": "Armadillo",
+              "at": [
+                306,
+                2371
+              ]
+            },
+            {
+              "id": "eyeglasses",
+              "name": "Gözlük",
+              "at": [
+                588,
+                2350
+              ]
+            },
+            {
+              "id": "zebra",
+              "name": "Zebra",
+              "at": [
+                830,
+                2414
+              ]
+            },
+            {
+              "id": "puzzle_piece",
+              "name": "Yapboz parçası",
+              "at": [
+                327,
+                2559
+              ]
+            }
+          ]
+        },
+        {
           "id": "t01b",
           "title": "Alman Çeşmesi",
           "vivid": 0,
