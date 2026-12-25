@@ -48,13 +48,7 @@ void main() {
     expect(catalog.difficultyOf('zz'), LevelDifficulty.normal);
   });
 
-  test('Zorlu and Usta levels race a clock that grows with the list', () {
-    expect(LevelDifficulty.normal.timeLimitFor(15), isNull);
-    expect(LevelDifficulty.challenging.timeLimitFor(21), 252);
-    expect(LevelDifficulty.hard.timeLimitFor(25), 250);
-  });
-
-  test('a flashlight level has no clock, even when Zorlu or Usta', () {
+  test('the time to find something follows the level\'s place', () {
     final catalog = LevelCatalog(
       worlds: [
         WorldEntry(
@@ -68,12 +62,16 @@ void main() {
       ],
     );
 
-    expect(catalog.timeLimitOf('l4', 15), isNull);
-    expect(catalog.timeLimitOf('l5', 21), 252);
-    expect(catalog.timeLimitOf('l10', 25), 250);
+    // The first two are calm.
+    expect(catalog.searchSecondsOf('l1'), isNull);
+    expect(catalog.searchSecondsOf('l2'), isNull);
+    expect(catalog.searchSecondsOf('l3'), 45);
+    expect(catalog.searchSecondsOf('l5'), 30);
+    expect(catalog.searchSecondsOf('l6'), 45);
+    expect(catalog.searchSecondsOf('l10'), 25);
     // 35 is Zorlu and 70 Usta, but both are flashlight levels.
-    expect(catalog.timeLimitOf('l35', 21), isNull);
-    expect(catalog.timeLimitOf('l70', 25), isNull);
-    expect(catalog.timeLimitOf('unknown', 25), isNull);
+    expect(catalog.searchSecondsOf('l35'), isNull);
+    expect(catalog.searchSecondsOf('l70'), isNull);
+    expect(catalog.searchSecondsOf('unknown'), isNull);
   });
 }

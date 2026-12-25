@@ -109,7 +109,7 @@ class AssetLevelRepository implements LevelRepository {
           'id "${file.id}" does not match catalog id "$levelId"',
         ..._validator.validateLevel(file),
       ]);
-      return file;
+      return file.copyWith(searchSeconds: catalog.searchSecondsOf(levelId));
     }
     final known = {for (final object in file.objects) object.id};
     _throwIfInvalid(entry.asset, [
@@ -121,7 +121,7 @@ class AssetLevelRepository implements LevelRepository {
       id: levelId,
       title: entry.title,
       find: find,
-    ).copyWith(timeLimitSeconds: catalog.timeLimitOf(levelId, find.length));
+    ).copyWith(searchSeconds: catalog.searchSecondsOf(levelId));
     _throwIfInvalid(entry.asset, _validator.validateLevel(level));
     return entry.mirror ? mirroredLevel(level) : level;
   }

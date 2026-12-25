@@ -23,9 +23,9 @@ void main() {
     for (final world in catalog.worlds) {
       for (final entry in world.levels) {
         final level = await repository.loadLevel(entry.id);
-        // A level made from a scene keeps the scene file's world.
-        if (entry.find == null) {
-          expect(level.worldId, world.id, reason: entry.id);
+        // A level that tells about its place asks for all 25 objects.
+        if (level.story != null) {
+          expect(level.objects, hasLength(25), reason: entry.id);
         }
         // The harder the level, the more there is to find.
         final difficulty = catalog.difficultyOf(entry.id);

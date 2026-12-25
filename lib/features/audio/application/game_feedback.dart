@@ -37,6 +37,14 @@ class GameFeedback {
 
   void timeUp() => _emit(Sound.timeUp, HapticFeedback.heavyImpact);
 
+  /// The time to find something is running low: a soft double note and a
+  /// light buzz, once.
+  void hurry() => _emit(Sound.hurry, () => _buzz(duration: 70, amplitude: 90));
+
+  /// One of the last seconds before a life goes: a quiet tick, barely felt.
+  void lastSeconds() =>
+      _emit(Sound.tick, () => _buzz(duration: 25, amplitude: 80));
+
   void _emit(Sound sound, Future<void> Function()? haptic) {
     if (settings.soundEffects) player.play(sound);
     if (settings.haptics && haptic != null) unawaited(haptic());
@@ -44,9 +52,9 @@ class GameFeedback {
 
   /// A short buzz that is felt: the system's light tap is too faint on
   /// many phones, or off with their touch feedback.
-  static Future<void> _buzz() async {
+  static Future<void> _buzz({int duration = 45, int amplitude = 140}) async {
     try {
-      await Vibration.vibrate(duration: 45, amplitude: 140);
+      await Vibration.vibrate(duration: duration, amplitude: amplitude);
     } on Object {
       // No vibrator, or none in tests: nothing to feel.
     }

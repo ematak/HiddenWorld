@@ -8,6 +8,8 @@ import 'package:hidden_world/features/economy/domain/gifts.dart';
 import 'package:hidden_world/features/economy/domain/ledger_reason.dart';
 import 'package:hidden_world/features/gameplay/application/scene_image_provider.dart';
 import 'package:hidden_world/features/home/presentation/home_screen.dart';
+import 'package:hidden_world/features/journey/application/journey_providers.dart';
+import 'package:hidden_world/features/journey/domain/journey.dart';
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
@@ -39,7 +41,7 @@ Future<void> _pumpApp(
   FakeTreasureRoadRepository? road,
   AppUpdates? updates,
 }) async {
-  // The menus' endless motions (the floating title, the breathing "Haydi Başlayalım!")
+  // The menus' endless motions (the map, the hopping sign)
   // rest when animations are turned down, as here, so screens can settle.
   tester.platformDispatcher.accessibilityFeaturesTestValue =
       const FakeAccessibilityFeatures(disableAnimations: true);
@@ -57,7 +59,22 @@ Future<void> _pumpApp(
         sceneImageProvider.overrideWith((ref, asset) => testSceneImage()),
         audioPlayerProvider.overrideWithValue(audio ?? FakeAudioPlayer()),
         settingsRepositoryProvider.overrideWithValue(
-          settings ?? FakeSettingsRepository(),
+          settings ?? FakeSettingsRepository(_welcomed),
+        ),
+        journeyProvider.overrideWith(
+          (ref) async => const Journey([
+            JourneyPlace(
+              title: 'Şehir',
+              map: CityMap(picture: 'p', depth: 'd'),
+            ),
+          ]),
+        ),
+        mapArtProvider.overrideWith(
+          (ref, map) => MapArt(
+            picture: testSceneImage(),
+            depth: testSceneImage(),
+            nearness: null,
+          ),
         ),
         if (ads != null) adServiceProvider.overrideWithValue(ads),
         if (updates != null) appUpdatesProvider.overrideWithValue(updates),
@@ -68,7 +85,12 @@ Future<void> _pumpApp(
     ),
   );
   await tester.pumpAndSettle();
+  // The home screen reads the save before it greets.
+  await tester.pumpAndSettle();
 }
+
+/// The card that opens the journey has been read.
+const _welcomed = {SettingKeys.journeyWelcomed: 'true'};
 
 /// The home screen's button that opens the next level.
 final _play = find.byKey(HomeScreen.playKey);
@@ -199,7 +221,7 @@ void main() {
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      await tester.tap(find.text('Ana Menü'));
+      await tester.tap(find.text('Haritaya Dön'));
       await tester.pumpAndSettle();
       expect(find.text('Tahta Sandık'), findsOneWidget);
     });
@@ -250,7 +272,7 @@ void main() {
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      await tester.tap(find.text('Ana Menü'));
+      await tester.tap(find.text('Haritaya Dön'));
       await tester.pumpAndSettle();
       expect(_play, findsOneWidget);
     },
@@ -422,7 +444,7 @@ void main() {
 
   testWidgets('settings switch the music and are saved', (tester) async {
     final audio = FakeAudioPlayer();
-    final settings = FakeSettingsRepository();
+    final settings = FakeSettingsRepository(_welcomed);
     await _pumpApp(
       tester,
       FakeLevelRepository(),
@@ -437,7 +459,7 @@ void main() {
     await tester.tap(find.text('Müzik'));
     await tester.pumpAndSettle();
 
-    expect(settings.stored, {SettingKeys.music: 'false'});
+    expect(settings.stored, {..._welcomed, SettingKeys.music: 'false'});
     expect(audio.musicPlaying, isFalse);
     final musicSwitch = tester.widget<SwitchListTile>(
       find.widgetWithText(SwitchListTile, 'Müzik'),
@@ -567,12 +589,12 @@ void main() {
     await tester.tap(find.text('Mağaza'));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(ArtRibbon, 'Mağaza'), findsOneWidget);
-    expect(find.text('Ana Sayfa'), findsOneWidget);
+    expect(find.text('Harita'), findsOneWidget);
 
     await tester.tap(find.text('Ayarlar'));
     await tester.pumpAndSettle();
     expect(find.text('Ses efektleri'), findsOneWidget);
-    expect(find.text('Ana Sayfa'), findsOneWidget);
+    expect(find.text('Harita'), findsOneWidget);
 
     await _back(tester);
     expect(_play, findsOneWidget);
@@ -588,7 +610,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Tahta Sandık'), findsNothing);
 
-    await tester.tap(find.text('Ana Sayfa'));
+    await tester.tap(find.text('Harita'));
     await tester.pumpAndSettle();
     expect(find.text('Tahta Sandık'), findsOneWidget);
   });

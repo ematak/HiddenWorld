@@ -1,0 +1,32 @@
+Use the attached map only for its style: the same light, the same realistic
+model look, the same camera angle. Create a new picture in that style: the
+map screen above it, a 2.5D map of Turkey.
+
+Format: tall vertical 9:16, highest resolution. It fills the whole picture,
+edge to edge, no frame, no table under it.
+
+The land lies across the middle of the picture, its full width, in its true
+and recognizable shape: the Black Sea above it, the Aegean Sea at the left,
+the Mediterranean below. Real relief: green hills in the north and west, dry
+golden plains in the middle, high snowy mountains in the east, lakes and
+rivers. The sea fills the lower part, with a few small sailing boats; soft
+clouds fill the upper part.
+
+Three landmarks rise from the land, each drawn very large, standing alone,
+recognizable at once:
+1. upper left, where the two continents meet: the old city of Istanbul on
+   its headland, with domes, slim towers and a tall single obelisk
+2. left, near the Aegean coast: Ephesus, the two-storey marble front of the
+   Library of Celsus with its columns
+3. in the middle of the country: Cappadocia, a group of tall fairy chimney
+   rocks with two hot air balloons over them
+
+They are far apart, with open land between them. A pale road joins them from
+1 to 2 to 3 and runs on toward the east. The rest of the land stays quiet,
+without other buildings, as new places will be added there later. The
+neighbouring lands are only pale and misty.
+
+Keep the top 1/8 of the picture calm, as the title goes there.
+
+Do not draw: any text, letters, numbers, names, labels, border lines, pins,
+markers, flags, icons, buttons, compass rose, scale, people.

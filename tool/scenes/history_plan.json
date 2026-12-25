@@ -1,0 +1,896 @@
+{
+  "rules": {
+    "objectsPerList": 25,
+    "easy": 15,
+    "medium": 6,
+    "hard": 4,
+    "maxScenesPerObject": 3,
+    "banned": [
+      "pig",
+      "piglet",
+      "boar",
+      "piggy bank",
+      "skull",
+      "cigar",
+      "pipe",
+      "wine",
+      "beer",
+      "pistol",
+      "gun",
+      "cross",
+      "prayer",
+      "rosary",
+      "quran",
+      "bible",
+      "hookah"
+    ]
+  },
+  "places": [
+    {
+      "id": "sultanahmet",
+      "title": "Sultanahmet",
+      "intro": "İstanbul'un tarihi yarımadasının kalbi. Bizans'ın ve Osmanlı'nın bin beş yüz yılı burada, birkaç yüz metrelik bir alanda yan yana duruyor.",
+      "era": "today, timeless and empty, as at dawn before visitors come",
+      "spots": [
+        {
+          "id": "T01",
+          "title": "Hipodrom",
+          "brief": "An early morning antiques market in Sultanahmet Square in Istanbul, the old Hippodrome, just before it opens. Behind the market rise the tall Egyptian obelisk on its carved marble base, the bronze Serpent Column and the octagonal domed German Fountain with green and gold mosaics, with the domes of the Blue Mosque far behind. The monuments and the sky fill the upper third; the crowded market under striped awnings fills the lower two thirds, edge to edge.",
+          "look": {
+            "light": "early morning, a golden sunrise with long soft shadows",
+            "colors": "honey-colored stone, clear sky blue, fresh green trees, turquoise and gold mosaics",
+            "camera": "slightly above, close over the crowded stalls, the monuments rising behind them"
+          },
+          "intro": "Bugün Sultanahmet Meydanı dediğimiz yer, Bizans döneminde araba yarışlarının yapıldığı dev bir hipodromdu. Defterdeki ilk ipucu, meydanın taş anıtlarının arasında saklı.",
+          "cards": [
+            {
+              "name": "Dikilitaş",
+              "text": "Mısır'daki Karnak Tapınağı için yaklaşık 3.500 yıl önce yontuldu. MS 390'da İmparator Theodosius onu İstanbul'a getirtip Hipodrom'a diktirdi."
+            },
+            {
+              "name": "Yılanlı Sütun",
+              "text": "Yunanlıların MÖ 479'da Perslere karşı kazandığı zaferin anısına Delfi'de yapıldı. İstanbul'da ayakta kalan en eski anıtlardan biri."
+            }
+          ],
+          "a": [
+            "sesame simit",
+            "tulip tea glass",
+            "red fez",
+            "brass pocket watch",
+            "paper kite",
+            "leather satchel",
+            "paper cone of chestnuts",
+            "wooden spinning top",
+            "straw hat",
+            "copper coffee pot",
+            "evil eye charm",
+            "kilim cushion",
+            "brass bell",
+            "tin toy tram",
+            "orange cat",
+            "pomegranate",
+            "black umbrella",
+            "reed flute",
+            "peacock feather",
+            "silk scarf",
+            "brass lantern",
+            "old bronze coin",
+            "tulip brooch",
+            "glass marble",
+            "iron key"
+          ],
+          "b": [
+            "copper ewer",
+            "red balloon",
+            "wicker basket",
+            "binoculars",
+            "old film camera",
+            "roasted corn cob",
+            "leather shoe",
+            "backgammon board",
+            "small drum",
+            "double teapot",
+            "ice cream cone",
+            "sleepy street dog",
+            "toy sailboat",
+            "red tulip",
+            "sunglasses",
+            "brass compass",
+            "folding fan",
+            "wooden spoon",
+            "hand mirror",
+            "leather glove",
+            "clay bird whistle",
+            "ladybug",
+            "thimble",
+            "silver ring",
+            "hazelnut"
+          ],
+          "clutter": "folded and rolled rugs, plain blankets, wooden crates, burlap sacks, lidded brass jars, brass trays, ceramic plates and bowls, vases, empty picture frames, closed books without titles, dusty glass bottles, iron pans, plain solid wooden sticks without any holes",
+          "layout": [
+            "a far stall hung with rugs; a stack of closed crates; a small table of folded rugs; a rack of hanging iron pans; a shelf of ceramic plates and vases",
+            "the post of the left awning, with blankets hung beside it; a barrel holding rolled rugs; a long table of brass trays and lidded jars; a shelf of vases and empty picture frames; an old wooden dresser",
+            "a table of closed books; a low bench with folded blankets; an open crate of ceramic bowls; a pile of rolled rugs; a round table of lidded brass jars",
+            "a low shelf of folded blankets; an old wooden chair; a heap of burlap sacks; an open wooden trunk full of cloth; a stack of crates with iron pans",
+            "a crate covered with burlap; a metal tub of plain solid wooden sticks without any holes; an open crate of rug pieces; a stool crowded with glass bottles; the corner of a table with metal plates"
+          ],
+          "placesA": [
+            "row 5, place 1: on the burlap, among its folds",
+            "row 2, place 5: on top of the dresser",
+            "row 5, place 3: in the open crate, among the rug pieces",
+            "row 3, place 1: lying on a closed book",
+            "row 1, place 1: hanging flat against the rugs of the far stall, short tail",
+            "row 4, place 4: in the open trunk, half covered with cloth",
+            "row 4, place 3: plain brown paper without any print, standing between the closed burlap sacks",
+            "row 5, place 4: lying on the stool, between two bottles",
+            "row 2, place 2: on top of the rolled rugs in the barrel",
+            "row 3, place 5: on the round table, behind a brass jar",
+            "row 1, place 4: small, hanging on the rack between the iron pans",
+            "row 4, place 2: on the seat of the old chair",
+            "row 2, place 3: at the left end of the long table, among the jars",
+            "row 2, place 4: on the middle shelf, half behind a picture frame",
+            "row 3, place 2: curled up asleep on the blankets of the bench",
+            "row 3, place 3: among the ceramic bowls in the crate",
+            "row 1, place 2: closed, leaning against the stack of crates",
+            "row 5, place 2: leaning in the tub among the plain sticks, the only one with finger holes",
+            "row 1, place 5: one single feather, in a vase on the shelf",
+            "row 1, place 3: draped over the folded rugs on the small table",
+            "row 2, place 1: hanging on the awning post, in the shade",
+            "row 5, place 5: lying on the rim of a metal plate",
+            "row 4, place 1: pinned to the top blanket of the low shelf",
+            "row 4, place 5: lying in the top iron pan",
+            "row 3, place 4: lying on the rolled rugs, partly under a fringe"
+          ],
+          "placesB": [
+            "row 1, place 4: standing on the folded rugs below the hanging pans",
+            "row 1, place 1: small, half behind the awning of the far stall",
+            "row 2, place 1: on the ground at the foot of the awning post",
+            "row 5, place 2: on the ground in front of the metal tub",
+            "row 2, place 4: on the lowest shelf, below the picture frames",
+            "row 5, place 1: at the front corner of the burlap",
+            "row 4, place 2: one single shoe, on the ground under the chair",
+            "row 2, place 2: closed, leaning against the side of the barrel",
+            "row 3, place 3: on the ground, leaning against the crate of bowls",
+            "row 2, place 3: at the front edge of the long table, in the middle, among the trays",
+            "row 3, place 2: in a small metal stand, at the free end of the bench",
+            "row 1, place 3: curled up under the small table",
+            "row 1, place 2: on top of the stack of crates",
+            "row 2, place 5: one single flower in a small vase, in the middle of the dresser top",
+            "row 3, place 4: at the end of the pile of rolled rugs",
+            "row 5, place 3: on the edge of the open crate",
+            "row 1, place 5: open, on the upper shelf, leaning against the plates",
+            "row 4, place 3: sticking out of one of the burlap sacks",
+            "row 4, place 4: leaning against the inside of the trunk's lid",
+            "row 5, place 5: hanging over the front edge of the table",
+            "row 3, place 5: at the front of the round table, between two jars",
+            "row 4, place 5: on the wooden front of the crate that holds the iron pans, not on the table",
+            "row 5, place 4: at the front edge of the stool, beside a bottle",
+            "row 4, place 1: on the lower blankets of the low shelf",
+            "row 3, place 1: at the front edge of the book table, against a book"
+          ],
+          "forgotten": [
+            "brass bell",
+            "silk scarf"
+          ]
+        },
+        {
+          "id": "T02",
+          "title": "Yerebatan Sarnıcı",
+          "brief": "The Basilica Cistern under Istanbul during restoration work: endless rows of marble columns with carved capitals rising from still shallow water, under brick vaults. Two stone Medusa heads lie at the base of two columns, one sideways and one upside down; one column is carved with eye and tear patterns. The columns and the vaults fill the upper third; stone ledges, wooden walkways and the materials of the restoration fill the lower two thirds, edge to edge, with strips of still water between them.",
+          "look": {
+            "light": "dim underground, warm orange lights from below reflected in the water",
+            "colors": "deep amber, teal water, dark wet stone",
+            "camera": "from a raised walkway, looking down a little, the rows of columns going far away"
+          },
+          "intro": "Yerin altında bir saray gibi görünen bu yapı aslında dev bir su deposu. 6. yüzyılda İmparator Justinianus döneminde yapıldı ve tam 336 sütunu var.",
+          "cards": [
+            {
+              "name": "Medusa Başları",
+              "text": "Sarnıçtaki iki sütunu taşıyan Medusa başlarından biri yan, biri baş aşağı konmuş. Neden böyle konduklarını bugün kimse kesin olarak bilmiyor."
+            },
+            {
+              "name": "Ağlayan Sütun",
+              "text": "Üzerindeki göz ve gözyaşı desenleri yüzünden ona 'ağlayan sütun' denir. Gövdesi hep nemli kaldığı için sanki gerçekten ağlıyor gibidir."
+            }
+          ],
+          "a": [
+            "clay oil lamp",
+            "amphora",
+            "wooden bucket",
+            "coiled rope",
+            "byzantine helmet",
+            "wooden oar",
+            "clay jug",
+            "copper ladle",
+            "frog",
+            "thick candle",
+            "round bronze shield",
+            "fishing basket",
+            "folded fishing net",
+            "leather sandal",
+            "wooden mallet",
+            "carp",
+            "glass bottle",
+            "hourglass",
+            "rolled scroll",
+            "golden crown",
+            "silver goblet",
+            "gold coin",
+            "snail",
+            "bone dice",
+            "moth"
+          ],
+          "b": [
+            "small wooden crate",
+            "bronze statuette",
+            "small marble bust",
+            "brass bowl",
+            "wooden torch",
+            "stonemason chisel",
+            "lyre",
+            "olive branch",
+            "leather water flask",
+            "bat",
+            "loaf of bread",
+            "wooden comb",
+            "toy wooden horse",
+            "abacus",
+            "tin lantern",
+            "turtle",
+            "seashell",
+            "feather quill",
+            "red silk ribbon",
+            "inkwell",
+            "gold bracelet",
+            "dragonfly",
+            "pearl earring",
+            "acorn",
+            "bone button"
+          ],
+          "clutter": "stone blocks and slabs, broken marble column pieces, bricks, grey stones, wooden planks and beams, burlap sacks, folded canvas sheets, plain barrels, a stool, a handcart, stone chips, wood chips, clay roof tiles",
+          "layout": [
+            "the foot of a far column on a stone ledge; the Medusa head lying sideways under its column; a stretch of wooden railing; the Medusa head standing upside down under its column; the base of the column carved with eyes and tears",
+            "a heap of bricks; a low scaffold of wooden beams; a stack of stone slabs; a standing barrel; a broken piece of a marble column lying down",
+            "a work table with folded canvas; a pile of burlap sacks; a strip of still water with stepping stones; a trestle with planks; a carved marble capital on the ground",
+            "a low stone bench; a wooden stool; a heap of grey stones; a handcart loaded with sacks; a barrel lying on its side",
+            "a flat stone block; a pile of folded canvas sheets; wet stone steps at the water's edge; a stack of planks; the corner of a low work table"
+          ],
+          "placesA": [
+            "row 4, place 1: on the stone bench, beside a loose stone",
+            "row 1, place 4: standing beside the Medusa head, in the shade",
+            "row 2, place 2: hanging under a beam of the scaffold",
+            "row 1, place 3: a tight coil, hanging on a post of the railing",
+            "row 2, place 3: on top of the stone slabs",
+            "row 1, place 1: leaning against the far column",
+            "row 2, place 1: standing among the bricks",
+            "row 3, place 4: lying on the planks of the trestle",
+            "row 2, place 5: sitting on the broken column piece",
+            "row 2, place 4: burning low on top of the barrel",
+            "row 1, place 2: leaning against the stone beside the Medusa head",
+            "row 4, place 4: on the handcart, between the sacks",
+            "row 1, place 5: a small folded bundle on the base of the column",
+            "row 3, place 2: one single sandal, lying on a sack",
+            "row 5, place 4: on the stack of planks",
+            "row 3, place 3: one single fish, under the surface of the water, seen dimly through it",
+            "row 4, place 2: green, on the stool",
+            "row 4, place 5: on the ground, leaning against the barrel",
+            "row 3, place 1: one single scroll, half under the canvas; no other paper on the table",
+            "row 3, place 5: dull old gold, tilted, half behind broken pieces of carved marble on the capital",
+            "row 5, place 3: lying on its side on a wet step",
+            "row 5, place 1: dull, half stuck in a crack of the stone block, among stone chips",
+            "row 4, place 3: on one of the grey stones",
+            "row 5, place 5: one single small die, on the table corner, among wood chips and small stones",
+            "row 5, place 2: with closed wings, in a fold of the canvas, nearly its color"
+          ],
+          "placesB": [
+            "row 2, place 1: on the ground in front of the bricks",
+            "row 4, place 1: standing at the end of the stone bench",
+            "row 1, place 5: on the ground beside the column base",
+            "row 4, place 5: on the ground in front of the lying barrel",
+            "row 1, place 1: burning, in an iron ring on the far column",
+            "row 3, place 4: on the planks of the trestle, among wood chips",
+            "row 1, place 4: leaning against the column above the Medusa head",
+            "row 3, place 3: floating on the strip of water",
+            "row 3, place 1: at the free end of the work table",
+            "row 1, place 2: small, hanging upside down on the column above the Medusa head",
+            "row 2, place 4: on top of the barrel",
+            "row 4, place 4: on the front board of the handcart",
+            "row 3, place 2: standing between two sacks",
+            "row 2, place 3: leaning against the side of the stone slabs",
+            "row 2, place 2: standing on the top beam of the scaffold",
+            "row 2, place 5: on the ground in front of the broken column piece",
+            "row 5, place 1: at the front corner of the stone block",
+            "row 5, place 2: lying across the folded canvas",
+            "row 1, place 3: tied to the lower bar of the railing",
+            "row 4, place 2: on the stool",
+            "row 5, place 3: on the lowest wet step",
+            "row 3, place 5: resting on a corner of the capital",
+            "row 5, place 5: on the table corner, among the wood chips",
+            "row 4, place 3: between the grey stones",
+            "row 5, place 4: on the end of a plank"
+          ],
+          "forgotten": [
+            "snail",
+            "the tiny curled shaving on the small grey stone just below the snail, which looks like a second snail",
+            "moth",
+            "gold coin"
+          ]
+        },
+        {
+          "id": "T03",
+          "title": "Arasta Çarşısı",
+          "brief": "The Arasta Bazaar behind the Blue Mosque in Istanbul: a long street of small vaulted shops under cream stone arches, with many colorful mosaic glass lamps hanging above it. The arches and the glowing lamps fill the upper third; the crowded shop fronts with carpets, kilims, painted ceramics, copper and spices fill the lower two thirds, edge to edge.",
+          "look": {
+            "light": "evening, the glow of many colorful mosaic glass lamps",
+            "colors": "ruby red, cobalt blue, turquoise tiles, cream stone arches",
+            "camera": "slightly above, looking down the vaulted bazaar street"
+          },
+          "intro": "Sultanahmet Camii'nin hemen arkasındaki bu çarşı, 17. yüzyılda caminin külliyesinin bir parçası olarak yapıldı. Dükkânların kirası külliyenin giderlerine harcanırdı.",
+          "cards": [
+            {
+              "name": "İznik Çinisi",
+              "text": "16. ve 17. yüzyılda İznik'te yapılan çiniler, parlak mavisi ve 'mercan kırmızısı' ile ünlüdür. Sultanahmet Camii'nin içi 20.000'den fazla İznik çinisiyle süslüdür."
+            },
+            {
+              "name": "Türk Kahvesi",
+              "text": "Kahve İstanbul'a 16. yüzyılda geldi ve kısa sürede kahvehaneler açıldı. Türk kahvesi kültürü 2013'te UNESCO'nun Somut Olmayan Kültürel Miras listesine girdi."
+            }
+          ],
+          "a": [
+            "plate of turkish delight",
+            "red embroidered slipper",
+            "brass scale",
+            "wicker birdcage",
+            "spice scoop",
+            "music box",
+            "rose water bottle",
+            "pair of spectacles",
+            "tabby kitten",
+            "brass mortar and pestle",
+            "green embroidered pouch",
+            "long-necked lute",
+            "kaleidoscope",
+            "watering can",
+            "clay honey pot",
+            "quince",
+            "tin soldier",
+            "wooden printing block",
+            "walnut",
+            "coral necklace",
+            "paintbrush",
+            "bee",
+            "turquoise stone",
+            "pistachio",
+            "blue feather"
+          ],
+          "b": [
+            "copper coffee grinder",
+            "ball of orange yarn",
+            "brass candlestick",
+            "magnifying glass",
+            "wooden clogs",
+            "hammam bowl",
+            "door knocker",
+            "pair of scissors",
+            "wooden toy cart",
+            "tray of baklava",
+            "lemon",
+            "green parrot",
+            "leather shadow puppet",
+            "copper kettle",
+            "mother-of-pearl jewelry chest",
+            "apricot",
+            "tambourine",
+            "spool of blue thread",
+            "carnation",
+            "mouse",
+            "black bow tie",
+            "yellow butterfly",
+            "almond",
+            "tiny bronze key",
+            "cherry"
+          ],
+          "clutter": "rolled carpets, folded kilims, hanging mosaic glass lamps, painted ceramic plates, tiles and bowls, clay vases, copper trays, copper pots with lids, open sacks of ground spices, folded plain cloth, thick closed books, low stools",
+          "layout": [
+            "a stone arch with a hanging carpet; a wall of painted ceramic plates; a far shop counter with folded cloth; a wooden beam with mosaic lamps; a stack of rolled carpets",
+            "a shelf of ceramic bowls; a low stool; an old wooden shop door; a table of copper trays; a rack of hanging kilims",
+            "a row of open spice sacks; a wooden counter with painted tiles; a pile of folded kilims; a shelf of clay vases; a chest of drawers",
+            "a pile of thick closed books; a low round table; a bench with folded cloth; a heap of rolled carpets; a table of copper pots with lids",
+            "a large sack of red spice; a stack of painted tiles; a copper tray on short legs; a folded carpet on the ground; the corner of a shop counter"
+          ],
+          "placesA": [
+            "row 2, place 4: on the table, among the copper trays",
+            "row 2, place 3: one single slipper, hanging on the shop door",
+            "row 1, place 4: hanging from the beam, below the lamps",
+            "row 1, place 1: empty, hanging under the arch beside the carpet",
+            "row 3, place 1: stuck in the spice of the middle sack",
+            "row 3, place 3: on the pile of kilims",
+            "row 3, place 4: on the shelf, between two vases",
+            "row 3, place 2: folded open on the counter, on a tile",
+            "row 1, place 5: asleep on the rolled carpets",
+            "row 4, place 2: on the round table",
+            "row 2, place 5: hanging between the kilims of the rack",
+            "row 1, place 2: hanging on the wall between the plates",
+            "row 4, place 1: lying on the books",
+            "row 1, place 3: on the far counter, beside the cloth",
+            "row 2, place 1: among the bowls on the shelf",
+            "row 2, place 2: on the stool",
+            "row 3, place 5: standing on the chest of drawers, beside a vase",
+            "row 4, place 5: on the table, leaning against a copper pot",
+            "row 5, place 4: one single nut, on the folded carpet",
+            "row 4, place 3: a small heap in a fold of the cloth",
+            "row 5, place 5: on the shop counter, along its edge",
+            "row 5, place 1: on the rolled rim of the spice sack",
+            "row 5, place 2: on the stack of tiles, on a turquoise pattern",
+            "row 5, place 3: one single nut, on the copper tray",
+            "row 4, place 4: lying on the rolled carpets, on a blue pattern"
+          ],
+          "placesB": [
+            "row 3, place 4: on the lowest board of the shelf",
+            "row 2, place 2: on the ground under the stool",
+            "row 2, place 4: at the back of the table, behind a tray",
+            "row 3, place 2: on the counter, across two tiles",
+            "row 1, place 5: one pair, side by side, on the ground at the foot of the carpets",
+            "row 2, place 1: silver, on the top board of the shelf",
+            "row 2, place 3: brass, fixed on the shop door",
+            "row 4, place 3: closed, on the folded cloth",
+            "row 3, place 3: on the ground beside the pile of kilims",
+            "row 4, place 2: on the round table",
+            "row 3, place 1: on the ground between two spice sacks",
+            "row 1, place 1: perched on the rod that holds the hanging carpet",
+            "row 1, place 4: hanging flat on the post that holds the beam",
+            "row 1, place 3: on the ground in front of the far counter",
+            "row 3, place 5: closed, on top of the chest of drawers",
+            "row 5, place 3: on the rim of the copper tray",
+            "row 1, place 2: hanging on the wall below the plates",
+            "row 5, place 2: on the stack of tiles",
+            "row 4, place 5: one single flower, lying in front of the copper pots",
+            "row 4, place 1: peeping out from behind the books",
+            "row 2, place 5: hanging on the end of the rack",
+            "row 4, place 4: resting on the end of a rolled carpet",
+            "row 5, place 5: one single almond, on the shop counter",
+            "row 5, place 4: on the folded carpet, along its pattern",
+            "row 5, place 1: one single cherry, on the red spice"
+          ]
+        },
+        {
+          "id": "T04",
+          "title": "İbrahim Paşa Sarayı",
+          "brief": "A grand hall of the Ibrahim Pasha Palace in Istanbul, now a museum of Turkish art, while a new exhibition is being set up: huge antique carpets hanging on ivory walls, a dark painted wooden ceiling, tall windows looking out at the obelisk on the square, and on the right a black goat-hair nomad tent. The ceiling, the high walls and the tops of the windows fill the upper third; the furniture and the pieces of the exhibition fill the lower two thirds, edge to edge.",
+          "look": {
+            "light": "midday sun through the tall windows in long beams",
+            "colors": "crimson carpets, ivory walls, dark painted wood, gold",
+            "camera": "wide from a raised corner, looking across the hall to the nomad tent"
+          },
+          "intro": "Kanuni Sultan Süleyman'ın sadrazamı Pargalı İbrahim Paşa için 16. yüzyılda yapılan bu saray, bugün Türk ve İslam Eserleri Müzesi. Dünyanın en değerli halı koleksiyonlarından biri burada.",
+          "cards": [
+            {
+              "name": "Uşak Halısı",
+              "text": "Uşak'ta dokunan büyük madalyonlu halılar 16. yüzyılda Avrupa'da o kadar sevildi ki, dönemin ressamları tablolarında bu halılara sık sık yer verdi."
+            },
+            {
+              "name": "Yörük Çadırı",
+              "text": "Göçebe Yörükler keçi kılından dokunan kara çadırlarda yaşardı. Keçi kılı yağmurda şişip sıkışır, böylece çadırın içine su geçmez."
+            }
+          ],
+          "a": [
+            "wooden loom shuttle",
+            "spinning spindle",
+            "copper cauldron",
+            "miniature wooden cradle",
+            "striped red saddlebag",
+            "copper jug",
+            "recurve bow",
+            "brass tray",
+            "yellow wool skein",
+            "folded blue kaftan",
+            "brass pen case",
+            "porcelain cup",
+            "astrolabe",
+            "small terrestrial globe",
+            "hooded falcon",
+            "red apple",
+            "felt doll",
+            "red silk tassel",
+            "white embroidered handkerchief",
+            "emerald brooch",
+            "pink rose",
+            "small lizard",
+            "silver hairpin",
+            "bronze bead",
+            "grasshopper"
+          ],
+          "b": [
+            "baby lamb",
+            "wooden butter churn",
+            "purple embroidered vest",
+            "kettle drum",
+            "camel figurine",
+            "watermelon slice",
+            "brass telescope",
+            "rolled map",
+            "ottoman helmet",
+            "tulip vase",
+            "grey cat",
+            "nightingale",
+            "wax seal stamp",
+            "kemenche fiddle",
+            "white felt hat",
+            "pear",
+            "gold necklace",
+            "candle snuffer",
+            "silver spoon",
+            "emerald ring",
+            "dried fig",
+            "silk cocoon",
+            "green beetle",
+            "olive",
+            "white pebble"
+          ],
+          "clutter": "hanging, rolled and folded carpets, folded kilims, plain cushions, wooden chests, carved wooden panels, wooden benches and stands, museum crates, painted ceramic plates and bowls, clay jars, folded plain linen, firewood",
+          "layout": [
+            "a tall window with a deep stone sill; a glass display case with ceramic plates; a carved wooden panel on a stand; a wide antique carpet hanging on the wall; the open entrance of the black tent with its wooden poles",
+            "a stack of closed museum crates; a carved wooden bench; a wooden carpet loom with a half-woven carpet; a pile of plain cushions; the floor of the tent with clay jars",
+            "a low table with ceramic bowls; a folding stand with folded kilims; an open wooden chest with linen; a pile of rolled carpets; a wooden rack with folded blankets",
+            "a low shelf of clay jars; an old upholstered armchair; a small round table; a closed wooden chest; a heap of firewood",
+            "a stack of folded kilims; an open museum crate full of wood shavings; a low stool; a large floor cushion; the corner of a long wooden table"
+          ],
+          "placesA": [
+            "row 3, place 2: on the folded kilims of the stand",
+            "row 3, place 4: lying on the rolled carpets",
+            "row 2, place 5: on the floor of the tent, behind a jar",
+            "row 3, place 5: on the top board of the rack",
+            "row 1, place 5: hanging on a pole of the tent",
+            "row 4, place 1: on the shelf, between two clay jars",
+            "row 1, place 4: hanging on the wall beside the carpet",
+            "row 4, place 3: on the round table, tilted against a clay bowl",
+            "row 2, place 3: hanging on the side beam of the loom",
+            "row 1, place 3: laid over the top of the carved panel",
+            "row 4, place 4: on the closed chest",
+            "row 3, place 1: on the table, among the bowls",
+            "row 1, place 2: standing on top of the display case",
+            "row 1, place 1: on the window sill",
+            "row 2, place 1: sitting on the stack of crates",
+            "row 5, place 3: on the stool",
+            "row 2, place 4: sitting among the cushions",
+            "row 3, place 3: hanging from the lid of the open chest",
+            "row 2, place 2: over the arm of the bench",
+            "row 4, place 2: pinned to the green back of the armchair",
+            "row 5, place 5: one single flower, lying on the table corner",
+            "row 4, place 5: on a piece of firewood",
+            "row 5, place 4: on the floor cushion, along its seam",
+            "row 5, place 1: on the folded kilims, on a brown pattern",
+            "row 5, place 2: on the wood shavings in the crate"
+          ],
+          "placesB": [
+            "row 2, place 5: lying on the floor of the tent",
+            "row 1, place 5: standing beside the entrance of the tent",
+            "row 2, place 3: hanging on the corner of the loom",
+            "row 2, place 1: on the ground in front of the crates",
+            "row 2, place 4: standing between two cushions",
+            "row 3, place 1: on the table, in front of a bowl",
+            "row 3, place 4: lying on the rolled carpets",
+            "row 1, place 3: leaning against the foot of the carved panel",
+            "row 1, place 2: on top of the display case",
+            "row 3, place 5: empty, narrow neck, on the middle board of the rack",
+            "row 2, place 2: asleep on the seat of the bench",
+            "row 1, place 1: sitting on the lower window frame",
+            "row 4, place 2: on the arm of the armchair",
+            "row 1, place 4: hanging on the wall beside the carpet",
+            "row 3, place 2: on the folded kilims of the stand",
+            "row 4, place 1: on the shelf, between two clay jars",
+            "row 3, place 3: a small heap, on the linen in the open chest",
+            "row 4, place 3: on the round table",
+            "row 5, place 4: across the floor cushion",
+            "row 4, place 4: on the lid of the closed chest",
+            "row 5, place 2: among the wood shavings in the crate",
+            "row 5, place 1: on the folded kilims, on a white pattern",
+            "row 4, place 5: on the cut end of a piece of firewood",
+            "row 5, place 3: one single olive, on the stool",
+            "row 5, place 5: on the table corner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ephesus",
+      "title": "Efes",
+      "intro": "Antik dünyanın en büyük kentlerinden biri. Dünyanın yedi harikasından Artemis Tapınağı da buradaydı. Efes 2015'te UNESCO Dünya Mirası Listesi'ne girdi.",
+      "era": "Roman times, as the city was in its heyday: whole buildings, not ruins, but no people",
+      "spots": [
+        {
+          "id": "T05",
+          "title": "Celsus Kütüphanesi",
+          "brief": "The Library of Celsus in Ephesus in Roman times, whole and new: the two-storey marble facade with columns and four statues in niches, the marble street and steps in front, and inside, wooden shelves in wall niches full of scroll rolls, reading tables, oil lamps, potted plants.",
+          "look": {
+            "light": "late afternoon, warm golden sun on the marble",
+            "colors": "cream marble, golden light, deep blue sky, dark green pines",
+            "camera": "low, looking up at the two-storey facade"
+          },
+          "intro": "MS 2. yüzyılda yapılan Celsus Kütüphanesi, antik dünyanın en büyük kütüphanelerinden biriydi. Yaklaşık 12.000 parşömen tomarı barındırdığı tahmin ediliyor.",
+          "cards": [
+            {
+              "name": "Parşömen Tomarı",
+              "text": "Antik kütüphanelerde kitaplar sayfa sayfa değil, uzun tomarlar hâlinde saklanırdı. Celsus'ta tomarları nemden korumak için iç ve dış duvar arasında bir hava boşluğu bırakılmıştı."
+            },
+            {
+              "name": "Dört Erdem",
+              "text": "Cephedeki dört kadın heykeli bilgeliği, erdemi, aklı ve bilgiyi simgeler. Bugün yerinde duranlar kopyadır; asılları Viyana'daki Efes Müzesi'nde."
+            }
+          ],
+          "a": [],
+          "b": []
+        },
+        {
+          "id": "T06",
+          "title": "Büyük Tiyatro",
+          "brief": "The Great Theatre of Ephesus in Roman times: a huge half circle of stone seats cut into the hillside, the stage building with columns and statues, colorful awnings, props and masks on the stage, the long marble road to the harbour far behind.",
+          "look": {
+            "light": "bright noon sun, short sharp shadows",
+            "colors": "pale grey stone, sky blue, red poppies, olive green",
+            "camera": "high from the top rows, looking down at the stage"
+          },
+          "intro": "Panayır Dağı'nın yamacına oyulan Büyük Tiyatro yaklaşık 25.000 kişilikti. Antik dünyanın en büyük açık hava tiyatrolarından biridir.",
+          "cards": [
+            {
+              "name": "Tiyatro Maskesi",
+              "text": "Antik oyunlarda oyuncular yüzlerine büyük maskeler takardı. Maskeler sayesinde en arka sıradakiler bile hangi karakterin sahnede olduğunu anlayabilirdi."
+            },
+            {
+              "name": "Akustik",
+              "text": "Tiyatronun yarım daire biçimi sesi yukarı taşır. Sahnede söylenen bir sözün en üst sıralardan bile duyulabildiği anlatılır."
+            }
+          ],
+          "a": [],
+          "b": []
+        },
+        {
+          "id": "T07",
+          "title": "Yamaç Evler",
+          "brief": "A rich Roman house of the Terrace Houses of Ephesus: a peristyle courtyard with a small fountain, walls painted with red and ochre frescoes, colorful mosaic floors, a dining room with couches, low tables with bowls of fruit, oil lamps, curtains.",
+          "look": {
+            "light": "soft daylight falling into the courtyard from above",
+            "colors": "terracotta red frescoes, warm ochre, colorful mosaic floor, white marble",
+            "camera": "eye level from the dining room, looking into the courtyard"
+          },
+          "intro": "Zengin Efeslilerin yaşadığı bu evler, mozaikleri ve duvar resimleri yüzünden 'zenginlerin evleri' olarak da bilinir.",
+          "cards": [
+            {
+              "name": "Mozaik",
+              "text": "Mozaikler binlerce küçük renkli taş ve cam parçasının tek tek yan yana dizilmesiyle yapılırdı. Yamaç Evler'deki bazı mozaikler 2.000 yıldır yerinde duruyor."
+            },
+            {
+              "name": "Kil Su Borusu",
+              "text": "Bu evlerin bazılarında akan su ve tuvalet vardı. Su, kentin dışından kil borularla evlere kadar taşınırdı."
+            }
+          ],
+          "a": [],
+          "b": []
+        },
+        {
+          "id": "T08",
+          "title": "Ticaret Agorası",
+          "brief": "The great market square of Ephesus in Roman times: a wide square ringed by columned porches, market stalls under cloth awnings with amphoras, baskets of fruit, fabrics, pottery and spices, a sundial on a pillar, the harbour with ships far behind.",
+          "look": {
+            "light": "sunset, a pink and orange sky",
+            "colors": "rose and orange sky, honey stone columns, colorful market goods",
+            "camera": "slightly above, wide over the stalls among the columns"
+          },
+          "intro": "Ticaret Agorası Efes'in alışveriş merkeziydi; limandan gelen mallar burada satılırdı. Efes bir zamanlar deniz kıyısındaydı, bugün deniz kilometrelerce uzakta.",
+          "cards": [
+            {
+              "name": "Amfora",
+              "text": "Zeytinyağı ve tahıl gibi mallar sivri dipli amforalarla taşınırdı. Sivri dip, amforanın gemide kuma gömülerek dik durmasını sağlardı."
+            },
+            {
+              "name": "Efes Sikkesi",
+              "text": "Efes sikkelerinde sık sık bir arı resmi görülür. Arı, kentin ve tanrıça Artemis'in simgesiydi."
+            }
+          ],
+          "a": [],
+          "b": []
+        }
+      ]
+    },
+    {
+      "id": "cappadocia",
+      "title": "Kapadokya",
+      "intro": "Milyonlarca yıl önce Erciyes ve Hasandağı'nın püskürttüğü küller yumuşak bir taşa dönüştü; rüzgâr ve yağmur onu peri bacalarına oydu. İnsanlar da bu taşa evler ve koca yer altı şehirleri kazdı.",
+      "era": "today, but timeless, with no people",
+      "spots": [
+        {
+          "id": "T09",
+          "title": "Peri Bacaları",
+          "brief": "The terrace of a cave hotel in Göreme, Cappadocia: carpets, cushions and low tables with a breakfast tray on the terrace, potted geraniums, lanterns, and beyond it a valley of fairy chimneys with stone caps and dozens of colorful hot air balloons in the sky.",
+          "look": {
+            "light": "dawn, the sun just rising",
+            "colors": "soft pink and lavender sky, peach-colored rock, colorful balloons",
+            "camera": "high on the terrace, looking out over the valley"
+          },
+          "intro": "Göreme vadisinde gün doğarken yüzlerce sıcak hava balonu peri bacalarının üzerinde süzülür. Defterin bir sonraki sayfası seni Kapadokya'ya getirdi.",
+          "cards": [
+            {
+              "name": "Peri Bacası",
+              "text": "Peri bacalarının tepesindeki sert taş şapka, altındaki yumuşak taşı yağmurdan korur. Bu yüzden bacalar dev mantarlara benzer."
+            },
+            {
+              "name": "Sıcak Hava Balonu",
+              "text": "Balonun içindeki hava ısıtılınca dışarıdaki havadan hafifler ve balon yükselir. Kapadokya'da balonlar sabahın sakin rüzgârında uçar."
+            }
+          ],
+          "a": [],
+          "b": []
+        },
+        {
+          "id": "T10",
+          "title": "Yer Altı Şehri",
+          "brief": "A room deep in the Derinkuyu underground city: rooms and tunnels carved out of soft rock, a huge round rolling stone door beside a passage, niches with clay pots, a stable corner with a trough, a ventilation shaft with a beam of light, oil lamps and torches.",
+          "look": {
+            "light": "torchlight and oil lamps, with one cool beam of daylight from the shaft",
+            "colors": "warm torch orange, rock beige, cool blue shadows",
+            "camera": "eye level in the carved room, tunnels leading off in several directions"
+          },
+          "intro": "Derinkuyu Yer Altı Şehri yerin yaklaşık 85 metre altına iner. Binlerce insanın hayvanlarıyla birlikte burada saklanabildiği tahmin ediliyor.",
+          "cards": [
+            {
+              "name": "Sürgü Taşı",
+              "text": "Geçitleri kapatmak için tekerlek biçiminde, yüzlerce kiloluk taş kapılar kullanılırdı. Bu kapılar yalnızca içeriden yuvarlanarak kapatılabilirdi."
+            },
+            {
+              "name": "Havalandırma Bacası",
+              "text": "Yerin onlarca metre altında bile hava taze kalırdı. Dikey havalandırma bacaları temiz havayı en alt katlara kadar indirirdi."
+            }
+          ],
+          "a": [],
+          "b": []
+        },
+        {
+          "id": "T11",
+          "title": "Avanos Çömlekçisi",
+          "brief": "A pottery workshop carved into the rock in Avanos: a kick wheel with a half-made pot of red clay, shelves full of drying pots, jugs and plates, painted pottery in turquoise, cobalt and white, piles of clay, a kiln, the Kızılırmak river seen through the door.",
+          "look": {
+            "light": "bright morning sun through the open door",
+            "colors": "terracotta red clay, white glaze, turquoise and cobalt paint",
+            "camera": "slightly above, the whole workshop around the wheel"
+          },
+          "intro": "Avanos'ta Kızılırmak'ın kırmızı kiliyle binlerce yıldır çömlek yapılıyor. Bu gelenek Hititlere kadar uzanıyor.",
+          "cards": [
+            {
+              "name": "Çömlekçi Çarkı",
+              "text": "Avanos ustaları çarkı hâlâ ayaklarıyla tekmeleyerek döndürür. Böylece iki elleri de kile şekil vermek için serbest kalır."
+            },
+            {
+              "name": "Gaga Ağızlı Testi",
+              "text": "Hititlerin gaga ağızlı testilerinin ağzı bir kuş gagası gibi uzanır. Avanos ustaları bu zarif biçimi bugün de yaşatıyor."
+            }
+          ],
+          "a": [],
+          "b": []
+        },
+        {
+          "id": "T12",
+          "title": "Mağara Ev",
+          "brief": "The living room of a cave house in Cappadocia carved into soft rock: rounded walls with niches, a fireplace, kilims and cushions on low sofas, copper pots, strings of dried peppers, a small window to a vineyard and pigeon houses carved in the rock outside.",
+          "look": {
+            "light": "night, the glow of the fireplace and small lamps",
+            "colors": "warm cream rock, deep red kilims, copper",
+            "camera": "eye level, across the room to the fireplace"
+          },
+          "intro": "Kapadokya'da evler yumuşak kayaya oyulur. Kalın kaya duvarlar evi yazın serin, kışın sıcak tutar.",
+          "cards": [
+            {
+              "name": "Güvercinlik",
+              "text": "Kayalara oyulmuş güvercinliklerden toplanan güvercin gübresi, bağ ve bahçeler için değerli bir gübreydi."
+            },
+            {
+              "name": "Pekmez",
+              "text": "Volkanik toprak üzüm bağları için çok verimlidir. Üzümden pekmez yapılır ve kayaya oyulmuş serin depolarda saklanırdı."
+            }
+          ],
+          "a": [],
+          "b": []
+        }
+      ]
+    },
+    {
+      "id": "topkapi",
+      "title": "Topkapı Sarayı",
+      "intro": "Fatih Sultan Mehmed'in yaptırdığı Topkapı Sarayı, yaklaşık 400 yıl Osmanlı Devleti'nin yönetim merkeziydi. 1924'ten beri müze.",
+      "era": "Ottoman times, the palace in use, with no people",
+      "spots": [
+        {
+          "id": "T13",
+          "title": "Saray Mutfakları",
+          "brief": "The great kitchens of Topkapı Palace: a long hall of white domes with tall chimneys, huge copper cauldrons and pans on stoves, wooden tables with dough, vegetables and spices, shelves of blue-and-white and celadon green Chinese porcelain.",
+          "look": {
+            "light": "morning light falling through the domes in steamy beams",
+            "colors": "copper orange, white porcelain with celadon green and blue, whitewashed walls",
+            "camera": "eye level down the length of the kitchen"
+          },
+          "intro": "Topkapı Sarayı'nın mutfaklarında her gün binlerce kişiye yemek pişerdi. Kubbeli bacaları sarayın en tanıdık görüntülerinden biridir.",
+          "cards": [
+            {
+              "name": "Çin Porseleni",
+              "text": "Saray mutfaklarında bugün dünyanın en büyük Çin porseleni koleksiyonlarından biri sergileniyor. Bazı yeşil seladon tabakların zehirli yemeğe değince renk değiştirdiğine inanılırdı."
+            },
+            {
+              "name": "Bakır Kazan",
+              "text": "Mutfaklardaki dev bakır kazanlar düzenli olarak kalaylanırdı. Kalay, bakırın yemeğe karışıp zarar vermesini önler."
+            }
+          ],
+          "a": [],
+          "b": []
+        },
+        {
+          "id": "T14",
+          "title": "Hazine Odası",
+          "brief": "The Treasury of Topkapı Palace: domed rooms with glass display cases and open chests full of gold, jewels, jewelled thrones, ceremonial armour, gold candlesticks and caskets, velvet cushions, a large diamond in a case.",
+          "look": {
+            "light": "a dark room, bright spotlights making the jewels sparkle",
+            "colors": "deep velvet blue, shining gold, emerald green, ruby red",
+            "camera": "slightly above, over the display cases and chests"
+          },
+          "intro": "Enderun Hazinesi'nde padişahların mücevherleri, tahtları ve kıymetli hediyeleri saklanırdı.",
+          "cards": [
+            {
+              "name": "Kaşıkçı Elması",
+              "text": "86 kıratlık bu elmasın etrafı 49 pırlantayla çevrilidir. Bir rivayete göre bir çöplükte bulunmuş ve üç kaşık karşılığında satılmış."
+            },
+            {
+              "name": "Topkapı Hançeri",
+              "text": "Kabzasında üç büyük zümrüt, ucunda küçük bir saat var. 1747'de İran şahına hediye edilmek üzere yola çıktı, ama şahın ölüm haberi gelince saraya geri döndü."
+            }
+          ],
+          "a": [],
+          "b": []
+        },
+        {
+          "id": "T15",
+          "title": "Harem",
+          "brief": "A domed hall of the Harem of Topkapı Palace: walls covered in blue and turquoise Iznik tiles, a wall fountain of carved marble, low sofas with silk cushions, carpets, a carved wooden balcony, stained glass windows, brass braziers and trays.",
+          "look": {
+            "light": "soft afternoon light through colored stained glass",
+            "colors": "turquoise and cobalt tiles, gold, soft rose",
+            "camera": "wide, from the door across the domed hall"
+          },
+          "intro": "Harem, padişahın ailesinin yaşadığı bölümdü. Yüzlerce odası, avlusu ve koridoruyla saray içinde ayrı bir şehir gibiydi.",
+          "cards": [
+            {
+              "name": "Hünkâr Sofası",
+              "text": "Harem'in en büyük salonudur. Bayramlarda ve düğünlerde burada eğlenceler düzenlenir, müzik çalınırdı."
+            },
+            {
+              "name": "Fısıltı Çeşmesi",
+              "text": "Mimar Sinan'ın yaptığı III. Murad Has Odası'ndaki çeşmenin şırıltısının, içeride konuşulanların dışarıdan duyulmasını engellediği anlatılır."
+            }
+          ],
+          "a": [],
+          "b": []
+        },
+        {
+          "id": "T16",
+          "title": "Bağdat Köşkü",
+          "brief": "Inside the Baghdad Kiosk of Topkapı Palace: a domed room with walls of blue and white tiles, doors and cupboards inlaid with mother-of-pearl, low sofas, a brass brazier, and wide windows and a marble terrace looking over the Golden Horn and the city at dusk.",
+          "look": {
+            "light": "dusk, the blue hour, the city lights coming on across the water",
+            "colors": "turquoise tiles, pearly white, deep evening blue",
+            "camera": "from inside the room, looking towards the windows and the terrace"
+          },
+          "intro": "Sultan IV. Murad 1638'deki Bağdat seferinin anısına bu köşkü yaptırdı. Haliç'e bakan muhteşem bir manzarası var.",
+          "cards": [
+            {
+              "name": "Sedef Kakma",
+              "text": "Köşkün kapı ve dolapları sedef ve bağa kakmalarla süslüdür. Ustalar deniz kabuklarını incecik keserek desenler oluştururdu."
+            },
+            {
+              "name": "Haliç Zinciri",
+              "text": "Bizanslılar düşman gemilerini durdurmak için Haliç'in ağzına dev bir zincir gererdi. Fatih ise 1453'te gemileri karadan yürüterek Haliç'e indirdi."
+            }
+          ],
+          "a": [],
+          "b": []
+        }
+      ]
+    }
+  ]
+}

@@ -8,11 +8,7 @@ import '../../../../core/widgets/game_ui.dart';
 /// offer comes after [after] without a find, stays up for [showFor], and
 /// comes at most [perLevel] times in one play.
 class HintNudgeRules {
-  HintNudgeRules({
-    this.after = 10,
-    this.showFor = 8,
-    this.perLevel = 2,
-  });
+  HintNudgeRules({this.after = 10, this.showFor = 8, this.perLevel = 2});
 
   /// Seconds of play without a find before the offer.
   final int after;
@@ -156,10 +152,7 @@ class HintNudgeBubble extends StatelessWidget {
           // The tail, pointing down at the button.
           Transform.translate(
             offset: const Offset(0, -2),
-            child: CustomPaint(
-              size: const Size(16, 9),
-              painter: _Tail(),
-            ),
+            child: CustomPaint(size: const Size(16, 9), painter: _Tail()),
           ),
         ],
       ),

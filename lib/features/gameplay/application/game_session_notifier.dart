@@ -26,16 +26,19 @@ class GameSessionNotifier extends Notifier<GameSession> {
   @override
   GameSession build() {
     final seconds = level.timeLimitSeconds;
+    final search = level.searchSeconds;
     return GameSession.start(
       level,
       startedAt: _now(),
       lives: lives,
+      searchLimit: search == null ? null : Duration(seconds: search),
       timeLimit: seconds == null ? null : Duration(seconds: seconds),
       missPenalty: seconds == null ? Duration.zero : missPenalty,
     );
   }
 
-  /// Ends a timed play whose clock has run out.
+  /// Ends a timed play whose clock has run out, and takes a life when
+  /// nothing was found in time.
   void expire() {
     final next = state.expireIfDue(_now());
     if (!identical(next, state)) state = next;
@@ -55,10 +58,4 @@ class GameSessionNotifier extends Notifier<GameSession> {
 
   /// Gives back a life after the last one went (paid for with an ad).
   void extraLife() => state = state.withExtraLife(_now());
-
-  /// Clock time given back after it ran out (paid for with an ad).
-  static const Duration extraTime = Duration(seconds: 60);
-
-  /// Puts [extraTime] on the clock after it ran out.
-  void addExtraTime() => state = state.withExtraTime(extraTime, _now());
 }

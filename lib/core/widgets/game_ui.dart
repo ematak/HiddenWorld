@@ -34,6 +34,7 @@ abstract final class GameArt {
   static const String gift = '$_dir/icon_gift.webp';
   static const String check = '$_dir/icon_check.webp';
   static const String home = '$_dir/icon_home.webp';
+  static const String map = 'assets/images/objects/t01a_rolled_map.webp';
   static const String replay = '$_dir/icon_replay.webp';
 
   /// Dark brown of text written on parchment.

@@ -11,6 +11,7 @@ import 'package:hidden_world/features/gameplay/domain/game_session.dart';
 import 'package:hidden_world/features/gameplay/presentation/gameplay_screen.dart';
 import 'package:hidden_world/features/gameplay/presentation/widgets/scene_view.dart';
 import 'package:hidden_world/features/level/application/level_providers.dart';
+import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
 import 'package:hidden_world/features/monetization/application/monetization_providers.dart';
@@ -60,6 +61,7 @@ Future<FakeProgressRepository> pumpGameplay(
   FakeAudioPlayer? audio,
   FakeSettingsRepository? settings,
   LevelCatalog? catalog,
+  LevelRepository? levels,
   Map<String, ui.Image> objectSprites = const {},
   AdService ads = const NoAdService(),
   InterstitialPolicy? interstitials,
@@ -89,6 +91,7 @@ Future<FakeProgressRepository> pumpGameplay(
         settingsRepositoryProvider.overrideWithValue(
           settings ?? FakeSettingsRepository(),
         ),
+        if (levels != null) levelRepositoryProvider.overrideWithValue(levels),
         levelCatalogProvider.overrideWith(
           (ref) async => catalog ?? testCatalog(),
         ),

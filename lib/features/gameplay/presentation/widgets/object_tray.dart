@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/game_ui.dart';
@@ -9,11 +10,10 @@ import '../../domain/tray_order.dart';
 
 /// Strip listing the objects to find: a picture of each, as it looks in
 /// the scene, standing on the wood; a long press shows its name.
-/// Objects next to each other in the scene are not next to each other here
-/// (see [trayOrder]); the order is fixed for the whole play. Found ones are
-/// ticked, dimmed and moved to the end, so what is left to find stays in
-/// view.
-class ObjectTray extends StatelessWidget {
+/// Objects near each other in the scene are never next to each other here,
+/// at any time of the play (see [trayOrder]). Found ones are ticked, dimmed
+/// and moved to the end, so what is left to find stays in view.
+class ObjectTray extends StatefulWidget {
   const ObjectTray({
     super.key,
     required this.session,
@@ -38,24 +38,46 @@ class ObjectTray extends StatelessWidget {
   /// card. Objects without one get a plain key.
   final Map<String, GlobalKey> itemKeys;
 
+  @override
+  State<ObjectTray> createState() => _ObjectTrayState();
+}
+
+class _ObjectTrayState extends State<ObjectTray> {
+  late List<HiddenObject> _order = _listed();
+
   bool _isDone(HiddenObject object) =>
-      session.isFound(object) && !pending.contains(object.id);
+      widget.session.isFound(object) && !widget.pending.contains(object.id);
+
+  // Seeded by the play's start, so a fresh list keeps the same order.
+  List<HiddenObject> _listed() => trayOrder(
+    widget.session.level,
+    math.Random(widget.session.startedAt.microsecondsSinceEpoch),
+    found: _done(widget),
+  );
+
+  static List<String> _done(ObjectTray tray) => [
+    for (final id in tray.session.foundIds)
+      if (!tray.pending.contains(id)) id,
+  ];
+
+  /// The list is worked out again only when it changes, not on every build.
+  @override
+  void didUpdateWidget(ObjectTray old) {
+    super.didUpdateWidget(old);
+    if (old.session.startedAt != widget.session.startedAt ||
+        old.session.level != widget.session.level ||
+        !listEquals(_done(old), _done(widget))) {
+      _order = _listed();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    // Seeded by the play's start, so every rebuild keeps the same order.
-    final listed = trayOrder(
-      session.level,
-      math.Random(session.startedAt.microsecondsSinceEpoch),
-    );
-    final targets = [
-      ...listed.where((object) => !_isDone(object)),
-      ...listed.where(_isDone),
-    ];
+    final targets = _order;
     return SizedBox(
-      height: height,
+      height: ObjectTray.height,
       child: ListView.separated(
-        controller: controller,
+        controller: widget.controller,
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
         itemCount: targets.length,
@@ -65,7 +87,7 @@ class ObjectTray extends StatelessWidget {
           final found = _isDone(object);
           final icon = object.icon;
           return AnimatedOpacity(
-            key: itemKeys[object.id] ?? ValueKey(object.id),
+            key: widget.itemKeys[object.id] ?? ValueKey(object.id),
             opacity: found ? 0.55 : 1,
             duration: const Duration(milliseconds: 250),
             child: icon == null

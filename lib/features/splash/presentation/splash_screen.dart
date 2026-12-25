@@ -8,8 +8,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/game_ui.dart';
+import '../../journey/application/journey_providers.dart';
 import '../../level/application/level_providers.dart';
 import '../../progress/application/progress_providers.dart';
+import '../../settings/application/settings_providers.dart';
 
 /// Decodes pictures ahead of time, so screens appear whole. Tests replace
 /// it: pictures never finish decoding there.
@@ -38,6 +40,8 @@ const List<String> menuArt = [
   GameArt.settings,
   GameArt.gift,
   GameArt.hint,
+  GameArt.map,
+  GameArt.check,
   'assets/images/ui/button_green.webp',
   'assets/images/ui/button_blue.webp',
   'assets/images/ui/button_orange.webp',
@@ -148,6 +152,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       () => ref.read(levelProgressProvider.future),
       () => ref.read(levelCatalogProvider.future),
       () => preload(context, menuArt),
+      _loadMap,
     ];
     try {
       // The show starts once its own pictures can be seen.
@@ -166,6 +171,30 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       if (mounted) context.go(AppRoutes.home);
     } catch (error) {
       if (mounted) setState(() => _error = error);
+    }
+  }
+
+  /// The home screen's map, held until that screen has taken it over. The
+  /// game opens without it, should it not load.
+  Future<void> _loadMap() async {
+    try {
+      final journey = await ref.read(journeyProvider.future);
+      final map = journey.places.map((place) => place.map).nonNulls.first;
+      if (!mounted) return;
+      // The very first visit opens on the country.
+      final settings = ref.read(settingsStreamProvider).value;
+      final first = settings != null && !settings.journeyWelcomed
+          ? journey.map
+          : null;
+      await Future.wait([
+        for (final map in [?first, map])
+          () {
+            ref.listenManual(mapArtProvider(map), (_, _) {});
+            return ref.read(mapArtProvider(map).future);
+          }(),
+      ]);
+    } on Object {
+      // Shown without the map.
     }
   }
 

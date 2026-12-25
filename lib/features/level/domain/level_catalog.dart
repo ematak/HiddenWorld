@@ -73,12 +73,18 @@ abstract class LevelCatalog with _$LevelCatalog {
     return number == null ? PlayStyle.normal : PlayStyle.forNumber(number);
   }
 
-  /// Seconds on the clock for [levelId] with [objects] to find: Zorlu and
-  /// Usta levels race the clock, unless the level already has a style of
-  /// its own (one challenge at a time). Null when it has no clock.
-  int? timeLimitOf(String levelId, int objects) {
+  /// The first levels, played without a time to find something in, so a
+  /// new player can settle in.
+  static const int calmLevels = 2;
+
+  /// Seconds [levelId] gives to find something before a life is lost.
+  /// Null for the first [calmLevels] and for levels that already have a
+  /// style of their own (one challenge at a time).
+  int? searchSecondsOf(String levelId) {
+    final number = numberOf(levelId);
+    if (number == null || number <= calmLevels) return null;
     if (styleOf(levelId) != PlayStyle.normal) return null;
-    return difficultyOf(levelId).timeLimitFor(objects);
+    return difficultyOf(levelId).searchSeconds;
   }
 
   LevelEntry? levelById(String levelId) {

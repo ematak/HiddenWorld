@@ -141,6 +141,10 @@ class FakeProgressRepository implements ProgressRepository {
     if (!gifts.add('${gift.reason}/${gift.referenceId}')) return false;
     gold += gift.gold;
     hints += gift.hints;
+    // A real save takes a moment; the watchers are listening by then.
+    for (var i = 0; i < 10; i++) {
+      await null;
+    }
     _changes.add(null);
     return true;
   }

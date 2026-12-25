@@ -257,41 +257,49 @@ void main() {
     });
   });
 
-  group('extra time', () {
+  group('time to find something', () {
     DateTime after(int seconds) => t0.add(Duration(seconds: seconds));
 
-    GameSession timedOut() => GameSession.start(
+    GameSession timed({int lives = 3}) => GameSession.start(
       testLevel(),
       startedAt: t0,
-      timeLimit: const Duration(seconds: 10),
-    ).expireIfDue(after(12));
+      lives: lives,
+      searchLimit: const Duration(seconds: 30),
+    );
 
-    test('reopens a play whose clock ran out, with exactly that long', () {
-      final more = timedOut().withExtraTime(
-        const Duration(seconds: 60),
-        after(30),
-      );
-      expect(more.isTimeUp, isFalse);
-      expect(more.isOver, isFalse);
-      expect(more.timeLeftAt(after(30)), const Duration(seconds: 60));
-      expect(more.timeLeftAt(after(50)), const Duration(seconds: 40));
-      expect(
-        more.expireIfDue(after(91)).isTimeUp,
-        isTrue,
-        reason: 'the new time runs out too',
-      );
+    test('costs a life when it runs out, and starts again', () {
+      expect(timed().expireIfDue(after(29)).livesLeft, 3);
+      final lapsed = timed().expireIfDue(after(30));
+      expect(lapsed.livesLeft, 2);
+      expect(lapsed.lapses, 1);
+      expect(lapsed.isOver, isFalse);
+      expect(lapsed.searchLeftAt(after(30)), const Duration(seconds: 30));
     });
 
-    test('changes nothing while the clock still runs', () {
-      final running = GameSession.start(
-        testLevel(),
-        startedAt: t0,
-        timeLimit: const Duration(seconds: 10),
-      );
-      expect(
-        running.withExtraTime(const Duration(seconds: 60), after(5)),
-        same(running),
-      );
+    test('starts again with a find, but not with a miss', () {
+      final (found, _) = timed().tap(onCup, tolerance: 0, at: after(20));
+      expect(found.searchLeftAt(after(20)), const Duration(seconds: 30));
+      final (missed, _) = timed().tap(onNothing, tolerance: 0, at: after(20));
+      expect(missed.searchLeftAt(after(20)), const Duration(seconds: 10));
+    });
+
+    test('stands still while paused', () {
+      final resumed = timed().pause(after(10)).resume(after(100));
+      expect(resumed.searchLeftAt(after(100)), const Duration(seconds: 20));
+    });
+
+    test('a tap after it ran out keeps the lost life', () {
+      final (missed, _) = timed().tap(onNothing, tolerance: 0, at: after(31));
+      expect(missed.livesLeft, 1);
+      expect(missed.lapses, 1);
+    });
+
+    test('ends the play with the last life; a new life gets it whole', () {
+      final over = timed(lives: 1).expireIfDue(after(30));
+      expect(over.isOutOfLives, isTrue);
+      final revived = over.withExtraLife(after(90));
+      expect(revived.isOver, isFalse);
+      expect(revived.searchLeftAt(after(90)), const Duration(seconds: 30));
     });
   });
 

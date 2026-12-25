@@ -21,7 +21,9 @@ mixin _$Level {
 /// same scene returns in later levels with a different list, and what
 /// is not searched for stays as part of the scenery. Drawn, never hit.
  List<HiddenObject> get decor;/// Time limit of the timed mode; derived from the object count if absent.
- int? get timeLimitSeconds;/// Story text for the story mode; levels without one play it as classic.
+ int? get timeLimitSeconds;/// Seconds to find something in, from the start or the last find,
+/// before a life is lost; null for no such limit.
+ int? get searchSeconds;/// What the level tells about its place; null for a level without.
  LevelStory? get story;/// Living touches drawn over the scene: flickering lights and drifting
 /// specks. A level without them shows the still picture.
  SceneEffects? get effects;
@@ -38,20 +40,20 @@ $LevelCopyWith<Level> get copyWith => _$LevelCopyWithImpl<Level>(this as Level, 
 @override
 bool operator ==(Object other) {
   final _this = this as Level;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Level&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.worldId, _this.worldId) || other.worldId == _this.worldId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.scene, _this.scene) || other.scene == _this.scene)&&const DeepCollectionEquality().equals(other.objects, _this.objects)&&const DeepCollectionEquality().equals(other.decor, _this.decor)&&(identical(other.timeLimitSeconds, _this.timeLimitSeconds) || other.timeLimitSeconds == _this.timeLimitSeconds)&&(identical(other.story, _this.story) || other.story == _this.story)&&(identical(other.effects, _this.effects) || other.effects == _this.effects));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Level&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.worldId, _this.worldId) || other.worldId == _this.worldId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.scene, _this.scene) || other.scene == _this.scene)&&const DeepCollectionEquality().equals(other.objects, _this.objects)&&const DeepCollectionEquality().equals(other.decor, _this.decor)&&(identical(other.timeLimitSeconds, _this.timeLimitSeconds) || other.timeLimitSeconds == _this.timeLimitSeconds)&&(identical(other.searchSeconds, _this.searchSeconds) || other.searchSeconds == _this.searchSeconds)&&(identical(other.story, _this.story) || other.story == _this.story)&&(identical(other.effects, _this.effects) || other.effects == _this.effects));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Level;
-  return Object.hash(runtimeType,_this.schemaVersion,_this.id,_this.worldId,_this.title,_this.scene,const DeepCollectionEquality().hash(_this.objects),const DeepCollectionEquality().hash(_this.decor),_this.timeLimitSeconds,_this.story,_this.effects);
+  return Object.hash(runtimeType,_this.schemaVersion,_this.id,_this.worldId,_this.title,_this.scene,const DeepCollectionEquality().hash(_this.objects),const DeepCollectionEquality().hash(_this.decor),_this.timeLimitSeconds,_this.searchSeconds,_this.story,_this.effects);
 }
 
 @override
 String toString() {
   final _this = this as Level;
-  return 'Level(schemaVersion: ${_this.schemaVersion}, id: ${_this.id}, worldId: ${_this.worldId}, title: ${_this.title}, scene: ${_this.scene}, objects: ${_this.objects}, decor: ${_this.decor}, timeLimitSeconds: ${_this.timeLimitSeconds}, story: ${_this.story}, effects: ${_this.effects})';
+  return 'Level(schemaVersion: ${_this.schemaVersion}, id: ${_this.id}, worldId: ${_this.worldId}, title: ${_this.title}, scene: ${_this.scene}, objects: ${_this.objects}, decor: ${_this.decor}, timeLimitSeconds: ${_this.timeLimitSeconds}, searchSeconds: ${_this.searchSeconds}, story: ${_this.story}, effects: ${_this.effects})';
 }
 
 
@@ -62,7 +64,7 @@ abstract mixin class $LevelCopyWith<$Res>  {
   factory $LevelCopyWith(Level value, $Res Function(Level) _then) = _$LevelCopyWithImpl;
 @useResult
 $Res call({
- int schemaVersion, String id, String worldId, String title, SceneImage scene, List<HiddenObject> objects, List<HiddenObject> decor, int? timeLimitSeconds, LevelStory? story, SceneEffects? effects
+ int schemaVersion, String id, String worldId, String title, SceneImage scene, List<HiddenObject> objects, List<HiddenObject> decor, int? timeLimitSeconds, int? searchSeconds, LevelStory? story, SceneEffects? effects
 });
 
 
@@ -79,7 +81,7 @@ class _$LevelCopyWithImpl<$Res>
 
 /// Create a copy of Level
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? id = null,Object? worldId = null,Object? title = null,Object? scene = null,Object? objects = null,Object? decor = null,Object? timeLimitSeconds = freezed,Object? story = freezed,Object? effects = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? id = null,Object? worldId = null,Object? title = null,Object? scene = null,Object? objects = null,Object? decor = null,Object? timeLimitSeconds = freezed,Object? searchSeconds = freezed,Object? story = freezed,Object? effects = freezed,}) {
   return _then(Level(
 schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
@@ -89,6 +91,7 @@ as String,scene: null == scene ? _self.scene : scene // ignore: cast_nullable_to
 as SceneImage,objects: null == objects ? _self.objects : objects // ignore: cast_nullable_to_non_nullable
 as List<HiddenObject>,decor: null == decor ? _self.decor : decor // ignore: cast_nullable_to_non_nullable
 as List<HiddenObject>,timeLimitSeconds: freezed == timeLimitSeconds ? _self.timeLimitSeconds : timeLimitSeconds // ignore: cast_nullable_to_non_nullable
+as int?,searchSeconds: freezed == searchSeconds ? _self.searchSeconds : searchSeconds // ignore: cast_nullable_to_non_nullable
 as int?,story: freezed == story ? _self.story : story // ignore: cast_nullable_to_non_nullable
 as LevelStory?,effects: freezed == effects ? _self.effects : effects // ignore: cast_nullable_to_non_nullable
 as SceneEffects?,
@@ -209,10 +212,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  String id,  String worldId,  String title,  SceneImage scene,  List<HiddenObject> objects,  List<HiddenObject> decor,  int? timeLimitSeconds,  LevelStory? story,  SceneEffects? effects)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  String id,  String worldId,  String title,  SceneImage scene,  List<HiddenObject> objects,  List<HiddenObject> decor,  int? timeLimitSeconds,  int? searchSeconds,  LevelStory? story,  SceneEffects? effects)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Level() when $default != null:
-return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.scene,_that.objects,_that.decor,_that.timeLimitSeconds,_that.story,_that.effects);case _:
+return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.scene,_that.objects,_that.decor,_that.timeLimitSeconds,_that.searchSeconds,_that.story,_that.effects);case _:
   return orElse();
 
 }
@@ -230,10 +233,10 @@ return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.sce
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  String id,  String worldId,  String title,  SceneImage scene,  List<HiddenObject> objects,  List<HiddenObject> decor,  int? timeLimitSeconds,  LevelStory? story,  SceneEffects? effects)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  String id,  String worldId,  String title,  SceneImage scene,  List<HiddenObject> objects,  List<HiddenObject> decor,  int? timeLimitSeconds,  int? searchSeconds,  LevelStory? story,  SceneEffects? effects)  $default,) {final _that = this;
 switch (_that) {
 case _Level():
-return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.scene,_that.objects,_that.decor,_that.timeLimitSeconds,_that.story,_that.effects);case _:
+return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.scene,_that.objects,_that.decor,_that.timeLimitSeconds,_that.searchSeconds,_that.story,_that.effects);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -250,10 +253,10 @@ return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.sce
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  String id,  String worldId,  String title,  SceneImage scene,  List<HiddenObject> objects,  List<HiddenObject> decor,  int? timeLimitSeconds,  LevelStory? story,  SceneEffects? effects)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  String id,  String worldId,  String title,  SceneImage scene,  List<HiddenObject> objects,  List<HiddenObject> decor,  int? timeLimitSeconds,  int? searchSeconds,  LevelStory? story,  SceneEffects? effects)?  $default,) {final _that = this;
 switch (_that) {
 case _Level() when $default != null:
-return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.scene,_that.objects,_that.decor,_that.timeLimitSeconds,_that.story,_that.effects);case _:
+return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.scene,_that.objects,_that.decor,_that.timeLimitSeconds,_that.searchSeconds,_that.story,_that.effects);case _:
   return null;
 
 }
@@ -265,7 +268,7 @@ return $default(_that.schemaVersion,_that.id,_that.worldId,_that.title,_that.sce
 @JsonSerializable()
 
 class _Level implements Level {
-  const _Level({required this.schemaVersion, required this.id, required this.worldId, required this.title, required this.scene, required  List<HiddenObject> objects,  List<HiddenObject> decor = const <HiddenObject>[], this.timeLimitSeconds, this.story, this.effects}): _objects = objects,_decor = decor;
+  const _Level({required this.schemaVersion, required this.id, required this.worldId, required this.title, required this.scene, required  List<HiddenObject> objects,  List<HiddenObject> decor = const <HiddenObject>[], this.timeLimitSeconds, this.searchSeconds, this.story, this.effects}): _objects = objects,_decor = decor;
   factory _Level.fromJson(Map<String, dynamic> json) => _$LevelFromJson(json);
 
 /// Version of the JSON format, so old files can be migrated later.
@@ -296,7 +299,10 @@ class _Level implements Level {
 
 /// Time limit of the timed mode; derived from the object count if absent.
 @override final  int? timeLimitSeconds;
-/// Story text for the story mode; levels without one play it as classic.
+/// Seconds to find something in, from the start or the last find,
+/// before a life is lost; null for no such limit.
+@override final  int? searchSeconds;
+/// What the level tells about its place; null for a level without.
 @override final  LevelStory? story;
 /// Living touches drawn over the scene: flickering lights and drifting
 /// specks. A level without them shows the still picture.
@@ -315,18 +321,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Level&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.id, id) || other.id == id)&&(identical(other.worldId, worldId) || other.worldId == worldId)&&(identical(other.title, title) || other.title == title)&&(identical(other.scene, scene) || other.scene == scene)&&const DeepCollectionEquality().equals(other.objects, _objects)&&const DeepCollectionEquality().equals(other.decor, _decor)&&(identical(other.timeLimitSeconds, timeLimitSeconds) || other.timeLimitSeconds == timeLimitSeconds)&&(identical(other.story, story) || other.story == story)&&(identical(other.effects, effects) || other.effects == effects));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Level&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.id, id) || other.id == id)&&(identical(other.worldId, worldId) || other.worldId == worldId)&&(identical(other.title, title) || other.title == title)&&(identical(other.scene, scene) || other.scene == scene)&&const DeepCollectionEquality().equals(other.objects, _objects)&&const DeepCollectionEquality().equals(other.decor, _decor)&&(identical(other.timeLimitSeconds, timeLimitSeconds) || other.timeLimitSeconds == timeLimitSeconds)&&(identical(other.searchSeconds, searchSeconds) || other.searchSeconds == searchSeconds)&&(identical(other.story, story) || other.story == story)&&(identical(other.effects, effects) || other.effects == effects));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,schemaVersion,id,worldId,title,scene,const DeepCollectionEquality().hash(_objects),const DeepCollectionEquality().hash(_decor),timeLimitSeconds,story,effects);
+    return Object.hash(runtimeType,schemaVersion,id,worldId,title,scene,const DeepCollectionEquality().hash(_objects),const DeepCollectionEquality().hash(_decor),timeLimitSeconds,searchSeconds,story,effects);
 }
 
 @override
 String toString() {
-    return 'Level(schemaVersion: $schemaVersion, id: $id, worldId: $worldId, title: $title, scene: $scene, objects: $objects, decor: $decor, timeLimitSeconds: $timeLimitSeconds, story: $story, effects: $effects)';
+    return 'Level(schemaVersion: $schemaVersion, id: $id, worldId: $worldId, title: $title, scene: $scene, objects: $objects, decor: $decor, timeLimitSeconds: $timeLimitSeconds, searchSeconds: $searchSeconds, story: $story, effects: $effects)';
 }
 
 
@@ -337,7 +343,7 @@ abstract mixin class _$LevelCopyWith<$Res> implements $LevelCopyWith<$Res> {
   factory _$LevelCopyWith(_Level value, $Res Function(_Level) _then) = __$LevelCopyWithImpl;
 @override @useResult
 $Res call({
- int schemaVersion, String id, String worldId, String title, SceneImage scene, List<HiddenObject> objects, List<HiddenObject> decor, int? timeLimitSeconds, LevelStory? story, SceneEffects? effects
+ int schemaVersion, String id, String worldId, String title, SceneImage scene, List<HiddenObject> objects, List<HiddenObject> decor, int? timeLimitSeconds, int? searchSeconds, LevelStory? story, SceneEffects? effects
 });
 
 
@@ -354,7 +360,7 @@ class __$LevelCopyWithImpl<$Res>
 
 /// Create a copy of Level
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? id = null,Object? worldId = null,Object? title = null,Object? scene = null,Object? objects = null,Object? decor = null,Object? timeLimitSeconds = freezed,Object? story = freezed,Object? effects = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? id = null,Object? worldId = null,Object? title = null,Object? scene = null,Object? objects = null,Object? decor = null,Object? timeLimitSeconds = freezed,Object? searchSeconds = freezed,Object? story = freezed,Object? effects = freezed,}) {
   return _then(_Level(
 schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
@@ -364,6 +370,7 @@ as String,scene: null == scene ? _self.scene : scene // ignore: cast_nullable_to
 as SceneImage,objects: null == objects ? _self._objects : objects // ignore: cast_nullable_to_non_nullable
 as List<HiddenObject>,decor: null == decor ? _self._decor : decor // ignore: cast_nullable_to_non_nullable
 as List<HiddenObject>,timeLimitSeconds: freezed == timeLimitSeconds ? _self.timeLimitSeconds : timeLimitSeconds // ignore: cast_nullable_to_non_nullable
+as int?,searchSeconds: freezed == searchSeconds ? _self.searchSeconds : searchSeconds // ignore: cast_nullable_to_non_nullable
 as int?,story: freezed == story ? _self.story : story // ignore: cast_nullable_to_non_nullable
 as LevelStory?,effects: freezed == effects ? _self.effects : effects // ignore: cast_nullable_to_non_nullable
 as SceneEffects?,
@@ -1880,7 +1887,11 @@ as String,
 /// @nodoc
 mixin _$LevelStory {
 
- String get intro; String get outro;
+ String get intro; String get outro; String? get outroTitle;/// When the place was made, e.g. "MS 390" or "6. yüzyıl".
+ String? get era;/// Who made it, e.g. "Yaptıran: İmparator II. Wilhelm".
+ String? get builder;/// A question that makes the player curious, shown with [era] at the
+/// end of the level before this one. It does not give the place away.
+ String? get teaser;
 /// Create a copy of LevelStory
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1894,20 +1905,20 @@ $LevelStoryCopyWith<LevelStory> get copyWith => _$LevelStoryCopyWithImpl<LevelSt
 @override
 bool operator ==(Object other) {
   final _this = this as LevelStory;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelStory&&(identical(other.intro, _this.intro) || other.intro == _this.intro)&&(identical(other.outro, _this.outro) || other.outro == _this.outro));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelStory&&(identical(other.intro, _this.intro) || other.intro == _this.intro)&&(identical(other.outro, _this.outro) || other.outro == _this.outro)&&(identical(other.outroTitle, _this.outroTitle) || other.outroTitle == _this.outroTitle)&&(identical(other.era, _this.era) || other.era == _this.era)&&(identical(other.builder, _this.builder) || other.builder == _this.builder)&&(identical(other.teaser, _this.teaser) || other.teaser == _this.teaser));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LevelStory;
-  return Object.hash(runtimeType,_this.intro,_this.outro);
+  return Object.hash(runtimeType,_this.intro,_this.outro,_this.outroTitle,_this.era,_this.builder,_this.teaser);
 }
 
 @override
 String toString() {
   final _this = this as LevelStory;
-  return 'LevelStory(intro: ${_this.intro}, outro: ${_this.outro})';
+  return 'LevelStory(intro: ${_this.intro}, outro: ${_this.outro}, outroTitle: ${_this.outroTitle}, era: ${_this.era}, builder: ${_this.builder}, teaser: ${_this.teaser})';
 }
 
 
@@ -1918,7 +1929,7 @@ abstract mixin class $LevelStoryCopyWith<$Res>  {
   factory $LevelStoryCopyWith(LevelStory value, $Res Function(LevelStory) _then) = _$LevelStoryCopyWithImpl;
 @useResult
 $Res call({
- String intro, String outro
+ String intro, String outro, String? outroTitle, String? era, String? builder, String? teaser
 });
 
 
@@ -1935,11 +1946,15 @@ class _$LevelStoryCopyWithImpl<$Res>
 
 /// Create a copy of LevelStory
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? intro = null,Object? outro = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? intro = null,Object? outro = null,Object? outroTitle = freezed,Object? era = freezed,Object? builder = freezed,Object? teaser = freezed,}) {
   return _then(LevelStory(
 intro: null == intro ? _self.intro : intro // ignore: cast_nullable_to_non_nullable
 as String,outro: null == outro ? _self.outro : outro // ignore: cast_nullable_to_non_nullable
-as String,
+as String,outroTitle: freezed == outroTitle ? _self.outroTitle : outroTitle // ignore: cast_nullable_to_non_nullable
+as String?,era: freezed == era ? _self.era : era // ignore: cast_nullable_to_non_nullable
+as String?,builder: freezed == builder ? _self.builder : builder // ignore: cast_nullable_to_non_nullable
+as String?,teaser: freezed == teaser ? _self.teaser : teaser // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -2024,10 +2039,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String intro,  String outro)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String intro,  String outro,  String? outroTitle,  String? era,  String? builder,  String? teaser)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LevelStory() when $default != null:
-return $default(_that.intro,_that.outro);case _:
+return $default(_that.intro,_that.outro,_that.outroTitle,_that.era,_that.builder,_that.teaser);case _:
   return orElse();
 
 }
@@ -2045,10 +2060,10 @@ return $default(_that.intro,_that.outro);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String intro,  String outro)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String intro,  String outro,  String? outroTitle,  String? era,  String? builder,  String? teaser)  $default,) {final _that = this;
 switch (_that) {
 case _LevelStory():
-return $default(_that.intro,_that.outro);case _:
+return $default(_that.intro,_that.outro,_that.outroTitle,_that.era,_that.builder,_that.teaser);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2065,10 +2080,10 @@ return $default(_that.intro,_that.outro);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String intro,  String outro)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String intro,  String outro,  String? outroTitle,  String? era,  String? builder,  String? teaser)?  $default,) {final _that = this;
 switch (_that) {
 case _LevelStory() when $default != null:
-return $default(_that.intro,_that.outro);case _:
+return $default(_that.intro,_that.outro,_that.outroTitle,_that.era,_that.builder,_that.teaser);case _:
   return null;
 
 }
@@ -2080,11 +2095,19 @@ return $default(_that.intro,_that.outro);case _:
 @JsonSerializable()
 
 class _LevelStory implements LevelStory {
-  const _LevelStory({required this.intro, required this.outro});
+  const _LevelStory({required this.intro, required this.outro, this.outroTitle, this.era, this.builder, this.teaser});
   factory _LevelStory.fromJson(Map<String, dynamic> json) => _$LevelStoryFromJson(json);
 
 @override final  String intro;
 @override final  String outro;
+@override final  String? outroTitle;
+/// When the place was made, e.g. "MS 390" or "6. yüzyıl".
+@override final  String? era;
+/// Who made it, e.g. "Yaptıran: İmparator II. Wilhelm".
+@override final  String? builder;
+/// A question that makes the player curious, shown with [era] at the
+/// end of the level before this one. It does not give the place away.
+@override final  String? teaser;
 
 /// Create a copy of LevelStory
 /// with the given fields replaced by the non-null parameter values.
@@ -2099,18 +2122,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelStory&&(identical(other.intro, intro) || other.intro == intro)&&(identical(other.outro, outro) || other.outro == outro));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelStory&&(identical(other.intro, intro) || other.intro == intro)&&(identical(other.outro, outro) || other.outro == outro)&&(identical(other.outroTitle, outroTitle) || other.outroTitle == outroTitle)&&(identical(other.era, era) || other.era == era)&&(identical(other.builder, builder) || other.builder == builder)&&(identical(other.teaser, teaser) || other.teaser == teaser));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,intro,outro);
+    return Object.hash(runtimeType,intro,outro,outroTitle,era,builder,teaser);
 }
 
 @override
 String toString() {
-    return 'LevelStory(intro: $intro, outro: $outro)';
+    return 'LevelStory(intro: $intro, outro: $outro, outroTitle: $outroTitle, era: $era, builder: $builder, teaser: $teaser)';
 }
 
 
@@ -2121,7 +2144,7 @@ abstract mixin class _$LevelStoryCopyWith<$Res> implements $LevelStoryCopyWith<$
   factory _$LevelStoryCopyWith(_LevelStory value, $Res Function(_LevelStory) _then) = __$LevelStoryCopyWithImpl;
 @override @useResult
 $Res call({
- String intro, String outro
+ String intro, String outro, String? outroTitle, String? era, String? builder, String? teaser
 });
 
 
@@ -2138,11 +2161,15 @@ class __$LevelStoryCopyWithImpl<$Res>
 
 /// Create a copy of LevelStory
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? intro = null,Object? outro = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? intro = null,Object? outro = null,Object? outroTitle = freezed,Object? era = freezed,Object? builder = freezed,Object? teaser = freezed,}) {
   return _then(_LevelStory(
 intro: null == intro ? _self.intro : intro // ignore: cast_nullable_to_non_nullable
 as String,outro: null == outro ? _self.outro : outro // ignore: cast_nullable_to_non_nullable
-as String,
+as String,outroTitle: freezed == outroTitle ? _self.outroTitle : outroTitle // ignore: cast_nullable_to_non_nullable
+as String?,era: freezed == era ? _self.era : era // ignore: cast_nullable_to_non_nullable
+as String?,builder: freezed == builder ? _self.builder : builder // ignore: cast_nullable_to_non_nullable
+as String?,teaser: freezed == teaser ? _self.teaser : teaser // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

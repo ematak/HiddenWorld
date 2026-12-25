@@ -54,7 +54,7 @@ class OutOfLivesOverlay extends StatelessWidget {
                       offer
                           ? 'Devam etmek için bir cana ihtiyacın var. Kısa '
                                 'bir reklam izle, kaldığın yerden devam et.'
-                          : 'Üç kez yanlış yere dokundun. Bölüme baştan '
+                          : 'Üç canın da gitti. Bölüme baştan '
                                 'başlayabilirsin.',
                     ),
                     if (roadAtStake > 0) ...[
@@ -101,8 +101,8 @@ class OutOfLivesOverlay extends StatelessWidget {
                             onPressed: onRetry,
                           ),
                         _SmallChoice(
-                          'Ana Menü',
-                          icon: GameArt.home,
+                          'Haritaya Dön',
+                          icon: GameArt.map,
                           onPressed: onExit,
                         ),
                       ],

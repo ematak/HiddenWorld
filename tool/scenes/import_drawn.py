@@ -799,6 +799,11 @@ def import_level(world, number, level):
     # An image editor may hand back the edited picture at another size with
     # the same framing; it is scaled to match.
     empty = load(os.path.join(folder, "empty.jpg"), (w, h))
+    # An object the last picture lost comes from an earlier one, from the
+    # same spot: "from_picture" [file, x0, y0, x1, y1].
+    for name, px0, py0, px1, py1 in level.get("from_picture", []):
+        other = load(os.path.join(folder, name), (w, h))
+        full[py0:py1, px0:px1] = other[py0:py1, px0:px1]
 
     diff = box_blur(np.abs(full - empty).max(axis=2), BLUR)
     # A pair whose empty picture shifted a little everywhere needs a higher
@@ -859,6 +864,10 @@ def import_level(world, number, level):
     # back: it is part of the scene, not something to find, and must not
     # go missing from it.
     left_out = joined & (labels == 0)
+    # "keep_empty": the empty picture is the approved scene, and what no
+    # object claims is a mistake of the full one; nothing goes back.
+    if level.get("keep_empty"):
+        left_out = np.zeros_like(left_out)
     # A second copy of a searched object (a redrawing that kept the object
     # where it was and also hid it somewhere new) is not scenery: the pieces
     # at the level's "erase" points stay as the empty picture drew them.
@@ -931,6 +940,14 @@ def import_level(world, number, level):
         # pixels, so no ring or straight seam of the full picture shows
         # around it in the scene.
         core = drop_specks(fill_holes(mask & (diff[y0:y1, x0:x1] > obj.get("threshold", SPRITE_THRESHOLD))))
+        # A camouflaged object hardly differs from what is behind it in
+        # places, which would leave holes and gaps in it: "close" joins its
+        # parts over that many px.
+        if level.get("close"):
+            reach = level["close"]
+            room = np.pad(core, reach)
+            core = fill_holes(shrink(grow(room, reach), reach))[reach:-reach, reach:-reach]
+            mask |= core
         body = grow(core, SPRITE_MARGIN) & mask
         alpha = np.clip(box_blur(body.astype(np.float32), SPRITE_FEATHER) * 1.25, 0, 1)
         rgba = np.concatenate([full[y0:y1, x0:x1], alpha[..., None]], axis=2)
@@ -1080,7 +1097,7 @@ def import_level(world, number, level):
         "worldId": world["id"],
         "title": level["title"],
         "scene": {"asset": scene_path, "width": w, "height": h},
-        **({"story": {"intro": level["intro"], "outro": level["outro"]}} if "intro" in level else {}),
+        **({"story": {k: level[k] for k in ("intro", "outro", "outroTitle", "era", "builder", "teaser") if k in level}} if "intro" in level else {}),
         "effects": {
             "motes": level.get("motes", 0),
             "glows": [

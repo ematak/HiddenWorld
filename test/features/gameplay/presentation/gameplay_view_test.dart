@@ -83,7 +83,7 @@ void main() {
     expect(sessionOf(tester).isOutOfLives, isTrue);
     expect(find.text('Canın Bitti!'), findsOneWidget);
     expect(find.text('Baştan Başla'), findsOneWidget);
-    expect(find.text('Ana Menü'), findsOneWidget);
+    expect(find.text('Haritaya Dön'), findsOneWidget);
   });
 
   group('treasure road', () {
@@ -121,7 +121,7 @@ void main() {
 
       await tap(tester, onCup);
       await tap(tester, onKey);
-      await tester.tap(find.text('Ana Menü'));
+      await tester.tap(find.text('Haritaya Dön'));
       await pumpFrames(tester, 30);
       expect(find.text('Tahta Sandık'), findsOneWidget);
       expect(find.text('Ana ekran'), findsNothing);
@@ -156,7 +156,7 @@ void main() {
       await pump(tester, roadAt: const RoadState(step: 8));
       await loseAllLives(tester);
 
-      await tester.tap(find.text('Ana Menü'));
+      await tester.tap(find.text('Haritaya Dön'));
       await pumpFrames(tester);
 
       expect(road.state.step, 6);
@@ -235,7 +235,7 @@ void main() {
     await tap(tester, onKey);
 
     expect(find.text('Sonraki Bölüm'), findsNothing);
-    expect(find.text('Ana Menü'), findsOneWidget);
+    expect(find.text('Haritaya Dön'), findsOneWidget);
     expect(find.text('Tekrar oyna'), findsNothing);
   });
 
@@ -259,7 +259,7 @@ void main() {
     await tap(tester, onKey);
 
     expect(find.text('Sonraki Bölüm'), findsOneWidget);
-    expect(find.text('Ana Menü'), findsOneWidget);
+    expect(find.text('Haritaya Dön'), findsOneWidget);
     // A finished level is not played again.
     expect(find.text('Tekrar oyna'), findsNothing);
   });

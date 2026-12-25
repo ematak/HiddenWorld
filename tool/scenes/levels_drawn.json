@@ -9207,6 +9207,509 @@
           ]
         }
       ]
+    },
+    {
+      "id": "history",
+      "title": "Tarihi yerler",
+      "levels": [
+        {
+          "id": "t01a",
+          "title": "Dikilitaş",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "keep_empty": true,
+          "intro": "Bugün Sultanahmet Meydanı dediğimiz yer, Bizans döneminde araba yarışlarının yapıldığı dev bir hipodromdu. Defterdeki ilk ipucu, meydanın taş anıtlarının arasında saklı.",
+          "outroTitle": "Dikilitaş",
+          "outro": "Mısır'daki Karnak Tapınağı için yaklaşık 3.500 yıl önce yontuldu. MS 390'da İmparator Theodosius onu Hipodrom'a diktirdi.",
+          "close": 14,
+          "era": "MS 390",
+          "builder": "Diktiren: İmparator I. Theodosius",
+          "teaser": "3.500 yaşında dev bir taş, Mısır'dan İstanbul'a nasıl geldi?",
+          "objects": [
+            {
+              "id": "simit",
+              "name": "Simit",
+              "at": [
+                550,
+                2075
+              ]
+            },
+            {
+              "id": "clay_teapot",
+              "name": "Kil çaydanlık",
+              "at": [
+                1420,
+                1950
+              ]
+            },
+            {
+              "id": "leather_satchel",
+              "name": "Deri çanta",
+              "at": [
+                1313,
+                2098
+              ]
+            },
+            {
+              "id": "straw_hat",
+              "name": "Hasır şapka",
+              "at": [
+                142,
+                1515
+              ]
+            },
+            {
+              "id": "coffee_pot",
+              "name": "Bakır cezve",
+              "at": [
+                125,
+                1880
+              ],
+              "box": [
+                91,
+                1800,
+                216,
+                1924
+              ],
+              "threshold": 0.035
+            },
+            {
+              "id": "evil_eye",
+              "name": "Nazar boncuğu",
+              "at": [
+                215,
+                1669
+              ]
+            },
+            {
+              "id": "grey_cat",
+              "name": "Çizgili kedi",
+              "at": [
+                350,
+                2608
+              ]
+            },
+            {
+              "id": "owl",
+              "name": "Baykuş",
+              "at": [
+                63,
+                920
+              ]
+            },
+            {
+              "id": "umbrella",
+              "name": "Şemsiye",
+              "at": [
+                480,
+                1490
+              ],
+              "box": [
+                456,
+                1401,
+                502,
+                1562
+              ],
+              "threshold": 0.035
+            },
+            {
+              "id": "bronze_jug",
+              "name": "Bronz testi",
+              "at": [
+                742,
+                1589
+              ],
+              "box": [
+                712,
+                1556,
+                792,
+                1622
+              ],
+              "threshold": 0.035
+            },
+            {
+              "id": "horseshoe",
+              "name": "At nalı",
+              "at": [
+                1064,
+                1440
+              ]
+            },
+            {
+              "id": "old_book",
+              "name": "Eski kitap",
+              "at": [
+                1469,
+                1744
+              ]
+            },
+            {
+              "id": "hedgehog",
+              "name": "Kirpi",
+              "at": [
+                1260,
+                1523
+              ]
+            },
+            {
+              "id": "rolled_map",
+              "name": "Rulo harita",
+              "at": [
+                1070,
+                2390
+              ]
+            },
+            {
+              "id": "spinning_top",
+              "name": "Topaç",
+              "at": [
+                815,
+                2465
+              ],
+              "box": [
+                800,
+                2424,
+                867,
+                2501
+              ]
+            },
+            {
+              "id": "pomegranate",
+              "name": "Nar",
+              "at": [
+                1042,
+                2008
+              ]
+            },
+            {
+              "id": "reed_flute",
+              "name": "Ney",
+              "at": [
+                1320,
+                2420
+              ]
+            },
+            {
+              "id": "peacock_feather",
+              "name": "Tavus kuşu tüyü",
+              "at": [
+                314,
+                1930
+              ],
+              "box": [
+                265,
+                1881,
+                363,
+                1980
+              ]
+            },
+            {
+              "id": "lantern",
+              "name": "Fener",
+              "at": [
+                1155,
+                1810
+              ]
+            },
+            {
+              "id": "dove",
+              "name": "Beyaz güvercin",
+              "at": [
+                887,
+                1590
+              ]
+            },
+            {
+              "id": "chess_knight",
+              "name": "Satranç atı",
+              "at": [
+                733,
+                1896
+              ]
+            },
+            {
+              "id": "old_coin",
+              "name": "Eski sikke",
+              "at": [
+                790,
+                2158
+              ]
+            },
+            {
+              "id": "tulip_brooch",
+              "name": "Lale broş",
+              "at": [
+                122,
+                2258
+              ]
+            },
+            {
+              "id": "speckled_egg",
+              "name": "Benekli yumurta",
+              "at": [
+                219,
+                2098
+              ]
+            },
+            {
+              "id": "iron_key",
+              "name": "Demir anahtar",
+              "at": [
+                1438,
+                1080
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t01b",
+          "title": "Alman Çeşmesi",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "keep_empty": true,
+          "from_picture": [
+            [
+              "acorn.jpg",
+              860,
+              2560,
+              1020,
+              2690
+            ]
+          ],
+          "intro": "Meydanın bir ucunda, sekiz sütunun taşıdığı kubbeli bir çeşme duruyor. Başını kaldır: kubbenin içi altın renkli mozaiklerle kaplı.",
+          "outroTitle": "Alman Çeşmesi",
+          "outro": "Alman İmparatoru II. Wilhelm'in 1898'deki İstanbul ziyaretinin anısına yapıldı. Parçaları Almanya'da hazırlanıp İstanbul'da birleştirildi, çeşme 1901'de açıldı.",
+          "close": 14,
+          "era": "1901",
+          "builder": "Yaptıran: İmparator II. Wilhelm",
+          "teaser": "Uzak bir ülkeden parça parça bir armağan geldi. Kim, neden gönderdi?",
+          "objects": [
+            {
+              "id": "bird_nest",
+              "name": "Kuş yuvası",
+              "at": [
+                270,
+                672
+              ]
+            },
+            {
+              "id": "grapes",
+              "name": "Yeşil üzüm",
+              "at": [
+                224,
+                1857
+              ]
+            },
+            {
+              "id": "stone_lion",
+              "name": "Taş aslan",
+              "at": [
+                440,
+                1750
+              ]
+            },
+            {
+              "id": "porcelain_cup",
+              "name": "Beyaz fincan",
+              "at": [
+                1417,
+                1664
+              ]
+            },
+            {
+              "id": "felt_hat",
+              "name": "Yeşil şapka",
+              "at": [
+                1364,
+                1964
+              ]
+            },
+            {
+              "id": "ivory_fan",
+              "name": "Yelpaze",
+              "at": [
+                50,
+                1950
+              ]
+            },
+            {
+              "id": "rabbit",
+              "name": "Tavşan",
+              "at": [
+                1109,
+                1845
+              ]
+            },
+            {
+              "id": "mandolin",
+              "name": "Mandolin",
+              "at": [
+                180,
+                2190
+              ]
+            },
+            {
+              "id": "brown_shoe",
+              "name": "Kahverengi ayakkabı",
+              "at": [
+                412,
+                2410
+              ]
+            },
+            {
+              "id": "wooden_spoon",
+              "name": "Tahta kaşık",
+              "at": [
+                1142,
+                2150
+              ],
+              "box": [
+                1112,
+                2112,
+                1172,
+                2250
+              ],
+              "threshold": 0.035
+            },
+            {
+              "id": "bird_whistle",
+              "name": "Kuş şeklinde düdük",
+              "at": [
+                1142,
+                2428
+              ]
+            },
+            {
+              "id": "teddy_bear",
+              "name": "Oyuncak ayı",
+              "at": [
+                160,
+                2350
+              ]
+            },
+            {
+              "id": "envelope",
+              "name": "Zarf",
+              "at": [
+                1326,
+                2482
+              ]
+            },
+            {
+              "id": "watering_can",
+              "name": "Sulama kabı",
+              "at": [
+                1430,
+                2310
+              ],
+              "box": [
+                1345,
+                2215,
+                1505,
+                2383
+              ]
+            },
+            {
+              "id": "squirrel",
+              "name": "Sincap",
+              "at": [
+                1254,
+                660
+              ]
+            },
+            {
+              "id": "bronze_bell",
+              "name": "Bronz çan",
+              "at": [
+                754,
+                1068
+              ]
+            },
+            {
+              "id": "lizard",
+              "name": "Kertenkele",
+              "at": [
+                1188,
+                338
+              ]
+            },
+            {
+              "id": "tortoise",
+              "name": "Bronz kaplumbağa",
+              "at": [
+                630,
+                1550
+              ]
+            },
+            {
+              "id": "seashell",
+              "name": "Deniz kabuğu",
+              "at": [
+                625,
+                1703
+              ]
+            },
+            {
+              "id": "padlock",
+              "name": "Asma kilit",
+              "at": [
+                766,
+                1822
+              ]
+            },
+            {
+              "id": "candle",
+              "name": "Mum",
+              "at": [
+                624,
+                1925
+              ],
+              "box": [
+                573,
+                1893,
+                644,
+                1960
+              ]
+            },
+            {
+              "id": "butterfly",
+              "name": "Altın renkli kelebek",
+              "at": [
+                521,
+                714
+              ]
+            },
+            {
+              "id": "domino",
+              "name": "Domino taşı",
+              "at": [
+                966,
+                2306
+              ]
+            },
+            {
+              "id": "gold_ring",
+              "name": "Altın yüzük",
+              "at": [
+                536,
+                2535
+              ]
+            },
+            {
+              "id": "acorn",
+              "name": "Meşe palamudu",
+              "at": [
+                925,
+                2618
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

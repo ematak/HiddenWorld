@@ -4,7 +4,9 @@ enum Sound {
   miss('miss.wav'),
   hint('hint.wav'),
   complete('complete.wav'),
-  timeUp('time_up.wav');
+  timeUp('time_up.wav'),
+  hurry('hurry.wav'),
+  tick('tick.wav');
 
   const Sound(this.file);
 

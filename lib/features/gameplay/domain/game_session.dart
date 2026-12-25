@@ -58,13 +58,15 @@ final class SessionOver extends TapOutcome {
 class GameSession {
   /// Starts a play of [level]. A [timeLimit] makes it a race against the
   /// clock, and each miss takes [missPenalty] off it. With [lives], that
-  /// many misses end the play. A session started [paused] (e.g. behind the
+  /// many misses end the play, and a [searchLimit] without a find counts
+  /// as a miss. A session started [paused] (e.g. behind the
   /// story intro) waits for [resume].
   GameSession.start(
     this.level, {
     required this.startedAt,
     this.timeLimit,
     this.lives,
+    this.searchLimit,
     this.missPenalty = Duration.zero,
     this.comboRules = const ComboRules(),
     bool paused = false,
@@ -75,6 +77,8 @@ class GameSession {
        bestCombo = 0,
        lastFindAt = null,
        timeBonus = Duration.zero,
+       searchFrom = Duration.zero,
+       lapses = 0,
        misses = 0,
        hintsUsed = 0,
        pausedAt = paused ? startedAt : null,
@@ -87,6 +91,7 @@ class GameSession {
     required this._hitTester,
     required this.timeLimit,
     required this.lives,
+    required this.searchLimit,
     required this.missPenalty,
     required this.comboRules,
     required this.foundIds,
@@ -95,6 +100,8 @@ class GameSession {
     required this.bestCombo,
     required this.lastFindAt,
     required this.timeBonus,
+    required this.searchFrom,
+    required this.lapses,
     required this.misses,
     required this.hintsUsed,
     required this.startedAt,
@@ -113,6 +120,10 @@ class GameSession {
 
   /// How many misses end the play; null for no limit.
   final int? lives;
+
+  /// How long the player may go without a find before it counts as a
+  /// miss; null for no limit.
+  final Duration? searchLimit;
   final ComboRules comboRules;
 
   final Set<String> foundIds;
@@ -131,6 +142,15 @@ class GameSession {
 
   /// Time added to the clock by combos.
   final Duration timeBonus;
+
+  /// Play time the running [searchLimit] counts from: the start, the
+  /// latest find or the latest lapse.
+  final Duration searchFrom;
+
+  /// How many times [searchLimit] ran out.
+  final int lapses;
+
+  /// Taps that hit nothing, and [lapses].
   final int misses;
   final int hintsUsed;
   final DateTime startedAt;
@@ -192,6 +212,15 @@ class GameSession {
     return left.isNegative ? Duration.zero : left;
   }
 
+  /// Time left at [now] to find something before a life is lost; null when
+  /// the play has no such limit.
+  Duration? searchLeftAt(DateTime now) {
+    final limit = searchLimit;
+    if (limit == null) return null;
+    final left = limit - (activeTimeAt(now) - searchFrom);
+    return left.isNegative ? Duration.zero : left;
+  }
+
   /// The object a hint should point at: the first one not yet found. Null
   /// when no hint can be given (level over or paused).
   HiddenObject? get hintTarget {
@@ -205,13 +234,24 @@ class GameSession {
   /// Counts a hint that was given (and paid for).
   GameSession withHintUsed() => _copy(hintsUsed: hintsUsed + 1);
 
-  /// Ends the level if the clock has run out by [now]. Cheap to call often:
+  /// Ends the level if the clock has run out by [now], and takes a life if
+  /// the time to find something has. Cheap to call often:
   /// returns this same session when nothing changes.
   GameSession expireIfDue(DateTime now) {
     if (isOver || isPaused) return this;
     final left = timeLeftAt(now);
-    if (left == null || left > Duration.zero) return this;
-    return _copy(endedAt: now, isTimeUp: true);
+    if (left != null && left <= Duration.zero) {
+      return _copy(endedAt: now, isTimeUp: true);
+    }
+    final search = searchLeftAt(now);
+    if (search == null || search > Duration.zero) return this;
+    final lapsed = _copy(
+      misses: misses + 1,
+      lapses: lapses + 1,
+      combo: 0,
+      searchFrom: activeTimeAt(now),
+    );
+    return lapsed.isOutOfLives ? lapsed._copy(endedAt: now) : lapsed;
   }
 
   /// Stops the clock at [at]. Has no effect once the level is over.
@@ -267,6 +307,7 @@ class GameSession {
         combo: combo,
         bestCombo: math.max(bestCombo, combo),
         lastFindAt: now,
+        searchFrom: now,
         timeBonus: timeBonus + bonus,
       );
       final outcome = ObjectFound(
@@ -280,10 +321,10 @@ class GameSession {
     }
 
     final oldObject = _hitTester.objectAt(point, tolerance: tolerance);
-    if (oldObject != null) return (this, AlreadyFound(oldObject));
+    if (oldObject != null) return (live, AlreadyFound(oldObject));
 
     // A miss may use up the last life, or the last of the clock.
-    final missed = _copy(misses: misses + 1, combo: 0);
+    final missed = live._copy(misses: live.misses + 1, combo: 0);
     if (missed.isOutOfLives) return (missed._copy(endedAt: at), const Miss());
     return (missed.expireIfDue(at), const Miss());
   }
@@ -298,6 +339,7 @@ class GameSession {
       hitTester: _hitTester,
       timeLimit: timeLimit,
       lives: lives! + 1,
+      searchLimit: searchLimit,
       missPenalty: missPenalty,
       comboRules: comboRules,
       foundIds: foundIds,
@@ -306,6 +348,9 @@ class GameSession {
       bestCombo: bestCombo,
       lastFindAt: lastFindAt,
       timeBonus: timeBonus,
+      // The new life starts with the whole search time.
+      searchFrom: activeTimeAt(ended),
+      lapses: lapses,
       misses: misses,
       hintsUsed: hintsUsed,
       startedAt: startedAt,
@@ -316,45 +361,6 @@ class GameSession {
     );
   }
 
-  /// [extra] more on the clock after it ran out, at [at]: play goes on, and
-  /// the time spent with the clock out does not count.
-  GameSession withExtraTime(Duration extra, DateTime at) {
-    final ended = endedAt;
-    if (!isTimeUp || ended == null) return this;
-    // The clock may have gone below zero before it was seen: start again
-    // from exactly [extra] left.
-    final left = timeLimit! + timeBonus - missPenalty * misses -
-        activeTimeAt(ended);
-    return _copy(
-      timeBonus: timeBonus + extra - left,
-      pausedTotal: pausedTotal + at.difference(ended),
-      isTimeUp: false,
-    )._reopened();
-  }
-
-  /// This session with no end: [_copy] cannot clear [endedAt].
-  GameSession _reopened() => GameSession._(
-    level: level,
-    hitTester: _hitTester,
-    timeLimit: timeLimit,
-    lives: lives,
-    missPenalty: missPenalty,
-    comboRules: comboRules,
-    foundIds: foundIds,
-    score: score,
-    combo: combo,
-    bestCombo: bestCombo,
-    lastFindAt: lastFindAt,
-    timeBonus: timeBonus,
-    misses: misses,
-    hintsUsed: hintsUsed,
-    startedAt: startedAt,
-    pausedAt: pausedAt,
-    pausedTotal: pausedTotal,
-    endedAt: null,
-    isTimeUp: isTimeUp,
-  );
-
   static const Object _unchanged = Object();
 
   GameSession _copy({
@@ -364,6 +370,8 @@ class GameSession {
     int? bestCombo,
     Duration? lastFindAt,
     Duration? timeBonus,
+    Duration? searchFrom,
+    int? lapses,
     int? misses,
     int? hintsUsed,
     Object? pausedAt = _unchanged,
@@ -375,6 +383,7 @@ class GameSession {
     hitTester: _hitTester,
     timeLimit: timeLimit,
     lives: lives,
+    searchLimit: searchLimit,
     missPenalty: missPenalty,
     comboRules: comboRules,
     foundIds: foundIds ?? this.foundIds,
@@ -383,6 +392,8 @@ class GameSession {
     bestCombo: bestCombo ?? this.bestCombo,
     lastFindAt: lastFindAt ?? this.lastFindAt,
     timeBonus: timeBonus ?? this.timeBonus,
+    searchFrom: searchFrom ?? this.searchFrom,
+    lapses: lapses ?? this.lapses,
     misses: misses ?? this.misses,
     hintsUsed: hintsUsed ?? this.hintsUsed,
     startedAt: startedAt,

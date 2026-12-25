@@ -19,6 +19,9 @@ The order is fixed by SEED and the planned number of scenes, so a level
 keeps its place and id as scenes are added: a scene not drawn yet is left
 out, and the levels after it close the gap.
 
+The scenes of the history world (HISTORY_WORLD) come before all of them:
+each is one level of its own that asks for every object.
+
 Run with any Python 3:
     python tool/scenes/build_catalog.py
 """
@@ -35,6 +38,8 @@ CATALOG = os.path.join(ROOT, "assets", "levels", "catalog.json")
 SCENE_WORLD = "scenes"
 # The world in levels_drawn.json that holds the second drawings.
 VARIANT_WORLD = "variants"
+# The world in levels_drawn.json that holds the historical places.
+HISTORY_WORLD = "history"
 # Objects asked for in each round, out of a scene's 25.
 ROUND_COUNTS = (15, 18, 21, 25)
 # Every 5th level is Zorlu and every 10th Usta (LevelDifficulty in the
@@ -161,7 +166,10 @@ def main():
         """Scene n can be the round's i-th level."""
         return len(drawing(n, r, least(first + i))[0]) >= least(first + i)
 
-    levels = []
+    levels = [
+        {"id": level["id"], "title": level["title"], "asset": asset}
+        for _, level, asset in built(HISTORY_WORLD)
+    ]
     asked = {}  # asset -> id -> times asked for so far
     numbers = sorted(scenes)
     # A gap as long as the scenes allow: a round reorders all of them.
@@ -203,6 +211,8 @@ def main():
     # The closest a scene comes back, as a check on the order.
     seen_at, closest = {}, len(levels)
     for i, entry in enumerate(levels):
+        if "find" not in entry:
+            continue
         scene = entry["id"].rsplit("_r", 1)[0]
         if scene in seen_at:
             closest = min(closest, i - seen_at[scene])

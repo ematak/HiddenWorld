@@ -36,6 +36,10 @@ _Level _$LevelFromJson(
       'timeLimitSeconds',
       (v) => (v as num?)?.toInt(),
     ),
+    searchSeconds: $checkedConvert(
+      'searchSeconds',
+      (v) => (v as num?)?.toInt(),
+    ),
     story: $checkedConvert(
       'story',
       (v) => v == null ? null : LevelStory.fromJson(v as Map<String, dynamic>),
@@ -58,6 +62,7 @@ Map<String, dynamic> _$LevelToJson(_Level instance) => <String, dynamic>{
   'objects': instance.objects.map((e) => e.toJson()).toList(),
   'decor': instance.decor.map((e) => e.toJson()).toList(),
   'timeLimitSeconds': instance.timeLimitSeconds,
+  'searchSeconds': instance.searchSeconds,
   'story': instance.story?.toJson(),
   'effects': instance.effects?.toJson(),
 };
@@ -183,12 +188,23 @@ _LevelStory _$LevelStoryFromJson(Map<String, dynamic> json) =>
       final val = _LevelStory(
         intro: $checkedConvert('intro', (v) => v as String),
         outro: $checkedConvert('outro', (v) => v as String),
+        outroTitle: $checkedConvert('outroTitle', (v) => v as String?),
+        era: $checkedConvert('era', (v) => v as String?),
+        builder: $checkedConvert('builder', (v) => v as String?),
+        teaser: $checkedConvert('teaser', (v) => v as String?),
       );
       return val;
     });
 
 Map<String, dynamic> _$LevelStoryToJson(_LevelStory instance) =>
-    <String, dynamic>{'intro': instance.intro, 'outro': instance.outro};
+    <String, dynamic>{
+      'intro': instance.intro,
+      'outro': instance.outro,
+      'outroTitle': instance.outroTitle,
+      'era': instance.era,
+      'builder': instance.builder,
+      'teaser': instance.teaser,
+    };
 
 _NormalizedPoint _$NormalizedPointFromJson(Map<String, dynamic> json) =>
     $checkedCreate('_NormalizedPoint', json, ($checkedConvert) {

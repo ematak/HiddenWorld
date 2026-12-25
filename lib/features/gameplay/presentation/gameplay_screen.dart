@@ -40,6 +40,7 @@ import 'widgets/object_tray.dart';
 import 'widgets/out_of_lives_overlay.dart';
 import 'widgets/play_state_overlays.dart';
 import 'widgets/scene_view.dart';
+import 'widgets/search_ring.dart';
 
 /// Loads a level and its scene image, then shows the game.
 class GameplayScreen extends ConsumerWidget {
@@ -83,7 +84,7 @@ class SpecialPlay {
   const SpecialPlay({
     required this.route,
     required this.finish,
-    this.exitLabel = 'Ana Menü',
+    this.exitLabel = 'Haritaya Dön',
   });
 
   /// Where playing again starts.
@@ -189,33 +190,90 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
       : ref.read(levelCatalogProvider).value?.styleOf(widget.level.id) ??
             PlayStyle.normal;
 
-  /// A Zorlu or Usta level of the game that races the clock.
-  late final bool _clocked =
-      widget.special == null && widget.level.timeLimitSeconds != null;
+  /// The card telling about the place, or how a styled, Zorlu or Usta level
+  /// is played, is up;
+  /// the game waits. The harder two are told by their shorter time, as the
+  /// catalog may not be loaded yet.
+  late bool _introducing =
+      _story != null || _style != PlayStyle.normal || _hurried;
 
-  /// The card saying how a styled or clocked level is played is up; the
-  /// game waits.
-  late bool _introducing = _style != PlayStyle.normal || _clocked;
+  bool get _hurried =>
+      (widget.level.searchSeconds ?? LevelDifficulty.normal.searchSeconds) <
+      LevelDifficulty.normal.searchSeconds;
+
+  /// What the level tells about its place; a special play has its own card.
+  LevelStory? get _story => widget.special == null ? widget.level.story : null;
+
+  Widget _buildIntro() {
+    if (_story case final story?) {
+      return StoryIntroOverlay(
+        title: widget.level.title,
+        intro: story.intro,
+        era: story.era,
+        builder: story.builder,
+        rule: _style != PlayStyle.normal
+            ? _style.intro
+            : _hurried
+            ? SearchIntroOverlay.ruleFor(widget.level.searchSeconds!)
+            : null,
+        onStart: _startStyled,
+      );
+    }
+    if (_style != PlayStyle.normal) {
+      return StyleIntroOverlay(style: _style, onStart: _startStyled);
+    }
+    return SearchIntroOverlay(
+      difficulty: _difficulty,
+      seconds: widget.level.searchSeconds!,
+      onStart: _startStyled,
+    );
+  }
+
+  /// Time left to find something before a life goes, for [SearchRing].
+  late final ValueNotifier<Duration> _searchLeft = ValueNotifier(
+    Duration(seconds: widget.level.searchSeconds ?? 0),
+  );
 
   void _startStyled() {
     setState(() => _introducing = false);
     _notifier.resume();
   }
 
-  /// Checks the clock of a timed play, and redraws its seconds.
+  /// Checks the clocks of a timed play, and redraws their seconds.
   Timer? _clock;
 
   /// Seconds last shown on the clock.
   int? _secondsShown;
 
   void _tick() {
-    final session = ref.read(gameSessionProvider(_setup));
-    if (session.isOver) return;
+    if (ref.read(gameSessionProvider(_setup)).isOver) return;
     _notifier.expire();
-    final left = session.timeLeftAt(ref.read(clockProvider)());
+    final session = ref.read(gameSessionProvider(_setup));
+    final now = ref.read(clockProvider)();
+    if (session.searchLeftAt(now) case final left?) {
+      _searchLeft.value = left;
+      _warnOfSearchEnd((left.inMilliseconds / 1000).ceil());
+    }
+    final left = session.timeLeftAt(now);
     final seconds = left == null ? null : (left.inMilliseconds / 1000).ceil();
     if (seconds != _secondsShown && mounted) {
       setState(() => _secondsShown = seconds);
+    }
+  }
+
+  int? _searchSecondsLeft;
+
+  /// Heard and felt once as the ring turns red, then at each of the last
+  /// three seconds; a find or a lost life starts it all again.
+  void _warnOfSearchEnd(int seconds) {
+    final before = _searchSecondsLeft;
+    _searchSecondsLeft = seconds;
+    if (before == null || seconds >= before || seconds == 0) return;
+    final feedback = ref.read(gameFeedbackProvider);
+    if (seconds <= 3) {
+      feedback.lastSeconds();
+    } else if (seconds <= SearchRing.warnFrom && before > SearchRing.warnFrom) {
+      feedback.hurry();
     }
   }
 
@@ -322,7 +380,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
         (_) => _nudgeTick(),
       );
     }
-    if (_setup.timeLimitSeconds != null) {
+    if (_setup.timeLimitSeconds != null || _setup.searchSeconds != null) {
       _clock = Timer.periodic(
         const Duration(milliseconds: 250),
         (_) => _tick(),
@@ -336,15 +394,34 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     _chestTimer?.cancel();
     _clock?.cancel();
     _nudgeTimer?.cancel();
+    _searchLeft.dispose();
     _sceneStill?.dispose();
     _lifecycle.dispose();
     _trayScroll.dispose();
     super.dispose();
   }
 
-  /// Goes to the level after this one; null after the last level.
-  VoidCallback? _nextLevelAction() {
+  /// What the end of this level says about the one after it; null when that
+  /// one tells no story, or is not loaded yet.
+  NextStop? _nextStop() {
     if (widget.special != null) return null;
+    final next = ref
+        .watch(levelCatalogProvider)
+        .value
+        ?.levelAfter(widget.level.id);
+    if (next == null) return null;
+    final level = ref.watch(levelProvider(next.level.id)).value;
+    final teaser = level?.story?.teaser;
+    if (level == null || teaser == null) return null;
+    return (era: level.story?.era, teaser: teaser, scene: level.scene.asset);
+  }
+
+  /// Goes to the level after this one; null after the last level, and to or
+  /// from a place on the map: the map then shows the way it has opened.
+  VoidCallback? _nextLevelAction() {
+    if (widget.special != null || _story != null || _nextStop() != null) {
+      return null;
+    }
     final next = ref
         .watch(levelCatalogProvider)
         .value
@@ -423,19 +500,6 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     if (!mounted) return false;
     setState(() => _revived = true);
     _notifier.extraLife();
-    return true;
-  }
-
-  /// More time was already won with an ad in this play: once is enough.
-  bool _extended = false;
-
-  /// Shows a rewarded ad; once watched, the clock gets
-  /// [GameSessionNotifier.extraTime] more. Completes with whether it did.
-  Future<bool> _extraTime() async {
-    if (!await ref.read(adServiceProvider).showRewarded()) return false;
-    if (!mounted) return false;
-    setState(() => _extended = true);
-    _notifier.addExtraTime();
     return true;
   }
 
@@ -541,6 +605,10 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
       _game.pauseEngine();
     } else if (!held && wasHeld && !next.isComplete) {
       _game.resumeEngine();
+    }
+    // A life went because nothing was found in time.
+    if (next.lapses > (previous?.lapses ?? 0)) {
+      ref.read(gameFeedbackProvider).missed();
     }
     if (next.isTimeUp && !(previous?.isTimeUp ?? false)) {
       ref.read(gameFeedbackProvider).timeUp();
@@ -674,6 +742,8 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                     children: [
                       if (session.livesLeft case final left?)
                         LivesHearts(left: left, total: session.lives!),
+                      if (session.searchLimit case final limit?)
+                        SearchRing(left: _searchLeft, limit: limit),
                       if (session.timeLimit != null)
                         _ClockPill(
                           seconds:
@@ -772,18 +842,18 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                 misses: session.misses,
                 elapsed: session.elapsed!,
                 reward: _reward,
+                story: _story,
+                nextStop: _nextStop(),
                 onExit: () => _leaveFinished(() => context.pop()),
                 onNext: _nextLevelAction(),
                 onDoubleGold: _doubleGold,
-                exitLabel: widget.special?.exitLabel ?? 'Ana Menü',
+                exitLabel: widget.special?.exitLabel ?? 'Haritaya Dön',
               )
             else if (session.isTimeUp)
               TimeUpOverlay(
                 onRetry: _retry,
                 onExit: () => context.pop(),
-                onExtraTime: _clocked && !_extended ? _extraTime : null,
-                extraSeconds: GameSessionNotifier.extraTime.inSeconds,
-                exitLabel: widget.special?.exitLabel ?? 'Ana Menü',
+                exitLabel: widget.special?.exitLabel ?? 'Haritaya Dön',
               )
             else if (session.isOutOfLives)
               OutOfLivesOverlay(
@@ -798,13 +868,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                     : ref.watch(roadStateProvider).value?.atStake ?? 0,
               )
             else if (_introducing)
-              _style != PlayStyle.normal
-                  ? StyleIntroOverlay(style: _style, onStart: _startStyled)
-                  : ClockIntroOverlay(
-                      difficulty: _difficulty,
-                      seconds: widget.level.timeLimitSeconds!,
-                      onStart: _startStyled,
-                    )
+              _buildIntro()
             // Paused for the hint window: the window shows, not the pause card.
             else if (session.isPaused && !_buyingHint)
               PauseOverlay(onResume: _resume, onExit: () => context.pop()),
