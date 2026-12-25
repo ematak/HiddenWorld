@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/game_ui.dart';
 import '../../../level/domain/level_difficulty.dart';
-import '../../../level/domain/play_style.dart';
 
 import 'game_overlay_card.dart';
 
@@ -136,29 +135,6 @@ class StoryIntroOverlay extends StatelessWidget {
           Text(rule, textAlign: TextAlign.center),
         ],
       ],
-    );
-  }
-}
-
-/// Covers the scene at the start of a level with a [PlayStyle] of its own,
-/// saying how this one is played; the clock waits for it.
-class StyleIntroOverlay extends StatelessWidget {
-  const StyleIntroOverlay({
-    super.key,
-    required this.style,
-    required this.onStart,
-  });
-
-  final PlayStyle style;
-  final VoidCallback onStart;
-
-  @override
-  Widget build(BuildContext context) {
-    return GameOverlayCard(
-      title: '${style.label} Bölümü',
-      primaryLabel: 'Başla',
-      onPrimary: onStart,
-      children: [OverlayParagraph(style.intro)],
     );
   }
 }

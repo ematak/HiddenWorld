@@ -184,6 +184,39 @@ void main() {
     expect(game.zoom, closeTo(chosen, 1e-4));
   });
 
+  testWithGame('zoomed in, one call brings the whole scene back', createGame, (
+    game,
+  ) async {
+    run(game, 0.1);
+    expect(game.zoomedIn.value, isFalse);
+
+    game
+      ..zoomBy(2, Vector2(200, 200))
+      ..panBy(Vector2(-30, -20));
+    run(game, 0.1);
+    expect(game.zoomedIn.value, isTrue);
+
+    game.showWholeScene();
+    run(game, 1);
+    expect(game.zoomedIn.value, isFalse);
+    expect(game.zoom, closeTo(minZoom, 1e-4));
+    expect(game.cameraCenter, Vector2(50, 25));
+  });
+
+  testWithGame('a hint or the tour does not count as zoomed in', createGame, (
+    game,
+  ) async {
+    game.showHint(level.objects.first);
+    run(game, 1);
+    expect(game.zoom, greaterThan(minZoom));
+    expect(game.zoomedIn.value, isFalse);
+    game
+      ..endHint()
+      ..toggleTour();
+    run(game, 2);
+    expect(game.zoomedIn.value, isFalse);
+  });
+
   testWithGame('the tour looks round the scene and comes back', createGame, (
     game,
   ) async {

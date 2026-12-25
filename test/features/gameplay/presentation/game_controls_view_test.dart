@@ -108,6 +108,31 @@ void main() {
     });
   });
 
+  group('whole scene', () {
+    testWidgets('its button shows only while zoomed in, and zooms out', (
+      tester,
+    ) async {
+      await pumpGameplay(tester, level: testLevel(), clock: clock.call);
+      final game = tester.widget<SceneView>(find.byType(SceneView)).game;
+      final start = game.zoom;
+      bool shown() => tester
+          .widget<WholeSceneButton>(find.byType(WholeSceneButton))
+          .visible;
+      expect(shown(), isFalse);
+
+      game.zoomBy(2, game.size / 2);
+      await pumpFrames(tester, 12);
+      expect(shown(), isTrue);
+
+      await tester.tap(find.byTooltip('Tüm sahneyi göster'));
+      await pumpFrames(tester, 20);
+      expect(game.zoom, closeTo(start, 1e-4));
+      expect(shown(), isFalse);
+      // The tap was no miss.
+      expect(sessionOf(tester).misses, 0);
+    });
+  });
+
   group('hints', () {
     testWidgets('a held hint is used and rings the next object', (
       tester,

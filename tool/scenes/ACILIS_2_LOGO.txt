@@ -1,0 +1,15 @@
+GAME TITLE LOGO
+
+Draw the title logo of a mobile game about hidden objects in real historical places. Landscape 3:2, one single object, centred, seen straight from the front, with wide empty space around it. The whole background is one flat pure magenta (#FF00FF), no gradient, no shadow on it, no glow on it.
+
+The object: a carved plaque of old honey-white marble with softly chipped edges, framed by a thin aged bronze border. In the border runs a fine Ottoman geometric star pattern, and small inlays of Iznik tile in cobalt blue and turquoise sit in the corners. Photorealistic material, like a museum piece lit by warm light from the upper left.
+
+On the plaque, in two centred lines, large raised letters of polished antique gold, bold Roman inscription capitals, very easy to read on a phone:
+line 1: GİZLİ
+line 2: DÜNYA
+
+Spelling is critical. Line 1 is G, İ, Z, L, İ: both İ letters are Turkish capital I with one round dot above. Line 2 is D, Ü, N, Y, A: the Ü has two dots above. No other letters or words anywhere.
+
+At the lower right a small antique brass magnifying glass overlaps the bronze border and does not cover any letter.
+
+Rules: the letters take up most of the plaque, strong contrast between dark-edged gold letters and pale marble, no magenta or pink anywhere on the object, no people, no animals, no extra text, no watermark.

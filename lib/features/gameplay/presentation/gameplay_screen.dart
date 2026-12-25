@@ -16,7 +16,6 @@ import '../../economy/domain/ledger_reason.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level.dart';
 import '../../level/domain/level_difficulty.dart';
-import '../../level/domain/play_style.dart';
 import '../../level/presentation/difficulty_badge.dart';
 import '../../monetization/application/monetization_providers.dart';
 import '../../progress/application/progress_providers.dart';
@@ -28,7 +27,6 @@ import '../application/scene_image_provider.dart';
 import '../domain/game_session.dart';
 import '../domain/scene_hit_tester.dart';
 import '../game/hidden_object_game.dart';
-import 'widgets/flashlight.dart';
 import 'widgets/flying_object.dart';
 import 'widgets/hint_buying.dart';
 import 'widgets/hint_nudge.dart';
@@ -184,18 +182,10 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
       ref.read(levelCatalogProvider).value?.difficultyOf(widget.level.id) ??
       LevelDifficulty.normal;
 
-  /// How this level asks for its objects; a special play is plain.
-  late final PlayStyle _style = widget.special != null
-      ? PlayStyle.normal
-      : ref.read(levelCatalogProvider).value?.styleOf(widget.level.id) ??
-            PlayStyle.normal;
-
-  /// The card telling about the place, or how a styled, Zorlu or Usta level
-  /// is played, is up;
-  /// the game waits. The harder two are told by their shorter time, as the
-  /// catalog may not be loaded yet.
-  late bool _introducing =
-      _story != null || _style != PlayStyle.normal || _hurried;
+  /// The card telling about the place, or how a Zorlu or Usta level is
+  /// played, is up; the game waits. These two are told by their shorter
+  /// time, as the catalog may not be loaded yet.
+  late bool _introducing = _story != null || _hurried;
 
   bool get _hurried =>
       (widget.level.searchSeconds ?? LevelDifficulty.normal.searchSeconds) <
@@ -211,21 +201,16 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
         intro: story.intro,
         era: story.era,
         builder: story.builder,
-        rule: _style != PlayStyle.normal
-            ? _style.intro
-            : _hurried
+        rule: _hurried
             ? SearchIntroOverlay.ruleFor(widget.level.searchSeconds!)
             : null,
-        onStart: _startStyled,
+        onStart: _startPlay,
       );
-    }
-    if (_style != PlayStyle.normal) {
-      return StyleIntroOverlay(style: _style, onStart: _startStyled);
     }
     return SearchIntroOverlay(
       difficulty: _difficulty,
       seconds: widget.level.searchSeconds!,
-      onStart: _startStyled,
+      onStart: _startPlay,
     );
   }
 
@@ -234,7 +219,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     Duration(seconds: widget.level.searchSeconds ?? 0),
   );
 
-  void _startStyled() {
+  void _startPlay() {
     setState(() => _introducing = false);
     _notifier.resume();
   }
@@ -787,34 +772,31 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Flashlight(
-              on: _style == PlayStyle.flashlight && playing,
-              child: KeyedSubtree(
-                key: _sceneKey,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    // Kept in the tree, only no longer painted, once the
-                    // still takes its place.
-                    Offstage(
-                      offstage: _sceneStill != null,
-                      child: RepaintBoundary(
-                        key: _sceneBoundaryKey,
-                        child: SceneView(
-                          key: ObjectKey(_game),
-                          game: _game,
-                          acceptTaps: playing,
-                        ),
+            KeyedSubtree(
+              key: _sceneKey,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  // Kept in the tree, only no longer painted, once the
+                  // still takes its place.
+                  Offstage(
+                    offstage: _sceneStill != null,
+                    child: RepaintBoundary(
+                      key: _sceneBoundaryKey,
+                      child: SceneView(
+                        key: ObjectKey(_game),
+                        game: _game,
+                        acceptTaps: playing,
                       ),
                     ),
-                    if (_sceneStill case final still?)
-                      RawImage(
-                        image: still,
-                        fit: BoxFit.fill,
-                        filterQuality: FilterQuality.low,
-                      ),
-                  ],
-                ),
+                  ),
+                  if (_sceneStill case final still?)
+                    RawImage(
+                      image: still,
+                      fit: BoxFit.fill,
+                      filterQuality: FilterQuality.low,
+                    ),
+                ],
               ),
             ),
             if (_spotlight case final spot? when playing)
@@ -877,7 +859,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
       ),
     );
     // The panel under the scene, apart from it, the list the whole width.
-    // The small tour button and the hint stand centred on its rim: their
+    // The small view buttons and the hint stand centred on its rim: their
     // upper half in the gap over the panel, the lower half in room left
     // over the list. They hide neither the scene nor the list.
     final panel = TrayPanel(
@@ -907,7 +889,8 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
           ],
         ),
         // The buttons' middles on the rim's middle: the hint in the
-        // middle, under the scene, the tour at the side.
+        // middle, under the scene, the tour at one side; at the other, only
+        // while the player has zoomed in, the way back to the whole scene.
         if (!stopped)
           Positioned(
             left: 0,
@@ -931,6 +914,19 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
             right: 0,
             bottom: _panelHeight + _hintSize / 2 + 14,
             child: Center(child: HintNudgeBubble(onTap: _buyHint)),
+          ),
+        if (!stopped)
+          Positioned(
+            left: 12,
+            bottom: _panelHeight - _tourSize / 2 - 1.5,
+            child: ValueListenableBuilder(
+              valueListenable: _game.zoomedIn,
+              builder: (context, zoomedIn, _) => WholeSceneButton(
+                visible: zoomedIn,
+                size: _tourSize,
+                onPressed: playing ? _game.showWholeScene : null,
+              ),
+            ),
           ),
         if (!stopped)
           Positioned(

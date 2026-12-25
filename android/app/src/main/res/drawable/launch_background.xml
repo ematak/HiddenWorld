@@ -5,8 +5,8 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/launch_brown" />
     <item
-        android:width="164dp"
-        android:height="96dp"
+        android:width="160dp"
+        android:height="102dp"
         android:gravity="center">
         <bitmap android:src="@drawable/launch_logo" android:filter="true" />
     </item>

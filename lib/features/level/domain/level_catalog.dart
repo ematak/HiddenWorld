@@ -1,7 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'level_difficulty.dart';
-import 'play_style.dart';
 
 part 'level_catalog.freezed.dart';
 part 'level_catalog.g.dart';
@@ -67,23 +66,15 @@ abstract class LevelCatalog with _$LevelCatalog {
         : LevelDifficulty.forNumber(number);
   }
 
-  /// How [levelId] asks for its objects, from its place in the game.
-  PlayStyle styleOf(String levelId) {
-    final number = numberOf(levelId);
-    return number == null ? PlayStyle.normal : PlayStyle.forNumber(number);
-  }
-
   /// The first levels, played without a time to find something in, so a
   /// new player can settle in.
   static const int calmLevels = 2;
 
   /// Seconds [levelId] gives to find something before a life is lost.
-  /// Null for the first [calmLevels] and for levels that already have a
-  /// style of their own (one challenge at a time).
+  /// Null for the first [calmLevels].
   int? searchSecondsOf(String levelId) {
     final number = numberOf(levelId);
     if (number == null || number <= calmLevels) return null;
-    if (styleOf(levelId) != PlayStyle.normal) return null;
     return difficultyOf(levelId).searchSeconds;
   }
 

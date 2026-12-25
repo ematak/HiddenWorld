@@ -25,7 +25,7 @@ final imagePreloaderProvider =
     );
 
 /// Width of the title on the system start screen (launch_background.xml).
-const double launchTitleWidth = 164;
+const double launchTitleWidth = 160;
 
 /// The loading screen's own pictures, ready before it starts its show.
 const List<String> splashArt = [GameArt.background, GameArt.logo];
@@ -57,7 +57,7 @@ const List<String> splashTips = [
   'Altının mı bitti? Mağazada reklam izle, altın kazan.',
 ];
 
-/// The loading screen: the title swings in over the village, a golden bar
+/// The loading screen: the title swings in over the old city, a golden bar
 /// fills as the save, the levels and the pictures are made ready, then the
 /// home screen takes over.
 ///
@@ -230,7 +230,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
         fit: StackFit.expand,
         children: [
           // The title as the system start screen shows it, while the
-          // village gets ready; it gives way as the village fades in.
+          // city gets ready; it gives way as the city fades in.
           if (error == null)
             FadeTransition(
               opacity: ReverseAnimation(scene),
@@ -245,7 +245,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
               ),
             ),
           FadeTransition(
-            // The village fades in from the brown of the system start screen.
+            // The city fades in from the brown of the system start screen.
             opacity: error != null ? const AlwaysStoppedAnimation(1) : scene,
             child: MenuBackground(
               dim: 0.15,
@@ -263,7 +263,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                         ? ErrorMessage(error: error, onRetry: _retry)
                         : Column(
                             children: [
-                              const Spacer(flex: 2),
+                              // In the arch, above the minarets.
+                              const Spacer(),
                               RepaintBoundary(
                                 child: AnimatedBuilder(
                                   animation: _idle,
@@ -295,7 +296,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                                   ),
                                 ),
                               ),
-                              const Spacer(flex: 2),
+                              const Spacer(flex: 3),
                               FadeTransition(
                                 opacity: fade,
                                 child: Padding(
@@ -318,8 +319,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                                   ),
                                 ),
                               ),
-                              // Above the magnifier and key drawn at the bottom.
-                              const Spacer(flex: 2),
+                              // Above the journal and magnifier on the ledge.
+                              const Spacer(flex: 3),
                             ],
                           ),
                   ),

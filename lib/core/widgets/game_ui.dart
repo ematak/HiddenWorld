@@ -532,7 +532,7 @@ class ArtPanel extends StatelessWidget {
   }
 }
 
-/// The drawn town behind the menus.
+/// The old city behind the menus.
 class MenuBackground extends StatelessWidget {
   const MenuBackground({super.key, required this.child, this.dim = 0});
 

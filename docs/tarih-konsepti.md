@@ -27,7 +27,7 @@ Arkeolog Nuri Dede'nin yarım kalmış defteri torununun eline geçer. Defterin 
 ## Oyunun akışı
 1. **Yer girişi:** Yerin ilk bölümünde kısa bir tanıtım ("Defterin bir sonraki sayfası…").
 2. **Bölüm girişi:** Noktanın 2 cümlelik bilgi kartı, ardından "Başla". Zorlu ve Usta'da süre kartı bununla birleşir.
-3. **Oyun:** Belirli bir süre hiçbir nesne bulunamazsa 1 can gider; her bulunan nesne süreyi baştan başlatır. Normal 45, Zorlu 30, Usta 25 saniye; ilk 2 bölümde ve el feneri bölümlerinde süre yok. İpucu, ipucu baloncuğu, yanlış dokunuş cezası ve el feneri bölümleri aynen kalıyor.
+3. **Oyun:** Belirli bir süre hiçbir nesne bulunamazsa 1 can gider; her bulunan nesne süreyi baştan başlatır. Normal 45, Zorlu 30, Usta 25 saniye; ilk 2 bölümde süre yok. İpucu, ipucu baloncuğu ve yanlış dokunuş cezası aynen kalıyor; el feneri bölümleri kaldırıldı.
 4. **Bölüm sonu:** Yıldızlar ve ödülün yanında **eser kartı** ("Biliyor muydun?"). Kart Müze'ye eklenir.
 5. **Müze ekranı:** Toplanan eser kartları yer yer dizilir. Bir yerin 8 kartı tamamlanınca altın ve ipucu ödülü verilir.
 
