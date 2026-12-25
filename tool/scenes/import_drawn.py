@@ -417,6 +417,8 @@ def claim_edges(level, labels, joined):
         touching = [
             k for k in set(np.unique(labels[y0:y1, x0:x1][ring])) - {0}
             if k > 0 and not level["objects"][k - 1].get("keep")
+            # "only_box": what its box leaves out is redrawn scenery, not a bit of it.
+            and not level["objects"][k - 1].get("only_box")
         ]
         if not touching:
             continue

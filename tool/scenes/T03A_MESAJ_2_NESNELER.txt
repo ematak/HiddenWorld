@@ -1,0 +1,67 @@
+T03A FULL
+
+Edit the T03A EMPTY picture you just drew, never a new drawing: the palace,
+the tree, the camera, the light and every stone and leaf stay exactly as they
+are, pixel for pixel. Hide these 25 objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the
+same color and the same brightness as what is right around it, and stones,
+leaves, grass, ivy, tiles or canvas cover a part of it. No object lies open
+on top of a clean surface. A player who looks at the whole picture sees only
+the old palace and its garden and no object at all; only when searching place
+by place does the player find them.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5
+(right). Each object is in its own place:
+1. grey koala - row 1, place 5, thick branch of the plane tree at the right edge: sitting in the fork, clinging to it, the grey brown of the bark
+2. banana - row 1, place 4, lower hanging twigs of the plane tree: one single dull yellow banana among the yellow leaves
+3. old violin - row 2, place 2, wooden brackets under the balcony: hanging upright between two brackets, the same dark brown wood
+4. wooden hourglass - row 2, place 3, sill of the barred window to the right of the balcony, in the upper row: standing on it, sand and stone colored
+5. red chili pepper - row 2, place 1, reddish ivy at the far left: one single large pepper hanging among the leaves, the same dull red
+6. green glass bottle - row 3, place 1, broken stone pillar at the left: standing on it, half behind the ivy, dull leaf green
+7. woodpecker - row 3, place 5, trunk of the plane tree, a little below the hollow: clinging to the trunk, seen from the side, brown and cream like the bark
+8. brown hen - row 3, place 2, dry hydrangeas behind the garden wall at the left: sitting among them, the same brown, head and back visible
+9. pineapple - row 3, place 4, dry hydrangeas in front of the dark arch: standing among them, brown, its leaves like the leaves around
+10. camel figurine - row 4, place 2, top of the garden wall at the left: a sand brown figurine standing on the wall behind a tuft of ivy
+11. green cactus - row 4, place 3, big rosemary bush behind the wall: a tall cactus standing in it, the same grey green, its lower half covered
+12. spotted fawn - row 4, place 4, tall dry grass behind the gap in the wall: lying in it, the same straw brown, head and back visible
+13. stone rhinoceros - row 4, place 1, marble pieces at the left edge, beside the broken capital: a small figurine of the same grey marble, half behind the capital
+14. grey top hat - row 4, place 2, tilted grey slab behind the lying column: leaning against it, the same stone grey, a little covered by plants
+15. green grasshopper - row 4, place 3, fern at the foot of the wall: big, seen from the side, sitting on a fern leaf, the same green
+16. red toy car - row 4, place 4, top of the stack of roof tiles: old tin car seen from the side, tile red and a little rusty, half behind a brick
+17. wooden tennis racket - row 4, place 5, worn planks at the right: lying on them, grey brown like the planks, its strings visible, the handle under a plank
+18. white bone - row 4, place 2, white marble chips in the grass in front of the lying column: one single bone among them, the same stone white
+19. paper airplane - row 5, place 5, crumpled canvas at the right: of the same beige, stuck in a fold, its pointed shape clearly visible
+20. clay flowerpot - row 5, place 4, roof tiles leaning at the left of the brick stack: an empty pot lying on its side in front of them, the same red clay, half covered by leaves
+21. croissant - row 5, place 3, heap of dry leaves in the middle, below the carved marble block: leaf brown, among the leaves
+22. trumpet - row 5, place 5, dry leaves at the right edge in front of the white stone: old dull brass, brown like the leaves, a third covered
+23. tobacco pipe - row 5, place 2, crack between two paving stones at the front left: old brown wood, standing in the crack among twigs and a leaf, its bowl upright
+24. strawberry - row 5, place 4, small green plants at the foot of the brick stack: dull brick red, under a leaf
+25. chestnut - row 5, place 5, empty prickly husks near the front edge: one single shiny brown nut beside them
+
+SIZE
+Numbers 1-14 about 1/12 of the picture's width, 15-23 about 1/15, 24-25
+about 1/19. Those high up or far back keep these sizes too, so they can be
+seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by
+  side; at least 1/8 of the picture's width between any two. Nothing else
+  in the picture is of the same kind.
+- Not invisible: about two thirds of each object can be seen, and its shape
+  can be recognized when one looks right at it. Its own details (strings,
+  wheels, eyes) are sharp, never smeared. No object is at the same time
+  small, flat and of the color of its ground.
+- No object in a black shadow: each one gets enough light to be seen on a
+  small phone in daylight.
+- No bright or pure colors on any object, no glow, no outline, no spotlight,
+  no clear space around an object.
+- They lie in the scene's light, with real shadows. Everything looks real,
+  also toys and figurines.
+- No people, no animals except those in the list, no writing, no numbers.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp
+everywhere. Before you finish, look at the picture as a whole: any object
+that catches the eye at once is wrong; dull its color or let more of what
+lies around cover it. Then go through the 25 lines and count each object:
+exactly one, and none is missing.

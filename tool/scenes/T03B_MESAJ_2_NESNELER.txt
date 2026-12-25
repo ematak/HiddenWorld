@@ -1,0 +1,71 @@
+T03B FULL
+
+Edit the T03B EMPTY picture you just drew (the last, richer one), never a new
+drawing: the hall, the hanging carpets, the camera, the light and every
+textile stay exactly as they are, pixel for pixel. Hide these 25 objects in
+it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the
+same color, the same brightness and, where possible, the same pattern as what
+is right around it. Folds, fringes, wool, wood or cloth cover about a third
+of EVERY object. No object stands free on top of something, none lies open
+on the bare floor. A player who looks at the whole picture sees only the hall
+and its carpets and no object at all; only when searching place by place does
+the player find them.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5
+(right). Each object is in its own place:
+1. brown monkey - row 1, place 3, first big crossbeam of the ceiling, in the middle: sitting on it behind the upright post, the same dark brown as the wood, its face visible
+2. wooden birdhouse - row 1, place 4, right end of the first crossbeam: small, of the same dark wood, wedged in beside the bracket, its round hole visible
+3. robin - row 1, place 5, top edge of the great red medallion carpet: a small bird sitting on it, brown and dull brick red like the carpet
+4. beige snake - row 2, place 2, rope hanging from the second crossbeam at the left: coiled around the rope, the same color, its head clearly visible
+5. necktie - row 2, place 3, small kilim hanging over the second crossbeam at the right: hanging beside it, patterned in the same dull red and brown, tied in a knot
+6. polar bear figurine - row 2, place 2, second upper window niche at the left: a small stone white figurine standing in the deep niche, the color of the stone, half behind the edge
+7. small harp - row 3, place 2, right post of the loom: leaning against it, the same old wood, its strings like the threads of the loom
+8. white sneaker - row 3, place 1, folded linen on the window sill behind the loom: one single beige shoe between the layers of linen
+9. sleeping brown dog - row 3, place 2, cushions in front of the tent: curled up between the cushions, dark red brown, head and ears visible
+10. old wooden radio - row 3, place 3, left chest at the far wall: standing among the folded textiles, the brown of the chest, round knobs and cloth front, no writing
+11. red accordion - row 3, place 4, small low stack of kilims at the right end of the far wall: lying on it like one more folded kilim, its folds and keys visible
+12. toy locomotive - row 3, place 4, second stack of kilims, below the green star carpet: old wooden steam engine in dull red and brown, half behind the edge of the top kilim
+13. sleeping lamb - row 4, place 2, raw wool on the floor below the loom: lying in the wool like one more heap of it, the same cream white, face and ears visible
+14. matryoshka doll - row 4, place 3, loose carpets in the middle of the floor: standing in a fold, painted in the same dull red and dark blue flowers
+15. brown ferret - row 4, place 4, rolled carpets: looking out from behind the thin tied roll, head and front paws visible, the brown of the carpet
+16. swiss roll cake - row 4, place 3, round ends of the rolled carpets at the front: one brown slice with a spiral, looking like the end of one more small roll, half behind the brown one
+17. yellow chick - row 4, place 1, front wicker tray at the left: sitting among the ochre yarn, the same ochre yellow, eye and beak visible
+18. xylophone - row 4, place 5, tall stack of folded carpets at the right, upper half: stuck between two layers, its colored bars faded like the stripes around it
+19. white glove - row 4, place 1, crumpled linen cover at the front left: one single glove of the same beige, its fingers coming out of a fold
+20. hamburger - row 5, place 5, tall stack at the right, near its foot: stuck between two layers, its brown and red layers like the folded carpets
+21. pencil - row 4, place 4, wood shavings on the floor to the left of the tall stack: thick, of plain light wood with a dark tip, lying across the shavings
+22. tin soldier - row 5, place 1, striped kilim at the front left: standing in a deep fold, visible from the waist up, painted in the same dull red and blue
+23. red rose - row 5, place 3, flower border of the front carpet, in the middle: one real rose without stem lying in a fold among the woven flowers, the same dull red
+24. lobster - row 5, place 4, turned over corner of the front carpet: creeping out from under it, dull red brown, claws and head visible
+25. eggplant - row 5, place 5, dark blue border of the front carpet at the right edge: lying in a fold, the same dark blue purple, with its green stem
+
+SIZE
+Numbers 1-15 about 1/12 of the picture's width, 16-23 about 1/15, 24-25
+about 1/13. Those high up or far back keep these sizes too, so they can be
+seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by
+  side; at least 1/8 of the picture's width between any two. Nothing else
+  in the picture is of the same kind.
+- Not invisible: about two thirds of each object can be seen, and its shape
+  can be recognized when one looks right at it. Its own details (strings,
+  eyes, keys) are sharp, never smeared. No object is at the same time small,
+  flat and of the color of its ground.
+- No object in a black shadow: each one gets enough light to be seen on a
+  small phone in daylight.
+- No bright or pure colors on any object, no glow, no outline, no spotlight,
+  no clear space around an object.
+- They lie in the scene's light, with real shadows. Everything looks real,
+  also toys and figurines.
+- No people, no animals except those in the list, no writing, no numbers.
+  The light ornament on top of the tall stack looks like letters: weave
+  plain diamonds there instead.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp
+everywhere. Before you finish, look at the picture as a whole: any object
+that catches the eye at once is wrong; dull its color or let more of what
+lies around cover it. Then go through the 25 lines and count each object:
+exactly one, and none is missing.

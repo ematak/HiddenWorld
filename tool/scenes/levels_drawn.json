@@ -9926,6 +9926,542 @@
           ]
         },
         {
+          "id": "t03a",
+          "title": "İbrahim Paşa Sarayı",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "keep_empty": true,
+          "from_picture": [
+            [
+              "pot.jpg",
+              795,
+              2275,
+              955,
+              2437
+            ],
+            [
+              "racket.jpg",
+              925,
+              1405,
+              1045,
+              1620
+            ]
+          ],
+          "intro": "Kanuni'nin sadrazamı İbrahim Paşa'nın taş sarayının önündesin. Ahşap balkona iyi bak: Hipodrom Meydanı'nı oradan izlemek mümkündü.",
+          "outroTitle": "İbrahim Paşa Sarayı",
+          "outro": "1530'da şehzadelerin sünnet düğünü için sarayın önüne, meydana bakan bir köşk yapıldı.",
+          "close": 14,
+          "era": "16. yüzyıl",
+          "builder": "Sahibi: Sadrazam İbrahim Paşa",
+          "teaser": "Padişahın en yakın dostu, meydanın tam karşısında oturuyordu. Bu saray kimindi?",
+          "more": "İbrahim Paşa, Macaristan seferinden getirdiği heykelleri bu meydanda sergiletti.",
+          "objects": [
+            {
+              "id": "koala",
+              "name": "Koala",
+              "at": [
+                1459,
+                197
+              ]
+            },
+            {
+              "id": "banana",
+              "name": "Muz",
+              "at": [
+                1292,
+                490
+              ]
+            },
+            {
+              "id": "violin",
+              "name": "Keman",
+              "at": [
+                562,
+                1040
+              ]
+            },
+            {
+              "id": "hourglass",
+              "name": "Kum saati",
+              "at": [
+                908,
+                986
+              ]
+            },
+            {
+              "id": "chili_pepper",
+              "name": "Kırmızı biber",
+              "at": [
+                197,
+                986
+              ]
+            },
+            {
+              "id": "green_bottle",
+              "name": "Yeşil şişe",
+              "at": [
+                177,
+                1598
+              ]
+            },
+            {
+              "id": "woodpecker",
+              "name": "Ağaçkakan",
+              "at": [
+                1397,
+                1421
+              ]
+            },
+            {
+              "id": "brown_hen",
+              "name": "Tavuk",
+              "at": [
+                442,
+                1612
+              ]
+            },
+            {
+              "id": "pineapple",
+              "name": "Ananas",
+              "at": [
+                1423,
+                1714
+              ]
+            },
+            {
+              "id": "camel",
+              "name": "Deve",
+              "at": [
+                925,
+                1945
+              ]
+            },
+            {
+              "id": "cactus",
+              "name": "Kaktüs",
+              "at": [
+                840,
+                1659
+              ]
+            },
+            {
+              "id": "fawn",
+              "name": "Ceylan yavrusu",
+              "at": [
+                1156,
+                1768
+              ]
+            },
+            {
+              "id": "stone_rhino",
+              "name": "Gergedan",
+              "at": [
+                116,
+                2054
+              ]
+            },
+            {
+              "id": "top_hat",
+              "name": "Silindir şapka",
+              "at": [
+                302,
+                1979
+              ]
+            },
+            {
+              "id": "grasshopper",
+              "name": "Çekirge",
+              "at": [
+                564,
+                1934
+              ]
+            },
+            {
+              "id": "toy_truck",
+              "name": "Oyuncak kamyon",
+              "at": [
+                1149,
+                2024
+              ]
+            },
+            {
+              "id": "tennis_racket",
+              "name": "Tenis raketi",
+              "at": [
+                986,
+                1482
+              ]
+            },
+            {
+              "id": "bone",
+              "name": "Kemik",
+              "at": [
+                388,
+                2169
+              ]
+            },
+            {
+              "id": "paper_airplane",
+              "name": "Kâğıt uçak",
+              "at": [
+                1353,
+                2176
+              ]
+            },
+            {
+              "id": "flowerpot",
+              "name": "Saksı",
+              "at": [
+                874,
+                2357
+              ],
+              "box": [
+                800,
+                2285,
+                948,
+                2428
+              ],
+              "only_box": true
+            },
+            {
+              "id": "croissant",
+              "name": "Kruvasan",
+              "at": [
+                676,
+                2293
+              ]
+            },
+            {
+              "id": "trumpet",
+              "name": "Trompet",
+              "at": [
+                1333,
+                2448
+              ]
+            },
+            {
+              "id": "tobacco_pipe",
+              "name": "Pipo",
+              "at": [
+                326,
+                2468
+              ]
+            },
+            {
+              "id": "strawberry",
+              "name": "Çilek",
+              "at": [
+                1098,
+                2456
+              ]
+            },
+            {
+              "id": "chestnut",
+              "name": "Kestane",
+              "at": [
+                1225,
+                2547
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t03b",
+          "title": "Halı Salonu",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "keep_empty": true,
+          "from_picture": [
+            [
+              "round2.jpg",
+              128,
+              1810,
+              238,
+              1912
+            ],
+            [
+              "round2.jpg",
+              778,
+              1982,
+              850,
+              2048
+            ],
+            [
+              "round2.jpg",
+              888,
+              2275,
+              1064,
+              2424
+            ],
+            [
+              "empty.jpg",
+              830,
+              1660,
+              985,
+              1800
+            ],
+            [
+              "doll.jpg",
+              558,
+              1785,
+              665,
+              1985
+            ],
+            [
+              "doll.jpg",
+              515,
+              1930,
+              668,
+              2020
+            ]
+          ],
+          "intro": "Sarayın büyük tören salonundasın. Duvarlardaki halıların bazıları yüzyıllardır renklerini koruyor.",
+          "outroTitle": "Halı Salonu",
+          "outro": "Bu halılar Rönesans tablolarında sık görülüyordu. Bu yüzden türlerine ressam Holbein'ın ve Lotto'nun adı verildi.",
+          "close": 14,
+          "era": "16. yüzyıl",
+          "builder": "Bugün: Türk ve İslam Eserleri Müzesi",
+          "teaser": "Uşak'ta dokunan bazı halılar, Avrupalı bir ressamın adıyla anılıyor. Neden?",
+          "more": "Müzedeki en eski halılardan bazıları 13. yüzyıldan. 1900'lerin başında Konya'da, Alâeddin Camii'nde bulundular.",
+          "objects": [
+            {
+              "id": "brown_monkey",
+              "name": "Maymun",
+              "at": [
+                707,
+                238
+              ]
+            },
+            {
+              "id": "birdhouse",
+              "name": "Kuş evi",
+              "at": [
+                1180,
+                446
+              ]
+            },
+            {
+              "id": "robin",
+              "name": "Kızılgerdan",
+              "at": [
+                1380,
+                547
+              ]
+            },
+            {
+              "id": "beige_snake",
+              "name": "Yılan",
+              "at": [
+                537,
+                707
+              ]
+            },
+            {
+              "id": "necktie",
+              "name": "Kravat",
+              "at": [
+                976,
+                680
+              ]
+            },
+            {
+              "id": "polar_bear",
+              "name": "Kutup ayısı",
+              "at": [
+                336,
+                857
+              ]
+            },
+            {
+              "id": "harp",
+              "name": "Arp",
+              "at": [
+                388,
+                1612
+              ]
+            },
+            {
+              "id": "sneaker",
+              "name": "Spor ayakkabı",
+              "at": [
+                75,
+                1560
+              ]
+            },
+            {
+              "id": "sleeping_dog",
+              "name": "Uyuyan köpek",
+              "at": [
+                564,
+                1578
+              ]
+            },
+            {
+              "id": "old_radio",
+              "name": "Eski radyo",
+              "at": [
+                711,
+                1418
+              ]
+            },
+            {
+              "id": "accordion",
+              "name": "Akordeon",
+              "at": [
+                976,
+                1469
+              ]
+            },
+            {
+              "id": "toy_locomotive",
+              "name": "Oyuncak lokomotif",
+              "at": [
+                1200,
+                1550
+              ]
+            },
+            {
+              "id": "lamb",
+              "name": "Kuzu",
+              "at": [
+                415,
+                1775
+              ]
+            },
+            {
+              "id": "matryoshka",
+              "name": "Matruşka",
+              "at": [
+                610,
+                1905
+              ]
+            },
+            {
+              "id": "ferret",
+              "name": "Gelincik",
+              "at": [
+                1040,
+                1697
+              ]
+            },
+            {
+              "id": "swiss_roll",
+              "name": "Rulo pasta",
+              "at": [
+                813,
+                2014
+              ]
+            },
+            {
+              "id": "yellow_chick",
+              "name": "Civciv",
+              "at": [
+                184,
+                1859
+              ]
+            },
+            {
+              "id": "xylophone",
+              "name": "Ksilofon",
+              "at": [
+                1170,
+                1911
+              ]
+            },
+            {
+              "id": "glove",
+              "name": "Eldiven",
+              "at": [
+                288,
+                2088
+              ]
+            },
+            {
+              "id": "hamburger",
+              "name": "Hamburger",
+              "at": [
+                1187,
+                2186
+              ],
+              "box": [
+                1145,
+                2140,
+                1232,
+                2230
+              ],
+              "only_box": true
+            },
+            {
+              "id": "pencil",
+              "name": "Kurşun kalem",
+              "at": [
+                1044,
+                2108
+              ]
+            },
+            {
+              "id": "tin_soldier",
+              "name": "Kurşun asker",
+              "at": [
+                224,
+                2407
+              ],
+              "box": [
+                185,
+                2342,
+                266,
+                2485
+              ],
+              "only_box": true
+            },
+            {
+              "id": "red_rose",
+              "name": "Gül",
+              "at": [
+                533,
+                2357
+              ]
+            },
+            {
+              "id": "lobster",
+              "name": "Istakoz",
+              "at": [
+                972,
+                2346
+              ],
+              "box": [
+                895,
+                2280,
+                1060,
+                2415
+              ],
+              "only_box": true
+            },
+            {
+              "id": "eggplant",
+              "name": "Patlıcan",
+              "at": [
+                1183,
+                2530
+              ],
+              "box": [
+                1098,
+                2478,
+                1256,
+                2580
+              ],
+              "only_box": true
+            }
+          ],
+          "sheet_unused": [
+            19
+          ]
+        },
+        {
           "id": "t01b",
           "title": "Alman Çeşmesi",
           "vivid": 0,
