@@ -1,0 +1,26 @@
+T02B ICONS
+
+Draw a new image: an icon sheet, not a scene. The 25 hidden objects of the
+ATTACHED picture (T02B FULL, the final one), each one alone, looking exactly
+as in that picture: the same colors, the same material, the same shape and
+the same side turned to the viewer. But each one is whole, with nothing
+covering it, in full even light, like a product photo.
+
+Tall vertical 3:4, highest resolution. The background is one flat pure
+magenta (#FF00FF) everywhere: no gradient, no floor, no shadows, no
+frames. A grid of 5 columns and 5 rows, every object in the middle of its
+own cell, about the same size in every cell, with wide magenta gaps, so
+that none touches another or the edge. In this order, left to right:
+
+Row 1: wooden marionette with a few short strings, cream stone elephant, wicker basket with handle, old brown leather football, black raven
+Row 2: old rusty clothes iron, cream ballet shoe, grey green octopus, brown leather boxing glove, rusty anchor
+Row 3: brown stone hippo, green artichoke, olive green binoculars, green toy dinosaur, brown wooden clog
+Row 4: ball of brown wool, wooden coat hanger, red harmonica, green caterpillar, red apple
+Row 5: carrot with green leaves, brown orange goldfish, walnut, pretzel, grey mouse
+
+The clothes iron stands upright on its back end, as in the picture, with its
+flat sole and its handle clearly visible. The basket is empty, without
+plants. The objects stand alone: no moss, no water, no bricks, no canvas, no
+rope, no sacks, no stone around them. No text, no letters, no numbers, no
+labels. Exactly 25 objects, each once. Before you finish, count them: 5 rows
+of 5, in this order.

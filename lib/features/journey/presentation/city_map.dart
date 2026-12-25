@@ -16,8 +16,8 @@ import '../domain/journey.dart';
 import 'map_plate.dart';
 import 'relief_map.dart';
 
-/// A city as a living map: finished places carry a tick and tell their story
-/// again, the next one calls, the rest lie in mist. A road joins them from
+/// A city as a living map: finished places carry a tick, tell their story
+/// again and can be played again, the next one calls, the rest lie in mist. A road joins them from
 /// the oldest to the newest. When a level has been finished, its place is
 /// stamped and the map flies on to the next.
 class CityMapView extends ConsumerWidget {
@@ -82,15 +82,16 @@ class CityMapView extends ConsumerWidget {
                   ? StarRating(stars: _stars(landmark, progress), size: 15)
                   : null,
               onTap: () => switch (states[i]) {
-                LandmarkState.done => unawaited(
-                  _tellAgain(context, ref, landmark),
+                // Whatever has been finished here can be played again.
+                _ when landmark.levels.any(progress.containsKey) => unawaited(
+                  _openPlace(context, ref, landmark),
                 ),
                 LandmarkState.next => context.go(AppRoutes.level(nextLevel!)),
                 LandmarkState.locked => sayOnMap(
                   context,
                   '${landmark.era}: önce sıradaki yeri tamamla.',
                 ),
-                LandmarkState.coming => sayOnMap(
+                LandmarkState.coming || LandmarkState.done => sayOnMap(
                   context,
                   '${landmark.era}: bu yer yakında açılacak.',
                 ),
@@ -107,19 +108,23 @@ class CityMapView extends ConsumerWidget {
           .map((id) => progress[id]?.bestStars ?? 0)
           .fold(StarRating.maxStars, math.min);
 
-  /// What the levels of a finished landmark told, to read again.
-  static Future<void> _tellAgain(
+  /// The finished levels of [landmark]: what they told, to read again, and
+  /// each to be played again. The next level, when it is here too, is one
+  /// tap away.
+  Future<void> _openPlace(
     BuildContext context,
     WidgetRef ref,
     Landmark landmark,
   ) async {
     final repository = ref.read(levelRepositoryProvider);
+    final catalog = ref.read(levelCatalogProvider).value;
     final levels = await Future.wait([
-      for (final id in landmark.levels) repository.loadLevel(id),
+      for (final id in landmark.levels)
+        if (progress.containsKey(id)) repository.loadLevel(id),
     ]);
     if (!context.mounted) return;
-    final stories = [for (final level in levels) ?level.story];
-    await showDialog<void>(
+    final goesOnHere = landmark.levels.contains(nextLevel);
+    final chosen = await showDialog<String>(
       context: context,
       barrierColor: Colors.transparent,
       useSafeArea: false,
@@ -127,23 +132,121 @@ class CityMapView extends ConsumerWidget {
         type: MaterialType.transparency,
         child: GameOverlayCard(
           title: landmark.title,
-          primaryLabel: 'Tamam',
-          onPrimary: () => Navigator.of(context).pop(),
+          secondaryLabel: goesOnHere ? 'Tamam' : null,
+          onSecondary: () => Navigator.of(context).pop(),
+          primaryLabel: goesOnHere ? 'Sıradaki Bölüm' : 'Tamam',
+          onPrimary: () =>
+              Navigator.of(context).pop(goesOnHere ? nextLevel : null),
           children: [
             Text(landmark.era, style: gameLettering(24, color: GameArt.gold)),
-            if (stories.firstOrNull?.builder case final builder?)
+            if (levels.firstOrNull?.story?.builder case final builder?)
               Text(
                 builder,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-            for (final story in stories) ...[
+            for (final level in levels) ...[
+              if (level.story case final story?) ...[
+                const SizedBox(height: 10),
+                Text(story.outro, textAlign: TextAlign.center),
+                if (story.more case final more?) ...[
+                  const SizedBox(height: 10),
+                  _LittleKnown(more),
+                ],
+              ],
               const SizedBox(height: 10),
-              Text(story.outro, textAlign: TextAlign.center),
+              _PlayAgain(
+                number: catalog?.numberOf(level.id),
+                stars: progress[level.id]?.bestStars ?? 0,
+                onPressed: () => Navigator.of(context).pop(level.id),
+              ),
             ],
           ],
         ),
       ),
     );
+    if (chosen != null && context.mounted) {
+      context.go(AppRoutes.level(chosen));
+    }
   }
+}
+
+/// A finished level: its number, its best stars, and the way back into it.
+class _PlayAgain extends StatelessWidget {
+  const _PlayAgain({
+    required this.number,
+    required this.stars,
+    required this.onPressed,
+  });
+
+  final int? number;
+  final int stars;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.center,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    spacing: 14,
+    runSpacing: 6,
+    children: [
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (number case final number?)
+            Text(
+              'Bölüm $number',
+              style: gameLettering(17, color: GameArt.gold),
+            ),
+          StarRating(stars: stars, size: 20),
+        ],
+      ),
+      ArtButton(
+        label: 'Yeniden Oyna',
+        icon: GameArt.replay,
+        onPressed: onPressed,
+        color: ArtButtonColor.blue,
+        height: 46,
+        minWidth: 150,
+      ),
+    ],
+  );
+}
+
+/// "Az bilinen": something extra, only for those who look the place up.
+class _LittleKnown extends StatelessWidget {
+  const _LittleKnown(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: const Color(0x66FFF3C4),
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: const Color(0xFFB98A3A), width: 1.5),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
+      child: Column(
+        children: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 6,
+            children: [
+              const GameIcon(GameArt.hint, size: 22),
+              Flexible(
+                child: Text(
+                  'Az bilinen',
+                  style: gameLettering(17, color: GameArt.gold),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(text, textAlign: TextAlign.center),
+        ],
+      ),
+    ),
+  );
 }

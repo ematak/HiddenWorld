@@ -54,6 +54,7 @@ void main() {
       expect(story?.era, isNotNull, reason: id);
       expect(story?.builder, isNotNull, reason: id);
       expect(story?.teaser, isNotNull, reason: id);
+      expect(story?.more, isNotNull, reason: id);
     }
     await rootBundle.load(journey.map!.picture);
     await rootBundle.load(journey.map!.depth);

@@ -1891,7 +1891,9 @@ mixin _$LevelStory {
  String? get era;/// Who made it, e.g. "Yaptıran: İmparator II. Wilhelm".
  String? get builder;/// A question that makes the player curious, shown with [era] at the
 /// end of the level before this one. It does not give the place away.
- String? get teaser;
+ String? get teaser;/// A little-known thing about the place, for those who tap it on the map
+/// once it is finished.
+ String? get more;
 /// Create a copy of LevelStory
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1905,20 +1907,20 @@ $LevelStoryCopyWith<LevelStory> get copyWith => _$LevelStoryCopyWithImpl<LevelSt
 @override
 bool operator ==(Object other) {
   final _this = this as LevelStory;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelStory&&(identical(other.intro, _this.intro) || other.intro == _this.intro)&&(identical(other.outro, _this.outro) || other.outro == _this.outro)&&(identical(other.outroTitle, _this.outroTitle) || other.outroTitle == _this.outroTitle)&&(identical(other.era, _this.era) || other.era == _this.era)&&(identical(other.builder, _this.builder) || other.builder == _this.builder)&&(identical(other.teaser, _this.teaser) || other.teaser == _this.teaser));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelStory&&(identical(other.intro, _this.intro) || other.intro == _this.intro)&&(identical(other.outro, _this.outro) || other.outro == _this.outro)&&(identical(other.outroTitle, _this.outroTitle) || other.outroTitle == _this.outroTitle)&&(identical(other.era, _this.era) || other.era == _this.era)&&(identical(other.builder, _this.builder) || other.builder == _this.builder)&&(identical(other.teaser, _this.teaser) || other.teaser == _this.teaser)&&(identical(other.more, _this.more) || other.more == _this.more));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LevelStory;
-  return Object.hash(runtimeType,_this.intro,_this.outro,_this.outroTitle,_this.era,_this.builder,_this.teaser);
+  return Object.hash(runtimeType,_this.intro,_this.outro,_this.outroTitle,_this.era,_this.builder,_this.teaser,_this.more);
 }
 
 @override
 String toString() {
   final _this = this as LevelStory;
-  return 'LevelStory(intro: ${_this.intro}, outro: ${_this.outro}, outroTitle: ${_this.outroTitle}, era: ${_this.era}, builder: ${_this.builder}, teaser: ${_this.teaser})';
+  return 'LevelStory(intro: ${_this.intro}, outro: ${_this.outro}, outroTitle: ${_this.outroTitle}, era: ${_this.era}, builder: ${_this.builder}, teaser: ${_this.teaser}, more: ${_this.more})';
 }
 
 
@@ -1929,7 +1931,7 @@ abstract mixin class $LevelStoryCopyWith<$Res>  {
   factory $LevelStoryCopyWith(LevelStory value, $Res Function(LevelStory) _then) = _$LevelStoryCopyWithImpl;
 @useResult
 $Res call({
- String intro, String outro, String? outroTitle, String? era, String? builder, String? teaser
+ String intro, String outro, String? outroTitle, String? era, String? builder, String? teaser, String? more
 });
 
 
@@ -1946,7 +1948,7 @@ class _$LevelStoryCopyWithImpl<$Res>
 
 /// Create a copy of LevelStory
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? intro = null,Object? outro = null,Object? outroTitle = freezed,Object? era = freezed,Object? builder = freezed,Object? teaser = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? intro = null,Object? outro = null,Object? outroTitle = freezed,Object? era = freezed,Object? builder = freezed,Object? teaser = freezed,Object? more = freezed,}) {
   return _then(LevelStory(
 intro: null == intro ? _self.intro : intro // ignore: cast_nullable_to_non_nullable
 as String,outro: null == outro ? _self.outro : outro // ignore: cast_nullable_to_non_nullable
@@ -1954,6 +1956,7 @@ as String,outroTitle: freezed == outroTitle ? _self.outroTitle : outroTitle // i
 as String?,era: freezed == era ? _self.era : era // ignore: cast_nullable_to_non_nullable
 as String?,builder: freezed == builder ? _self.builder : builder // ignore: cast_nullable_to_non_nullable
 as String?,teaser: freezed == teaser ? _self.teaser : teaser // ignore: cast_nullable_to_non_nullable
+as String?,more: freezed == more ? _self.more : more // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -2039,10 +2042,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String intro,  String outro,  String? outroTitle,  String? era,  String? builder,  String? teaser)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String intro,  String outro,  String? outroTitle,  String? era,  String? builder,  String? teaser,  String? more)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LevelStory() when $default != null:
-return $default(_that.intro,_that.outro,_that.outroTitle,_that.era,_that.builder,_that.teaser);case _:
+return $default(_that.intro,_that.outro,_that.outroTitle,_that.era,_that.builder,_that.teaser,_that.more);case _:
   return orElse();
 
 }
@@ -2060,10 +2063,10 @@ return $default(_that.intro,_that.outro,_that.outroTitle,_that.era,_that.builder
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String intro,  String outro,  String? outroTitle,  String? era,  String? builder,  String? teaser)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String intro,  String outro,  String? outroTitle,  String? era,  String? builder,  String? teaser,  String? more)  $default,) {final _that = this;
 switch (_that) {
 case _LevelStory():
-return $default(_that.intro,_that.outro,_that.outroTitle,_that.era,_that.builder,_that.teaser);case _:
+return $default(_that.intro,_that.outro,_that.outroTitle,_that.era,_that.builder,_that.teaser,_that.more);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2080,10 +2083,10 @@ return $default(_that.intro,_that.outro,_that.outroTitle,_that.era,_that.builder
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String intro,  String outro,  String? outroTitle,  String? era,  String? builder,  String? teaser)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String intro,  String outro,  String? outroTitle,  String? era,  String? builder,  String? teaser,  String? more)?  $default,) {final _that = this;
 switch (_that) {
 case _LevelStory() when $default != null:
-return $default(_that.intro,_that.outro,_that.outroTitle,_that.era,_that.builder,_that.teaser);case _:
+return $default(_that.intro,_that.outro,_that.outroTitle,_that.era,_that.builder,_that.teaser,_that.more);case _:
   return null;
 
 }
@@ -2095,7 +2098,7 @@ return $default(_that.intro,_that.outro,_that.outroTitle,_that.era,_that.builder
 @JsonSerializable()
 
 class _LevelStory implements LevelStory {
-  const _LevelStory({required this.intro, required this.outro, this.outroTitle, this.era, this.builder, this.teaser});
+  const _LevelStory({required this.intro, required this.outro, this.outroTitle, this.era, this.builder, this.teaser, this.more});
   factory _LevelStory.fromJson(Map<String, dynamic> json) => _$LevelStoryFromJson(json);
 
 @override final  String intro;
@@ -2108,6 +2111,9 @@ class _LevelStory implements LevelStory {
 /// A question that makes the player curious, shown with [era] at the
 /// end of the level before this one. It does not give the place away.
 @override final  String? teaser;
+/// A little-known thing about the place, for those who tap it on the map
+/// once it is finished.
+@override final  String? more;
 
 /// Create a copy of LevelStory
 /// with the given fields replaced by the non-null parameter values.
@@ -2122,18 +2128,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelStory&&(identical(other.intro, intro) || other.intro == intro)&&(identical(other.outro, outro) || other.outro == outro)&&(identical(other.outroTitle, outroTitle) || other.outroTitle == outroTitle)&&(identical(other.era, era) || other.era == era)&&(identical(other.builder, builder) || other.builder == builder)&&(identical(other.teaser, teaser) || other.teaser == teaser));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelStory&&(identical(other.intro, intro) || other.intro == intro)&&(identical(other.outro, outro) || other.outro == outro)&&(identical(other.outroTitle, outroTitle) || other.outroTitle == outroTitle)&&(identical(other.era, era) || other.era == era)&&(identical(other.builder, builder) || other.builder == builder)&&(identical(other.teaser, teaser) || other.teaser == teaser)&&(identical(other.more, more) || other.more == more));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,intro,outro,outroTitle,era,builder,teaser);
+    return Object.hash(runtimeType,intro,outro,outroTitle,era,builder,teaser,more);
 }
 
 @override
 String toString() {
-    return 'LevelStory(intro: $intro, outro: $outro, outroTitle: $outroTitle, era: $era, builder: $builder, teaser: $teaser)';
+    return 'LevelStory(intro: $intro, outro: $outro, outroTitle: $outroTitle, era: $era, builder: $builder, teaser: $teaser, more: $more)';
 }
 
 
@@ -2144,7 +2150,7 @@ abstract mixin class _$LevelStoryCopyWith<$Res> implements $LevelStoryCopyWith<$
   factory _$LevelStoryCopyWith(_LevelStory value, $Res Function(_LevelStory) _then) = __$LevelStoryCopyWithImpl;
 @override @useResult
 $Res call({
- String intro, String outro, String? outroTitle, String? era, String? builder, String? teaser
+ String intro, String outro, String? outroTitle, String? era, String? builder, String? teaser, String? more
 });
 
 
@@ -2161,7 +2167,7 @@ class __$LevelStoryCopyWithImpl<$Res>
 
 /// Create a copy of LevelStory
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? intro = null,Object? outro = null,Object? outroTitle = freezed,Object? era = freezed,Object? builder = freezed,Object? teaser = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? intro = null,Object? outro = null,Object? outroTitle = freezed,Object? era = freezed,Object? builder = freezed,Object? teaser = freezed,Object? more = freezed,}) {
   return _then(_LevelStory(
 intro: null == intro ? _self.intro : intro // ignore: cast_nullable_to_non_nullable
 as String,outro: null == outro ? _self.outro : outro // ignore: cast_nullable_to_non_nullable
@@ -2169,6 +2175,7 @@ as String,outroTitle: freezed == outroTitle ? _self.outroTitle : outroTitle // i
 as String?,era: freezed == era ? _self.era : era // ignore: cast_nullable_to_non_nullable
 as String?,builder: freezed == builder ? _self.builder : builder // ignore: cast_nullable_to_non_nullable
 as String?,teaser: freezed == teaser ? _self.teaser : teaser // ignore: cast_nullable_to_non_nullable
+as String?,more: freezed == more ? _self.more : more // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

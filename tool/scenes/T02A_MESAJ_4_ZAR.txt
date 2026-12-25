@@ -1,0 +1,30 @@
+Edit the attached picture (T02A FULL, the final one), never a new drawing.
+Change only one thing: the white die in the wooden tray of stones. Every
+other object, stone, leaf and shadow stays exactly as it is, pixel for
+pixel.
+
+The die is much too small, and its dots are smeared into spots, so that
+nobody can recognize it.
+
+Draw it again in the same place, in the right half of the tray, among the
+white marble pieces:
+- one single die, almost twice as large as now: about 1/14 of the picture's
+  width across
+- a clean true cube with slightly rounded edges and three visible faces, its
+  corner turned to the viewer
+- on each visible face perfectly round, dark, evenly placed, clearly
+  separate dots: five dots on the top face, three dots on the left face, one
+  dot on the right face. No spots, no smears, no cracks across the dots
+- perfectly sharp, as sharp as the stones beside it, no blur
+- old and in the light of the place: ivory a little yellowed and worn at the
+  edges, the same soft warm light and the same brightness as the marble
+  beside it, a soft shadow in the tray, not shining white
+- it stands on top of the stones; one small marble chip covers only its
+  lowest corner. All three faces and all dots stay free
+
+The old die is gone: there is exactly one die in the picture. Its cube
+shape and its dots can be read at first glance when one looks right at it.
+No glow, no outline.
+
+Same camera, same framing, tall vertical 9:16, highest resolution,
+realistic like a photograph.

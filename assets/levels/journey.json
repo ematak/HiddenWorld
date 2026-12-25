@@ -8,7 +8,7 @@
       "map": { "picture": "assets/images/maps/istanbul.jpg", "depth": "assets/images/maps/istanbul_depth.png", "width": 1000, "height": 1778 },
       "landmarks": [
         { "title": "Dikilitaş", "era": "MS 390", "marker": [500, 1392], "below": true, "middle": [500, 1300], "road": [[500, 1405]], "stops": 1, "levels": ["t01a"] },
-        { "title": "Yerebatan Sarnıcı", "era": "6. yüzyıl", "marker": [262, 950], "middle": [255, 1015], "road": [[400, 1260], [395, 1170], [330, 1112]], "stops": 2, "levels": [] },
+        { "title": "Yerebatan Sarnıcı", "era": "6. yüzyıl", "marker": [262, 950], "middle": [255, 1015], "road": [[400, 1260], [395, 1170], [330, 1112]], "stops": 2, "levels": ["t02a", "t02b"] },
         { "title": "İbrahim Paşa Sarayı", "era": "16. yüzyıl", "marker": [232, 1150], "middle": [235, 1250], "road": [[400, 1150], [425, 1270], [335, 1345]], "stops": 2, "levels": [] },
         { "title": "Arasta Çarşısı", "era": "17. yüzyıl", "marker": [700, 1345], "middle": [715, 1455], "road": [[390, 1425], [520, 1420], [600, 1385], [680, 1440]], "stops": 2, "levels": [] },
         { "title": "Alman Çeşmesi", "era": "1901", "marker": [497, 1030], "middle": [497, 1105], "road": [[605, 1360], [590, 1230], [500, 1190]], "stops": 1, "levels": ["t01b"] },

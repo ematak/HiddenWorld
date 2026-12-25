@@ -9227,6 +9227,7 @@
           "era": "MS 390",
           "builder": "Diktiren: İmparator I. Theodosius",
           "teaser": "3.500 yaşında dev bir taş, Mısır'dan İstanbul'a nasıl geldi?",
+          "more": "Kaidesindeki iki yazıt anlaşamıyor: Yunancası taşın 32 günde, Latincesi 30 günde dikildiğini söyler.",
           "objects": [
             {
               "id": "simit",
@@ -9464,6 +9465,467 @@
           ]
         },
         {
+          "id": "t02a",
+          "title": "Yerebatan Sarnıcı",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "keep_empty": true,
+          "from_picture": [
+            [
+              "die.jpg",
+              950,
+              2248,
+              1025,
+              2325
+            ]
+          ],
+          "intro": "Yerin altında, sudan yükselen sütunlarla dolu bir salondasın. Sağdaki sütuna iyi bak: üzeri göz ve gözyaşı desenleriyle kaplı.",
+          "outroTitle": "Yerebatan Sarnıcı",
+          "outro": "Saray gibi görünse de burası dev bir su deposuydu. 336 sütunun çoğu daha eski yapılardan getirildi.",
+          "close": 14,
+          "era": "6. yüzyıl",
+          "builder": "Yaptıran: İmparator I. Justinianus",
+          "teaser": "Mahalleli, evinin altından kovayla su çekiyor, balık tutuyordu. Aşağıda ne vardı?",
+          "more": "1540'larda gezgin Gyllius burayı bir evin altından girerek buldu. Sütunların arasında kayıkla gezdi, suda yüzen balıkları gördü.",
+          "objects": [
+            {
+              "id": "green_parrot",
+              "name": "Yeşil papağan",
+              "at": [
+                194,
+                320
+              ]
+            },
+            {
+              "id": "theater_mask",
+              "name": "Tiyatro maskesi",
+              "at": [
+                1285,
+                575
+              ]
+            },
+            {
+              "id": "red_fox",
+              "name": "Uyuyan tilki",
+              "at": [
+                483,
+                1662
+              ]
+            },
+            {
+              "id": "green_frog",
+              "name": "Kurbağa",
+              "at": [
+                1428,
+                2500
+              ]
+            },
+            {
+              "id": "carp",
+              "name": "Sazan balığı",
+              "at": [
+                775,
+                1920
+              ],
+              "threshold": 0.035,
+              "box": [
+                700,
+                1855,
+                850,
+                1975
+              ]
+            },
+            {
+              "id": "iron_helmet",
+              "name": "Demir miğfer",
+              "at": [
+                82,
+                1582
+              ]
+            },
+            {
+              "id": "rag_doll",
+              "name": "Bez bebek",
+              "at": [
+                136,
+                1792
+              ]
+            },
+            {
+              "id": "leather_sandal",
+              "name": "Deri sandalet",
+              "at": [
+                1398,
+                2029
+              ]
+            },
+            {
+              "id": "marble_hand",
+              "name": "Mermer el",
+              "at": [
+                374,
+                2369
+              ]
+            },
+            {
+              "id": "white_swan",
+              "name": "Kuğu",
+              "at": [
+                537,
+                2101
+              ]
+            },
+            {
+              "id": "starfish",
+              "name": "Denizyıldızı",
+              "at": [
+                1255,
+                2292
+              ]
+            },
+            {
+              "id": "green_pear",
+              "name": "Armut",
+              "at": [
+                125,
+                2546
+              ]
+            },
+            {
+              "id": "clay_oil_lamp",
+              "name": "Kandil",
+              "at": [
+                751,
+                2546
+              ]
+            },
+            {
+              "id": "slingshot",
+              "name": "Sapan",
+              "at": [
+                1115,
+                2532
+              ]
+            },
+            {
+              "id": "bread_loaf",
+              "name": "Ekmek",
+              "at": [
+                1466,
+                2160
+              ]
+            },
+            {
+              "id": "brown_bat",
+              "name": "Yarasa",
+              "at": [
+                767,
+                506
+              ]
+            },
+            {
+              "id": "stone_seahorse",
+              "name": "Denizatı",
+              "at": [
+                456,
+                881
+              ]
+            },
+            {
+              "id": "iron_scissors",
+              "name": "Eski makas",
+              "at": [
+                721,
+                830
+              ]
+            },
+            {
+              "id": "wool_sock",
+              "name": "Kırmızı çorap",
+              "at": [
+                1350,
+                356
+              ]
+            },
+            {
+              "id": "red_crab",
+              "name": "Yengeç",
+              "at": [
+                1020,
+                1927
+              ]
+            },
+            {
+              "id": "brass_goblet",
+              "name": "Pirinç kadeh",
+              "at": [
+                1119,
+                1792
+              ]
+            },
+            {
+              "id": "toy_sailboat",
+              "name": "Yelkenli",
+              "at": [
+                802,
+                1571
+              ]
+            },
+            {
+              "id": "snail",
+              "name": "Salyangoz",
+              "at": [
+                1319,
+                1371
+              ]
+            },
+            {
+              "id": "white_die",
+              "name": "Oyun zarı",
+              "at": [
+                989,
+                2285
+              ]
+            },
+            {
+              "id": "brown_mushroom",
+              "name": "Mantar",
+              "at": [
+                120,
+                2111
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t02b",
+          "title": "Medusa Başları",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "keep_empty": true,
+          "intro": "Sarnıcın en uzak köşesinde iki dev taş yüz sütunları sırtında taşıyor. Efsaneye göre Medusa'nın gözüne bakan taşa dönermiş.",
+          "outroTitle": "Medusa Başları",
+          "outro": "Başlardan biri yan, biri baş aşağı. Nedeni kesin bilinmiyor; eski bir Roma yapısından getirildikleri düşünülüyor.",
+          "close": 14,
+          "era": "6. yüzyıl",
+          "builder": "Yaptıran: İmparator I. Justinianus",
+          "teaser": "Taştan bir yüz, yüzyıllardır baş aşağı duruyor. Onu böyle kim, neden koydu?",
+          "more": "Başlar uzun süre çamurun altındaydı. 1985-1987 arasındaki büyük temizlikte çamur boşaltılınca ortaya çıktılar.",
+          "objects": [
+            {
+              "id": "marionette",
+              "name": "İpli kukla",
+              "at": [
+                728,
+                320
+              ]
+            },
+            {
+              "id": "stone_elephant",
+              "name": "Fil",
+              "at": [
+                1170,
+                632
+              ]
+            },
+            {
+              "id": "wicker_basket",
+              "name": "Hasır sepet",
+              "at": [
+                170,
+                728
+              ],
+              "threshold": 0.035,
+              "box": [
+                112,
+                645,
+                230,
+                800
+              ]
+            },
+            {
+              "id": "leather_football",
+              "name": "Deri top",
+              "at": [
+                1408,
+                1329
+              ]
+            },
+            {
+              "id": "black_raven",
+              "name": "Karga",
+              "at": [
+                242,
+                1265
+              ]
+            },
+            {
+              "id": "clothes_iron",
+              "name": "Eski ütü",
+              "at": [
+                819,
+                1292
+              ]
+            },
+            {
+              "id": "ballet_shoe",
+              "name": "Bale ayakkabısı",
+              "at": [
+                65,
+                1602
+              ]
+            },
+            {
+              "id": "grey_octopus",
+              "name": "Ahtapot",
+              "at": [
+                1204,
+                1584
+              ]
+            },
+            {
+              "id": "boxing_glove",
+              "name": "Boks eldiveni",
+              "at": [
+                1374,
+                1642
+              ]
+            },
+            {
+              "id": "rusty_anchor",
+              "name": "Çapa",
+              "at": [
+                1054,
+                1890
+              ]
+            },
+            {
+              "id": "stone_hippo",
+              "name": "Su aygırı",
+              "at": [
+                1163,
+                2024
+              ]
+            },
+            {
+              "id": "artichoke",
+              "name": "Enginar",
+              "at": [
+                1465,
+                2006
+              ]
+            },
+            {
+              "id": "binoculars",
+              "name": "Dürbün",
+              "at": [
+                469,
+                2312
+              ]
+            },
+            {
+              "id": "toy_dinosaur",
+              "name": "Dinozor",
+              "at": [
+                1387,
+                1904
+              ]
+            },
+            {
+              "id": "wooden_clog",
+              "name": "Tahta ayakkabı",
+              "at": [
+                113,
+                2346
+              ]
+            },
+            {
+              "id": "wool_ball",
+              "name": "Yün yumağı",
+              "at": [
+                968,
+                602
+              ]
+            },
+            {
+              "id": "coat_hanger",
+              "name": "Askı",
+              "at": [
+                840,
+                752
+              ]
+            },
+            {
+              "id": "harmonica",
+              "name": "Mızıka",
+              "at": [
+                641,
+                923
+              ]
+            },
+            {
+              "id": "green_caterpillar",
+              "name": "Tırtıl",
+              "at": [
+                258,
+                960
+              ]
+            },
+            {
+              "id": "red_apple",
+              "name": "Elma",
+              "at": [
+                978,
+                2030
+              ]
+            },
+            {
+              "id": "carrot",
+              "name": "Havuç",
+              "at": [
+                914,
+                1489
+              ]
+            },
+            {
+              "id": "goldfish",
+              "name": "Japon balığı",
+              "at": [
+                734,
+                2142
+              ]
+            },
+            {
+              "id": "walnut",
+              "name": "Ceviz",
+              "at": [
+                227,
+                2162
+              ]
+            },
+            {
+              "id": "pretzel",
+              "name": "Tuzlu kraker",
+              "at": [
+                812,
+                2411
+              ]
+            },
+            {
+              "id": "grey_mouse",
+              "name": "Gri fare",
+              "at": [
+                1340,
+                2128
+              ]
+            }
+          ]
+        },
+        {
           "id": "t01b",
           "title": "Alman Çeşmesi",
           "vivid": 0,
@@ -9487,6 +9949,7 @@
           "era": "1901",
           "builder": "Yaptıran: İmparator II. Wilhelm",
           "teaser": "Uzak bir ülkeden parça parça bir armağan geldi. Kim, neden gönderdi?",
+          "more": "Açılışı 1 Eylül 1900'e planlanmıştı. Yetişmeyince 27 Ocak 1901'e, II. Wilhelm'in doğum gününe kaldı.",
           "objects": [
             {
               "id": "bird_nest",

@@ -45,6 +45,7 @@ class _Levels implements LevelRepository {
       era: 'Yıl $id',
       builder: 'Yapan $id',
       teaser: 'Soru $id',
+      more: 'Az bilinen $id',
     ),
   );
 }
@@ -81,6 +82,7 @@ void main() {
     bool still = true,
     bool welcomed = true,
     FakeSettingsRepository? settings,
+    List<Landmark>? landmarks,
   }) async {
     final progress = FakeProgressRepository(
       progress: {
@@ -118,12 +120,14 @@ void main() {
                     marker: Offset(0.5, 0.4),
                     middle: Offset(0.5, 0.45),
                   ),
-                  landmarks: [
-                    landmark('A', ['a']),
-                    landmark('B', ['b']),
-                    landmark('C', ['c']),
-                    landmark('D', []),
-                  ],
+                  landmarks:
+                      landmarks ??
+                      [
+                        landmark('A', ['a']),
+                        landmark('B', ['b']),
+                        landmark('C', ['c']),
+                        landmark('D', []),
+                      ],
                 ),
                 const JourneyPlace(
                   title: 'Efes',
@@ -190,9 +194,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Bilgi a'), findsOneWidget);
     expect(find.text('Yapan a'), findsOneWidget);
+    expect(find.text('Az bilinen a'), findsOneWidget);
     await tester.tap(find.text('Tamam'));
     await tester.pumpAndSettle();
     expect(find.text('Bilgi a'), findsNothing);
+  });
+
+  testWidgets('a finished level can be played again', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text('A'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bölüm 1'), findsOneWidget);
+    await tester.tap(find.text('Yeniden Oyna'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bölüm a'), findsOneWidget);
+  });
+
+  testWidgets('a place finished in part offers both its levels', (
+    tester,
+  ) async {
+    final half = [
+      landmark('A', ['a', 'b'], stops: 2),
+    ];
+    await pump(tester, landmarks: half);
+    await tester.tap(find.text('Yıl A').first);
+    await tester.pumpAndSettle();
+    // Only what is finished tells its story and can be repeated.
+    expect(find.text('Bilgi a'), findsOneWidget);
+    expect(find.text('Bilgi b'), findsNothing);
+    expect(find.text('Yeniden Oyna'), findsOneWidget);
+    await tester.tap(find.text('Sıradaki Bölüm'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bölüm b'), findsOneWidget);
   });
 
   testWidgets('a locked place says so, the next one opens its level', (

@@ -10,9 +10,19 @@
           "asset": "assets/levels/history/level_01.json"
         },
         {
+          "id": "t02a",
+          "title": "Yerebatan Sarnıcı",
+          "asset": "assets/levels/history/level_02.json"
+        },
+        {
+          "id": "t02b",
+          "title": "Medusa Başları",
+          "asset": "assets/levels/history/level_03.json"
+        },
+        {
           "id": "t01b",
           "title": "Alman Çeşmesi",
-          "asset": "assets/levels/history/level_02.json"
+          "asset": "assets/levels/history/level_04.json"
         },
         {
           "id": "s12_r1",
@@ -33,7 +43,13 @@
             "small_globe",
             "brass_telescope",
             "candlestick",
-            "feather_quill"
+            "feather_quill",
+            "ink_bottle",
+            "rolled_map",
+            "desk_bell",
+            "letter_opener",
+            "lion_bookend",
+            "candle_snuffer"
           ]
         },
         {
@@ -77,13 +93,7 @@
             "raccoon",
             "butterfly_net",
             "hedgehog",
-            "rabbit",
-            "tin_mug",
-            "fishing_lure",
-            "granola_bar",
-            "ukulele",
-            "trail_map",
-            "marshmallow"
+            "rabbit"
           ]
         },
         {
@@ -149,7 +159,17 @@
             "bell",
             "lantern",
             "crown",
-            "rubber_duck"
+            "rubber_duck",
+            "hourglass",
+            "compass",
+            "bottle",
+            "boot",
+            "goblet",
+            "pirate_hat",
+            "pocket_watch",
+            "gold_bag",
+            "diving_helmet",
+            "sand_dollar"
           ]
         },
         {
@@ -193,17 +213,7 @@
             "trowel",
             "frog",
             "hourglass",
-            "bicycle_bell",
-            "garden_glove",
-            "wooden_spoon",
-            "ladybug",
-            "whistle",
-            "kettle",
-            "pinwheel",
-            "yarn",
-            "bee",
-            "teacup",
-            "snail"
+            "bicycle_bell"
           ]
         },
         {
@@ -269,7 +279,13 @@
             "oil_can",
             "trilby_hat",
             "saxophone",
-            "signal_flag"
+            "signal_flag",
+            "lipstick",
+            "dachshund",
+            "glove",
+            "souvenir_plate",
+            "luggage_tag",
+            "postcard"
           ]
         },
         {
@@ -313,13 +329,7 @@
             "treasure_chest",
             "ship_in_bottle",
             "sea_turtle",
-            "seashell",
-            "parrot",
-            "spyglass",
-            "tricorn_hat",
-            "cannonball",
-            "cutlass",
-            "gold_coin"
+            "seashell"
           ]
         },
         {
@@ -385,7 +395,17 @@
             "snow_globe",
             "woolly_hat",
             "orange",
-            "feather"
+            "feather",
+            "scarf",
+            "brass_bell",
+            "sled",
+            "teapot",
+            "glasses",
+            "compass",
+            "toy_fox",
+            "ice_skate",
+            "harmonica",
+            "cinnamon"
           ]
         },
         {
@@ -429,17 +449,7 @@
             "glasses",
             "flashlight",
             "harmonica",
-            "toy_airplane",
-            "crown",
-            "yo_yo",
-            "binoculars",
-            "pocket_watch",
-            "baseball",
-            "magnifier",
-            "teddy_bear",
-            "owl",
-            "teacup",
-            "slingshot"
+            "toy_airplane"
           ]
         },
         {
@@ -491,12 +501,6 @@
           "title": "Eski Kütüphane",
           "asset": "assets/levels/scenes/level_12.json",
           "find": [
-            "ink_bottle",
-            "rolled_map",
-            "desk_bell",
-            "letter_opener",
-            "lion_bookend",
-            "candle_snuffer",
             "biscuit",
             "card_drawer",
             "paper_boat",
@@ -508,7 +512,16 @@
             "ribbon_bookmark",
             "sealed_envelope",
             "owl_figurine",
-            "slipper"
+            "slipper",
+            "chess_knight",
+            "wax_seal",
+            "pencil",
+            "small_globe",
+            "brass_telescope",
+            "candlestick",
+            "feather_quill",
+            "ink_bottle",
+            "rolled_map"
           ],
           "mirror": true
         },
@@ -517,6 +530,12 @@
           "title": "Göl Kenarında Kamp",
           "asset": "assets/levels/scenes/level_15.json",
           "find": [
+            "tin_mug",
+            "fishing_lure",
+            "granola_bar",
+            "ukulele",
+            "trail_map",
+            "marshmallow",
             "bug_spray",
             "hiking_boot",
             "corn_cob",
@@ -528,13 +547,7 @@
             "sleeping_bag",
             "playing_card",
             "dragonfly",
-            "beaver",
-            "mallard_duck",
-            "flashlight",
-            "fishing_hat",
-            "raccoon",
-            "butterfly_net",
-            "hedgehog"
+            "beaver"
           ],
           "mirror": true
         },
@@ -560,10 +573,7 @@
             "gramophone",
             "lace_fan",
             "slide_rule",
-            "fountain_pen",
-            "wind_up_bird",
-            "rotary_phone",
-            "silver_spoon"
+            "fountain_pen"
           ],
           "mirror": true
         },
@@ -624,6 +634,16 @@
           "title": "Manav",
           "asset": "assets/levels/scenes/level_02.json",
           "find": [
+            "garden_glove",
+            "wooden_spoon",
+            "ladybug",
+            "whistle",
+            "kettle",
+            "pinwheel",
+            "yarn",
+            "bee",
+            "teacup",
+            "snail",
             "paintbrush",
             "scissors",
             "birdhouse",
@@ -638,10 +658,33 @@
             "trowel",
             "frog",
             "hourglass",
-            "bicycle_bell",
-            "garden_glove",
-            "wooden_spoon",
-            "ladybug"
+            "bicycle_bell"
+          ],
+          "mirror": true
+        },
+        {
+          "id": "s11_r2",
+          "title": "Büyükannenin Mutfağı",
+          "asset": "assets/levels/scenes/level_11.json",
+          "find": [
+            "carrot",
+            "milk_bottle",
+            "oven_mitt",
+            "sleeping_cat",
+            "honey_dipper",
+            "salt_shaker",
+            "thimble",
+            "recipe_box",
+            "butterfly",
+            "star_cookie_cutter",
+            "egg_whisk",
+            "reading_glasses",
+            "teapot",
+            "cheese",
+            "kitchen_scale",
+            "old_radio",
+            "lemon_squeezer",
+            "ball_of_yarn"
           ],
           "mirror": true
         },
@@ -668,39 +711,6 @@
             "compass",
             "bow",
             "heart_key"
-          ],
-          "mirror": true
-        },
-        {
-          "id": "s11_r2",
-          "title": "Büyükannenin Mutfağı",
-          "asset": "assets/levels/scenes/level_11.json",
-          "find": [
-            "carrot",
-            "milk_bottle",
-            "oven_mitt",
-            "sleeping_cat",
-            "honey_dipper",
-            "salt_shaker",
-            "thimble",
-            "recipe_box",
-            "butterfly",
-            "star_cookie_cutter",
-            "egg_whisk",
-            "reading_glasses",
-            "teapot",
-            "cheese",
-            "kitchen_scale",
-            "old_radio",
-            "lemon_squeezer",
-            "ball_of_yarn",
-            "egg",
-            "knitting_needles",
-            "egg_timer",
-            "mouse",
-            "walnut",
-            "coffee_grinder",
-            "cherry"
           ],
           "mirror": true
         },
@@ -761,16 +771,6 @@
           "title": "Karlı Dağ Evi",
           "asset": "assets/levels/scenes/level_09.json",
           "find": [
-            "scarf",
-            "brass_bell",
-            "sled",
-            "teapot",
-            "glasses",
-            "compass",
-            "toy_fox",
-            "ice_skate",
-            "harmonica",
-            "cinnamon",
             "acorn",
             "snowman",
             "lantern",
@@ -778,7 +778,20 @@
             "reindeer",
             "pinecone",
             "mitten",
-            "golden_key"
+            "golden_key",
+            "alarm_clock",
+            "wooden_spoon",
+            "kettle",
+            "snow_globe",
+            "woolly_hat",
+            "orange",
+            "feather",
+            "scarf",
+            "brass_bell",
+            "sled",
+            "teapot",
+            "glasses",
+            "compass"
           ],
           "mirror": true
         },
@@ -787,6 +800,12 @@
           "title": "Korsan Limanı",
           "asset": "assets/levels/scenes/level_14.json",
           "find": [
+            "parrot",
+            "spyglass",
+            "tricorn_hat",
+            "cannonball",
+            "cutlass",
+            "gold_coin",
             "black_flag",
             "pirate_earring",
             "banana",
@@ -798,13 +817,7 @@
             "hook",
             "powder_horn",
             "oar",
-            "dice_cup",
-            "flying_fish",
-            "monkey",
-            "treasure_chest",
-            "ship_in_bottle",
-            "sea_turtle",
-            "seashell"
+            "dice_cup"
           ],
           "mirror": true
         },
@@ -813,6 +826,16 @@
           "title": "Orman Ağaç Evi",
           "asset": "assets/levels/scenes/level_06.json",
           "find": [
+            "crown",
+            "yo_yo",
+            "binoculars",
+            "pocket_watch",
+            "baseball",
+            "magnifier",
+            "teddy_bear",
+            "owl",
+            "teacup",
+            "slingshot",
             "alarm_clock",
             "paper_boat",
             "golden_key",
@@ -820,20 +843,7 @@
             "sneaker",
             "rubber_duck",
             "umbrella",
-            "paintbrush",
-            "compass",
-            "frog",
-            "kite",
-            "glasses",
-            "flashlight",
-            "harmonica",
-            "toy_airplane",
-            "crown",
-            "yo_yo",
-            "binoculars",
-            "pocket_watch",
-            "baseball",
-            "magnifier"
+            "paintbrush"
           ],
           "mirror": true
         },
@@ -911,7 +921,14 @@
             "fish",
             "binoculars",
             "conch",
-            "anchor"
+            "anchor",
+            "camera",
+            "flip_flop",
+            "fan",
+            "turtle",
+            "heart_glasses",
+            "postcard",
+            "sunscreen"
           ],
           "mirror": true
         },
@@ -920,12 +937,6 @@
           "title": "Eski Tren Garı",
           "asset": "assets/levels/scenes/level_20.json",
           "find": [
-            "lipstick",
-            "dachshund",
-            "glove",
-            "souvenir_plate",
-            "luggage_tag",
-            "postcard",
             "conductor_cap",
             "bow_tie",
             "sandwich",
@@ -937,7 +948,13 @@
             "pigeon",
             "railway_lantern",
             "postage_stamp",
-            "baby_rattle"
+            "baby_rattle",
+            "travel_pillow",
+            "bouquet",
+            "train_ticket",
+            "oil_can",
+            "trilby_hat",
+            "saxophone"
           ],
           "mirror": true
         },
@@ -946,16 +963,6 @@
           "title": "Batık Gemi",
           "asset": "assets/levels/scenes/level_08.json",
           "find": [
-            "hourglass",
-            "compass",
-            "bottle",
-            "boot",
-            "goblet",
-            "pirate_hat",
-            "pocket_watch",
-            "gold_bag",
-            "diving_helmet",
-            "sand_dollar",
             "starfish",
             "dagger",
             "trident",
@@ -970,7 +977,10 @@
             "bell",
             "lantern",
             "crown",
-            "rubber_duck"
+            "rubber_duck",
+            "hourglass",
+            "compass",
+            "bottle"
           ],
           "mirror": true
         },
@@ -1191,7 +1201,11 @@
             "dragon_scale",
             "wizard_staff",
             "black_cat",
-            "magic_beans"
+            "magic_beans",
+            "salamander",
+            "ladle",
+            "raven",
+            "horseshoe"
           ]
         },
         {
@@ -1225,33 +1239,29 @@
         {
           "id": "s05_r3",
           "title": "Çizgi Film Stüdyosu",
-          "asset": "assets/levels/scenes/level_05.json",
+          "asset": "assets/levels/variants/level_05.json",
           "find": [
-            "cactus",
-            "yo_yo",
-            "mug",
-            "tape_measure",
-            "snow_globe",
-            "bow_tie",
-            "donut",
-            "pizza",
-            "paper_crane",
-            "camera",
-            "baseball",
-            "glasses",
-            "magnifier",
-            "kite",
-            "banana",
-            "light_bulb",
-            "headphones",
-            "alarm_clock",
-            "toy_rocket",
-            "trophy",
-            "skateboard",
-            "rubber_duck",
-            "sneaker",
-            "golden_key",
-            "sock"
+            "keyboard",
+            "glue_stick",
+            "basketball",
+            "scooter",
+            "flip_book",
+            "highlighter",
+            "joystick",
+            "push_pin",
+            "hamster",
+            "paint_palette",
+            "drawing_tablet",
+            "noodle_cup",
+            "origami_star",
+            "hoodie",
+            "lava_lamp",
+            "protractor",
+            "plush_monster",
+            "computer_mouse",
+            "boxing_glove",
+            "goldfish_bowl",
+            "taco"
           ]
         },
         {
@@ -1475,7 +1485,11 @@
             "coconut",
             "eel",
             "mermaid_figurehead",
-            "stingray"
+            "stingray",
+            "big_ruby",
+            "pirate_cat",
+            "pirate_drum",
+            "cheese_wedge"
           ]
         },
         {
@@ -1531,11 +1545,7 @@
             "spotlight",
             "rubber_chicken",
             "feather_headband",
-            "astronaut_helmet",
-            "sheet_music",
-            "baton",
-            "metronome",
-            "autograph_book"
+            "astronaut_helmet"
           ]
         },
         {
@@ -1632,10 +1642,6 @@
           "title": "Büyücü Kulesi",
           "asset": "assets/levels/variants/level_13.json",
           "find": [
-            "salamander",
-            "ladle",
-            "raven",
-            "horseshoe",
             "patched_pillow",
             "broomstick",
             "dream_catcher",
@@ -1656,7 +1662,11 @@
             "dragon_scale",
             "wizard_staff",
             "black_cat",
-            "magic_beans"
+            "magic_beans",
+            "salamander",
+            "ladle",
+            "raven",
+            "horseshoe"
           ],
           "mirror": true
         },
@@ -1795,6 +1805,8 @@
           "title": "Çizgi Film Stüdyosu",
           "asset": "assets/levels/variants/level_05.json",
           "find": [
+            "soda_can",
+            "film_canister",
             "keyboard",
             "glue_stick",
             "basketball",
@@ -1815,9 +1827,7 @@
             "computer_mouse",
             "boxing_glove",
             "goldfish_bowl",
-            "taco",
-            "soda_can",
-            "film_canister"
+            "taco"
           ],
           "mirror": true
         },
@@ -2120,6 +2130,10 @@
           "title": "Sinema Lobisi",
           "asset": "assets/levels/variants/level_04.json",
           "find": [
+            "sheet_music",
+            "baton",
+            "metronome",
+            "autograph_book",
             "ticket_roll",
             "nachos",
             "high_heel",
@@ -2140,11 +2154,7 @@
             "spotlight",
             "rubber_chicken",
             "feather_headband",
-            "astronaut_helmet",
-            "sheet_music",
-            "baton",
-            "metronome",
-            "autograph_book"
+            "astronaut_helmet"
           ],
           "mirror": true
         },
@@ -2219,10 +2229,6 @@
           "title": "Korsan Limanı",
           "asset": "assets/levels/variants/level_14.json",
           "find": [
-            "big_ruby",
-            "pirate_cat",
-            "pirate_drum",
-            "cheese_wedge",
             "sand_dollar",
             "sea_biscuit",
             "harpoon",
@@ -2243,7 +2249,11 @@
             "coconut",
             "eel",
             "mermaid_figurehead",
-            "stingray"
+            "stingray",
+            "big_ruby",
+            "pirate_cat",
+            "pirate_drum",
+            "cheese_wedge"
           ],
           "mirror": true
         }

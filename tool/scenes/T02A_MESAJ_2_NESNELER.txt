@@ -1,0 +1,67 @@
+T02A FULL
+
+Edit the T02A EMPTY picture you just drew (the last, richer one), never a new
+drawing: the building, the camera, the light, the water and every stone and
+leaf stay exactly as they are, pixel for pixel. Hide these 25 objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the
+same color and the same brightness as what is right around it, and stones,
+leaves, moss, canvas or roots cover a part of it. No object lies open on top
+of a clean surface. A player who looks at the whole picture sees only
+the old
+water hall and no object at all; only when searching place by place does
+the player find them.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5
+(right). Each object is in its own place:
+1. green parrot - row 1, place 1, hanging ferns in the daylight: sitting among them, the same green, a third covered by ferns
+2. marble theater mask - row 2, place 5, capital of the column with the carved eyes: smiling mask of the same grey stone, among the carved stone leaves
+3. sleeping red fox - row 4, place 2, heap of bricks: curled up on its left side between the bricks, the same brick red
+4. green frog - row 5, place 5, right front corner: sitting in the moss, the same moss green
+5. carp - row 4, place 3, middle of the water: one single fish under the surface, olive brown like the bottom, seen from above
+6. iron helmet - row 3, place 1, grey rocks at the far left edge beside the walkway: old, dull grey, lying among the rocks
+7. rag doll - row 4, place 1, wooden crate: of beige linen like the canvas, sunk into its folds up to the chest
+8. leather sandal - row 4, place 5, pile of planks at the right: one single sandal, wood brown, half under the coil of rope
+9. white marble hand - row 5, place 2, marble chips at the front left: a hand broken off a statue, lying among the white chips
+10. white porcelain swan - row 4, place 2, broken capital: sitting on the side of the fallen capital, half behind its stone leaves
+11. orange starfish - row 5, place 4, wet leaves to the right of the tray: brown orange, among the leaves of the same color
+12. green pear - row 5, place 1, left front corner: lying in the moss, the same dull green, half sunk in
+13. clay oil lamp - row 5, place 3, front edge in the middle: small antique lamp with a spout, unlit, the beige brown of the stones, half in the crack between two stones
+14. wooden slingshot - row 5, place 4, front edge, right of the middle: a forked stick with a leather band, among twigs and roots in the crack
+15. loaf of bread - row 4, place 5, right ledge in front of the rope: brown, lying like one more brick beside the big brick
+16. brown bat - row 1, place 3, iron bar across the front arch: hanging upside down with folded wings, the brown of the bricks behind it
+17. stone seahorse - row 2, place 2, capital of the second column on the left: a grey figurine leaning against the carved leaves
+18. old iron scissors - row 2, place 3, iron bar across the second arch: hanging on it by one handle, dark iron
+19. red wool sock - row 1, place 5, slanted iron bar at the upper right: hanging over it, the same brick red as the vault behind
+20. red crab - row 4, place 4, brick pieces in the water at the right edge: sitting on them, dull brick red
+21. brass goblet - row 4, place 4, base stone of the second column on the right: standing against the column, the dull amber brown of the lit stone
+22. wooden toy boat - row 3, place 3, far water in the middle of the aisle: small brown sailing boat, floating in the amber mirror light
+23. big snail - row 3, place 5, column with the carved eyes: its round shell looks like one more carved eye, the same grey green
+24. white die - row 5, place 4, tray of stones: one white cube with black dots, among the white marble pieces, a third covered
+25. brown mushroom - row 4, place 1, left ledge below the crate: growing out of moss and wet leaves, leaf brown
+
+SIZE
+Numbers 1-15 about 1/12 of the picture's width, 16-22 about 1/15, 23-25
+about 1/18. Those high up or far back keep these sizes too, so they can be
+seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by
+  side; at least 1/8 of the picture's width between any two. Nothing else
+  in the picture is of the same kind.
+- Not invisible: about two thirds of each object can be seen, and its shape
+  can be recognized when one looks right at it. No object is at the same
+  time small, flat and of the color of its ground.
+- No object in a black shadow: each one gets enough light to be seen on a
+  small phone in daylight.
+- No bright or pure colors on any object, no glow, no outline, no spotlight,
+  no clear space around an object.
+- They lie in the scene's light, with real shadows, wet where the place is
+  wet. Everything looks real, also toys and figurines.
+- No people, no animals except those in the list, no writing, no numbers.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp
+everywhere. Before you finish, look at the picture as a whole: any object
+that catches the eye at once is wrong; dull its color or let more of what
+lies around cover it. Then go through the 25 lines and count each object:
+exactly one, and none is missing.

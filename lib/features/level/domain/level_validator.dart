@@ -50,6 +50,7 @@ class LevelValidator {
         'era': story.era,
         'builder': story.builder,
         'teaser': story.teaser,
+        'more': story.more,
       };
       for (final MapEntry(:key, :value) in optional.entries) {
         if (value?.trim().isEmpty ?? false) issues.add('story.$key is empty');

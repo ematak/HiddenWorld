@@ -192,6 +192,7 @@ _LevelStory _$LevelStoryFromJson(Map<String, dynamic> json) =>
         era: $checkedConvert('era', (v) => v as String?),
         builder: $checkedConvert('builder', (v) => v as String?),
         teaser: $checkedConvert('teaser', (v) => v as String?),
+        more: $checkedConvert('more', (v) => v as String?),
       );
       return val;
     });
@@ -204,6 +205,7 @@ Map<String, dynamic> _$LevelStoryToJson(_LevelStory instance) =>
       'era': instance.era,
       'builder': instance.builder,
       'teaser': instance.teaser,
+      'more': instance.more,
     };
 
 _NormalizedPoint _$NormalizedPointFromJson(Map<String, dynamic> json) =>

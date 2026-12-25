@@ -1,0 +1,29 @@
+Edit the ATTACHED picture (T02A FULL, the final one), never a new drawing
+and not the last picture you drew: the die in that one is far too big and
+too yellow. Change only one thing: the small white die in the wooden tray of
+stones. Every other object, stone, leaf and shadow stays exactly as it is,
+pixel for pixel.
+
+Replace the small smeared die by a clean one in exactly the same spot, at
+the front right in the tray, beside the flat white marble piece:
+- SMALL: only a little larger than the smeared one, about 1/19 of the
+  picture's width across, no larger than the white marble chips around it.
+  It lies low between the stones, never on top of them, and does not rise
+  above them
+- the color of the marble chips around it: greyish white, a little dirty and
+  worn, the same brightness as they have. Not yellow, not cream, not shining
+- a true cube with slightly rounded edges, turned a little, so that it looks
+  like one more marble chip at first glance
+- its dots tell that it is a die: on the top face three round dots in a
+  diagonal row, on the front face two round dots, on the side face one round
+  dot. Few, round, clearly separate, dark grey, not smeared
+- as sharp as the stones beside it
+- one white marble chip leans against it and covers its lower quarter; the
+  dots stay free
+
+Nothing of the old die remains: there is exactly one die in the picture. A
+player who looks at the whole picture sees only a tray of stones; one who
+looks closely at the tray recognizes the die.
+
+Same camera, same framing, tall vertical 9:16, highest resolution,
+realistic like a photograph.

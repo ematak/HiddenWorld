@@ -1097,7 +1097,7 @@ def import_level(world, number, level):
         "worldId": world["id"],
         "title": level["title"],
         "scene": {"asset": scene_path, "width": w, "height": h},
-        **({"story": {k: level[k] for k in ("intro", "outro", "outroTitle", "era", "builder", "teaser") if k in level}} if "intro" in level else {}),
+        **({"story": {k: level[k] for k in ("intro", "outro", "outroTitle", "era", "builder", "teaser", "more") if k in level}} if "intro" in level else {}),
         "effects": {
             "motes": level.get("motes", 0),
             "glows": [

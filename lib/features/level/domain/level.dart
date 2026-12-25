@@ -158,6 +158,10 @@ abstract class LevelStory with _$LevelStory {
     /// A question that makes the player curious, shown with [era] at the
     /// end of the level before this one. It does not give the place away.
     String? teaser,
+
+    /// A little-known thing about the place, for those who tap it on the map
+    /// once it is finished.
+    String? more,
   }) = _LevelStory;
 
   factory LevelStory.fromJson(Map<String, dynamic> json) =>
