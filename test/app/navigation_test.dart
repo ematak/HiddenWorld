@@ -256,7 +256,6 @@ void main() {
     (tester) async {
       await _pumpApp(tester, FakeLevelRepository());
       expect(find.text('Bölüm 1'), findsOneWidget);
-      expect(find.text('Test Level'), findsOneWidget);
 
       await tester.tap(_play);
       // The game loop never settles: pump frames instead.
@@ -537,7 +536,6 @@ void main() {
       FakeLevelRepository(catalog: _twoLevels),
       progress: progress,
     );
-    expect(find.text('First'), findsOneWidget);
 
     await progress.recordCompletion(
       level: testLevel(),
@@ -547,9 +545,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('First'), findsNothing);
     expect(find.text('Bölüm 2'), findsOneWidget);
-    expect(find.text('Second'), findsOneWidget);
   });
 
   testWidgets('with every level done the small games are left to play', (
@@ -571,10 +567,6 @@ void main() {
       ),
     );
 
-    expect(
-      find.text('Tüm bölümleri bitirdin. Yenileri yakında!'),
-      findsOneWidget,
-    );
     final play = tester.widget<ArtButton>(_play);
     expect(find.text('Yeni yerler yakında'), findsOneWidget);
     expect(play.label, 'Oyunlar');

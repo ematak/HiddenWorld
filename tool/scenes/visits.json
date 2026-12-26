@@ -1,0 +1,115 @@
+{
+  "about": "The levels of Sultanahmet in play order: up the road of the map, again and again, each time with another kind of play. 'of' is the place's picture (levels_drawn.json); a search needs nothing else ('search2' looks for other objects in the same picture, with its own story in levels_drawn.json as <of>2), every other visit tells something new. A level whose pictures are not there yet is left out.",
+  "levels": [
+    { "of": "t04a", "kind": "search" },
+    {
+      "of": "t01a", "kind": "differences",
+      "intro": "Meydandan iki resim, iki an. Dev taş yerinde duruyor ama çevresinde bir şeyler değişmiş: hangileri?",
+      "outro": "Taşın yüzlerindeki hiyeroglifler, Firavun III. Thutmose'un Fırat kıyısında kazandığı zaferi kutlar.",
+      "teaser": "Dev taşın üstü baştan aşağı işaretlerle dolu. Ne anlatıyorlar?",
+      "more": "Kaidenin bir yüzünde taşın dikilişi, bir yüzünde araba yarışı oyulmuş. İmparator Theodosius da sahnenin içinde."
+    },
+    { "of": "t03a", "kind": "search" },
+    {
+      "of": "t01b", "kind": "puzzle",
+      "intro": "Meydanın ucunda yeşil kubbeli bir çeşme var. Parçaları karışmış: yerine koy, kubbenin altındaki sütunları say.",
+      "outro": "Kubbenin içindeki altın mozaiklerde iki hükümdarın işareti yan yana duruyor: II. Abdülhamid'in tuğrası ve II. Wilhelm'in W harfi.",
+      "teaser": "Bir çeşmenin tavanında iki hükümdar yan yana imza attı. Kimler?",
+      "more": "Çeşmenin planını, İmparator Wilhelm'in kendi çizdiği bir taslaktan yola çıkan mimar Max Spitta hazırladı."
+    },
+    {
+      "of": "t02a", "kind": "tiles",
+      "intro": "Meydanın altına iniyorsun. Loş ışıkta sudan yükselen sütunlar sıra sıra uzanıyor, eski eserler taşların üstünde seni bekliyor.",
+      "outro": "Tam 336 sütun var: 12 sıra, her sırada 28 sütun. Hepsi, üstündeki şehre su saklayan dev salonun tavanını taşıyor.",
+      "teaser": "Bir şehrin altında, sıra sıra dizilmiş yüzlerce sütun var. Tam kaç tane?",
+      "more": "Yerebatan'a \"Bazilika Sarnıcı\" da denir. Adı, bir zamanlar burada duran büyük bazilikadan gelir."
+    },
+    { "of": "t04b", "kind": "search" },
+    {
+      "of": "t03b", "kind": "differences",
+      "intro": "Halı salonundan iki resim. Desenler gözünü almasın: halıların arasında bir şeyler değişmiş.",
+      "outro": "Gezgin Marco Polo Anadolu'dan 1200'lerde geçti. Burada dokunan halıları, dünyanın en güzelleri diye anlattı.",
+      "teaser": "Ünlü bir gezgin, dünyanın en güzel halılarını Anadolu'da gördüğünü yazdı. Kimdi?",
+      "more": "Eski halılardaki kırmızı çoğunlukla kökboyadan gelir: bitkinin toprak altındaki kökünden elde edilir."
+    },
+    { "of": "t02b", "kind": "search" },
+
+    {
+      "of": "t04a", "kind": "differences",
+      "intro": "Aynı sokak, iki ayrı an. Tezgâhlara, damlara ve asmaya iyi bak: bir şeyler yer değiştirmiş, bir şeyler kaybolmuş.",
+      "outro": "Çarşının yanında bulunan saray mozaiğinin tamamında 75-80 milyon küçük taş kullanıldığı hesaplanıyor.",
+      "teaser": "Bu çarşının altından milyonlarca küçük taştan yapılmış bir resim çıktı. Kaç milyon?",
+      "more": "Mozaikte avcılar, yabani hayvanlar, oyun oynayan çocuklar ve masal yaratıkları var."
+    },
+    { "of": "t01a", "kind": "search" },
+    {
+      "of": "t03a", "kind": "puzzle",
+      "intro": "Yine sadrazamın sarayının önündesin. Resim parçalanmış: onu birleştirirken taş duvarlara ve ahşap balkona dikkat et.",
+      "outro": "Halk İbrahim Paşa'ya önce \"Makbul\", yani sevilen dedi. 1536'da padişahın emriyle öldürülünce adı \"Maktul\", yani öldürülen oldu.",
+      "teaser": "Tek harf değişti, bir sadrazamın lakabı tersine döndü. Ne oldu?",
+      "more": "İbrahim Paşa on üç yıl sadrazamlık yaptı. Kanuni ile dostlukları, Kanuni daha şehzadeyken başlamıştı."
+    },
+    {
+      "of": "t01b", "kind": "tiles",
+      "intro": "Çeşmenin serinliğinde biraz dur. Meydandan geçen her devir ardında bir eser bıraktı: eşlerini bul.",
+      "outro": "II. Wilhelm İstanbul'a üç kez geldi: 1889, 1898 ve 1917'de. Bu çeşme ikinci ziyaretinin hatırası.",
+      "teaser": "Bir imparator bu şehri o kadar sevdi ki tekrar tekrar geldi. Kaç kez?",
+      "more": "Çeşme Almanya'da yapıldı, parçalara ayrılıp gemiyle getirildi ve burada yeniden kuruldu."
+    },
+    { "of": "t02a", "kind": "search" },
+    {
+      "of": "t04b", "kind": "differences",
+      "intro": "Çini dükkânından iki resim. Karolar aynı, ama rafların ve tezgâhın üstünde bir şeyler değişmiş.",
+      "outro": "İznik çinisinin hamurunda kilden çok kuvars var: oranı yüzde 85'e kadar çıkıyor. Kuvars, yarı değerli bir taştır.",
+      "teaser": "İznik çinisi sıradan çamurdan yapılmazdı. Hamurunda ne var?",
+      "more": "Desen önce fırça ile çizilir, sonra üstü cam gibi bir sırla kaplanıp fırınlanır. Renkler bu yüzden solmaz."
+    },
+    { "of": "t03b", "kind": "search" },
+    {
+      "of": "t02b", "kind": "puzzle",
+      "intro": "Sarnıcın dibindeki taş yüzler bu kez parça parça. Birleştir ama gözlerine fazla bakma!",
+      "outro": "Eski çağda Medusa'nın yüzü korkutmak için değil, korumak için de yapılırdı: kötülüğü uzaklaştırsın diye yapılara ve kalkanlara konurdu.",
+      "teaser": "İnsanlar korkunç bir yüzü kapılarına, kalkanlarına neden koyardı?",
+      "more": "Efsanede Medusa üç kız kardeşin tek ölümlü olanıydı. Onu, yüzüne bakmadan yaklaşan Perseus yendi."
+    },
+
+    { "of": "t04a", "kind": "search2" },
+    {
+      "of": "t01a", "kind": "puzzle",
+      "intro": "Meydanın ortasındaki dev taşa geri döndün. Onu bu kez sen dikeceksin: parçaları yerine koy.",
+      "outro": "Gördüğün, taşın yalnızca üst kısmı. İlk hâlinin 30 metreden uzun olduğu düşünülüyor; bugünkü taş 20 metreye yakın.",
+      "teaser": "Bu dev taşın bir parçası eksik. Aslında ne kadar uzundu?",
+      "more": "Taş, mermer kaidesine doğrudan değmez: köşelerindeki dört tunç takozun üstünde durur."
+    },
+    {
+      "of": "t03a", "kind": "tiles",
+      "intro": "Sarayın kapıları açık. İçeride yüzyıllardır toplanmış eserler var: sen de taşların üstündeki eserleri eşleştir.",
+      "outro": "Bu saray bugün Türk ve İslam Eserleri Müzesi. Müze 1983'te buraya taşındı.",
+      "teaser": "Bir sadrazamın evi bugün herkese açık. İçinde ne saklanıyor?",
+      "more": "Müze ilk kez 1914'te, Süleymaniye Külliyesi'nin yoksullara yemek dağıtılan imaretinde açıldı."
+    },
+    { "of": "t01b", "kind": "search" },
+    {
+      "of": "t02a", "kind": "differences",
+      "intro": "Sarnıçta iki resim, iki an. Suyun ve taşların arasında bir şeyler değişmiş: hangileri?",
+      "outro": "Göz ve gözyaşı desenli sütuna \"Ağlayan Sütun\" denir. Üstünden sızan su, onu gerçekten ağlıyormuş gibi gösterir.",
+      "teaser": "Yerin altında bir sütun yüzyıllardır ağlıyor. Neden?",
+      "more": "Sarnıç 2017'de onarıma alındı, depreme karşı güçlendirildi ve 2022'de yeniden açıldı."
+    },
+    { "of": "t04b", "kind": "search2" },
+    {
+      "of": "t03b", "kind": "puzzle",
+      "intro": "Halı salonunda desenler birbirine karışmış. Parçaları, bir dokumacı sabrıyla yerine yerleştir.",
+      "outro": "Anadolu halısında her ilmek iki ipe birden bağlanır. Buna Türk düğümü ya da Gördes düğümü denir; halıyı çok sağlam yapar.",
+      "teaser": "Bazı halılar yedi yüzyıldır dağılmadan duruyor. Sır, tek bir düğümde mi?",
+      "more": "Salonda, camilerin tabanını boydan boya kaplamak için dokunmuş dev halılar var."
+    },
+    {
+      "of": "t02b", "kind": "tiles",
+      "intro": "Medusa'nın yanı başındasın. Taş yüzler susuyor, ama taşların üstündeki eserler eşini arıyor.",
+      "outro": "Medusa başları süs değil: iki sütunun kaidesi. Sütunlar kısa kaldığı için altlarına konmuş olabilirler.",
+      "teaser": "Medusa'nın başı bir sütunun altında ne arıyor?",
+      "more": "Sarnıcı yapanlar yeni taş yontmak yerine eski yapılardan topladıklarını kullandı. Bu yüzden sütunların hepsi aynı değil."
+    }
+  ]
+}

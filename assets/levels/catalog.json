@@ -5,19 +5,40 @@
       "title": "Gizli Dünya",
       "levels": [
         {
-          "id": "t01a",
+          "id": "t04a",
+          "title": "Arasta Çarşısı",
+          "asset": "assets/levels/history/level_06.json"
+        },
+        {
+          "id": "t01a_differences",
           "title": "Dikilitaş",
-          "asset": "assets/levels/history/level_01.json"
-        },
-        {
-          "id": "t02a",
-          "title": "Yerebatan Sarnıcı",
-          "asset": "assets/levels/history/level_02.json"
-        },
-        {
-          "id": "t02b",
-          "title": "Medusa Başları",
-          "asset": "assets/levels/history/level_03.json"
+          "asset": "assets/levels/history/level_01.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Meydandan iki resim, iki an. Dev taş yerinde duruyor ama çevresinde bir şeyler değişmiş: hangileri?",
+            "outro": "Taşın yüzlerindeki hiyeroglifler, Firavun III. Thutmose'un Fırat kıyısında kazandığı zaferi kutlar.",
+            "outroTitle": "Dikilitaş",
+            "era": "MS 390",
+            "builder": "Diktiren: İmparator I. Theodosius",
+            "teaser": "Dev taşın üstü baştan aşağı işaretlerle dolu. Ne anlatıyorlar?",
+            "more": "Kaidenin bir yüzünde taşın dikilişi, bir yüzünde araba yarışı oyulmuş. İmparator Theodosius da sahnenin içinde."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t01a_a.jpg",
+            "changed": "assets/images/plays/t01a_b.jpg",
+            "areas": [
+              [0.001, 0.31, 0.082, 0.365],
+              [0.914, 0.374, 0.974, 0.421],
+              [0.676, 0.508, 0.749, 0.554],
+              [0.054, 0.539, 0.135, 0.574],
+              [0.537, 0.561, 0.626, 0.61],
+              [0.111, 0.598, 0.174, 0.633],
+              [0.877, 0.692, 0.992, 0.742],
+              [0.644, 0.717, 0.718, 0.758],
+              [0.757, 0.863, 0.966, 0.92],
+              [0.501, 0.886, 0.579, 0.93]
+            ]
+          }
         },
         {
           "id": "t03a",
@@ -25,14 +46,34 @@
           "asset": "assets/levels/history/level_04.json"
         },
         {
-          "id": "t03b",
-          "title": "Halı Salonu",
-          "asset": "assets/levels/history/level_05.json"
+          "id": "t01b_puzzle",
+          "title": "Alman Çeşmesi",
+          "asset": "assets/levels/history/level_08.json",
+          "kind": "puzzle",
+          "story": {
+            "intro": "Meydanın ucunda yeşil kubbeli bir çeşme var. Parçaları karışmış: yerine koy, kubbenin altındaki sütunları say.",
+            "outro": "Kubbenin içindeki altın mozaiklerde iki hükümdarın işareti yan yana duruyor: II. Abdülhamid'in tuğrası ve II. Wilhelm'in W harfi.",
+            "outroTitle": "Alman Çeşmesi",
+            "era": "1901",
+            "builder": "Yaptıran: İmparator II. Wilhelm",
+            "teaser": "Bir çeşmenin tavanında iki hükümdar yan yana imza attı. Kimler?",
+            "more": "Çeşmenin planını, İmparator Wilhelm'in kendi çizdiği bir taslaktan yola çıkan mimar Max Spitta hazırladı."
+          }
         },
         {
-          "id": "t04a",
-          "title": "Arasta Çarşısı",
-          "asset": "assets/levels/history/level_06.json"
+          "id": "t02a_tiles",
+          "title": "Yerebatan Sarnıcı",
+          "asset": "assets/levels/history/level_02.json",
+          "kind": "tiles",
+          "story": {
+            "intro": "Meydanın altına iniyorsun. Loş ışıkta sudan yükselen sütunlar sıra sıra uzanıyor, eski eserler taşların üstünde seni bekliyor.",
+            "outro": "Tam 336 sütun var: 12 sıra, her sırada 28 sütun. Hepsi, üstündeki şehre su saklayan dev salonun tavanını taşıyor.",
+            "outroTitle": "Yerebatan Sarnıcı",
+            "era": "6. yüzyıl",
+            "builder": "Yaptıran: İmparator I. Justinianus",
+            "teaser": "Bir şehrin altında, sıra sıra dizilmiş yüzlerce sütun var. Tam kaç tane?",
+            "more": "Yerebatan'a \"Bazilika Sarnıcı\" da denir. Adı, bir zamanlar burada duran büyük bazilikadan gelir."
+          }
         },
         {
           "id": "t04b",
@@ -40,9 +81,268 @@
           "asset": "assets/levels/history/level_07.json"
         },
         {
+          "id": "t03b_differences",
+          "title": "Halı Salonu",
+          "asset": "assets/levels/history/level_05.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Halı salonundan iki resim. Desenler gözünü almasın: halıların arasında bir şeyler değişmiş.",
+            "outro": "Gezgin Marco Polo Anadolu'dan 1200'lerde geçti. Burada dokunan halıları, dünyanın en güzelleri diye anlattı.",
+            "outroTitle": "Halı Salonu",
+            "era": "16. yüzyıl",
+            "builder": "Bugün: Türk ve İslam Eserleri Müzesi",
+            "teaser": "Ünlü bir gezgin, dünyanın en güzel halılarını Anadolu'da gördüğünü yazdı. Kimdi?",
+            "more": "Eski halılardaki kırmızı çoğunlukla kökboyadan gelir: bitkinin toprak altındaki kökünden elde edilir."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t03b_a.jpg",
+            "changed": "assets/images/plays/t03b_b.jpg",
+            "areas": [
+              [0.735, 0.13, 0.82, 0.19],
+              [0.87, 0.188, 0.925, 0.213],
+              [0.615, 0.205, 0.665, 0.288],
+              [0.185, 0.295, 0.255, 0.34],
+              [0.43, 0.505, 0.502, 0.54],
+              [0.74, 0.55, 0.83, 0.592],
+              [0.64, 0.603, 0.725, 0.65],
+              [0.115, 0.66, 0.175, 0.685],
+              [0.73, 0.778, 0.83, 0.835],
+              [0.705, 0.9, 0.875, 0.965]
+            ]
+          }
+        },
+        {
+          "id": "t02b",
+          "title": "Medusa Başları",
+          "asset": "assets/levels/history/level_03.json"
+        },
+        {
+          "id": "t04a_differences",
+          "title": "Arasta Çarşısı",
+          "asset": "assets/levels/history/level_06.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Aynı sokak, iki ayrı an. Tezgâhlara, damlara ve asmaya iyi bak: bir şeyler yer değiştirmiş, bir şeyler kaybolmuş.",
+            "outro": "Çarşının yanında bulunan saray mozaiğinin tamamında 75-80 milyon küçük taş kullanıldığı hesaplanıyor.",
+            "outroTitle": "Arasta Çarşısı",
+            "era": "17. yüzyıl",
+            "builder": "Yaptıran: Sultan I. Ahmed",
+            "teaser": "Bu çarşının altından milyonlarca küçük taştan yapılmış bir resim çıktı. Kaç milyon?",
+            "more": "Mozaikte avcılar, yabani hayvanlar, oyun oynayan çocuklar ve masal yaratıkları var."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t04a_a.jpg",
+            "changed": "assets/images/plays/t04a_b.jpg",
+            "areas": [
+              [0.302, 0.346, 0.414, 0.412],
+              [0.624, 0.385, 0.694, 0.452],
+              [0.893, 0.537, 1.0, 0.637],
+              [0.278, 0.548, 0.352, 0.627],
+              [0.127, 0.59, 0.221, 0.643],
+              [0.446, 0.611, 0.535, 0.651],
+              [0.26, 0.636, 0.354, 0.677],
+              [0.872, 0.745, 1.0, 0.796],
+              [0.597, 0.82, 0.741, 0.89],
+              [0.788, 0.88, 0.893, 0.935]
+            ]
+          }
+        },
+        {
+          "id": "t01a",
+          "title": "Dikilitaş",
+          "asset": "assets/levels/history/level_01.json"
+        },
+        {
+          "id": "t03a_puzzle",
+          "title": "İbrahim Paşa Sarayı",
+          "asset": "assets/levels/history/level_04.json",
+          "kind": "puzzle",
+          "story": {
+            "intro": "Yine sadrazamın sarayının önündesin. Resim parçalanmış: onu birleştirirken taş duvarlara ve ahşap balkona dikkat et.",
+            "outro": "Halk İbrahim Paşa'ya önce \"Makbul\", yani sevilen dedi. 1536'da padişahın emriyle öldürülünce adı \"Maktul\", yani öldürülen oldu.",
+            "outroTitle": "İbrahim Paşa Sarayı",
+            "era": "16. yüzyıl",
+            "builder": "Sahibi: Sadrazam İbrahim Paşa",
+            "teaser": "Tek harf değişti, bir sadrazamın lakabı tersine döndü. Ne oldu?",
+            "more": "İbrahim Paşa on üç yıl sadrazamlık yaptı. Kanuni ile dostlukları, Kanuni daha şehzadeyken başlamıştı."
+          }
+        },
+        {
+          "id": "t01b_tiles",
+          "title": "Alman Çeşmesi",
+          "asset": "assets/levels/history/level_08.json",
+          "kind": "tiles",
+          "story": {
+            "intro": "Çeşmenin serinliğinde biraz dur. Meydandan geçen her devir ardında bir eser bıraktı: eşlerini bul.",
+            "outro": "II. Wilhelm İstanbul'a üç kez geldi: 1889, 1898 ve 1917'de. Bu çeşme ikinci ziyaretinin hatırası.",
+            "outroTitle": "Alman Çeşmesi",
+            "era": "1901",
+            "builder": "Yaptıran: İmparator II. Wilhelm",
+            "teaser": "Bir imparator bu şehri o kadar sevdi ki tekrar tekrar geldi. Kaç kez?",
+            "more": "Çeşme Almanya'da yapıldı, parçalara ayrılıp gemiyle getirildi ve burada yeniden kuruldu."
+          }
+        },
+        {
+          "id": "t02a",
+          "title": "Yerebatan Sarnıcı",
+          "asset": "assets/levels/history/level_02.json"
+        },
+        {
+          "id": "t04b_differences",
+          "title": "Çini Dükkânı",
+          "asset": "assets/levels/history/level_07.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Çini dükkânından iki resim. Karolar aynı, ama rafların ve tezgâhın üstünde bir şeyler değişmiş.",
+            "outro": "İznik çinisinin hamurunda kilden çok kuvars var: oranı yüzde 85'e kadar çıkıyor. Kuvars, yarı değerli bir taştır.",
+            "outroTitle": "Çini Dükkânı",
+            "era": "17. yüzyıl",
+            "builder": "Ustalık: İznik çinisi",
+            "teaser": "İznik çinisi sıradan çamurdan yapılmazdı. Hamurunda ne var?",
+            "more": "Desen önce fırça ile çizilir, sonra üstü cam gibi bir sırla kaplanıp fırınlanır. Renkler bu yüzden solmaz."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t04b_a.jpg",
+            "changed": "assets/images/plays/t04b_b.jpg",
+            "areas": [
+              [0.707, 0.133, 0.948, 0.31],
+              [0.281, 0.279, 0.446, 0.393],
+              [0.851, 0.317, 0.927, 0.38],
+              [0.472, 0.326, 0.566, 0.454],
+              [0.041, 0.374, 0.135, 0.426],
+              [0.461, 0.526, 0.571, 0.608],
+              [0.273, 0.565, 0.367, 0.599],
+              [0.15, 0.574, 0.226, 0.611],
+              [0.807, 0.773, 0.919, 0.865],
+              [0.163, 0.915, 0.263, 0.964]
+            ]
+          }
+        },
+        {
+          "id": "t03b",
+          "title": "Halı Salonu",
+          "asset": "assets/levels/history/level_05.json"
+        },
+        {
+          "id": "t02b_puzzle",
+          "title": "Medusa Başları",
+          "asset": "assets/levels/history/level_03.json",
+          "kind": "puzzle",
+          "story": {
+            "intro": "Sarnıcın dibindeki taş yüzler bu kez parça parça. Birleştir ama gözlerine fazla bakma!",
+            "outro": "Eski çağda Medusa'nın yüzü korkutmak için değil, korumak için de yapılırdı: kötülüğü uzaklaştırsın diye yapılara ve kalkanlara konurdu.",
+            "outroTitle": "Medusa Başları",
+            "era": "6. yüzyıl",
+            "builder": "Yaptıran: İmparator I. Justinianus",
+            "teaser": "İnsanlar korkunç bir yüzü kapılarına, kalkanlarına neden koyardı?",
+            "more": "Efsanede Medusa üç kız kardeşin tek ölümlü olanıydı. Onu, yüzüne bakmadan yaklaşan Perseus yendi."
+          }
+        },
+        {
+          "id": "t04a2",
+          "title": "Arasta Çarşısı",
+          "asset": "assets/levels/history/level_09.json"
+        },
+        {
+          "id": "t01a_puzzle",
+          "title": "Dikilitaş",
+          "asset": "assets/levels/history/level_01.json",
+          "kind": "puzzle",
+          "story": {
+            "intro": "Meydanın ortasındaki dev taşa geri döndün. Onu bu kez sen dikeceksin: parçaları yerine koy.",
+            "outro": "Gördüğün, taşın yalnızca üst kısmı. İlk hâlinin 30 metreden uzun olduğu düşünülüyor; bugünkü taş 20 metreye yakın.",
+            "outroTitle": "Dikilitaş",
+            "era": "MS 390",
+            "builder": "Diktiren: İmparator I. Theodosius",
+            "teaser": "Bu dev taşın bir parçası eksik. Aslında ne kadar uzundu?",
+            "more": "Taş, mermer kaidesine doğrudan değmez: köşelerindeki dört tunç takozun üstünde durur."
+          }
+        },
+        {
+          "id": "t03a_tiles",
+          "title": "İbrahim Paşa Sarayı",
+          "asset": "assets/levels/history/level_04.json",
+          "kind": "tiles",
+          "story": {
+            "intro": "Sarayın kapıları açık. İçeride yüzyıllardır toplanmış eserler var: sen de taşların üstündeki eserleri eşleştir.",
+            "outro": "Bu saray bugün Türk ve İslam Eserleri Müzesi. Müze 1983'te buraya taşındı.",
+            "outroTitle": "İbrahim Paşa Sarayı",
+            "era": "16. yüzyıl",
+            "builder": "Sahibi: Sadrazam İbrahim Paşa",
+            "teaser": "Bir sadrazamın evi bugün herkese açık. İçinde ne saklanıyor?",
+            "more": "Müze ilk kez 1914'te, Süleymaniye Külliyesi'nin yoksullara yemek dağıtılan imaretinde açıldı."
+          }
+        },
+        {
           "id": "t01b",
           "title": "Alman Çeşmesi",
           "asset": "assets/levels/history/level_08.json"
+        },
+        {
+          "id": "t02a_differences",
+          "title": "Yerebatan Sarnıcı",
+          "asset": "assets/levels/history/level_02.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Sarnıçta iki resim, iki an. Suyun ve taşların arasında bir şeyler değişmiş: hangileri?",
+            "outro": "Göz ve gözyaşı desenli sütuna \"Ağlayan Sütun\" denir. Üstünden sızan su, onu gerçekten ağlıyormuş gibi gösterir.",
+            "outroTitle": "Yerebatan Sarnıcı",
+            "era": "6. yüzyıl",
+            "builder": "Yaptıran: İmparator I. Justinianus",
+            "teaser": "Yerin altında bir sütun yüzyıllardır ağlıyor. Neden?",
+            "more": "Sarnıç 2017'de onarıma alındı, depreme karşı güçlendirildi ve 2022'de yeniden açıldı."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t02a_a.jpg",
+            "changed": "assets/images/plays/t02a_b.jpg",
+            "areas": [
+              [0.845, 0.085, 0.92, 0.18],
+              [0.795, 0.185, 0.89, 0.25],
+              [0.42, 0.268, 0.52, 0.345],
+              [0.82, 0.47, 0.9, 0.54],
+              [0.485, 0.55, 0.565, 0.63],
+              [0.24, 0.575, 0.37, 0.638],
+              [0.02, 0.65, 0.25, 0.722],
+              [0.865, 0.765, 1.0, 0.825],
+              [0.765, 0.827, 0.87, 0.862],
+              [0.03, 0.905, 0.135, 0.965]
+            ]
+          }
+        },
+        {
+          "id": "t04b2",
+          "title": "Çini Dükkânı",
+          "asset": "assets/levels/history/level_10.json"
+        },
+        {
+          "id": "t03b_puzzle",
+          "title": "Halı Salonu",
+          "asset": "assets/levels/history/level_05.json",
+          "kind": "puzzle",
+          "story": {
+            "intro": "Halı salonunda desenler birbirine karışmış. Parçaları, bir dokumacı sabrıyla yerine yerleştir.",
+            "outro": "Anadolu halısında her ilmek iki ipe birden bağlanır. Buna Türk düğümü ya da Gördes düğümü denir; halıyı çok sağlam yapar.",
+            "outroTitle": "Halı Salonu",
+            "era": "16. yüzyıl",
+            "builder": "Bugün: Türk ve İslam Eserleri Müzesi",
+            "teaser": "Bazı halılar yedi yüzyıldır dağılmadan duruyor. Sır, tek bir düğümde mi?",
+            "more": "Salonda, camilerin tabanını boydan boya kaplamak için dokunmuş dev halılar var."
+          }
+        },
+        {
+          "id": "t02b_tiles",
+          "title": "Medusa Başları",
+          "asset": "assets/levels/history/level_03.json",
+          "kind": "tiles",
+          "story": {
+            "intro": "Medusa'nın yanı başındasın. Taş yüzler susuyor, ama taşların üstündeki eserler eşini arıyor.",
+            "outro": "Medusa başları süs değil: iki sütunun kaidesi. Sütunlar kısa kaldığı için altlarına konmuş olabilirler.",
+            "outroTitle": "Medusa Başları",
+            "era": "6. yüzyıl",
+            "builder": "Yaptıran: İmparator I. Justinianus",
+            "teaser": "Medusa'nın başı bir sütunun altında ne arıyor?",
+            "more": "Sarnıcı yapanlar yeni taş yontmak yerine eski yapılardan topladıklarını kullandı. Bu yüzden sütunların hepsi aynı değil."
+          }
         }
       ]
     }

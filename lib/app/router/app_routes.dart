@@ -14,8 +14,5 @@ abstract final class AppRoutes {
   static const String treasureHunt = '/home/games/treasure';
   static const String shadowMatch = '/home/games/shadows';
 
-  /// A sample level of a new kind of play, in a trial build.
-  static String trialPlay(String kind) => '/home/games/try/$kind';
-
   static String level(String levelId) => '/home/play/$levelId';
 }

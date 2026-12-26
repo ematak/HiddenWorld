@@ -139,7 +139,10 @@ void main() {
             ),
           );
         }
-        for (final (id, currency, amount) in [(1, 'gold', 500), (2, 'hint', 4)]) {
+        for (final (id, currency, amount) in [
+          (1, 'gold', 500),
+          (2, 'hint', 4),
+        ]) {
           batch.insert(
             oldDb.currencyLedger,
             v3.CurrencyLedgerData(

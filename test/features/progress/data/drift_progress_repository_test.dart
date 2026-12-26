@@ -249,6 +249,7 @@ class _FourStarRules extends RewardRules {
   @override
   LevelReward rewardFor({
     required int misses,
+    int? stars,
     LevelProgress? previous,
     LevelDifficulty difficulty = LevelDifficulty.normal,
     Duration? timeLeft,

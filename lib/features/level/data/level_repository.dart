@@ -105,11 +105,15 @@ class AssetLevelRepository implements LevelRepository {
     final find = entry.find;
     if (find == null) {
       _throwIfInvalid(entry.asset, [
-        if (file.id != levelId)
+        if (entry.story == null && file.id != levelId)
           'id "${file.id}" does not match catalog id "$levelId"',
         ..._validator.validateLevel(file),
       ]);
-      return file.copyWith(searchSeconds: catalog.searchSecondsOf(levelId));
+      return file.copyWith(
+        id: levelId,
+        story: entry.story ?? file.story,
+        searchSeconds: catalog.searchSecondsOf(levelId),
+      );
     }
     final known = {for (final object in file.objects) object.id};
     _throwIfInvalid(entry.asset, [

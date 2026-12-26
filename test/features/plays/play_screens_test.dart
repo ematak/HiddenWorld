@@ -10,6 +10,7 @@ import 'package:hidden_world/features/audio/application/game_feedback.dart';
 import 'package:hidden_world/features/audio/domain/sound.dart';
 import 'package:hidden_world/features/gameplay/application/scene_image_provider.dart';
 import 'package:hidden_world/features/level/application/level_providers.dart';
+import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/monetization/application/monetization_providers.dart';
 import 'package:hidden_world/features/plays/domain/differences.dart';
 import 'package:hidden_world/features/plays/domain/relic_tiles.dart';
@@ -19,14 +20,15 @@ import 'package:hidden_world/features/plays/presentation/play_shell.dart';
 import 'package:hidden_world/features/plays/presentation/relic_tiles_screen.dart';
 import 'package:hidden_world/features/plays/presentation/relics.dart';
 import 'package:hidden_world/features/plays/presentation/swap_puzzle_screen.dart';
-import 'package:hidden_world/features/plays/presentation/trial_plays.dart';
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
 import 'package:hidden_world/features/settings/application/settings_providers.dart';
+import 'package:hidden_world/features/treasure_road/application/treasure_road_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/fake_audio_and_settings.dart';
 import '../../helpers/fake_monetization.dart';
 import '../../helpers/fake_progress_repository.dart';
+import '../../helpers/fake_treasure_road_repository.dart';
 
 /// Where to write pictures of the screens; empty writes none.
 const _shots = String.fromEnvironment('SHOTS');
@@ -35,6 +37,7 @@ void main() {
   final page = GlobalKey();
   late FakeAudioPlayer audio;
   late FakeAdService ads;
+  late FakeProgressRepository progress;
 
   Future<void> shot(WidgetTester tester, String name) async {
     if (_shots.isEmpty) return;
@@ -64,7 +67,12 @@ void main() {
     addTearDown(tester.view.reset);
     final container = ProviderContainer(
       overrides: [
-        progressRepositoryProvider.overrideWithValue(FakeProgressRepository()),
+        progressRepositoryProvider.overrideWithValue(
+          progress = FakeProgressRepository(),
+        ),
+        treasureRoadRepositoryProvider.overrideWithValue(
+          FakeTreasureRoadRepository(),
+        ),
         audioPlayerProvider.overrideWithValue(audio = FakeAudioPlayer()),
         adServiceProvider.overrideWithValue(ads = FakeAdService()),
         settingsRepositoryProvider.overrideWithValue(FakeSettingsRepository()),
@@ -85,7 +93,10 @@ void main() {
       await container.read(sceneImageProvider(level.scene.asset).future);
       await container.read(objectSpritesProvider(level).future);
       if (screen is DifferencesScreen) {
-        for (final asset in [screen.picture, screen.changed]) {
+        for (final asset in [
+          screen.pictures.picture,
+          screen.pictures.changed,
+        ]) {
           container.listen(sceneImageProvider(asset), (_, _) {});
           await container.read(sceneImageProvider(asset).future);
         }
@@ -118,14 +129,14 @@ void main() {
   testWidgets('differences: a hint marks one, a wrong tap costs a life', (
     tester,
   ) async {
-    final sample = trialPlay('differences') as DifferencesScreen;
+    final catalog = await tester.runAsync(
+      AssetLevelRepository(bundle: rootBundle).loadCatalog,
+    );
     await open(
       tester,
       DifferencesScreen(
         levelId: 't02a',
-        picture: sample.picture,
-        changed: sample.changed,
-        areas: sample.areas,
+        pictures: catalog!.levelById('t02a_differences')!.differences!,
         random: math.Random(3),
       ),
       't02a',
@@ -175,8 +186,8 @@ void main() {
   testWidgets('puzzle: pieces dragged home make the picture', (tester) async {
     await open(
       tester,
-      SwapPuzzleScreen(levelId: 't03a', random: math.Random(4)),
-      't03a',
+      SwapPuzzleScreen(levelId: 't03a_puzzle', random: math.Random(4)),
+      't03a_puzzle',
     );
     var puzzle = SwapPuzzle.deal(math.Random(4));
     final board = tester.getRect(find.bySemanticsLabel('Yapboz'));
@@ -207,10 +218,15 @@ void main() {
     }
     await settle(tester, 24);
     expect(find.text('Harikasın!'), findsOneWidget);
+    // Saved and paid like any other level.
+    expect(progress.progress['t03a_puzzle']!.bestStars, 3);
+    expect(progress.gold, greaterThan(0));
     await shot(tester, 't03a_4');
     await tester.tap(find.text('Devam'));
     await settle(tester);
     expect(find.text('Biliyor muydun?'), findsOneWidget);
+    // What this visit tells, not the first one.
+    expect(find.textContaining('Maktul'), findsOneWidget);
   });
 
   testWidgets('tiles: to the tray, back, in pairs away, and lost', (

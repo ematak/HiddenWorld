@@ -401,8 +401,8 @@ class _MapPainter extends CustomPainter {
     _paintRoad(canvas, camera, time);
   }
 
-  /// Dots along the way: gold as far as the player has come, pale beyond;
-  /// on the last stretch they walk toward the next place.
+  /// Dots along the one way through all the spots: gold as far as the player
+  /// has ever come, pale beyond; toward the next place they walk.
   void _paintRoad(Canvas canvas, MapCamera camera, double time) {
     final scale = camera.extent.width / 420;
     final gap = 11.0 * scale;
@@ -410,23 +410,26 @@ class _MapPainter extends CustomPainter {
     final gold = Paint()..color = const Color(0xFFFFD66B);
     final pale = Paint()..color = const Color(0x8CFFFFFF);
     Offset? last;
-    Offset? lastDone;
+    final farthest = map.states.lastIndexWhere(
+      (state) => switch (state) {
+        LandmarkState.done ||
+        LandmarkState.visited ||
+        LandmarkState.next => true,
+        LandmarkState.locked || LandmarkState.coming => false,
+      },
+    );
     for (final (i, landmark) in map.spots.indexed) {
       final walking = map.states[i] == LandmarkState.next;
-      final done = map.states[i] == LandmarkState.done;
-      final reached = walking || done;
-      // The gold road leaves from where the player was last, past places
-      // that are still to come.
-      final way = [?(reached ? lastDone ?? last : last), ...landmark.road];
+      final reached = i <= farthest;
+      final way = [?last, ...landmark.road];
       last = landmark.road.lastOrNull ?? last;
-      if (done) lastDone = last;
       if (way.length < 2) continue;
       final points = [
         for (final p in _smooth(way)) camera.project(p, map.art.nearnessAt(p)),
       ];
-      // The way to the next place grows with the flight.
+      // The way to a new place grows with the flight.
       var end = double.infinity;
-      if (walking) {
+      if (walking && i == farthest) {
         var length = 0.0;
         for (var s = 1; s < points.length; s++) {
           length += (points[s] - points[s - 1]).distance;

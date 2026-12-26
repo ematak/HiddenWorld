@@ -83,6 +83,7 @@ class FakeProgressRepository implements ProgressRepository {
   Future<LevelReward> recordCompletion({
     required Level level,
     required int misses,
+    int? stars,
     int score = 0,
     required Duration elapsed,
     required DateTime completedAt,
@@ -95,6 +96,7 @@ class FakeProgressRepository implements ProgressRepository {
     final reward = _rules
         .rewardFor(
           misses: misses,
+          stars: stars,
           previous: previous,
           difficulty: difficulty,
           timeLeft: timeLeft,

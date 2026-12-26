@@ -12,7 +12,7 @@ Dönem: today, timeless and empty, as at dawn before visitors come.
 
 ### T01 · Hipodrom
 
-**Giriş:** Bugün Sultanahmet Meydanı dediğimiz yer, Bizans döneminde araba yarışlarının yapıldığı dev bir hipodromdu. Defterdeki ilk ipucu, meydanın taş anıtlarının arasında saklı.
+**Giriş:** Bugün Sultanahmet Meydanı dediğimiz yer, Bizans döneminde araba yarışlarının yapıldığı dev bir hipodromdu. Aradıkların, meydanın taş anıtlarının arasında saklı.
 
 - **1. bölüm eser kartı, Dikilitaş:** Mısır'daki Karnak Tapınağı için yaklaşık 3.500 yıl önce yontuldu. MS 390'da İmparator Theodosius onu İstanbul'a getirtip Hipodrom'a diktirdi.
 - **2. bölüm eser kartı, Yılanlı Sütun:** Yunanlıların MÖ 479'da Perslere karşı kazandığı zaferin anısına Delfi'de yapıldı. İstanbul'da ayakta kalan en eski anıtlardan biri.

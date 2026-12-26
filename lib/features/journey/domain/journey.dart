@@ -1,8 +1,8 @@
 import 'dart:ui' show Offset;
 
 /// The game's places, read from `assets/levels/journey.json`: a country with
-/// its cities, each with a map and its landmarks from the oldest to the
-/// newest.
+/// its cities, each with a map and its landmarks along the road, from the
+/// foot of the map up.
 class Journey {
   const Journey(this.places, {this.title = '', this.map, this.coming});
 
@@ -41,13 +41,6 @@ class Journey {
           )
           .firstOrNull ??
       home;
-
-  /// The landmark [level] is played at.
-  Landmark? landmarkOf(String? level) => [
-    for (final place in places)
-      for (final landmark in place.landmarks)
-        if (landmark.levels.contains(level)) landmark,
-  ].firstOrNull;
 
   /// Every level on the maps, in order.
   Iterable<String> get levelIds => [
@@ -103,11 +96,9 @@ class JourneyPlace {
         : LandmarkState.next;
   }
 
-  /// How many of its landmarks are finished.
-  int doneCount(Set<String> finished) => statesFor(
-    finished,
-    null,
-  ).where((state) => state == LandmarkState.done).length;
+  /// How many of its landmarks have been found.
+  int foundCount(Set<String> finished) =>
+      landmarks.where((l) => l.levels.any(finished.contains)).length;
 
   /// How far the player is with each landmark, see [landmarkState].
   List<LandmarkState> statesFor(Set<String> finished, String? nextLevel) => [
@@ -168,14 +159,14 @@ class MapSpot {
   final List<Offset> road;
 }
 
-/// A building on a city's map, with the levels played there.
+/// A building on a city's map, with the levels played there. The game comes
+/// by several times, each time for another kind of play.
 class Landmark extends MapSpot {
   const Landmark({
     required this.title,
     required this.era,
     required super.marker,
     required super.middle,
-    required this.stops,
     this.levels = const [],
     super.road,
     super.markerBelow,
@@ -190,16 +181,12 @@ class Landmark extends MapSpot {
       middle: spot.middle,
       road: spot.road,
       markerBelow: spot.markerBelow,
-      stops: json['stops'] as int,
       levels: (json['levels'] as List).cast<String>(),
     );
   }
 
   final String title;
   final String era;
-
-  /// How many levels it will have; [levels] are those in the game.
-  final int stops;
   final List<String> levels;
 }
 
@@ -210,6 +197,9 @@ enum LandmarkState {
 
   /// The level the game opens next is here.
   next,
+
+  /// Some of its levels are finished; the others come later on.
+  visited,
 
   /// Behind levels not yet finished.
   locked,
@@ -227,7 +217,7 @@ LandmarkState landmarkState(
 }) {
   if (landmark.levels.contains(nextLevel)) return LandmarkState.next;
   final done = landmark.levels.where(finished.contains).length;
-  if (done >= landmark.stops) return LandmarkState.done;
-  if (done == landmark.levels.length) return LandmarkState.coming;
-  return LandmarkState.locked;
+  if (landmark.levels.isEmpty) return LandmarkState.coming;
+  if (done == landmark.levels.length) return LandmarkState.done;
+  return done > 0 ? LandmarkState.visited : LandmarkState.locked;
 }

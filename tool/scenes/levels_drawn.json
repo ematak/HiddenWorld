@@ -13,7 +13,7 @@
           "motes": 6,
           "use_sheet": true,
           "keep_empty": true,
-          "intro": "Bugün Sultanahmet Meydanı dediğimiz yer, Bizans döneminde araba yarışlarının yapıldığı dev bir hipodromdu. Defterdeki ilk ipucu, meydanın taş anıtlarının arasında saklı.",
+          "intro": "Bugün Sultanahmet Meydanı dediğimiz yer, Bizans döneminde araba yarışlarının yapıldığı dev bir hipodromdu. Aradıkların, meydanın taş anıtlarının arasında saklı.",
           "outroTitle": "Dikilitaş",
           "outro": "Mısır'daki Karnak Tapınağı için yaklaşık 3.500 yıl önce yontuldu. MS 390'da İmparator Theodosius onu Hipodrom'a diktirdi.",
           "close": 14,
@@ -1987,6 +1987,479 @@
                 925,
                 2618
               ]
+            }
+          ]
+        },
+        {
+          "id": "t04a2",
+          "title": "Arasta Çarşısı",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "keep_empty": true,
+          "intro": "Yine Arasta'dasın, ama bu kez başka şeyler saklanmış. Kumaşların, çuvalların ve asmanın arasına bir daha bak.",
+          "outroTitle": "Arasta Çarşısı",
+          "outro": "Caminin mimarı Mehmed Ağa'ya \"Sedefkâr\" denirdi: sedef kakma ustasıydı, Sultan Ahmed'e sedefli bir taht da yaptı.",
+          "close": 14,
+          "era": "17. yüzyıl",
+          "builder": "Yaptıran: Sultan I. Ahmed",
+          "teaser": "Koca camiyi yapan mimar, önce bambaşka bir işin ustasıydı. Hangi işin?",
+          "more": "Sultan I. Ahmed tahta 13 yaşında çıktı. Camisi bittikten kısa süre sonra, 1617'de öldü.",
+          "objects": [
+            {
+              "id": "red_panda",
+              "name": "Kızıl panda",
+              "at": [
+                1290,
+                775
+              ]
+            },
+            {
+              "id": "feather_duster",
+              "name": "Tüy toz alıcı",
+              "at": [
+                172,
+                760
+              ]
+            },
+            {
+              "id": "light_bulb",
+              "name": "Ampul",
+              "at": [
+                1198,
+                985
+              ]
+            },
+            {
+              "id": "green_pepper",
+              "name": "Biber",
+              "at": [
+                1035,
+                1168
+              ]
+            },
+            {
+              "id": "boomerang",
+              "name": "Bumerang",
+              "at": [
+                400,
+                1240
+              ]
+            },
+            {
+              "id": "saxophone",
+              "name": "Saksafon",
+              "at": [
+                1370,
+                1290
+              ]
+            },
+            {
+              "id": "toast",
+              "name": "Kızarmış ekmek",
+              "at": [
+                333,
+                1442
+              ]
+            },
+            {
+              "id": "waffle",
+              "name": "Waffle",
+              "at": [
+                255,
+                1698
+              ]
+            },
+            {
+              "id": "whisk",
+              "name": "Çırpma teli",
+              "at": [
+                482,
+                1625
+              ]
+            },
+            {
+              "id": "coconut",
+              "name": "Hindistan cevizi",
+              "at": [
+                730,
+                1645
+              ]
+            },
+            {
+              "id": "donkey",
+              "name": "Eşek",
+              "at": [
+                1215,
+                1590
+              ]
+            },
+            {
+              "id": "wooden_sled",
+              "name": "Kızak",
+              "at": [
+                1395,
+                1500
+              ]
+            },
+            {
+              "id": "badger",
+              "name": "Porsuk",
+              "at": [
+                1175,
+                1800
+              ],
+              "box": [
+                1088,
+                1752,
+                1285,
+                1862
+              ],
+              "only_box": true
+            },
+            {
+              "id": "brass_telescope",
+              "name": "Dürbün",
+              "at": [
+                1178,
+                2030
+              ]
+            },
+            {
+              "id": "broccoli",
+              "name": "Brokoli",
+              "at": [
+                1395,
+                1990
+              ]
+            },
+            {
+              "id": "thermos",
+              "name": "Termos",
+              "at": [
+                470,
+                1805
+              ]
+            },
+            {
+              "id": "platypus",
+              "name": "Ornitorenk",
+              "at": [
+                110,
+                1785
+              ]
+            },
+            {
+              "id": "clothespin",
+              "name": "Mandal",
+              "at": [
+                175,
+                1920
+              ]
+            },
+            {
+              "id": "handsaw",
+              "name": "Testere",
+              "at": [
+                440,
+                2005
+              ]
+            },
+            {
+              "id": "paintbrush",
+              "name": "Boya fırçası",
+              "at": [
+                345,
+                2190
+              ]
+            },
+            {
+              "id": "stone_walrus",
+              "name": "Mors",
+              "at": [
+                745,
+                2080
+              ]
+            },
+            {
+              "id": "magnifying_glass",
+              "name": "Büyüteç",
+              "at": [
+                1205,
+                2190
+              ]
+            },
+            {
+              "id": "cherries",
+              "name": "Kiraz",
+              "at": [
+                990,
+                2355
+              ]
+            },
+            {
+              "id": "roller_skate",
+              "name": "Paten",
+              "at": [
+                380,
+                2580
+              ]
+            },
+            {
+              "id": "cinnamon_roll",
+              "name": "Tarçınlı çörek",
+              "at": [
+                1335,
+                2495
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t04b2",
+          "title": "Çini Dükkânı",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "keep_empty": true,
+          "intro": "Çini ustası dükkânı toplamış, ama ortalıkta yine olmaması gereken şeyler var. Raflara ve kırık çinilere dikkatle bak.",
+          "outroTitle": "Çini Dükkânı",
+          "outro": "İznikli ustaların en sevdiği çiçek laleydi. İstanbul'daki Rüstem Paşa Camii'nin çinilerinde 41 ayrı lale deseni sayılmış.",
+          "close": 14,
+          "era": "17. yüzyıl",
+          "builder": "Ustalık: İznik çinisi",
+          "teaser": "Tek bir caminin çinilerinde aynı çiçeğin 41 ayrı deseni var. Hangi çiçeğin?",
+          "more": "Unutulan İznik çinisini yeniden üretmek için 1993'te İznik Vakfı kuruldu. Ustalar eski tarifi deneye deneye buldu.",
+          "objects": [
+            {
+              "id": "lemur",
+              "name": "Lemur",
+              "at": [
+                590,
+                565
+              ]
+            },
+            {
+              "id": "garden_rake",
+              "name": "Tırmık",
+              "at": [
+                1270,
+                520
+              ]
+            },
+            {
+              "id": "oven_mitt",
+              "name": "Fırın eldiveni",
+              "at": [
+                740,
+                1035
+              ]
+            },
+            {
+              "id": "pinwheel",
+              "name": "Rüzgâr gülü",
+              "at": [
+                236,
+                1155
+              ]
+            },
+            {
+              "id": "snowman",
+              "name": "Kardan adam",
+              "at": [
+                363,
+                1435
+              ]
+            },
+            {
+              "id": "swim_goggles",
+              "name": "Yüzücü gözlüğü",
+              "at": [
+                1390,
+                1005
+              ]
+            },
+            {
+              "id": "canoe_paddle",
+              "name": "Kürek",
+              "at": [
+                425,
+                1420
+              ]
+            },
+            {
+              "id": "small_drum",
+              "name": "Davul",
+              "at": [
+                1160,
+                1458
+              ]
+            },
+            {
+              "id": "dartboard",
+              "name": "Dart tahtası",
+              "at": [
+                1320,
+                1458
+              ]
+            },
+            {
+              "id": "garden_shovel",
+              "name": "Bahçe küreği",
+              "at": [
+                812,
+                1600
+              ]
+            },
+            {
+              "id": "suitcase",
+              "name": "Bavul",
+              "at": [
+                920,
+                1690
+              ],
+              "box": [
+                845,
+                1645,
+                1000,
+                1745
+              ],
+              "only_box": true
+            },
+            {
+              "id": "coffee_grinder",
+              "name": "Kahve değirmeni",
+              "at": [
+                1170,
+                1775
+              ]
+            },
+            {
+              "id": "abacus",
+              "name": "Abaküs",
+              "at": [
+                224,
+                1560
+              ]
+            },
+            {
+              "id": "perfume_bottle",
+              "name": "Parfüm şişesi",
+              "at": [
+                302,
+                1630
+              ]
+            },
+            {
+              "id": "chef_hat",
+              "name": "Aşçı şapkası",
+              "at": [
+                498,
+                1540
+              ]
+            },
+            {
+              "id": "wallet",
+              "name": "Cüzdan",
+              "at": [
+                255,
+                2078
+              ]
+            },
+            {
+              "id": "lion_cub",
+              "name": "Aslan yavrusu",
+              "at": [
+                445,
+                1890
+              ]
+            },
+            {
+              "id": "toy_rocket",
+              "name": "Oyuncak roket",
+              "at": [
+                588,
+                2045
+              ]
+            },
+            {
+              "id": "llama",
+              "name": "Lama",
+              "at": [
+                920,
+                1895
+              ],
+              "box": [
+                858,
+                1820,
+                992,
+                1950
+              ],
+              "only_box": true
+            },
+            {
+              "id": "shuttlecock",
+              "name": "Badminton topu",
+              "at": [
+                1220,
+                1965
+              ]
+            },
+            {
+              "id": "bison",
+              "name": "Bizon",
+              "at": [
+                1465,
+                2340
+              ]
+            },
+            {
+              "id": "peanut",
+              "name": "Yer fıstığı",
+              "at": [
+                268,
+                2440
+              ]
+            },
+            {
+              "id": "fountain_pen",
+              "name": "Dolma kalem",
+              "at": [
+                505,
+                2372
+              ],
+              "box": [
+                400,
+                2310,
+                612,
+                2428
+              ],
+              "only_box": true
+            },
+            {
+              "id": "panda",
+              "name": "Panda",
+              "at": [
+                1075,
+                2380
+              ]
+            },
+            {
+              "id": "hair_comb",
+              "name": "Tarak",
+              "at": [
+                490,
+                2575
+              ],
+              "box": [
+                420,
+                2505,
+                565,
+                2635
+              ],
+              "only_box": true
             }
           ]
         }

@@ -49,6 +49,23 @@ void main() {
       ),
     );
     expect(journey.levelIds, isNotEmpty);
+    final catalog = await repository.loadCatalog();
+    final all = [for (final world in catalog.worlds) ...world.levels];
+    expect(journey.levelIds.toSet(), {for (final level in all) level.id});
+    // No visit repeats what another one told, and no two levels in a row are
+    // at the same picture.
+    final told = <String>{};
+    for (final (i, entry) in all.indexed) {
+      expect(
+        told.add((await repository.loadLevel(entry.id)).story!.outro),
+        true,
+      );
+      if (i > 0) expect(entry.asset, isNot(all[i - 1].asset));
+      if (entry.differences case final pictures?) {
+        await rootBundle.load(pictures.picture);
+        await rootBundle.load(pictures.changed);
+      }
+    }
     for (final id in journey.levelIds) {
       final story = (await repository.loadLevel(id)).story;
       expect(story?.era, isNotNull, reason: id);
@@ -65,7 +82,6 @@ void main() {
         await rootBundle.load(map.depth);
       }
       for (final landmark in place.landmarks) {
-        expect(landmark.levels.length, lessThanOrEqualTo(landmark.stops));
         for (final p in [landmark.marker, landmark.middle, ...landmark.road]) {
           expect(p.dx, inInclusiveRange(0, 1), reason: landmark.title);
           expect(p.dy, inInclusiveRange(0, 1), reason: landmark.title);

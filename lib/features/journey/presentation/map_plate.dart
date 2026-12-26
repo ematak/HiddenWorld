@@ -6,16 +6,25 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/widgets/game_ui.dart';
 import '../domain/journey.dart';
 
+/// Where a message shows on the map: over the button that leads on, which
+/// must stay free to tap.
+const overTheWayOn = EdgeInsets.fromLTRB(16, 0, 16, 112);
+
 /// A short answer to a tap on the map.
 void sayOnMap(BuildContext context, String text) =>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(content: Text(text), duration: const Duration(seconds: 2)),
+        SnackBar(
+          content: Text(text),
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+          margin: overTheWayOn,
+        ),
       );
 
 /// The sign of a place on a map: ticked when done, green and hopping when it
-/// is the way on, with a lock otherwise.
+/// is the way on, plain where the player has been, with a lock otherwise.
 class MapPlate extends StatelessWidget {
   const MapPlate({
     super.key,
@@ -39,17 +48,18 @@ class MapPlate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final done = state == LandmarkState.done;
+    final found = done || state == LandmarkState.visited;
     final next = state == LandmarkState.next;
     final plate = DecoratedBox(
       decoration: BoxDecoration(
         color: next
             ? const Color(0xF22E7D32)
-            : done
+            : found
             ? const Color(0xE65A3A22)
             : const Color(0xB33A2A1E),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: next || done
+          color: next || found
               ? const Color(0xFFE0B84E)
               : const Color(0x99C9B79F),
           width: next ? 2.5 : 1.5,
@@ -63,7 +73,7 @@ class MapPlate extends StatelessWidget {
           children: [
             if (done)
               const GameIcon(GameArt.check, size: 22)
-            else
+            else if (!found)
               Icon(
                 next ? Icons.play_arrow : Icons.lock,
                 size: next ? 22 : 14,
@@ -92,7 +102,7 @@ class MapPlate extends StatelessWidget {
           padding: const EdgeInsets.all(8),
           child: _Hopping(
             active: next,
-            child: _Stamp(on: done, child: plate),
+            child: _Stamp(on: found, child: plate),
           ),
         ),
       ),

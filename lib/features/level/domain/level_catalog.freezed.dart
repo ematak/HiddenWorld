@@ -572,6 +572,288 @@ as List<LevelEntry>,
 
 
 /// @nodoc
+mixin _$DifferencePictures {
+
+ String get picture; String get changed; List<List<double>> get areas;
+/// Create a copy of DifferencePictures
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DifferencePicturesCopyWith<DifferencePictures> get copyWith => _$DifferencePicturesCopyWithImpl<DifferencePictures>(this as DifferencePictures, _$identity);
+
+  /// Serializes this DifferencePictures to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as DifferencePictures;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DifferencePictures&&(identical(other.picture, _this.picture) || other.picture == _this.picture)&&(identical(other.changed, _this.changed) || other.changed == _this.changed)&&const DeepCollectionEquality().equals(other.areas, _this.areas));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as DifferencePictures;
+  return Object.hash(runtimeType,_this.picture,_this.changed,const DeepCollectionEquality().hash(_this.areas));
+}
+
+@override
+String toString() {
+  final _this = this as DifferencePictures;
+  return 'DifferencePictures(picture: ${_this.picture}, changed: ${_this.changed}, areas: ${_this.areas})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DifferencePicturesCopyWith<$Res>  {
+  factory $DifferencePicturesCopyWith(DifferencePictures value, $Res Function(DifferencePictures) _then) = _$DifferencePicturesCopyWithImpl;
+@useResult
+$Res call({
+ String picture, String changed, List<List<double>> areas
+});
+
+
+
+
+}
+/// @nodoc
+class _$DifferencePicturesCopyWithImpl<$Res>
+    implements $DifferencePicturesCopyWith<$Res> {
+  _$DifferencePicturesCopyWithImpl(this._self, this._then);
+
+  final DifferencePictures _self;
+  final $Res Function(DifferencePictures) _then;
+
+/// Create a copy of DifferencePictures
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? picture = null,Object? changed = null,Object? areas = null,}) {
+  return _then(DifferencePictures(
+picture: null == picture ? _self.picture : picture // ignore: cast_nullable_to_non_nullable
+as String,changed: null == changed ? _self.changed : changed // ignore: cast_nullable_to_non_nullable
+as String,areas: null == areas ? _self.areas : areas // ignore: cast_nullable_to_non_nullable
+as List<List<double>>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [DifferencePictures].
+extension DifferencePicturesPatterns on DifferencePictures {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _DifferencePictures value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _DifferencePictures() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _DifferencePictures value)  $default,){
+final _that = this;
+switch (_that) {
+case _DifferencePictures():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _DifferencePictures value)?  $default,){
+final _that = this;
+switch (_that) {
+case _DifferencePictures() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String picture,  String changed,  List<List<double>> areas)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _DifferencePictures() when $default != null:
+return $default(_that.picture,_that.changed,_that.areas);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String picture,  String changed,  List<List<double>> areas)  $default,) {final _that = this;
+switch (_that) {
+case _DifferencePictures():
+return $default(_that.picture,_that.changed,_that.areas);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String picture,  String changed,  List<List<double>> areas)?  $default,) {final _that = this;
+switch (_that) {
+case _DifferencePictures() when $default != null:
+return $default(_that.picture,_that.changed,_that.areas);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _DifferencePictures implements DifferencePictures {
+  const _DifferencePictures({required this.picture, required this.changed, required  List<List<double>> areas}): _areas = areas;
+  factory _DifferencePictures.fromJson(Map<String, dynamic> json) => _$DifferencePicturesFromJson(json);
+
+@override final  String picture;
+@override final  String changed;
+ final  List<List<double>> _areas;
+@override List<List<double>> get areas {
+  if (_areas is EqualUnmodifiableListView) return _areas;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_areas);
+}
+
+
+/// Create a copy of DifferencePictures
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DifferencePicturesCopyWith<_DifferencePictures> get copyWith => __$DifferencePicturesCopyWithImpl<_DifferencePictures>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$DifferencePicturesToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DifferencePictures&&(identical(other.picture, picture) || other.picture == picture)&&(identical(other.changed, changed) || other.changed == changed)&&const DeepCollectionEquality().equals(other.areas, _areas));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,picture,changed,const DeepCollectionEquality().hash(_areas));
+}
+
+@override
+String toString() {
+    return 'DifferencePictures(picture: $picture, changed: $changed, areas: $areas)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$DifferencePicturesCopyWith<$Res> implements $DifferencePicturesCopyWith<$Res> {
+  factory _$DifferencePicturesCopyWith(_DifferencePictures value, $Res Function(_DifferencePictures) _then) = __$DifferencePicturesCopyWithImpl;
+@override @useResult
+$Res call({
+ String picture, String changed, List<List<double>> areas
+});
+
+
+
+
+}
+/// @nodoc
+class __$DifferencePicturesCopyWithImpl<$Res>
+    implements _$DifferencePicturesCopyWith<$Res> {
+  __$DifferencePicturesCopyWithImpl(this._self, this._then);
+
+  final _DifferencePictures _self;
+  final $Res Function(_DifferencePictures) _then;
+
+/// Create a copy of DifferencePictures
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? picture = null,Object? changed = null,Object? areas = null,}) {
+  return _then(_DifferencePictures(
+picture: null == picture ? _self.picture : picture // ignore: cast_nullable_to_non_nullable
+as String,changed: null == changed ? _self.changed : changed // ignore: cast_nullable_to_non_nullable
+as String,areas: null == areas ? _self._areas : areas // ignore: cast_nullable_to_non_nullable
+as List<List<double>>,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$LevelEntry {
 
  String get id; String get title;/// Asset path of the level's JSON file.
@@ -580,7 +862,11 @@ mixin _$LevelEntry {
 /// to find every object, the file then being the level itself.
  List<String>? get find;/// Plays the scene flipped left to right, so a scene that comes back
 /// has every object in a new place.
- bool get mirror;
+ bool get mirror; LevelKind get kind;/// What this visit tells about the place; null for the story in the
+/// level's file. With one, the file belongs to another level, of the
+/// same place.
+ LevelStory? get story;/// Set for [LevelKind.differences].
+ DifferencePictures? get differences;
 /// Create a copy of LevelEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -594,20 +880,20 @@ $LevelEntryCopyWith<LevelEntry> get copyWith => _$LevelEntryCopyWithImpl<LevelEn
 @override
 bool operator ==(Object other) {
   final _this = this as LevelEntry;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.asset, _this.asset) || other.asset == _this.asset)&&const DeepCollectionEquality().equals(other.find, _this.find)&&(identical(other.mirror, _this.mirror) || other.mirror == _this.mirror));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.asset, _this.asset) || other.asset == _this.asset)&&const DeepCollectionEquality().equals(other.find, _this.find)&&(identical(other.mirror, _this.mirror) || other.mirror == _this.mirror)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.story, _this.story) || other.story == _this.story)&&(identical(other.differences, _this.differences) || other.differences == _this.differences));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LevelEntry;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.asset,const DeepCollectionEquality().hash(_this.find),_this.mirror);
+  return Object.hash(runtimeType,_this.id,_this.title,_this.asset,const DeepCollectionEquality().hash(_this.find),_this.mirror,_this.kind,_this.story,_this.differences);
 }
 
 @override
 String toString() {
   final _this = this as LevelEntry;
-  return 'LevelEntry(id: ${_this.id}, title: ${_this.title}, asset: ${_this.asset}, find: ${_this.find}, mirror: ${_this.mirror})';
+  return 'LevelEntry(id: ${_this.id}, title: ${_this.title}, asset: ${_this.asset}, find: ${_this.find}, mirror: ${_this.mirror}, kind: ${_this.kind}, story: ${_this.story}, differences: ${_this.differences})';
 }
 
 
@@ -618,11 +904,11 @@ abstract mixin class $LevelEntryCopyWith<$Res>  {
   factory $LevelEntryCopyWith(LevelEntry value, $Res Function(LevelEntry) _then) = _$LevelEntryCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String asset, List<String>? find, bool mirror
+ String id, String title, String asset, List<String>? find, bool mirror, LevelKind kind, LevelStory? story, DifferencePictures? differences
 });
 
 
-
+$LevelStoryCopyWith<$Res>? get story;$DifferencePicturesCopyWith<$Res>? get differences;
 
 }
 /// @nodoc
@@ -635,17 +921,44 @@ class _$LevelEntryCopyWithImpl<$Res>
 
 /// Create a copy of LevelEntry
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? asset = null,Object? find = freezed,Object? mirror = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? asset = null,Object? find = freezed,Object? mirror = null,Object? kind = null,Object? story = freezed,Object? differences = freezed,}) {
   return _then(LevelEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,asset: null == asset ? _self.asset : asset // ignore: cast_nullable_to_non_nullable
 as String,find: freezed == find ? _self.find : find // ignore: cast_nullable_to_non_nullable
 as List<String>?,mirror: null == mirror ? _self.mirror : mirror // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as LevelKind,story: freezed == story ? _self.story : story // ignore: cast_nullable_to_non_nullable
+as LevelStory?,differences: freezed == differences ? _self.differences : differences // ignore: cast_nullable_to_non_nullable
+as DifferencePictures?,
   ));
 }
+/// Create a copy of LevelEntry
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LevelStoryCopyWith<$Res>? get story {
+    if (_self.story == null) {
+    return null;
+  }
 
+  return $LevelStoryCopyWith<$Res>(_self.story!, (value) {
+    return _then(_self.copyWith(story: value));
+  });
+}/// Create a copy of LevelEntry
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DifferencePicturesCopyWith<$Res>? get differences {
+    if (_self.differences == null) {
+    return null;
+  }
+
+  return $DifferencePicturesCopyWith<$Res>(_self.differences!, (value) {
+    return _then(_self.copyWith(differences: value));
+  });
+}
 }
 
 
@@ -727,10 +1040,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String asset,  List<String>? find,  bool mirror)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String asset,  List<String>? find,  bool mirror,  LevelKind kind,  LevelStory? story,  DifferencePictures? differences)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LevelEntry() when $default != null:
-return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror);case _:
+return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror,_that.kind,_that.story,_that.differences);case _:
   return orElse();
 
 }
@@ -748,10 +1061,10 @@ return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String asset,  List<String>? find,  bool mirror)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String asset,  List<String>? find,  bool mirror,  LevelKind kind,  LevelStory? story,  DifferencePictures? differences)  $default,) {final _that = this;
 switch (_that) {
 case _LevelEntry():
-return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror);case _:
+return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror,_that.kind,_that.story,_that.differences);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -768,10 +1081,10 @@ return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String asset,  List<String>? find,  bool mirror)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String asset,  List<String>? find,  bool mirror,  LevelKind kind,  LevelStory? story,  DifferencePictures? differences)?  $default,) {final _that = this;
 switch (_that) {
 case _LevelEntry() when $default != null:
-return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror);case _:
+return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror,_that.kind,_that.story,_that.differences);case _:
   return null;
 
 }
@@ -783,7 +1096,7 @@ return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror);case _
 @JsonSerializable()
 
 class _LevelEntry implements LevelEntry {
-  const _LevelEntry({required this.id, required this.title, required this.asset,  List<String>? find, this.mirror = false}): _find = find;
+  const _LevelEntry({required this.id, required this.title, required this.asset,  List<String>? find, this.mirror = false, this.kind = LevelKind.search, this.story, this.differences}): _find = find;
   factory _LevelEntry.fromJson(Map<String, dynamic> json) => _$LevelEntryFromJson(json);
 
 @override final  String id;
@@ -808,6 +1121,13 @@ class _LevelEntry implements LevelEntry {
 /// Plays the scene flipped left to right, so a scene that comes back
 /// has every object in a new place.
 @override@JsonKey() final  bool mirror;
+@override@JsonKey() final  LevelKind kind;
+/// What this visit tells about the place; null for the story in the
+/// level's file. With one, the file belongs to another level, of the
+/// same place.
+@override final  LevelStory? story;
+/// Set for [LevelKind.differences].
+@override final  DifferencePictures? differences;
 
 /// Create a copy of LevelEntry
 /// with the given fields replaced by the non-null parameter values.
@@ -822,18 +1142,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.asset, asset) || other.asset == asset)&&const DeepCollectionEquality().equals(other.find, _find)&&(identical(other.mirror, mirror) || other.mirror == mirror));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.asset, asset) || other.asset == asset)&&const DeepCollectionEquality().equals(other.find, _find)&&(identical(other.mirror, mirror) || other.mirror == mirror)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.story, story) || other.story == story)&&(identical(other.differences, differences) || other.differences == differences));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,asset,const DeepCollectionEquality().hash(_find),mirror);
+    return Object.hash(runtimeType,id,title,asset,const DeepCollectionEquality().hash(_find),mirror,kind,story,differences);
 }
 
 @override
 String toString() {
-    return 'LevelEntry(id: $id, title: $title, asset: $asset, find: $find, mirror: $mirror)';
+    return 'LevelEntry(id: $id, title: $title, asset: $asset, find: $find, mirror: $mirror, kind: $kind, story: $story, differences: $differences)';
 }
 
 
@@ -844,11 +1164,11 @@ abstract mixin class _$LevelEntryCopyWith<$Res> implements $LevelEntryCopyWith<$
   factory _$LevelEntryCopyWith(_LevelEntry value, $Res Function(_LevelEntry) _then) = __$LevelEntryCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String asset, List<String>? find, bool mirror
+ String id, String title, String asset, List<String>? find, bool mirror, LevelKind kind, LevelStory? story, DifferencePictures? differences
 });
 
 
-
+@override $LevelStoryCopyWith<$Res>? get story;@override $DifferencePicturesCopyWith<$Res>? get differences;
 
 }
 /// @nodoc
@@ -861,18 +1181,45 @@ class __$LevelEntryCopyWithImpl<$Res>
 
 /// Create a copy of LevelEntry
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? asset = null,Object? find = freezed,Object? mirror = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? asset = null,Object? find = freezed,Object? mirror = null,Object? kind = null,Object? story = freezed,Object? differences = freezed,}) {
   return _then(_LevelEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,asset: null == asset ? _self.asset : asset // ignore: cast_nullable_to_non_nullable
 as String,find: freezed == find ? _self._find : find // ignore: cast_nullable_to_non_nullable
 as List<String>?,mirror: null == mirror ? _self.mirror : mirror // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as LevelKind,story: freezed == story ? _self.story : story // ignore: cast_nullable_to_non_nullable
+as LevelStory?,differences: freezed == differences ? _self.differences : differences // ignore: cast_nullable_to_non_nullable
+as DifferencePictures?,
   ));
 }
 
+/// Create a copy of LevelEntry
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LevelStoryCopyWith<$Res>? get story {
+    if (_self.story == null) {
+    return null;
+  }
 
+  return $LevelStoryCopyWith<$Res>(_self.story!, (value) {
+    return _then(_self.copyWith(story: value));
+  });
+}/// Create a copy of LevelEntry
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DifferencePicturesCopyWith<$Res>? get differences {
+    if (_self.differences == null) {
+    return null;
+  }
+
+  return $DifferencePicturesCopyWith<$Res>(_self.differences!, (value) {
+    return _then(_self.copyWith(differences: value));
+  });
+}
 }
 
 // dart format on

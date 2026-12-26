@@ -9,6 +9,7 @@ import '../../../core/widgets/async_value_view.dart';
 import '../../audio/application/game_feedback.dart';
 import '../../audio/domain/sound.dart';
 import '../../gameplay/application/scene_image_provider.dart';
+import '../../level/domain/level_catalog.dart';
 import '../domain/differences.dart';
 import 'play_shell.dart';
 
@@ -18,22 +19,12 @@ class DifferencesScreen extends StatelessWidget {
   const DifferencesScreen({
     super.key,
     required this.levelId,
-    required this.picture,
-    required this.changed,
-    required this.areas,
+    required this.pictures,
     this.random,
   });
 
   final String levelId;
-
-  /// Asset of the place with everything in it.
-  final String picture;
-
-  /// Asset of its second picture, the same but for [areas].
-  final String changed;
-
-  /// The parts that differ, normalized to the scene.
-  final List<Rect> areas;
+  final DifferencePictures pictures;
 
   /// For tests: fixed differences.
   final math.Random? random;
@@ -43,21 +34,24 @@ class DifferencesScreen extends StatelessWidget {
     levelId: levelId,
     music: Music.differences,
     rule:
-        'Farkı Bul: İki resim arasındaki ${areas.length} farkı bul ve üstüne '
-        'dokun. Farklar resmin her yerinde: aşağısını görmek için '
+        'Farkı Bul: İki resim arasındaki ${pictures.areas.length} farkı bul '
+        've üstüne dokun. Farklar resmin her yerinde: aşağısını görmek için '
         'parmağınla kaydır.',
     builder: (_, parts) => Consumer(
       builder: (_, ref, _) => AsyncValueView<ui.Image>(
-        value: ref.watch(sceneImageProvider(picture)),
-        onRetry: () => ref.invalidate(sceneImageProvider(picture)),
+        value: ref.watch(sceneImageProvider(pictures.picture)),
+        onRetry: () => ref.invalidate(sceneImageProvider(pictures.picture)),
         data: (first) => AsyncValueView<ui.Image>(
-          value: ref.watch(sceneImageProvider(changed)),
-          onRetry: () => ref.invalidate(sceneImageProvider(changed)),
+          value: ref.watch(sceneImageProvider(pictures.changed)),
+          onRetry: () => ref.invalidate(sceneImageProvider(pictures.changed)),
           data: (second) => _Differences(
             parts: parts,
             picture: first,
             changed: second,
-            areas: areas,
+            areas: [
+              for (final [left, top, right, bottom] in pictures.areas)
+                Rect.fromLTRB(left, top, right, bottom),
+            ],
             random: random ?? math.Random(),
           ),
         ),

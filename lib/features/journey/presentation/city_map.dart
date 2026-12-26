@@ -10,6 +10,7 @@ import '../../../core/widgets/game_ui.dart';
 import '../../../core/widgets/star_rating.dart';
 import '../../gameplay/presentation/widgets/game_overlay_card.dart';
 import '../../level/application/level_providers.dart';
+import '../../level/domain/level_catalog.dart';
 import '../../progress/domain/level_progress.dart';
 import '../application/journey_providers.dart';
 import '../domain/journey.dart';
@@ -17,8 +18,8 @@ import 'map_plate.dart';
 import 'relief_map.dart';
 
 /// A city as a living map: finished places carry a tick, tell their story
-/// again and can be played again, the next one calls, the rest lie in mist. A road joins them from
-/// the oldest to the newest. When a level has been finished, its place is
+/// again and can be played again, the next one calls, the rest lie in mist.
+/// One road joins them, up the map. When a level has been finished, its place is
 /// stamped and the map flies on to the next.
 class CityMapView extends ConsumerWidget {
   const CityMapView({
@@ -43,9 +44,15 @@ class CityMapView extends ConsumerWidget {
     // The game goes on without its map, should a picture not load.
     final art = ref.watch(mapArtProvider(city.map!)).value;
     if (art == null) return const SizedBox.shrink();
-    final states = city.statesFor(progress.keys.toSet(), nextLevel);
+    final finished = progress.keys.toSet();
+    final states = city.statesFor(finished, nextLevel);
+    // Once found, a place stays so: only what is new lies in mist.
+    final found = [
+      for (final landmark in city.landmarks)
+        landmark.levels.any(finished.contains),
+    ];
     final next = states.indexOf(LandmarkState.next);
-    final last = states.lastIndexOf(LandmarkState.done);
+    final last = found.lastIndexOf(true);
     final target = next != -1 ? next : last;
     return ReliefMap(
       art: art,
@@ -55,7 +62,7 @@ class CityMapView extends ConsumerWidget {
       target: target == -1 ? null : city.landmarks[target].middle,
       mists: [
         for (final (i, landmark) in city.landmarks.indexed)
-          if (states[i] != LandmarkState.done)
+          if (!found[i])
             (
               middle: landmark.middle,
               clearing: states[i] == LandmarkState.next,
@@ -69,21 +76,28 @@ class CityMapView extends ConsumerWidget {
             child: MapPlate(
               state: states[i],
               // The name of a place is a surprise until it is found.
-              title: states[i] == LandmarkState.done
-                  ? landmark.title
-                  : landmark.era,
+              title: found[i] ? landmark.title : landmark.era,
               label: switch (states[i]) {
                 LandmarkState.done => '${landmark.title}, tamamlandı',
-                LandmarkState.next => 'Sıradaki durak, ${landmark.era}',
+                LandmarkState.next =>
+                  'Sıradaki durak, '
+                      '${found[i] ? landmark.title : landmark.era}',
+                LandmarkState.visited =>
+                  '${landmark.title}, ${_played(landmark)} bölüm bitti',
                 LandmarkState.locked => 'Kilitli, ${landmark.era}',
                 LandmarkState.coming => 'Yakında, ${landmark.era}',
               },
               detail: states[i] == LandmarkState.done
                   ? StarRating(stars: _stars(landmark, progress), size: 15)
+                  : found[i]
+                  ? Text(
+                      _played(landmark),
+                      style: gameLettering(12, color: GameArt.gold),
+                    )
                   : null,
               onTap: () => switch (states[i]) {
                 // Whatever has been finished here can be played again.
-                _ when landmark.levels.any(progress.containsKey) => unawaited(
+                _ when found[i] => unawaited(
                   _openPlace(context, ref, landmark),
                 ),
                 LandmarkState.next => context.go(AppRoutes.level(nextLevel!)),
@@ -91,7 +105,7 @@ class CityMapView extends ConsumerWidget {
                   context,
                   '${landmark.era}: önce sıradaki yeri tamamla.',
                 ),
-                LandmarkState.coming || LandmarkState.done => sayOnMap(
+                _ => sayOnMap(
                   context,
                   '${landmark.era}: bu yer yakında açılacak.',
                 ),
@@ -101,6 +115,11 @@ class CityMapView extends ConsumerWidget {
       ],
     );
   }
+
+  /// How many of the landmark's levels are finished.
+  String _played(Landmark landmark) =>
+      '${landmark.levels.where(progress.containsKey).length}'
+      ' / ${landmark.levels.length}';
 
   /// The fewest stars of the landmark's levels.
   static int _stars(Landmark landmark, Map<String, LevelProgress> progress) =>
@@ -157,6 +176,7 @@ class CityMapView extends ConsumerWidget {
               const SizedBox(height: 10),
               _PlayAgain(
                 number: catalog?.numberOf(level.id),
+                kind: catalog?.levelById(level.id)?.kind,
                 stars: progress[level.id]?.bestStars ?? 0,
                 onPressed: () => Navigator.of(context).pop(level.id),
               ),
@@ -175,11 +195,13 @@ class CityMapView extends ConsumerWidget {
 class _PlayAgain extends StatelessWidget {
   const _PlayAgain({
     required this.number,
+    required this.kind,
     required this.stars,
     required this.onPressed,
   });
 
   final int? number;
+  final LevelKind? kind;
   final int stars;
   final VoidCallback onPressed;
 
@@ -198,6 +220,7 @@ class _PlayAgain extends StatelessWidget {
               'Bölüm $number',
               style: gameLettering(17, color: GameArt.gold),
             ),
+          if (kind case final kind?) Text(kind.label, style: gameLettering(13)),
           StarRating(stars: stars, size: 20),
         ],
       ),

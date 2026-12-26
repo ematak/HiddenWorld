@@ -5,8 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../core/widgets/event_button.dart';
 import '../../../core/widgets/game_ui.dart';
-import '../../plays/presentation/play_shell.dart';
-import '../../plays/presentation/trial_plays.dart';
 import '../application/mini_games_providers.dart';
 import '../domain/memory_game.dart';
 import '../domain/mini_games.dart';
@@ -54,10 +52,6 @@ class MiniGamesScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (tryPlays) ...[
-                    const TrialPlaysCard(),
-                    const SizedBox(height: 14),
-                  ],
                   _StreakBanner(status: status),
                   const SizedBox(height: 14),
                   _GameCard(

@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../features/gameplay/presentation/gameplay_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/mini_games/presentation/daily_puzzle_screen.dart';
 import '../../features/mini_games/presentation/memory_game_screen.dart';
@@ -13,8 +12,7 @@ import '../../features/mini_games/presentation/sudoku_screen.dart';
 import '../../features/mini_games/presentation/treasure_hunt_screen.dart';
 import '../../features/mini_games/presentation/word_game_screen.dart';
 import '../../features/monetization/presentation/store_screen.dart';
-import '../../features/plays/presentation/play_shell.dart';
-import '../../features/plays/presentation/trial_plays.dart';
+import '../../features/plays/presentation/level_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/treasure_road/presentation/treasure_road_screen.dart';
@@ -95,21 +93,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         parentNavigatorKey: root,
                         builder: (_, _) => const ShadowMatchScreen(),
                       ),
-                      if (tryPlays)
-                        GoRoute(
-                          path: 'try/:kind',
-                          parentNavigatorKey: root,
-                          builder: (_, state) =>
-                              trialPlay(state.pathParameters['kind']!),
-                        ),
                     ],
                   ),
                   GoRoute(
                     path: 'play/:levelId',
                     parentNavigatorKey: root,
-                    builder: (_, state) => GameplayScreen(
-                      levelId: state.pathParameters['levelId']!,
-                    ),
+                    builder: (_, state) =>
+                        LevelScreen(levelId: state.pathParameters['levelId']!),
                   ),
                 ],
               ),

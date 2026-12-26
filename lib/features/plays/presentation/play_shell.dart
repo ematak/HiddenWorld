@@ -12,6 +12,7 @@ import '../../audio/application/game_feedback.dart';
 import '../../audio/domain/sound.dart';
 import '../../audio/presentation/play_music.dart';
 import '../../gameplay/application/scene_image_provider.dart';
+import '../../gameplay/presentation/level_flow.dart';
 import '../../gameplay/presentation/widgets/hud_controls.dart';
 import '../../gameplay/presentation/widgets/level_complete_overlay.dart';
 import '../../gameplay/presentation/widgets/lives_hearts.dart';
@@ -22,10 +23,6 @@ import '../../level/application/level_providers.dart';
 import '../../level/domain/level.dart';
 import '../../monetization/application/monetization_providers.dart';
 import '../../progress/domain/level_progress.dart';
-
-/// Whether this build offers the sample levels of the new kinds of play:
-/// `--dart-define=TRY_PLAYS=true`. Never in a normal build.
-const bool tryPlays = bool.fromEnvironment('TRY_PLAYS');
 
 /// What a play is made of, and what it says when it is over.
 class PlayParts {
@@ -60,9 +57,8 @@ typedef LostWords = ({
   String? icon,
 });
 
-/// A sample level of a kind of play other than the search: the place's own
-/// opening card with the [rule], the play, then what is worth knowing. It
-/// saves and pays nothing.
+/// A level of a kind of play other than the search: the place's own opening
+/// card with the [rule], the play, then what is worth knowing.
 class PlayShell extends ConsumerStatefulWidget {
   const PlayShell({
     super.key,
@@ -90,7 +86,7 @@ class PlayShell extends ConsumerStatefulWidget {
   ConsumerState<PlayShell> createState() => _PlayShellState();
 }
 
-class _PlayShellState extends ConsumerState<PlayShell> {
+class _PlayShellState extends ConsumerState<PlayShell> with LevelFlow {
   bool _started = false;
 
   /// Set while the play is lost.
@@ -100,7 +96,7 @@ class _PlayShellState extends ConsumerState<PlayShell> {
   bool _revived = false;
   int _round = 0;
   DateTime? _startedAt;
-  ({int stars, int misses, Duration elapsed})? _result;
+  ({int misses, Duration elapsed, DateTime completedAt})? _result;
   Future<LevelReward>? _reward;
 
   void _start() => setState(() {
@@ -109,6 +105,7 @@ class _PlayShellState extends ConsumerState<PlayShell> {
   });
 
   void _retry() {
+    fallBack();
     setState(() {
       _goOn = null;
       _revived = false;
@@ -131,23 +128,21 @@ class _PlayShellState extends ConsumerState<PlayShell> {
     return true;
   }
 
-  void _done({required int stars, required int misses}) {
+  void _done(Level level, {required int stars, required int misses}) {
     if (!mounted || _result != null) return;
     ref.read(gameFeedbackProvider).levelComplete();
+    final now = ref.read(clockProvider)();
+    final elapsed = now.difference(_startedAt!);
+    final reward = finishLevel(
+      level,
+      misses: misses,
+      stars: stars,
+      elapsed: elapsed,
+      completedAt: now,
+    );
     setState(() {
-      _result = (
-        stars: stars,
-        misses: misses,
-        elapsed: ref.read(clockProvider)().difference(_startedAt!),
-      );
-      _reward = Future.value(
-        LevelReward(
-          stars: stars,
-          gold: 0,
-          isFirstClear: false,
-          isNewBest: false,
-        ),
-      );
+      _result = (misses: misses, elapsed: elapsed, completedAt: now);
+      _reward = reward;
     });
   }
 
@@ -193,7 +188,8 @@ class _PlayShellState extends ConsumerState<PlayShell> {
                 level: level,
                 scene: scene,
                 sprites: sprites,
-                onDone: _done,
+                onDone: ({required stars, required misses}) =>
+                    _done(level, stars: stars, misses: misses),
                 onLost: (goOn) {
                   if (mounted) setState(() => _goOn = goOn);
                 },
@@ -205,6 +201,7 @@ class _PlayShellState extends ConsumerState<PlayShell> {
           StoryIntroOverlay(
             title: level.title,
             era: story?.era,
+            builder: story?.builder,
             intro: story?.intro ?? '',
             rule: widget.rule,
             onStart: _start,
@@ -215,8 +212,9 @@ class _PlayShellState extends ConsumerState<PlayShell> {
             elapsed: result.elapsed,
             reward: _reward,
             story: story,
-            exitLabel: 'Oyunlar',
-            onExit: () => context.pop(),
+            nextStop: watchNextStop(level),
+            onDoubleGold: (gold) => doubleGold(level, gold, result.completedAt),
+            onExit: () => leaveFinished(() => context.pop()),
           )
         else if (_goOn != null)
           OutOfLivesOverlay(
@@ -227,9 +225,12 @@ class _PlayShellState extends ConsumerState<PlayShell> {
               final icon? => GameIcon(icon, size: 72),
               null => null,
             },
-            exitLabel: 'Oyunlar',
-            onExit: () => context.pop(),
+            onExit: () {
+              fallBack();
+              context.pop();
+            },
             onRetry: _retry,
+            roadAtStake: watchRoadAtStake(),
             onExtraLife: _revived ? null : _revive,
           ),
       ],
@@ -238,7 +239,7 @@ class _PlayShellState extends ConsumerState<PlayShell> {
 }
 
 /// The way back, how far the play has come, its lives and hints. The
-/// hints of a sample cost nothing.
+/// hints come with the level and cost nothing.
 class PlayBar extends StatelessWidget {
   const PlayBar({
     super.key,
@@ -259,7 +260,7 @@ class PlayBar extends StatelessWidget {
   final int hints;
   final VoidCallback onHint;
 
-  /// Hints a sample gives.
+  /// Hints a level gives.
   static const int freeHints = 3;
 
   @override

@@ -85,7 +85,9 @@ void main() {
   group('ads between levels', () {
     InterstitialPolicy onePlayed() => InterstitialPolicy()..recordFinished(4);
 
-    testWidgets('the second level past the free ones shows one', (tester) async {
+    testWidgets('the second level past the free ones shows one', (
+      tester,
+    ) async {
       final ads = FakeAdService();
       await pumpGameplay(
         tester,

@@ -17,6 +17,7 @@ import '../../journey/application/journey_providers.dart';
 import '../../journey/domain/journey.dart';
 import '../../journey/presentation/city_map.dart';
 import '../../journey/presentation/country_map.dart';
+import '../../journey/presentation/map_plate.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level_catalog.dart';
 import '../../level/domain/level_difficulty.dart';
@@ -192,8 +193,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                         'Harita ise en baştan açılıyor!'
                   : 'Eski bir harita buldun. Bu toprakların yüzyıllardır '
                         'sakladığı hikâyeler sisin altında bekliyor.\n\n'
-                        'En eski yerden başla, gizli nesneleri bul, sisi '
-                        'dağıt!',
+                        'Yolu aşağıdan yukarı izle, gizli nesneleri bul, '
+                        'sisi dağıt!',
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
             ),
@@ -243,7 +244,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(content: Text('$message +${gift.gold} altın kazandın.')),
+        SnackBar(
+          content: Text('$message +${gift.gold} altın kazandın.'),
+          behavior: SnackBarBehavior.floating,
+          margin: overTheWayOn,
+        ),
       );
   }
 
@@ -267,11 +272,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
     final journey = ref.watch(journeyProvider).value;
     final city = _city ?? journey?.homeFor(next?.level.id);
-    final landmark = journey?.landmarkOf(next?.level.id);
     final country = _country && journey?.map != null;
-    final teaser = landmark == null
-        ? null
-        : ref.watch(levelProvider(next!.level.id)).value?.story?.teaser;
 
     return PopScope(
       // Back from the country's map leads to the city.
@@ -319,7 +320,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     title: city?.title,
                     line: city == null
                         ? ''
-                        : '${city.doneCount(progress?.keys.toSet() ?? const {})}'
+                        : '${city.foundCount(progress?.keys.toSet() ?? const {})}'
                               ' / ${city.landmarks.length} yer',
                   ),
                 Expanded(
@@ -338,16 +339,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                   ),
                 ),
                 Center(
-                  child: _NextCard(
-                    next: next,
-                    allDone: allDone,
-                    era: landmark?.era,
-                    // Its name stays a surprise until it is found.
-                    line: allDone
-                        ? journey?.coming ??
-                              'Tüm bölümleri bitirdin. Yenileri yakında!'
-                        : teaser ?? next?.level.title,
-                  ),
+                  child: _NextButton(next: next, allDone: allDone),
                 ),
               ],
             ),
@@ -522,22 +514,13 @@ class _Events extends ConsumerWidget {
   }
 }
 
-/// The next level at the foot of the map: its number and time, a question
-/// about it and the way in. Once everything is finished ([allDone]) it
-/// says what comes and leads to the small games. [next] is null then, and
-/// while the save loads.
-class _NextCard extends StatelessWidget {
-  const _NextCard({
-    required this.next,
-    required this.allDone,
-    required this.era,
-    required this.line,
-  });
+/// The way on: one button at the foot of the map, with the level it opens on
+/// a small tag. Small, to leave the city in sight.
+class _NextButton extends StatelessWidget {
+  const _NextButton({required this.next, required this.allDone});
 
   final ({int number, LevelEntry level})? next;
   final bool allDone;
-  final String? era;
-  final String? line;
 
   @override
   Widget build(BuildContext context) {
@@ -548,58 +531,56 @@ class _NextCard extends StatelessWidget {
     // A harder next level colours the button.
     final harder =
         difficulty != null && DifficultyBadge.colorOf(difficulty) != null;
-    return Container(
-      constraints: const BoxConstraints(maxWidth: 480),
+    return Padding(
       // Clear of the lit tile that stands over the bar.
-      margin: const EdgeInsets.fromLTRB(12, 0, 12, MainTabBar.rise + 8),
-      padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
-      decoration: BoxDecoration(
-        color: const Color(0xEB3A2416),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE0B84E), width: 2),
-      ),
-      child: Row(
-        spacing: 10,
+      padding: const EdgeInsets.only(bottom: MainTabBar.rise + 6),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (allDone)
-                  Text(
-                    'Yeni yerler yakında',
-                    style: gameLettering(18, color: GameArt.gold),
-                  ),
-                if (next != null)
-                  Wrap(
-                    spacing: 8,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
+          if (allDone || next != null)
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0xD93A2416),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 3,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 7,
+                  children: [
+                    if (next == null)
+                      Text(
+                        'Yeni yerler yakında',
+                        style: gameLettering(14, color: GameArt.gold),
+                      )
+                    else ...[
                       Text(
                         'Bölüm ${next.number}',
-                        style: gameLettering(18, color: GameArt.gold),
+                        style: gameLettering(14, color: GameArt.gold),
                       ),
                       if (harder)
                         GameIcon(
                           difficulty == LevelDifficulty.hard
                               ? GameArt.flame
                               : GameArt.bolt,
-                          size: 20,
+                          size: 16,
                         ),
-                      if (era case final era?)
-                        Text(era, style: gameLettering(16)),
+                      Text(next.level.kind.label, style: gameLettering(14)),
                     ],
-                  ),
-                if (line case final line?) Text(line, style: gameLettering(14)),
-              ],
+                  ],
+                ),
+              ),
             ),
-          ),
+          const SizedBox(height: 3),
           ArtButton(
             key: HomeScreen.playKey,
             label: allDone ? 'Oyunlar' : 'Oyna',
-            height: 58,
-            minWidth: 116,
+            height: 52,
+            minWidth: 150,
             color: harder ? ArtButtonColor.orange : ArtButtonColor.green,
             onPressed: allDone
                 ? () => context.go(AppRoutes.games)

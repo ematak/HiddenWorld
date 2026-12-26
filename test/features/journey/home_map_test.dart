@@ -51,30 +51,25 @@ class _Levels implements LevelRepository {
 }
 
 void main() {
-  Landmark landmark(String title, List<String> levels, {int stops = 1}) =>
-      Landmark(
-        title: title,
-        era: 'Yıl $title',
-        marker: Offset(0.5, 0.3 + 0.15 * (title.codeUnitAt(0) - 65)),
-        middle: Offset(0.5, 0.35 + 0.15 * (title.codeUnitAt(0) - 65)),
-        road: const [Offset(0.4, 0.6), Offset(0.6, 0.7)],
-        stops: stops,
-        levels: levels,
-      );
+  Landmark landmark(String title, List<String> levels) => Landmark(
+    title: title,
+    era: 'Yıl $title',
+    marker: Offset(0.5, 0.3 + 0.15 * (title.codeUnitAt(0) - 65)),
+    middle: Offset(0.5, 0.35 + 0.15 * (title.codeUnitAt(0) - 65)),
+    road: const [Offset(0.4, 0.6), Offset(0.6, 0.7)],
+    levels: levels,
+  );
 
   test('a landmark is done, next, locked or coming', () {
-    LandmarkState of(List<String> levels, {int stops = 1}) => landmarkState(
-      landmark('A', levels, stops: stops),
-      finished: {'a'},
-      nextLevel: 'b',
-    );
+    LandmarkState of(List<String> levels) =>
+        landmarkState(landmark('A', levels), finished: {'a'}, nextLevel: 'b');
     expect(of(['a']), LandmarkState.done);
     expect(of(['b']), LandmarkState.next);
-    expect(of(['a', 'b'], stops: 2), LandmarkState.next);
+    expect(of(['a', 'b']), LandmarkState.next);
     expect(of(['c']), LandmarkState.locked);
     expect(of([]), LandmarkState.coming);
-    // One of its two levels is done, the other not in the game yet.
-    expect(of(['a'], stops: 2), LandmarkState.coming);
+    // One of its two levels is done, the other comes later on.
+    expect(of(['a', 'c']), LandmarkState.visited);
   });
 
   Future<FakeProgressRepository> pump(
@@ -180,9 +175,9 @@ void main() {
     await pump(tester);
     expect(find.text('1 / 4 yer'), findsOneWidget);
     expect(find.text('A'), findsOneWidget);
-    expect(find.text('Soru b'), findsOneWidget);
-    // On its sign and on the card below.
-    expect(find.text('Yıl B'), findsNWidgets(2));
+    // The way on, small under the map.
+    expect(find.text('Nesne Bul'), findsOneWidget);
+    expect(find.text('Yıl B'), findsOneWidget);
     expect(find.text('B'), findsNothing);
     expect(find.text('Yıl C'), findsOneWidget);
     expect(find.text('C'), findsNothing);
@@ -214,10 +209,10 @@ void main() {
     tester,
   ) async {
     final half = [
-      landmark('A', ['a', 'b'], stops: 2),
+      landmark('A', ['a', 'b']),
     ];
     await pump(tester, landmarks: half);
-    await tester.tap(find.text('Yıl A').first);
+    await tester.tap(find.text('A'));
     await tester.pumpAndSettle();
     // Only what is finished tells its story and can be repeated.
     expect(find.text('Bilgi a'), findsOneWidget);
@@ -235,7 +230,7 @@ void main() {
     await tester.tap(find.text('Yıl C'));
     await tester.pumpAndSettle();
     expect(find.textContaining('önce sıradaki yeri'), findsOneWidget);
-    await tester.tap(find.text('Yıl B').first);
+    await tester.tap(find.text('Yıl B'));
     await tester.pumpAndSettle();
     expect(find.text('Bölüm b'), findsOneWidget);
   });
@@ -255,7 +250,6 @@ void main() {
     expect(find.text('2 / 4 yer'), findsOneWidget);
     expect(find.text('B'), findsOneWidget);
     expect(find.text('Bölüm 3'), findsOneWidget);
-    expect(find.text('Soru c'), findsOneWidget);
   });
 
   testWidgets('the opening card is shown once, before the first level', (

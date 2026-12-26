@@ -133,6 +133,10 @@ class LevelValidator {
         if (level.asset.trim().isEmpty) {
           issues.add('level "${level.id}" has no asset');
         }
+        if ((level.kind == LevelKind.differences) !=
+            (level.differences != null)) {
+          issues.add('level "${level.id}" has the wrong pictures');
+        }
       }
     }
     return issues;

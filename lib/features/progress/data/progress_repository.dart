@@ -21,11 +21,13 @@ abstract interface class ProgressRepository {
   /// Saves a finished play of [level] and pays its reward, atomically;
   /// a harder level ([difficulty]) pays more.
   /// A timed play passes its [timeLimit] and the [timeLeft] at the finish.
+  /// A play that counts its stars its own way passes [stars].
   /// The play's [score] is kept, and compared with the record of all
   /// levels.
   Future<LevelReward> recordCompletion({
     required Level level,
     required int misses,
+    int? stars,
     int score = 0,
     required Duration elapsed,
     required DateTime completedAt,
@@ -81,6 +83,7 @@ class DriftProgressRepository implements ProgressRepository {
   Future<LevelReward> recordCompletion({
     required Level level,
     required int misses,
+    int? stars,
     int score = 0,
     required Duration elapsed,
     required DateTime completedAt,
@@ -96,6 +99,7 @@ class DriftProgressRepository implements ProgressRepository {
       final reward = _rules
           .rewardFor(
             misses: misses,
+            stars: stars,
             previous: previous,
             difficulty: difficulty,
             timeLeft: timeLeft,

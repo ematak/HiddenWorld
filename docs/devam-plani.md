@@ -14,7 +14,10 @@ Tamamlanan: Sultanahmet'in 8 bölümü, İstanbul ve Türkiye haritaları, bilgi
 - Bölüm türleri beşli döngüyle gelir: nesne bul, farkı bul, nesne bul, yapboz, tarihi mahjong. İki nesne bulma turunun nesneleri tamamen farklıdır. Farklar nesnelerle dolu sahnededir ve ilk bakışta göze çarpmaz. Tarihi mahjong, üstünde eski eserler olan kalın taşlarla oynanır: dokunulan taş (üstü boş, sağı ya da solu açık) dört kutucuğa gider, orada aynısıyla buluşunca ikisi kaybolur; dört kutucuk dolarsa oyun biter. Taş kaydırılıp altına bakılabilir; ipucu, geri al ve karıştır toplam 4 ortak haktan harcar. Her oyun türünün kendi müziği vardır (`tool/audio/compose.py`). Farkı bulun zorluğu Yerebatan örneğindeki gibidir (kullanıcı onayladı).
 - Yer de her bölümde değişir: 8 resimlik bir semtte aynı resim 8 bölüm sonra, başka bir türle döner. Resim sayısı 5'in katıysa sıra kaydırılır.
 - Başlangıç kartı, bölüm sonu bilgisi ve merak sorusu her türde aynı kalır. Yer başına her ziyarete yeni bir bilgi yazılır.
+- Harita alttan üste tek bir yol izler: Arasta, Dikilitaş, İbrahim Paşa Sarayı, Alman Çeşmesi, Yerebatan, sonra surdan içeri Topkapı. Her turda yol baştan yürünür. Tarih sırası bırakıldı (yollar birbirine karışıyordu); yüzyıl tabelada ve bilgi kartında kalır.
 - Haritada ilk ziyaret sisi dağıtır, tabela 1/5, 2/5 diye dolar.
+- Bölümlerin sırası ve ziyaret bilgileri `tool/scenes/visits.json` içindedir; resmi hazır olmayan bölüm atlanır. İlk üç turun 24 bölümünün tamamı oyunda. Dördüncü ve beşinci tur yazılmadı.
+- Kaybedilen oyunda bir kez reklam izleyip devam edilir (mahjongda kutucuklar boşalır, taşlar karışır).
 - El feneri bölümleri geri gelmez (anlaşılması zordu).
 
 ### İstanbul semtleri (32 yer, 39 resim, 5 ziyaretle 195 bölüm)
@@ -27,7 +30,7 @@ Tamamlanan: Sultanahmet'in 8 bölümü, İstanbul ve Türkiye haritaları, bilgi
 | Boğaz | Dolmabahçe Sarayı, Ortaköy Camii, Rumeli Hisarı, Anadolu Hisarı, Beylerbeyi Sarayı, Kız Kulesi, Haydarpaşa Garı | 7 |
 | Surlar ve Haliç | Yedikule Hisarı, Kariye, Tekfur Sarayı, İstanbul Surları | 4 |
 
-- Zaman sırası semt içindedir. Haritalar: Türkiye, İstanbul (semtler), semt.
+- Haritalar: Türkiye, İstanbul (semtler), semt.
 - Camiler dışarıdan ya da avludan gösterilir, nesneleri ona uygun seçilir (Kariye dahil).
 - Sultanahmet ve Topkapı oyunla gelir. Sonraki semtler, oyuncu yaklaşınca paket olarak iner: Wi-Fi'da arka planda, yoksa boyutu söyleyip sorarak. İnen semt telefonda kalır.
 

@@ -59,7 +59,12 @@ final knownLevelsProvider = FutureProvider<List<LevelEntry>>((ref) async {
     for (final level in levels)
       if (finished.contains(level.id)) level,
   ];
-  return known.isEmpty ? levels.take(1).toList() : known;
+  if (known.isEmpty) return levels.take(1).toList();
+  // The game comes to a place several times: its scene counts once.
+  return {for (final level in known.reversed) level.asset: level}.values
+      .toList()
+      .reversed
+      .toList();
 }, retry: noRetry);
 
 /// The daily puzzle of the day [day] (a [dayNumber]): the known scenes take

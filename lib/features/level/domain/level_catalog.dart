@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'level.dart';
 import 'level_difficulty.dart';
 
 part 'level_catalog.freezed.dart';
@@ -75,6 +76,7 @@ abstract class LevelCatalog with _$LevelCatalog {
   int? searchSecondsOf(String levelId) {
     final number = numberOf(levelId);
     if (number == null || number <= calmLevels) return null;
+    if (levelById(levelId)!.kind != LevelKind.search) return null;
     return difficultyOf(levelId).searchSeconds;
   }
 
@@ -100,6 +102,33 @@ abstract class WorldEntry with _$WorldEntry {
       _$WorldEntryFromJson(json);
 }
 
+/// What is done in a level.
+enum LevelKind {
+  search('Nesne Bul'),
+  differences('Farkı Bul'),
+  puzzle('Yapboz'),
+  tiles('Tarihi Mahjong');
+
+  const LevelKind(this.label);
+
+  final String label;
+}
+
+/// The two pictures of a "Farkı Bul" level: the place with everything in it,
+/// and the same but for [areas], each left, top, right and bottom in parts of
+/// the scene.
+@freezed
+abstract class DifferencePictures with _$DifferencePictures {
+  const factory DifferencePictures({
+    required String picture,
+    required String changed,
+    required List<List<double>> areas,
+  }) = _DifferencePictures;
+
+  factory DifferencePictures.fromJson(Map<String, dynamic> json) =>
+      _$DifferencePicturesFromJson(json);
+}
+
 @freezed
 abstract class LevelEntry with _$LevelEntry {
   const factory LevelEntry({
@@ -117,6 +146,16 @@ abstract class LevelEntry with _$LevelEntry {
     /// Plays the scene flipped left to right, so a scene that comes back
     /// has every object in a new place.
     @Default(false) bool mirror,
+
+    @Default(LevelKind.search) LevelKind kind,
+
+    /// What this visit tells about the place; null for the story in the
+    /// level's file. With one, the file belongs to another level, of the
+    /// same place.
+    LevelStory? story,
+
+    /// Set for [LevelKind.differences].
+    DifferencePictures? differences,
   }) = _LevelEntry;
 
   factory LevelEntry.fromJson(Map<String, dynamic> json) =>
