@@ -7,6 +7,7 @@ import '../../../core/providers/retry_policies.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/data/level_repository.dart';
 import '../../level/domain/level.dart';
+import '../../level/domain/level_catalog.dart';
 import '../../progress/application/progress_providers.dart';
 import '../domain/mini_games.dart';
 
@@ -43,19 +44,35 @@ final objectPicturesProvider = FutureProvider<List<ObjectPicture>>((ref) async {
 const int dailyPuzzleObjects = 8;
 
 /// Seconds the daily puzzle gives.
-const int dailyPuzzleSeconds = 60;
+const int dailyPuzzleSeconds = 120;
 
-/// The daily puzzle of the day [day] (a [dayNumber]): a scene of the game
-/// picked by the date, with [dailyPuzzleObjects] of its objects to find
-/// against the clock. The same all day, another one tomorrow.
+/// The levels the small games may show the scenes of: the finished ones, so
+/// that no place is given away before the journey gets there; the first
+/// one until then.
+final knownLevelsProvider = FutureProvider<List<LevelEntry>>((ref) async {
+  final catalog = await ref.watch(levelCatalogProvider.future);
+  final finished = await ref.watch(
+    levelProgressProvider.selectAsync((progress) => progress.keys.toSet()),
+  );
+  final levels = [for (final world in catalog.worlds) ...world.levels];
+  final known = [
+    for (final level in levels)
+      if (finished.contains(level.id)) level,
+  ];
+  return known.isEmpty ? levels.take(1).toList() : known;
+}, retry: noRetry);
+
+/// The daily puzzle of the day [day] (a [dayNumber]): the known scenes take
+/// turns day by day, each time with another [dailyPuzzleObjects] of its
+/// objects to find against the clock.
 final dailyPuzzleProvider = FutureProvider.autoDispose.family<Level, int>((
   ref,
   day,
 ) async {
-  final catalog = await ref.watch(levelCatalogProvider.future);
-  final entries = [for (final world in catalog.worlds) ...world.levels];
+  // Read once: a puzzle under way does not change its scene.
+  final entries = await ref.read(knownLevelsProvider.future);
   final random = math.Random(day);
-  final entry = entries[random.nextInt(entries.length)];
+  final entry = entries[day % entries.length];
   final level = await ref.watch(levelRepositoryProvider).loadLevel(entry.id);
   final ids = [for (final object in level.objects) object.id]..shuffle(random);
   final find = ids.take(dailyPuzzleObjects).toList();
@@ -68,7 +85,9 @@ final dailyPuzzleProvider = FutureProvider.autoDispose.family<Level, int>((
   );
   return daily.copyWith(
     decor: [...level.decor, ...daily.decor],
+    // One clock is enough: no time to find each object in.
     timeLimitSeconds: dailyPuzzleSeconds,
+    searchSeconds: null,
   );
 }, retry: noRetry);
 
@@ -95,17 +114,11 @@ final miniGamesStatusProvider = FutureProvider.autoDispose<MiniGamesStatus>(
   retry: noRetry,
 );
 
-/// Each scene picture of the game once, for the treasure hunt.
+/// The pictures of the known scenes, for the treasure hunt.
 final scenePicturesProvider = FutureProvider<List<SceneImage>>((ref) async {
   final repository = ref.watch(levelRepositoryProvider);
-  final catalog = await ref.watch(levelCatalogProvider.future);
-  final byAsset = <String, String>{};
-  for (final world in catalog.worlds) {
-    for (final level in world.levels) {
-      byAsset.putIfAbsent(level.asset, () => level.id);
-    }
-  }
   return [
-    for (final id in byAsset.values) (await repository.loadLevel(id)).scene,
+    for (final level in await ref.watch(knownLevelsProvider.future))
+      (await repository.loadLevel(level.id)).scene,
   ];
 }, retry: noRetry);

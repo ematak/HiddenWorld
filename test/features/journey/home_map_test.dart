@@ -279,6 +279,24 @@ void main() {
     expect(find.text('Zaman Yolculuğu'), findsNothing);
   });
 
+  testWidgets('a player of the old levels is told the map is new', (
+    tester,
+  ) async {
+    final settings = FakeSettingsRepository({
+      SettingKeys.remindersAsked: 'true',
+      SettingKeys.returning: 'true',
+    });
+    await pump(tester, settings: settings);
+    expect(find.text('Yeni macera başladı!'), findsOneWidget);
+    expect(find.textContaining('ipuçların'), findsOneWidget);
+    await tester.tap(find.text('Yola Çık'));
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pump(tester, settings: settings);
+    expect(find.text('Yeni macera başladı!'), findsNothing);
+  });
+
   testWidgets('cities are chosen on the map of the country', (tester) async {
     await pump(tester);
     await tester.tap(find.bySemanticsLabel('Şehirler: Ülke'));

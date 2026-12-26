@@ -326,7 +326,7 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Oyunlar: Oyna!'));
       await tester.pumpAndSettle();
       expect(find.text('Günün Bulmacası'), findsOneWidget);
-      expect(find.textContaining('nesneyi 1 dakikada bul.'), findsOneWidget);
+      expect(find.textContaining('nesneyi 2 dakikada bul.'), findsOneWidget);
       expect(find.text('Hafıza Kartları'), findsOneWidget);
       expect(find.text('Kelime Tahmini'), findsOneWidget);
       expect(find.textContaining('Seri başlat'), findsOneWidget);
@@ -552,7 +552,7 @@ void main() {
     expect(find.text('Second'), findsOneWidget);
   });
 
-  testWidgets('with every level done there is nothing left to play', (
+  testWidgets('with every level done the small games are left to play', (
     tester,
   ) async {
     await _pumpApp(
@@ -576,7 +576,11 @@ void main() {
       findsOneWidget,
     );
     final play = tester.widget<ArtButton>(_play);
-    expect(play.onPressed, isNull);
+    expect(find.text('Yeni yerler yakında'), findsOneWidget);
+    expect(play.label, 'Oyunlar');
+    await tester.tap(_play);
+    await tester.pumpAndSettle();
+    expect(find.text('Günün Bulmacası'), findsOneWidget);
   });
 
   testWidgets('the bar stays under the tabs; back leads home', (tester) async {

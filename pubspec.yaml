@@ -92,13 +92,10 @@ flutter:
   assets:
     - assets/levels/
     - assets/levels/history/
-    - assets/levels/scenes/
-    - assets/levels/variants/
     - assets/images/scenes/history/
-    - assets/images/scenes/scenes/
-    - assets/images/scenes/variants/
     - assets/images/maps/
     - assets/images/objects/
+    - assets/images/plays/
     - assets/images/ui/
     - assets/images/sprites/
     - assets/audio/

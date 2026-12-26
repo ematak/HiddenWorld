@@ -5,7 +5,8 @@ import '../../../monetization/presentation/rewarded_ad_button.dart';
 import 'game_overlay_card.dart';
 import 'lives_hearts.dart';
 
-/// Covers the scene once the last life is lost.
+/// Covers the scene once the last life is lost, or a play is lost some
+/// other way: then with its own words.
 ///
 /// One big way on, as the player most likely wants it: watch an ad and go
 /// on with one more life. Starting over and going home are there too, as
@@ -17,6 +18,13 @@ class OutOfLivesOverlay extends StatelessWidget {
     required this.onExit,
     this.onExtraLife,
     this.roadAtStake = 0,
+    this.title = 'Canın Bitti!',
+    this.offerText =
+        'Devam etmek için bir cana ihtiyacın var. Kısa bir reklam izle, '
+        'kaldığın yerden devam et.',
+    this.lostText = 'Üç canın da gitti. Bölüme baştan başlayabilirsin.',
+    this.exitLabel = 'Haritaya Dön',
+    this.emblem,
   });
 
   final VoidCallback onRetry;
@@ -28,6 +36,16 @@ class OutOfLivesOverlay extends StatelessWidget {
 
   /// Steps on the treasure road that starting over or leaving would lose.
   final int roadAtStake;
+
+  final String title;
+
+  /// What the ad brings, and what is said once it was used.
+  final String offerText;
+  final String lostText;
+  final String exitLabel;
+
+  /// In place of the heart.
+  final Widget? emblem;
 
   @override
   Widget build(BuildContext context) {
@@ -48,15 +66,9 @@ class OutOfLivesOverlay extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    BigHeart(bonus: offer),
+                    emblem ?? BigHeart(bonus: offer),
                     const SizedBox(height: 12),
-                    OverlayParagraph(
-                      offer
-                          ? 'Devam etmek için bir cana ihtiyacın var. Kısa '
-                                'bir reklam izle, kaldığın yerden devam et.'
-                          : 'Üç canın da gitti. Bölüme baştan '
-                                'başlayabilirsin.',
-                    ),
+                    OverlayParagraph(offer ? offerText : lostText),
                     if (roadAtStake > 0) ...[
                       const SizedBox(height: 10),
                       _RoadWarning(steps: roadAtStake),
@@ -101,7 +113,7 @@ class OutOfLivesOverlay extends StatelessWidget {
                             onPressed: onRetry,
                           ),
                         _SmallChoice(
-                          'Haritaya Dön',
+                          exitLabel,
                           icon: GameArt.map,
                           onPressed: onExit,
                         ),
@@ -111,7 +123,7 @@ class OutOfLivesOverlay extends StatelessWidget {
                 ),
               ),
             ),
-            const ArtRibbon('Canın Bitti!', width: 300),
+            ArtRibbon(title, width: 300),
           ],
         ),
       ),

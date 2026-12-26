@@ -109,6 +109,26 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
   });
 
+  testWidgets('the end of the last level tells what comes', (tester) async {
+    // Its map and the words of what comes, as shipped.
+    await pumpGameplay(
+      tester,
+      level: testLevel().copyWith(story: story),
+      clock: ManualClock().call,
+      catalog: testCatalog(),
+    );
+    await tester.tap(find.text('Başla'));
+    await pumpFrames(tester);
+    await tapScene(tester, onCup.x, onCup.y);
+    await tapScene(tester, onKey.x, onKey.y);
+    await pumpFrames(tester, 20);
+    await tester.tap(find.text('Devam'));
+    await pumpFrames(tester);
+    expect(find.text('Yakında'), findsOneWidget);
+    expect(find.textContaining('yakında kapılarını'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 4));
+  });
+
   testWidgets('the result shows the thing worth knowing, on a small phone', (
     tester,
   ) async {

@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../core/widgets/event_button.dart';
 import '../../../core/widgets/game_ui.dart';
+import '../../plays/presentation/play_shell.dart';
+import '../../plays/presentation/trial_plays.dart';
 import '../application/mini_games_providers.dart';
 import '../domain/memory_game.dart';
 import '../domain/mini_games.dart';
@@ -16,13 +18,13 @@ import '../domain/word_game.dart';
 import 'mini_game_ui.dart';
 
 /// Pictures of the games, from the game's own objects.
-const String _magnifier = 'assets/images/objects/s01_magnifier.webp';
-const String _dice = 'assets/images/objects/s01_dice.webp';
-const String _postcard = 'assets/images/objects/s03_postcard.webp';
-const String _abacus = 'assets/images/objects/s10_abacus.webp';
-const String _binoculars = 'assets/images/objects/s03_binoculars.webp';
-const String _goldBag = 'assets/images/objects/s08_gold_bag.webp';
-const String _mask = 'assets/images/objects/s04_mask.webp';
+const String _binoculars = 'assets/images/objects/t02b_binoculars.webp';
+const String _dice = 'assets/images/objects/t02a_white_die.webp';
+const String _envelope = 'assets/images/objects/t01b_envelope.webp';
+const String _puzzlePiece = 'assets/images/objects/t04b_puzzle_piece.webp';
+const String _eyeglasses = 'assets/images/objects/t04b_eyeglasses.webp';
+const String _goldRing = 'assets/images/objects/t01b_gold_ring.webp';
+const String _mask = 'assets/images/objects/t02a_theater_mask.webp';
 
 /// The games corner: the daily puzzle with its streak, and the small games
 /// that pay a few times a day.
@@ -52,10 +54,14 @@ class MiniGamesScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (tryPlays) ...[
+                    const TrialPlaysCard(),
+                    const SizedBox(height: 14),
+                  ],
                   _StreakBanner(status: status),
                   const SizedBox(height: 14),
                   _GameCard(
-                    picture: _magnifier,
+                    picture: _binoculars,
                     title: MiniGame.dailyPuzzle.title,
                     text:
                         'Her gün yeni bir sahne: $dailyPuzzleObjects nesneyi '
@@ -80,19 +86,21 @@ class MiniGamesScreen extends ConsumerWidget {
                                 '${MemoryGame.prizeFor(1).gold}–${MemoryGame.prizeFor(3).gold} altın',
                             left: status.paidLeft(MiniGame.memory),
                             of: MiniGame.memory.paidPlaysPerDay,
-                            onTap: () => open(MiniGame.memory, AppRoutes.memoryGame),
+                            onTap: () =>
+                                open(MiniGame.memory, AppRoutes.memoryGame),
                           ),
                         ),
                         Expanded(
                           child: _SmallCard(
-                            picture: _postcard,
+                            picture: _envelope,
                             title: MiniGame.words.title,
                             text: 'Nesnenin adını harflerden kur.',
                             prize:
                                 '${WordPuzzle.prizeFor(0).gold}–${WordPuzzle.prizeFor(WordPuzzle.perRound).gold} altın',
                             left: status.paidLeft(MiniGame.words),
                             of: MiniGame.words.paidPlaysPerDay,
-                            onTap: () => open(MiniGame.words, AppRoutes.wordGame),
+                            onTap: () =>
+                                open(MiniGame.words, AppRoutes.wordGame),
                           ),
                         ),
                       ],
@@ -106,26 +114,28 @@ class MiniGamesScreen extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: _SmallCard(
-                            picture: _abacus,
+                            picture: _puzzlePiece,
                             title: MiniGame.sudoku.title,
                             text: 'Resimlerle 4×4 sudoku.',
                             prize:
                                 '${PictureSudoku.prizeFor(1).gold}–${PictureSudoku.prizeFor(3).gold} altın',
                             left: status.paidLeft(MiniGame.sudoku),
                             of: MiniGame.sudoku.paidPlaysPerDay,
-                            onTap: () => open(MiniGame.sudoku, AppRoutes.sudoku),
+                            onTap: () =>
+                                open(MiniGame.sudoku, AppRoutes.sudoku),
                           ),
                         ),
                         Expanded(
                           child: _SmallCard(
-                            picture: _binoculars,
+                            picture: _eyeglasses,
                             title: MiniGame.missing.title,
                             text: 'Hangi nesne kayboldu?',
                             prize:
                                 '${MissingObject.prizeFor(0).gold}–${MissingObject.prizeFor(MissingObject.best).gold} altın',
                             left: status.paidLeft(MiniGame.missing),
                             of: MiniGame.missing.paidPlaysPerDay,
-                            onTap: () => open(MiniGame.missing, AppRoutes.missingObject),
+                            onTap: () =>
+                                open(MiniGame.missing, AppRoutes.missingObject),
                           ),
                         ),
                       ],
@@ -139,14 +149,15 @@ class MiniGamesScreen extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: _SmallCard(
-                            picture: _goldBag,
+                            picture: _goldRing,
                             title: MiniGame.treasure.title,
                             text: 'Sıcak mı soğuk mu? Hazineyi bul.',
                             prize:
                                 '${TreasureHunt.prizeFor(found: true, taps: TreasureHunt.tapsAllowed).gold}–${TreasureHunt.prizeFor(found: true, taps: 1).gold} altın',
                             left: status.paidLeft(MiniGame.treasure),
                             of: MiniGame.treasure.paidPlaysPerDay,
-                            onTap: () => open(MiniGame.treasure, AppRoutes.treasureHunt),
+                            onTap: () =>
+                                open(MiniGame.treasure, AppRoutes.treasureHunt),
                           ),
                         ),
                         Expanded(
@@ -158,7 +169,8 @@ class MiniGamesScreen extends ConsumerWidget {
                                 '${ShadowMatch.prizeFor(5).gold}–${ShadowMatch.prizeFor(0).gold} altın',
                             left: status.paidLeft(MiniGame.shadows),
                             of: MiniGame.shadows.paidPlaysPerDay,
-                            onTap: () => open(MiniGame.shadows, AppRoutes.shadowMatch),
+                            onTap: () =>
+                                open(MiniGame.shadows, AppRoutes.shadowMatch),
                           ),
                         ),
                       ],
@@ -436,7 +448,7 @@ class MiniGamesButton extends ConsumerWidget {
       picture: Padding(
         padding: const EdgeInsets.all(4),
         child: Image.asset(
-          _magnifier,
+          _binoculars,
           fit: BoxFit.contain,
           excludeFromSemantics: true,
           errorBuilder: (_, _, _) => const SizedBox.shrink(),

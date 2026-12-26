@@ -3,12 +3,7 @@
 /// every tenth a bigger one.
 enum LevelDifficulty {
   normal('Normal', minObjects: 15, goldMultiplier: 1, searchSeconds: 45),
-  challenging(
-    'Zorlu',
-    minObjects: 21,
-    goldMultiplier: 1.5,
-    searchSeconds: 30,
-  ),
+  challenging('Zorlu', minObjects: 21, goldMultiplier: 1.5, searchSeconds: 30),
   hard('Usta', minObjects: 25, goldMultiplier: 2, searchSeconds: 25);
 
   const LevelDifficulty(

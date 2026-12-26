@@ -177,16 +177,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       builder: (context) => Material(
         type: MaterialType.transparency,
         child: GameOverlayCard(
-          title: 'Zaman Yolculuğu',
+          title: settings.returning
+              ? 'Yeni macera başladı!'
+              : 'Zaman Yolculuğu',
           primaryLabel: 'Yola Çık',
           onPrimary: () => Navigator.of(context).pop(),
-          children: const [
+          children: [
             Text(
-              'Eski bir harita buldun. Bu toprakların yüzyıllardır sakladığı '
-              'hikâyeler sisin altında bekliyor.\n\n'
-              'En eski yerden başla, gizli nesneleri bul, sisi dağıt!',
+              settings.returning
+                  ? 'Gizli Dünya artık gerçek tarihi yerlerde geçiyor: yeni '
+                        'bir harita, yepyeni bölümler ve nesneler seni '
+                        'bekliyor.\n\n'
+                        'Altınların, ipuçların ve satın aldıkların seninle. '
+                        'Harita ise en baştan açılıyor!'
+                  : 'Eski bir harita buldun. Bu toprakların yüzyıllardır '
+                        'sakladığı hikâyeler sisin altında bekliyor.\n\n'
+                        'En eski yerden başla, gizli nesneleri bul, sisi '
+                        'dağıt!',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
             ),
           ],
         ),
@@ -331,10 +340,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 Center(
                   child: _NextCard(
                     next: next,
+                    allDone: allDone,
                     era: landmark?.era,
                     // Its name stays a surprise until it is found.
                     line: allDone
-                        ? 'Tüm bölümleri bitirdin. Yenileri yakında!'
+                        ? journey?.coming ??
+                              'Tüm bölümleri bitirdin. Yenileri yakında!'
                         : teaser ?? next?.level.title,
                   ),
                 ),
@@ -512,12 +523,19 @@ class _Events extends ConsumerWidget {
 }
 
 /// The next level at the foot of the map: its number and time, a question
-/// about it and the way in. [next] is null while the save loads and once
-/// everything is finished.
+/// about it and the way in. Once everything is finished ([allDone]) it
+/// says what comes and leads to the small games. [next] is null then, and
+/// while the save loads.
 class _NextCard extends StatelessWidget {
-  const _NextCard({required this.next, required this.era, required this.line});
+  const _NextCard({
+    required this.next,
+    required this.allDone,
+    required this.era,
+    required this.line,
+  });
 
   final ({int number, LevelEntry level})? next;
+  final bool allDone;
   final String? era;
   final String? line;
 
@@ -548,6 +566,11 @@ class _NextCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (allDone)
+                  Text(
+                    'Yeni yerler yakında',
+                    style: gameLettering(18, color: GameArt.gold),
+                  ),
                 if (next != null)
                   Wrap(
                     spacing: 8,
@@ -574,11 +597,13 @@ class _NextCard extends StatelessWidget {
           ),
           ArtButton(
             key: HomeScreen.playKey,
-            label: 'Oyna',
+            label: allDone ? 'Oyunlar' : 'Oyna',
             height: 58,
             minWidth: 116,
             color: harder ? ArtButtonColor.orange : ArtButtonColor.green,
-            onPressed: next == null
+            onPressed: allDone
+                ? () => context.go(AppRoutes.games)
+                : next == null
                 ? null
                 : () => context.go(AppRoutes.level(next.level.id)),
           ),

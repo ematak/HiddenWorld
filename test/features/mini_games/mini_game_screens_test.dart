@@ -189,7 +189,7 @@ void main() {
       clock: clock.call,
     );
     // The clock of the daily puzzle.
-    expect(find.text('1:00'), findsOneWidget);
+    expect(find.text('2:00'), findsOneWidget);
     await tapScene(tester, onCup.x, onCup.y);
     await tapScene(tester, onKey.x, onKey.y);
     await pumpFrames(tester, 20);

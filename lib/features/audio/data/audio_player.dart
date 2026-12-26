@@ -17,6 +17,10 @@ abstract interface class AudioPlayer {
   /// Starts the looping music, or stops it.
   Future<void> setMusicPlaying(bool playing);
 
+  /// Which music it is; the one before goes on where it stopped when it
+  /// comes back.
+  Future<void> setMusic(Music music);
+
   /// Holds the music while the app is in the background, without changing
   /// whether it should play.
   Future<void> setInBackground(bool inBackground);
@@ -47,15 +51,11 @@ class FlameAudioPlayer implements AudioPlayer {
   final Map<Sound, Future<List<ap.AudioPlayer>>> _effects = {};
   final Map<Sound, int> _nextEffect = {};
 
-  /// One long-lived music player. Its source is set once; afterwards music
-  /// is paused and resumed, never reloaded (reloading the same file stalls
-  /// on some Android devices).
-  final ap.AudioPlayer _music = ap.AudioPlayer()
-    ..audioCache = FlameAudio.audioCache
-    // Its position is never shown; asking for it every frame costs a
-    // platform call per frame for as long as the music plays.
-    ..positionUpdater = null;
-  bool _musicLoaded = false;
+  /// One long-lived player for each music, made when it is first needed.
+  /// Its source is set once; afterwards music is paused and resumed, never
+  /// reloaded (reloading the same file stalls on some Android devices).
+  final Map<Music, ap.AudioPlayer> _music = {};
+  Music _current = Music.map;
   bool _wantMusic = false;
   bool _inBackground = false;
 
@@ -66,7 +66,7 @@ class FlameAudioPlayer implements AudioPlayer {
   Future<void> preload() => _guard('preload', () async {
     await FlameAudio.audioCache.loadAll([
       for (final sound in Sound.values) sound.file,
-      musicFile,
+      Music.map.file,
     ]);
     await Future.wait([for (final sound in Sound.values) _playersFor(sound)]);
   });
@@ -117,6 +117,12 @@ class FlameAudioPlayer implements AudioPlayer {
   }
 
   @override
+  Future<void> setMusic(Music music) {
+    _current = music;
+    return _applyMusic();
+  }
+
+  @override
   Future<void> setInBackground(bool inBackground) {
     _inBackground = inBackground;
     return _applyMusic();
@@ -124,20 +130,29 @@ class FlameAudioPlayer implements AudioPlayer {
 
   Future<void> _applyMusic() => _musicQueue = _musicQueue.then(
     (_) => _guard('music', () async {
-      final shouldPlay = _wantMusic && !_inBackground;
-      if (!shouldPlay) {
-        if (_music.state == ap.PlayerState.playing) await _music.pause();
-        return;
+      final wanted = _wantMusic && !_inBackground ? _current : null;
+      for (final MapEntry(key: music, value: player) in _music.entries) {
+        if (music != wanted && player.state == ap.PlayerState.playing) {
+          await player.pause();
+        }
       }
-      if (!_musicLoaded) {
-        await _music.setReleaseMode(ap.ReleaseMode.loop);
-        await _music.setVolume(_musicVolume);
-        await _music.setSource(ap.AssetSource(musicFile));
-        _musicLoaded = true;
-      }
-      if (_music.state != ap.PlayerState.playing) await _music.resume();
+      if (wanted == null) return;
+      final player = _music[wanted] ??= await _newMusicPlayer(wanted);
+      if (player.state != ap.PlayerState.playing) await player.resume();
     }),
   );
+
+  static Future<ap.AudioPlayer> _newMusicPlayer(Music music) async {
+    final player = ap.AudioPlayer()
+      ..audioCache = FlameAudio.audioCache
+      // Its position is never shown; asking for it every frame costs a
+      // platform call per frame for as long as the music plays.
+      ..positionUpdater = null;
+    await player.setReleaseMode(ap.ReleaseMode.loop);
+    await player.setVolume(_musicVolume);
+    await player.setSource(ap.AssetSource(music.file));
+    return player;
+  }
 
   static Future<void> _guard(String what, Future<void> Function() action) {
     return action()

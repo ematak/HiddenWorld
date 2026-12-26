@@ -11,8 +11,11 @@ import '../../../core/providers/clock_provider.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/game_ui.dart';
 import '../../audio/application/game_feedback.dart';
+import '../../audio/domain/sound.dart';
+import '../../audio/presentation/play_music.dart';
 import '../../economy/domain/gifts.dart';
 import '../../economy/domain/ledger_reason.dart';
+import '../../journey/application/journey_providers.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level.dart';
 import '../../level/domain/level_difficulty.dart';
@@ -390,15 +393,23 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   /// one tells no story, or is not loaded yet.
   NextStop? _nextStop() {
     if (widget.special != null) return null;
-    final next = ref
-        .watch(levelCatalogProvider)
-        .value
-        ?.levelAfter(widget.level.id);
-    if (next == null) return null;
+    final catalog = ref.watch(levelCatalogProvider).value;
+    if (catalog?.numberOf(widget.level.id) == null) return null;
+    final next = catalog!.levelAfter(widget.level.id);
+    if (next == null) return _comingStop();
     final level = ref.watch(levelProvider(next.level.id)).value;
     final teaser = level?.story?.teaser;
     if (level == null || teaser == null) return null;
     return (era: level.story?.era, teaser: teaser, scene: level.scene.asset);
+  }
+
+  /// After the last level of the journey: what the game will bring next.
+  NextStop? _comingStop() {
+    if (_story == null) return null;
+    final journey = ref.watch(journeyProvider).value;
+    final map = journey?.homeFor(widget.level.id)?.map;
+    if (journey?.coming == null || map == null) return null;
+    return (era: 'Yakında', teaser: journey!.coming!, scene: map.picture);
   }
 
   /// Goes to the level after this one; null after the last level, and to or
@@ -661,21 +672,24 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     ref.listen(gameSessionProvider(_setup), _onSessionChanged);
     final playing = !session.isOver && !session.isPaused;
 
-    return SafeArea(
-      child: Stack(
-        key: _stackKey,
-        fit: StackFit.expand,
-        children: [
-          _buildPlayArea(context, session, playing),
-          for (final flight in _flights)
-            FlyingObject(
-              key: ObjectKey(flight),
-              image: flight.image,
-              from: flight.from,
-              to: () => _landingFor(flight.id),
-              onLanded: () => _landed(flight),
-            ),
-        ],
+    return PlayMusic(
+      music: Music.search,
+      child: SafeArea(
+        child: Stack(
+          key: _stackKey,
+          fit: StackFit.expand,
+          children: [
+            _buildPlayArea(context, session, playing),
+            for (final flight in _flights)
+              FlyingObject(
+                key: ObjectKey(flight),
+                image: flight.image,
+                from: flight.from,
+                to: () => _landingFor(flight.id),
+                onLanded: () => _landed(flight),
+              ),
+          ],
+        ),
       ),
     );
   }

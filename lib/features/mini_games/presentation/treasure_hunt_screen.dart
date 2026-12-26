@@ -14,7 +14,7 @@ import '../domain/treasure_hunt.dart';
 import 'mini_game_ui.dart';
 
 /// The picture shown when the treasure is found.
-const String treasurePicture = 'assets/images/objects/s08_gold_bag.webp';
+const String treasurePicture = 'assets/images/objects/t01b_gold_ring.webp';
 
 /// The treasure hunt: a hidden spot in a scene, found by warm and cold.
 class TreasureHuntScreen extends ConsumerStatefulWidget {

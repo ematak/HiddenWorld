@@ -4,7 +4,7 @@ import 'dart:ui' show Offset;
 /// its cities, each with a map and its landmarks from the oldest to the
 /// newest.
 class Journey {
-  const Journey(this.places, {this.title = '', this.map});
+  const Journey(this.places, {this.title = '', this.map, this.coming});
 
   factory Journey.fromJson(Map<String, dynamic> json) {
     final map = json['map'] as Map<String, dynamic>;
@@ -15,12 +15,16 @@ class Journey {
       ],
       title: json['title'] as String,
       map: CityMap.fromJson(map),
+      coming: json['coming'] as String?,
     );
   }
 
   /// The country, and the map its cities are chosen on.
   final String title;
   final CityMap? map;
+
+  /// What the next version brings, told once every level is finished.
+  final String? coming;
 
   final List<JourneyPlace> places;
 

@@ -8,6 +8,7 @@ import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
+import 'generated/schema_v4.dart' as v4;
 
 /// Guards players' saves across app updates.
 ///
@@ -25,11 +26,11 @@ void main() {
   });
 
   test('the database schema matches the latest snapshot', () async {
-    final schema = await verifier.schemaAt(3);
+    final schema = await verifier.schemaAt(4);
     final db = AppDatabase(schema.newConnection());
 
     // Fails if a table was changed without saving a new snapshot.
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
     await db.close();
   });
 
@@ -108,6 +109,81 @@ void main() {
         expect(progress.single.bestStars, 3);
         expect(progress.single.bestTimeMs, 42000);
         expect(progress.single.bestScore, isNull);
+      },
+    );
+  });
+
+  /// Upgrades a v3 save with a finished level of each of [worlds].
+  Future<void> upgradeFrom3(
+    List<String> worlds, {
+    required Future<void> Function(v4.DatabaseAtV4) validate,
+  }) async {
+    const day = 1767268800;
+    await verifier.testWithDataIntegrity(
+      oldVersion: 3,
+      newVersion: 4,
+      createOld: v3.DatabaseAtV3.new,
+      createNew: v4.DatabaseAtV4.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        for (final world in worlds) {
+          batch.insert(
+            oldDb.levelProgress,
+            v3.LevelProgressData(
+              levelId: '${world}_level',
+              worldId: world,
+              bestStars: 3,
+              completions: 1,
+              firstCompletedAt: day,
+              lastCompletedAt: day,
+            ),
+          );
+        }
+        for (final (id, currency, amount) in [(1, 'gold', 500), (2, 'hint', 4)]) {
+          batch.insert(
+            oldDb.currencyLedger,
+            v3.CurrencyLedgerData(
+              id: id,
+              currency: currency,
+              amount: amount,
+              reason: 'level_reward',
+              createdAt: day,
+            ),
+          );
+        }
+        batch.insert(
+          oldDb.appSettings,
+          const v3.AppSettingsData(key: 'ads_removed', value: 'true'),
+        );
+      },
+      validateItems: validate,
+    );
+  }
+
+  test('v3 -> v4 clears the old levels, and only those', () async {
+    await upgradeFrom3(
+      ['scenes', 'history', 'variants'],
+      validate: (newDb) async {
+        final progress = await newDb.select(newDb.levelProgress).get();
+        expect(progress.single.levelId, 'history_level');
+        final ledger = await newDb.select(newDb.currencyLedger).get();
+        expect([for (final row in ledger) row.amount], [500, 4]);
+        final settings = await newDb.select(newDb.appSettings).get();
+        expect(
+          {for (final row in settings) row.key: row.value},
+          {'ads_removed': 'true', 'returning_player': 'true'},
+        );
+      },
+    );
+  });
+
+  test('v3 -> v4 greets nobody who had no old level', () async {
+    await upgradeFrom3(
+      ['history'],
+      validate: (newDb) async {
+        expect(await newDb.select(newDb.levelProgress).get(), hasLength(1));
+        final settings = await newDb.select(newDb.appSettings).get();
+        expect(settings.single.key, 'ads_removed');
       },
     );
   });

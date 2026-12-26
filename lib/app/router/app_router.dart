@@ -13,6 +13,8 @@ import '../../features/mini_games/presentation/sudoku_screen.dart';
 import '../../features/mini_games/presentation/treasure_hunt_screen.dart';
 import '../../features/mini_games/presentation/word_game_screen.dart';
 import '../../features/monetization/presentation/store_screen.dart';
+import '../../features/plays/presentation/play_shell.dart';
+import '../../features/plays/presentation/trial_plays.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/treasure_road/presentation/treasure_road_screen.dart';
@@ -93,6 +95,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         parentNavigatorKey: root,
                         builder: (_, _) => const ShadowMatchScreen(),
                       ),
+                      if (tryPlays)
+                        GoRoute(
+                          path: 'try/:kind',
+                          parentNavigatorKey: root,
+                          builder: (_, state) =>
+                              trialPlay(state.pathParameters['kind']!),
+                        ),
                     ],
                   ),
                   GoRoute(

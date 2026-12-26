@@ -49,10 +49,13 @@ class LocalReminderService implements ReminderService {
       // On iOS initialize answers whether it was granted permission, and
       // it asks for none here, so it always answers false: only a failure
       // means the plugin is not ready.
-      .then((_) => true, onError: (Object error) {
-        debugPrint('Notifications not ready: $error');
-        return false;
-      });
+      .then(
+        (_) => true,
+        onError: (Object error) {
+          debugPrint('Notifications not ready: $error');
+          return false;
+        },
+      );
 
   @override
   Future<bool> allowed() async {

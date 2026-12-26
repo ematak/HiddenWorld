@@ -1,5 +1,6 @@
 {
   "title": "Türkiye",
+  "coming": "Sultanahmet'in sırlarını çözdün! Sırada surların ardındaki büyük bir saray var: hazinesi, gizli daireleri ve dev mutfakları yakında kapılarını açıyor.",
   "map": { "picture": "assets/images/maps/turkiye.jpg", "depth": "assets/images/maps/turkiye_depth.png", "width": 1000, "height": 1778 },
   "places": [
     {

@@ -29,6 +29,12 @@ class GameFeedback {
 
   void found() => _emit(Sound.find, HapticFeedback.selectionClick);
 
+  /// A tile goes to the tray.
+  void tileTaken() => _emit(Sound.tile, HapticFeedback.selectionClick);
+
+  /// Two tiles of a kind meet.
+  void matched() => _emit(Sound.match, HapticFeedback.lightImpact);
+
   void missed() => _emit(Sound.miss, _buzz);
 
   void hint() => _emit(Sound.hint, null);

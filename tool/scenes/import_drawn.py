@@ -1133,4 +1133,5 @@ def main():
                 import_level(world, number, level)
 
 
-main()
+if __name__ == "__main__":
+    main()
