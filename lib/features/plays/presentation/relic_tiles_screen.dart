@@ -17,7 +17,23 @@ import 'relics.dart';
 /// "Tarihi Mahjong": thick ivory tiles with old things on them, in layers.
 /// They go to a tray of four places, where two of a kind leave.
 class RelicTilesScreen extends StatelessWidget {
-  const RelicTilesScreen({super.key, required this.levelId, this.random});
+  const RelicTilesScreen({
+    super.key,
+    required this.levelId,
+    this.random,
+    this.special,
+    this.mix,
+    this.mini = false,
+  });
+
+  final PlaySpecial? special;
+
+  /// Tiles mixed from all levels, each number another mix; null for the
+  /// tiles of the level itself.
+  final int? mix;
+
+  /// A small board, for a quick game.
+  final bool mini;
 
   final String levelId;
 
@@ -27,6 +43,7 @@ class RelicTilesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PlayShell(
     levelId: levelId,
+    special: special,
     music: Music.mahjong,
     rule:
         'Tarihi Mahjong: Dokunduğun taş kutucuklara gider, aynı iki taş '
@@ -43,18 +60,35 @@ class RelicTilesScreen extends StatelessWidget {
       icon: GameArt.replay,
     ),
     builder: (_, parts) => Consumer(
-      builder: (_, ref, _) => AsyncValueView<RelicArt>(
-        value: ref.watch(relicArtProvider),
-        onRetry: () => ref.invalidate(relicArtProvider),
-        data: (art) =>
-            _Table(parts: parts, art: art, random: random ?? math.Random()),
-      ),
+      builder: (_, ref, _) {
+        final source = switch (mix) {
+          final mix? => mixedRelicArtProvider(mix),
+          null => relicArtProvider(levelId),
+        };
+        return AsyncValueView<RelicArt>(
+          value: ref.watch(source),
+          onRetry: () => ref.invalidate(source),
+          data: (art) => _Table(
+            parts: parts,
+            art: art,
+            random: random ?? math.Random(),
+            mini: mini,
+          ),
+        );
+      },
     ),
   );
 }
 
 class _Table extends ConsumerStatefulWidget {
-  const _Table({required this.parts, required this.art, required this.random});
+  const _Table({
+    required this.parts,
+    required this.art,
+    required this.random,
+    required this.mini,
+  });
+
+  final bool mini;
 
   final PlayParts parts;
   final RelicArt art;
@@ -69,7 +103,11 @@ class _TableState extends ConsumerState<_Table> with TickerProviderStateMixin {
   static const Duration _meetTime = Duration(milliseconds: 130);
   static const Duration _fade = Duration(milliseconds: 340);
 
-  late RelicTiles _game = RelicTiles.hard(relics.keys.toList(), widget.random);
+  late RelicTiles _game = (widget.mini ? RelicTiles.mini : RelicTiles.hard)(
+    widget.art.names.keys.toList(),
+    widget.art.board,
+    widget.random,
+  );
 
   /// The tray as it is drawn: two of a kind are seen there together before
   /// they leave.
@@ -206,7 +244,12 @@ class _TableState extends ConsumerState<_Table> with TickerProviderStateMixin {
     ]);
   }
 
-  void _hint() {
+  Future<void> _hint() async {
+    if (_game.isOver) return;
+    if (_game.helpsLeft == 0) {
+      if (!await widget.parts.getHint() || !mounted) return;
+      _game = _game.oneMoreHelp();
+    }
     final pair = _game.hint;
     if (pair == null) return;
     ref.read(gameFeedbackProvider).hint();
@@ -323,6 +366,9 @@ class _TableState extends ConsumerState<_Table> with TickerProviderStateMixin {
         progress: 'Kalan: ${_game.left}',
         hints: _game.helpsLeft,
         onHint: _hint,
+        running: widget.parts.running,
+        lately: _game,
+        offerAfter: 25,
       ),
       Expanded(child: LayoutBuilder(builder: (_, box) => _board(box.biggest))),
       Padding(
@@ -462,7 +508,7 @@ class _TableState extends ConsumerState<_Table> with TickerProviderStateMixin {
             key: ValueKey('tile $tile'),
             sheet: sheet,
             kind: _game.kinds[tile],
-            name: relics[_game.kinds[tile]]!,
+            name: widget.art.names[_game.kinds[tile]]!,
             from: sizes.face(_game.places[tile]).shift(table.topLeft),
             to: _placeOf(tile, sizes)?.shift(tray.topLeft),
             // To the other one with a knock.

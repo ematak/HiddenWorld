@@ -9,6 +9,8 @@ import '../../../../core/widgets/star_rating.dart';
 import '../../../level/domain/level.dart';
 import '../../../monetization/presentation/rewarded_ad_button.dart';
 import '../../../progress/domain/level_progress.dart';
+import '../../../treasures/domain/treasure.dart';
+import '../../../treasures/presentation/treasure_find_cards.dart';
 
 /// A glimpse of the next level: when its place was made, a question about
 /// it, and its scene picture, shown blurred.
@@ -25,7 +27,6 @@ class LevelCompleteOverlay extends StatefulWidget {
     super.key,
     required this.misses,
     required this.elapsed,
-    this.score = 0,
     this.bestCombo = 0,
     required this.reward,
     required this.onExit,
@@ -34,7 +35,11 @@ class LevelCompleteOverlay extends StatefulWidget {
     this.exitLabel = 'Haritaya Dön',
     this.story,
     this.nextStop,
+    this.find,
   });
+
+  /// The piece of a treasure the level gave, shown on a page of its own.
+  final TreasureFind? find;
 
   /// The next place, for a level that has one to be curious about.
   final NextStop? nextStop;
@@ -45,8 +50,7 @@ class LevelCompleteOverlay extends StatefulWidget {
   final int misses;
   final Duration elapsed;
 
-  /// Points of the play, and its longest combo.
-  final int score;
+  /// The longest combo of the play.
   final int bestCombo;
 
   /// The save in progress; its result fills in the stars and gold.
@@ -103,9 +107,28 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
   LevelReward? _reward;
   Object? _error;
 
-  /// The second page is up: what is worth knowing about this place, and a
-  /// glimpse of the next. On a page of its own, as both have to be read.
-  bool _telling = false;
+  /// The page that is up.
+  _Page _page = _Page.result;
+
+  /// The pages this level's end has, in order: each has something to be
+  /// looked at or read by itself.
+  List<_Page> get _pages => [
+    _Page.result,
+    if (widget.find case final find?) ...[
+      _Page.piece,
+      if (find.completesMedallion) _Page.medallion,
+    ],
+    if (widget.story != null || widget.nextStop != null) _Page.telling,
+  ];
+
+  String get _title => switch (_page) {
+    _Page.result => 'Harikasın!',
+    _Page.piece =>
+      widget.find!.completesTreasure ? 'Eser Tamam!' : 'Yeni Parça!',
+    _Page.medallion => 'Kayıp Eser!',
+    _Page.telling =>
+      widget.story != null ? 'Biliyor muydun?' : 'Sıradaki Durak',
+  };
 
   /// The ad for double gold has paid out.
   bool _doubled = false;
@@ -199,8 +222,11 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
   Widget build(BuildContext context) {
     final onNext = widget.onNext;
     final reward = _reward;
-    final tellsMore =
-        !_telling && (widget.story != null || widget.nextStop != null);
+    final pages = _pages;
+    final following = pages.indexOf(_page) + 1;
+    final tellsMore = following < pages.length;
+    // The player does not leave without having seen the new piece.
+    final mayLeave = widget.find == null || _page != _Page.result;
     final canDouble =
         widget.onDoubleGold != null && reward != null && reward.gold > 0;
     final backdrop = _part(_intro, 0, 0.3);
@@ -253,7 +279,11 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (_telling) ...[
+                        if (_page == _Page.piece)
+                          TreasurePieceCard(find: widget.find!)
+                        else if (_page == _Page.medallion)
+                          MedallionCard(find: widget.find!)
+                        else if (_page == _Page.telling) ...[
                           if (widget.story case final story?)
                             _FactCard(story: story),
                           if (widget.nextStop case final stop?) ...[
@@ -307,8 +337,6 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                           FadeTransition(
                             opacity: details,
                             child: _Details(
-                              score: widget.score,
-                              record: _reward?.record,
                               bestCombo: widget.bestCombo,
                               elapsed: widget.elapsed,
                               misses: widget.misses,
@@ -323,7 +351,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                             spacing: 12,
                             runSpacing: 10,
                             children: [
-                              if (onNext != null || tellsMore)
+                              if (mayLeave && (onNext != null || tellsMore))
                                 ArtButton(
                                   label: widget.exitLabel,
                                   icon: GameArt.map,
@@ -339,7 +367,9 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                                     ? widget.exitLabel
                                     : 'Sonraki Bölüm',
                                 onPressed: tellsMore
-                                    ? () => setState(() => _telling = true)
+                                    ? () => setState(
+                                        () => _page = pages[following],
+                                      )
                                     : onNext ?? widget.onExit,
                                 height: 52,
                                 minWidth: 170,
@@ -354,14 +384,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
               ),
               ScaleTransition(
                 scale: ribbon,
-                child: ArtRibbon(
-                  !_telling
-                      ? 'Harikasın!'
-                      : widget.story != null
-                      ? 'Biliyor muydun?'
-                      : 'Sıradaki Durak',
-                  width: 320,
-                ),
+                child: ArtRibbon(_title, width: 320),
               ),
             ],
           ),
@@ -383,6 +406,8 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
     );
   }
 }
+
+enum _Page { result, piece, medallion, telling }
 
 /// "Biliyor muydun?": the thing worth knowing about the level's place.
 class _FactCard extends StatelessWidget {
@@ -531,10 +556,6 @@ class _Result extends StatelessWidget {
       parent: progress,
       curve: const Interval(0.55, 0.95, curve: Curves.easeOut),
     );
-    final record = CurvedAnimation(
-      parent: progress,
-      curve: const Interval(0.85, 1, curve: Curves.elasticOut),
-    );
     return Column(
       children: [
         StarRating(stars: reward.stars, size: 64, reveal: stars),
@@ -561,19 +582,6 @@ class _Result extends StatelessWidget {
             ],
           ),
         ),
-        // Beating the best points of every level before; the very first
-        // level has nothing to beat.
-        if (reward.isNewRecord && reward.previousRecord != null)
-          ScaleTransition(
-            scale: record,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(
-                'Yeni rekor!',
-                style: gameLettering(20, color: const Color(0xFFFF8A3D)),
-              ),
-            ),
-          ),
       ],
     );
   }
@@ -581,17 +589,11 @@ class _Result extends StatelessWidget {
 
 class _Details extends StatelessWidget {
   const _Details({
-    required this.score,
-    required this.record,
     required this.bestCombo,
     required this.elapsed,
     required this.misses,
   });
 
-  final int score;
-
-  /// The most points of any level so far; null until the save is done.
-  final int? record;
   final int bestCombo;
   final Duration elapsed;
   final int misses;
@@ -601,16 +603,10 @@ class _Details extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Column(
       children: [
-        Text(
-          [
-            'Puan: $score',
-            if (record case final record?) 'Rekor: $record',
-          ].join('  ·  '),
-          style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: 4),
-        Text('En uzun kombo: x$bestCombo', style: text.bodySmall),
-        const SizedBox(height: 2),
+        if (bestCombo > 1) ...[
+          Text('En uzun kombo: x$bestCombo', style: text.bodySmall),
+          const SizedBox(height: 2),
+        ],
         Text(
           'Süre: ${formatDuration(elapsed)}  ·  Hatalı dokunuş: $misses',
           style: text.bodySmall,

@@ -1,0 +1,45 @@
+T06A FULL
+
+Edit the T06A EMPTY picture you just drew (the last, richer one), never a new drawing: the great building, the minarets, the kitchen, the trees, the camera, the light and everything else stay exactly as they are, pixel for pixel. Hide these 25 objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the same color and the same brightness as what is right around it. Leaves, straw, grain, cloth, wood or stone cover about a third of EVERY object. No object stands free on top of something, none lies open on the bare floor. A player who looks at the whole picture sees only the great building and its garden; only when searching place by place does the player find the objects.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5 (right). Each object is in its own place:
+1. olive branch - row 1, place 2, crown of the plane tree: hanging among the leaves, narrow silver green leaves and a few dark olives
+2. lemon - row 2, place 1, lower yellow leaves of the plane tree at the left edge: hanging among them, dull yellow green
+3. round flour sieve - row 3, place 5, brick wall of the kitchen beside the window: hanging on it, wooden ring and pale net, colors of the wall
+4. jar of honey - row 3, place 2, niche in the garden wall: standing in it, dull amber brown, cloth tied over its top
+5. large copper cauldron - row 3, place 4, wall beside the carved doorway: standing half behind the small sacks, sooty dark brown, two handles
+6. flat skimmer with holes and a long handle - row 3, place 5, top of the wooden shelves: hanging from the side post, dull grey brown
+7. sherbet glass - row 4, place 4, middle shelf: standing between the folded cloths, dull greenish glass with a foot
+8. round flat bread with a diamond pattern - row 4, place 4, front table: lying among the wicker trays, the same dull brown, seeds on it
+9. shallow copper pan with two handles - row 4, place 3, back table: half under the cloth, dull brown
+10. large round copper tray - row 4, place 4, under the front table: standing upright, leaning against the table legs, dull brown, finely chased rim
+11. iron fire tongs - row 4, place 5, brick hearth: leaning in the corner of the bricks, dark rusty brown
+12. clay salt cellar with a small lid - row 4, place 5, upper edge of the hearth: standing between two bricks, brick red
+13. stone mortar with its pestle - row 4, place 2, beside the carved marble capital: half behind it, the same grey stone
+14. cube of rose Turkish delight - row 4, place 1, rose bush below the garden wall: lying on a leaf among the dull pink roses, dusted white
+15. small copper bucket with a high handle - row 4, place 1, behind the standing piece of fluted column: grey brown, covered by grass
+16. ripe fig - row 4, place 1, roots of the plane tree at the left edge: lying in the moss, dull purple brown
+17. ear of wheat - row 4, place 3, straw on the path beside the fallen column: lying in it, straw yellow, its grains and long hairs visible
+18. wooden ladle - row 5, place 2, fallen fluted column: lying in one of its grooves, weathered grey
+19. drum stick with a thick curved end - row 5, place 1, ivy on the low wall at the left: stuck in the ivy, brown like a branch
+20. clay soup bowl - row 5, place 1, foot of the low wall at the left below the ivy: lying on its side, dull brown, dry leaves in it
+21. almond in its shell - row 5, place 2, front brown cloth: lying in a deep fold, light brown, small holes in the shell
+22. dried apricot - row 5, place 3, straw at the right edge of the front cloth: dull orange brown, wrinkled
+23. small tied pouch of red spice - row 4, place 4, between the open sacks: dull red brown, a little powder on its rim
+24. stacked tin lunch box with a handle - row 5, place 5, wooden crate: half sunk in the straw, dull grey, three round tins one above the other
+25. diamond shaped piece of baklava - row 5, place 4, spilled wheat in front of the lying sack: lying in the grain, the same golden brown, thin layers visible
+
+SIZE
+Every object about 1/13 of the picture's width; the long ones about 1/9 long. Those high up or far back keep these sizes too, so they can be seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by side; at least 1/8 of the picture's width between any two. Nothing else in the picture is of the same kind.
+- Not invisible: about two thirds of each object can be seen, and its shape can be recognized when one looks right at it. Its own details are sharp and few, never smeared. No object is at the same time small, flat and of the color of its ground.
+- No object in a black shadow: each one gets enough light to be seen on a small phone in daylight.
+- No bright or pure colors on any object, no glow, no outline, no spotlight, no clear space around an object.
+- They lie in the scene's light, with real shadows. Everything looks real.
+- No people, no animals except one in the list, no writing, no letters, no numbers, no religious symbols on the objects.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp everywhere. Before you finish, look at the picture as a whole: any object that catches the eye at once is wrong; dull its color or let more of what lies around cover it. Then go through the 25 lines and count each object: exactly one, and none is missing.

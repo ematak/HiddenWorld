@@ -96,8 +96,12 @@ class StoryIntroOverlay extends StatelessWidget {
     this.era,
     this.builder,
     this.rule,
+    this.banner,
     required this.onStart,
   });
+
+  /// Over everything else, for a level that is something special.
+  final Widget? banner;
 
   final String title;
   final String intro;
@@ -115,6 +119,7 @@ class StoryIntroOverlay extends StatelessWidget {
       primaryLabel: 'Başla',
       onPrimary: onStart,
       children: [
+        ?banner,
         if (era case final era?)
           Text(
             era,

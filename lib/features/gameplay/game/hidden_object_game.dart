@@ -188,12 +188,7 @@ class HiddenObjectGame extends FlameGame {
     // Keep feedback a constant size on screen whatever the zoom.
     final screenUnit = 1 / zoom;
     switch (outcome) {
-      case ObjectFound(
-        :final object,
-        :final combo,
-        :final points,
-        :final timeBonus,
-      ):
+      case ObjectFound(:final object, :final combo, :final timeBonus):
         _removeHints(object.id);
         final polygon = _scenePolygon(object);
         final center = _centroid(polygon);
@@ -205,16 +200,13 @@ class HiddenObjectGame extends FlameGame {
           if (layer == null) FoundMarker(polygon, strokeWidth: 3 * screenUnit),
           FoundBurst(center: center, radius: 28 * screenUnit),
           SparkleBurst(center: center, unit: screenUnit),
-          ScorePopup(
-            center: center,
-            unit: screenUnit,
-            bounds: camera.visibleWorldRect,
-            lines: [
-              if (combo > 1) 'Kombo x$combo',
-              '+$points',
-              if (bonus > 0) '+$bonus sn',
-            ],
-          ),
+          if (combo > 1)
+            ComboPopup(
+              center: center,
+              unit: screenUnit,
+              bounds: camera.visibleWorldRect,
+              lines: ['Kombo x$combo', if (bonus > 0) '+$bonus sn'],
+            ),
         ]);
         if (layer != null) _collect(object.id, layer);
       case Miss():

@@ -1,20 +1,28 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/router/app_routes.dart';
 import '../../../core/providers/clock_provider.dart';
 import '../../economy/domain/gifts.dart';
 import '../../economy/domain/ledger_reason.dart';
 import '../../journey/application/journey_providers.dart';
+import '../../journey/domain/journey.dart' show openAllLevels;
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level.dart';
+import '../../level/domain/level_catalog.dart';
 import '../../level/domain/level_difficulty.dart';
 import '../../monetization/application/monetization_providers.dart';
 import '../../progress/application/progress_providers.dart';
+import '../../progress/data/progress_repository.dart';
 import '../../progress/domain/level_progress.dart';
 import '../../treasure_road/application/treasure_road_providers.dart';
 import '../../treasure_road/presentation/chest_opening.dart';
+import '../../treasures/application/treasure_providers.dart';
+import '../../treasures/domain/treasure.dart';
+import '../../treasures/presentation/treasure_find_cards.dart';
 import 'widgets/level_complete_overlay.dart';
 
 /// What finishing, losing and leaving a level of the game brings, whatever
@@ -24,6 +32,10 @@ mixin LevelFlow<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   /// Set for a play outside the game's levels: it takes no step along the
   /// treasure road and has no next place.
   bool get isSpecial => false;
+
+  /// The piece of a treasure this finish gave; set before its reward is
+  /// known.
+  TreasureFind? treasureFind;
 
   /// The finished level is being left (maybe after an ad).
   bool _leaving = false;
@@ -42,6 +54,13 @@ mixin LevelFlow<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   static const Duration _chestDelay = Duration(milliseconds: 3200);
 
   @override
+  void initState() {
+    super.initState();
+    // Loaded by the time the level ends.
+    if (!isSpecial) ref.read(treasuresProvider);
+  }
+
+  @override
   void dispose() {
     _chestTimer?.cancel();
     super.dispose();
@@ -58,7 +77,6 @@ mixin LevelFlow<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     Level level, {
     required int misses,
     int? stars,
-    int score = 0,
     required Duration elapsed,
     required DateTime completedAt,
   }) {
@@ -72,17 +90,56 @@ mixin LevelFlow<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     _chestTimer = Timer(_chestDelay, () {
       if (mounted && !_leaving) unawaited(_openReachedChest());
     });
-    return ref
-        .read(progressRepositoryProvider)
-        .recordCompletion(
-          level: level,
-          misses: misses,
-          stars: stars,
-          score: score,
-          elapsed: elapsed,
-          completedAt: completedAt,
-          difficulty: difficultyOf(level),
-        );
+    final save = ref.read(progressRepositoryProvider);
+    final difficulty = difficultyOf(level);
+    Future<LevelReward> record() => save.recordCompletion(
+      level: level,
+      misses: misses,
+      stars: stars,
+      elapsed: elapsed,
+      completedAt: completedAt,
+      difficulty: difficulty,
+    );
+    final treasures = ref.read(treasuresProvider).value;
+    if (treasures?.of(level.id) == null) return record();
+    return _recordWithPiece(treasures!, level, save, record, completedAt);
+  }
+
+  /// Saves the finish, then sees what piece it gave; the last one of a
+  /// treasure pays its prize.
+  Future<LevelReward> _recordWithPiece(
+    Treasures treasures,
+    Level level,
+    ProgressRepository save,
+    Future<LevelReward> Function() record,
+    DateTime at,
+  ) async {
+    // Read afresh: the provider may rest while a level covers the map.
+    final before = (await save.watchProgress().first).keys.toSet();
+    final reward = await record();
+    var find = treasures.findAt(level.id, before);
+    if (find != null && find.completesTreasure) {
+      final prize = find.treasure.prize(reward.gold);
+      if (await save.claimGift(prize, at: at)) find = find.paid(prize);
+    }
+    if (mounted) setState(() => treasureFind = find);
+    return reward;
+  }
+
+  /// Heads the opening card of a place's last level, until it is finished.
+  /// For builds.
+  Widget? watchFinaleBanner(Level level) {
+    if (isSpecial) return null;
+    final treasure = ref.watch(treasuresProvider).value?.of(level.id);
+    final finished = ref.watch(levelProgressProvider).value?.keys.toSet();
+    if (treasure == null || finished == null) return null;
+    if (!treasure.isFinale(level.id) || finished.contains(level.id)) {
+      return null;
+    }
+    return FinaleBanner(
+      treasure: treasure,
+      pieces: treasure.piecesAmong(finished),
+    );
   }
 
   Future<void> _openReachedChest() => _chest ??= _showReachedChest();
@@ -139,15 +196,37 @@ mixin LevelFlow<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     return true;
   }
 
+  /// The level that comes after [level]: the one behind it, or where the
+  /// player has got to, when an old one was played again. Null once all are
+  /// finished. For builds.
+  LevelEntry? _watchFollowing(Level level) {
+    final catalog = ref.watch(levelCatalogProvider).value;
+    if (isSpecial || catalog?.numberOf(level.id) == null) return null;
+    final after = catalog!.levelAfter(level.id)?.level;
+    final finished = ref.watch(levelProgressProvider).value ?? const {};
+    if (openAllLevels || after == null || !finished.containsKey(after.id)) {
+      return after;
+    }
+    return catalog.nextToPlay({...finished.keys, level.id})?.level;
+  }
+
+  /// Opens the level after the finished [level]; null if there is none. For
+  /// builds.
+  VoidCallback? watchNextLevel(Level level) {
+    final next = _watchFollowing(level);
+    if (next == null) return null;
+    return () => leaveFinished(() => context.go(AppRoutes.level(next.id)));
+  }
+
   /// What the end of [level] says about the one after it; null when that
   /// one tells no story, or is not loaded yet. For builds.
   NextStop? watchNextStop(Level level) {
     if (isSpecial) return null;
     final catalog = ref.watch(levelCatalogProvider).value;
     if (catalog?.numberOf(level.id) == null) return null;
-    final next = catalog!.levelAfter(level.id);
+    final next = _watchFollowing(level);
     if (next == null) return _comingStop(level);
-    final after = ref.watch(levelProvider(next.level.id)).value;
+    final after = ref.watch(levelProvider(next.id)).value;
     final teaser = after?.story?.teaser;
     if (after == null || teaser == null) return null;
     return (era: after.story?.era, teaser: teaser, scene: after.scene.asset);

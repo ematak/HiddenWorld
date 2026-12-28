@@ -1,77 +1,117 @@
-# Gizli Dünya – Mağaza metinleri
+# Kayıp Eser – Mağaza metinleri (Google Play)
 
 Play Console sınırları: ad 30, kısa açıklama 80, tam açıklama 4000 karakter.
 
+> **Ne zaman girilecek:** 2.0.0 yayına çıkarken.
+
 ## Türkçe (varsayılan)
 
-**Uygulama adı:** Gizli Dünya
+**Uygulama adı:** Kayıp Eser: Tarihi Nesne Avı
 
 **Kısa açıklama (≤80):**
-Masalsı sahnelerde gizli nesneleri bul, ipuçlarıyla bölümleri bitir!
+Ayasofya'dan Topkapı'ya gizli nesneleri bul, İstanbul'un tarihini keşfet!
 
 **Tam açıklama:**
 
-Büyütecini al, Gizli Dünya'nın sokaklarına dal!
+Eski bir harita buldun. Üstündeki sis, İstanbul'un en ünlü yerlerini saklıyor.
+Büyütecini al, sisi dağıt!
 
-Her bölüm, sulu boya tarzında masalsı bir sahne: şekerci dükkânı, batık gemi,
-karlı dağ evi, gün batımında çarşı ve daha fazlası. Listedeki nesneleri
-sahnenin içinde bul, yakınlaştır, kaydır, dikkatle bak; her şey bir yerlerde
-saklı.
+Kayıp Eser, gerçek tarihi yerlerde geçen bir nesne bulma oyunu. Dikilitaş'ın
+dibinde, Ayasofya'nın içinde, Yerebatan Sarnıcı'nın sularında, Topkapı
+Sarayı'nın odalarında gizlenmiş nesneleri ara. Her bölümde o yerin hikâyesinden
+kısa ve ilginç bir bilgi öğren.
 
-★ 10 büyüleyici sahne, 40 bölüm
-★ İki parmakla yakınlaştır, en küçük ayrıntıyı bile yakala
-★ Takıldın mı? Büyüteç ipucu sana yolu gösterir
-★ Hızlı buldukça kombo yap, puanını katla
-★ Her 5. bölüm Zorlu, her 10. bölüm Usta: daha fazla nesne, daha çok altın
-★ Yıldızları topla, günlük ödülünü kap
-★ İnternetsiz oynanır, acele yok, süre baskısı yok
+★ 11 TARİHİ YER, 66 BÖLÜM
+Arasta Çarşısı, Sultanahmet Camii, Dikilitaş, İbrahim Paşa Sarayı, Alman
+Çeşmesi, Ayasofya, Yerebatan Sarnıcı ve Topkapı Sarayı'nın harem, hazine,
+mutfak ve köşkleri.
 
-Rahatlatıcı müzik ve sıcak, sulu boya tarzı görsellerle kendi hızında oyna.
-Gizli nesne oyunlarını sevenler için!
+★ ÇALINAN ESERLERİ BİRLEŞTİR
+"Gölge" adlı gizemli bir hırsız her yerden bir eser çalıp parçalara ayırdı.
+Biten her bölüm sana bir parça ve bir ipucu verir. Parçaları birleştir, müzeni
+kur, kayıp madalyonun sırrını çöz. Eserler ve bu hikâye oyun için hayal edildi;
+öğrendiğin tarih bilgileri gerçektir.
 
-Yeni sahneler yolda.
+★ HER SAHNEDE 25 FARKLI NESNE
+Nesneler ışığa ve gölgeye karışır; kimi hemen göze çarpar, kimi gerçekten
+dikkat ister. Yakınlaştır, kaydır, iyi bak.
+
+★ DÖRT ÇEŞİT OYUN
+• Nesne Bul: listedeki eşyaları sahnede yakala
+• Farkı Bul: iki resim arasındaki 10 farkı gör
+• Yapboz: tarihi bir manzarayı 20 parçadan kur
+• Tarihi Mahjong: üst üste dizili eski eşyaları eşleştir
+
+★ HER GÜN BAŞKA OYUNLAR
+Günün Bulmacası her gün tür değiştirir. Yanında her gün değişen 3 küçük oyun
+var: hafıza kartları, kelime tahmini, resimli sudoku, hazine avı ve daha
+fazlası. Üst üste oyna, serini büyüt.
+
+★ TAKILDIN MI?
+Büyüteç ipucu sana yolu gösterir. Biten bölümleri istediğin zaman yeniden oyna.
+
+★ İNTERNETSİZ DE OYNANIR
+
+Yeni yerler yolda: sırada Efes ve Kapadokya var.
+
+Tarihi, bulmacayı ve gizli nesne oyunlarını sevenler için!
 
 ---
 
 ## English
 
-**App name:** Gizli Dünya – Hidden Objects
+**App name:** Kayıp Eser: Hidden History
 
 **Short description (≤80):**
-Find hidden objects in storybook scenes and solve every level with hints!
+Find hidden objects from Hagia Sophia to Topkapı and explore old Istanbul!
 
 **Full description:**
 
-Grab your magnifier and step into the streets of Gizli Dünya!
+You have found an old map. The mist on it hides the most famous places of
+Istanbul. Take your magnifier and clear the mist!
 
-Every level is a watercolour-style storybook scene: a candy shop, a sunken ship, a
-snowy mountain cabin, a market at sunset and more. Find the objects on the
-list hidden in the picture: zoom, pan and look closely, everything is in
-there somewhere.
+Kayıp Eser ("Lost Artifact") is a hidden object game set in real historical
+places. Search at the foot of the Obelisk, inside Hagia Sophia, in the waters
+of the Basilica Cistern and in the rooms of Topkapı Palace. Every level tells
+you a short, curious fact about the place.
 
-★ 10 charming scenes, 40 levels
-★ Pinch to zoom and spot the tiniest detail
-★ Stuck? The magnifier hint shows you the way
-★ Find fast, build combos, multiply your score
-★ Every 5th level is Challenging, every 10th is Master: more objects, more gold
-★ Collect stars and claim your daily reward
-★ Plays offline, no rush, no timers
+★ 11 HISTORICAL PLACES, 66 LEVELS
+★ 11 STOLEN ARTIFACTS to put together, piece by piece, in your own museum
+★ 25 DIFFERENT OBJECTS IN EVERY SEARCH SCENE, blended into light and shadow
+★ FOUR KINDS OF PLAY: hidden objects, spot the 10 differences, 20-piece
+jigsaws and a mahjong of old things
+★ NEW GAMES EVERY DAY: a daily puzzle that changes its kind, and 3 small games
+★ STUCK? The magnifier hint shows you the way
+★ PLAYS OFFLINE
 
-Play at your own pace with relaxing music and warm watercolour-style art.
-Made for hidden object lovers!
+The game and its stories are in Turkish.
 
-New scenes are on the way.
+More places are on the way: Ephesus and Cappadocia are next.
+
+---
+
+## Yenilikler (2.0.0, ≤500)
+
+Gizli Dünya artık Kayıp Eser!
+• Oyun gerçek tarihi yerlere taşındı: 11 yer, 66 yepyeni bölüm
+• Her yerin çalınmış bir eseri var: parçaları topla, müzeni kur
+• Yeni oyunlar: Farkı Bul, Yapboz, Tarihi Mahjong
+• Üç boyutlu gibi görünen yeni İstanbul haritası
+• Her bölümde kısa tarih bilgileri
+• Her gün değişen günlük oyunlar
+Altınların ve satın aldıkların seninle; harita en baştan açılıyor.
 
 ---
 
 ## Kategori ve etiketler
 
 - Kategori: **Oyun → Bulmaca**
-- Etiketler: Gizli nesne, Bulmaca, Rahatlatıcı, Tek oyunculu, Çevrimdışı
+- Etiketler: Gizli nesne, Bulmaca, Tarih, Tek oyunculu, Çevrimdışı
 - İçerik: Reklam içerir · Uygulama içi satın alma
 
 ## Yapay zeka beyanı
 
 Sahneler, logo ve arka planlar yapay zekayla üretildi. Play Console'da simge,
 özellik grafiği ve tüm ekran görüntüleri "yapay zekayla oluşturulmuş" olarak
-etiketlendi. Metinlerde "elle çizilmiş" / "hand-drawn" ifadesi kullanılmamalı.
+etiketlenmeli. Metinlerde "elle çizilmiş" / "hand-drawn" ifadesi
+kullanılmamalı.

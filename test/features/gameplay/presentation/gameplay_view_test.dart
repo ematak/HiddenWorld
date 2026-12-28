@@ -28,6 +28,7 @@ void main() {
     Level? of,
     LevelCatalog? catalog,
     RoadState roadAt = const RoadState(),
+    Map<String, LevelProgress>? progress,
   }) async {
     road = FakeTreasureRoadRepository(state: roadAt);
     repository = await pumpGameplay(
@@ -36,6 +37,7 @@ void main() {
       clock: steppingClock(),
       catalog: catalog,
       road: road,
+      progress: progress,
     );
   }
 
@@ -203,7 +205,6 @@ void main() {
         gold: 40,
         isFirstClear: true,
         isNewBest: true,
-        score: 200,
       ),
     ]);
     expect(tester.widget<StarRating>(find.byType(StarRating)).stars, 2);
@@ -262,6 +263,39 @@ void main() {
     expect(find.text('Haritaya Dön'), findsOneWidget);
     // A finished level is not played again.
     expect(find.text('Tekrar oyna'), findsNothing);
+    await tester.tap(find.text('Sonraki Bölüm'));
+    await pumpFrames(tester);
+    expect(find.text('Bölüm lvl_two'), findsOneWidget);
+  });
+
+  testWidgets('an old level played again leads on to where the player is', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      progress: {
+        for (final id in [testLevelId, 'lvl_two'])
+          id: LevelProgress(levelId: id, bestStars: 3, completions: 1),
+      },
+      catalog: const LevelCatalog(
+        worlds: [
+          WorldEntry(
+            id: testWorldId,
+            title: 'Test World',
+            levels: [
+              LevelEntry(id: testLevelId, title: 'First', asset: 'a.json'),
+              LevelEntry(id: 'lvl_two', title: 'Second', asset: 'b.json'),
+              LevelEntry(id: 'lvl_three', title: 'Third', asset: 'c.json'),
+            ],
+          ),
+        ],
+      ),
+    );
+    await tap(tester, onCup);
+    await tap(tester, onKey);
+    await tester.tap(find.text('Sonraki Bölüm'));
+    await pumpFrames(tester);
+    expect(find.text('Bölüm lvl_three'), findsOneWidget);
   });
 
   testWidgets('a fifth level is marked as a harder one', (tester) async {
@@ -305,16 +339,7 @@ void main() {
     expect(find.textContaining('bölüm'), findsNothing);
   });
 
-  testWidgets('a find scores points, shown in the corner', (tester) async {
-    await pump(tester);
-    expect(find.text('0'), findsOneWidget);
-
-    await tap(tester, onCup);
-
-    expect(find.text('100'), findsOneWidget);
-  });
-
-  testWidgets('the finish card shows the score and the longest combo', (
+  testWidgets('the finish card leaves out a combo that never was', (
     tester,
   ) async {
     await pump(tester);
@@ -322,36 +347,9 @@ void main() {
     await tap(tester, onCup);
     await tap(tester, onKey);
 
-    // The stepping clock puts finds 10 s or more apart: no combo. The
-    // first level's points are the record.
-    expect(find.text('Puan: 200  ·  Rekor: 200'), findsOneWidget);
-    expect(find.text('En uzun kombo: x1'), findsOneWidget);
-    expect(find.text('Yeni rekor!'), findsNothing);
-  });
-
-  testWidgets('beating the points of every level before is a new record', (
-    tester,
-  ) async {
-    repository = await pumpGameplay(
-      tester,
-      level: testLevel(),
-      clock: steppingClock(),
-      progress: {
-        'old': const LevelProgress(
-          levelId: 'old',
-          bestStars: 3,
-          completions: 1,
-          bestScore: 150,
-        ),
-      },
-    );
-
-    await tap(tester, onCup);
-    await tap(tester, onKey);
-
-    expect(repository.recorded.single.previousRecord, 150);
-    expect(find.text('Puan: 200  ·  Rekor: 200'), findsOneWidget);
-    expect(find.text('Yeni rekor!'), findsOneWidget);
+    // The stepping clock puts finds 10 s or more apart.
+    expect(find.text('Harikasın!'), findsOneWidget);
+    expect(find.textContaining('kombo'), findsNothing);
   });
 
   testWidgets('a found layer flies to its card, which is ticked on landing', (

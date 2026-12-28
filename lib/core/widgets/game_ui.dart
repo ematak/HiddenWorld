@@ -70,6 +70,8 @@ TextStyle embossedLettering(
   // A thinner edge than before: the lettering stays light, not heavy.
   final r = size * 0.06;
   return TextStyle(
+    // Some places set this style alone, with no family to take over.
+    fontFamily: 'Nunito',
     fontSize: size,
     fontWeight: FontWeight.w700,
     fontVariations: const [FontVariation('wght', 850)],

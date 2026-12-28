@@ -13,6 +13,8 @@ import '../../../core/widgets/game_ui.dart';
 import '../../audio/application/game_feedback.dart';
 import '../../audio/domain/sound.dart';
 import '../../audio/presentation/play_music.dart';
+import '../../economy/domain/gifts.dart';
+import '../../economy/domain/ledger_reason.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level.dart';
 import '../../level/domain/level_difficulty.dart';
@@ -20,6 +22,7 @@ import '../../level/presentation/difficulty_badge.dart';
 import '../../monetization/application/monetization_providers.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../progress/domain/level_progress.dart';
+import '../../treasures/application/treasure_providers.dart';
 import '../application/game_session_notifier.dart';
 import '../application/scene_image_provider.dart';
 import '../domain/game_session.dart';
@@ -27,6 +30,7 @@ import '../domain/scene_hit_tester.dart';
 import '../game/hidden_object_game.dart';
 import 'level_flow.dart';
 import 'widgets/flying_object.dart';
+import 'widgets/golden_butterfly.dart';
 import 'widgets/hint_buying.dart';
 import 'widgets/hint_nudge.dart';
 import 'widgets/hint_spotlight.dart';
@@ -145,15 +149,65 @@ class _GameplayViewState extends ConsumerState<GameplayView> with LevelFlow {
   /// A second of play went by: the hint offer may come or go. Only time
   /// spent searching counts, not windows, the tour or a shown hint.
   void _nudgeTick() {
+    if (_searching() && _nudge.tick() && mounted) setState(() {});
+  }
+
+  bool _searching() {
     final session = ref.read(gameSessionProvider(_setup));
-    final searching =
-        !session.isOver &&
+    return !session.isOver &&
         !session.isPaused &&
         !_introducing &&
         !_buyingHint &&
         _spotlight == null &&
         !_game.touring.value;
-    if (searching && _nudge.tick() && mounted) setState(() {});
+  }
+
+  /// The golden butterfly comes by: in the searches of the journey, until it
+  /// was caught there once.
+  bool _butterfly = false;
+
+  Gift get _butterflyGift => Gift(
+    reason: LedgerReason.goldenButterfly,
+    referenceId: widget.level.id,
+    gold: GoldenButterflyRules.gold,
+  );
+
+  Future<void> _inviteButterfly() async {
+    final save = ref.read(progressRepositoryProvider);
+    final treasures = await ref.read(treasuresProvider.future);
+    if (treasures.of(widget.level.id) == null) return;
+    final caught = await save.watchGiftClaimed(_butterflyGift).first;
+    if (mounted && !caught) setState(() => _butterfly = true);
+  }
+
+  void _catchButterfly() {
+    ref.read(gameFeedbackProvider).found();
+    unawaited(
+      ref
+          .read(progressRepositoryProvider)
+          .claimGift(_butterflyGift, at: ref.read(clockProvider)()),
+    );
+  }
+
+  /// Where the objects still to find are, in parts of the scene.
+  Iterable<Rect> _hiddenAreas() {
+    final session = ref.read(gameSessionProvider(_setup));
+    return [
+      for (final object in session.targets)
+        if (!session.isFound(object))
+          object.hitArea
+              .skip(1)
+              .fold(
+                Rect.fromLTWH(
+                  object.hitArea.first.x,
+                  object.hitArea.first.y,
+                  0,
+                  0,
+                ),
+                (area, p) =>
+                    area.expandToInclude(Rect.fromLTWH(p.x, p.y, 0, 0)),
+              ),
+    ];
   }
 
   /// Found objects flying to the list, in launch order.
@@ -195,6 +249,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> with LevelFlow {
         intro: story.intro,
         era: story.era,
         builder: story.builder,
+        banner: watchFinaleBanner(widget.level),
         rule: _hurried
             ? SearchIntroOverlay.ruleFor(widget.level.searchSeconds!)
             : null,
@@ -354,6 +409,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> with LevelFlow {
       });
     }
     if (widget.special == null) {
+      unawaited(_inviteButterfly());
       _nudgeTimer = Timer.periodic(
         const Duration(seconds: 1),
         (_) => _nudgeTick(),
@@ -377,23 +433,6 @@ class _GameplayViewState extends ConsumerState<GameplayView> with LevelFlow {
     _lifecycle.dispose();
     _trayScroll.dispose();
     super.dispose();
-  }
-
-  /// Goes to the level after this one; null after the last level, and to or
-  /// from a place on the map: the map then shows the way it has opened.
-  VoidCallback? _nextLevelAction() {
-    if (widget.special != null ||
-        _story != null ||
-        watchNextStop(widget.level) != null) {
-      return null;
-    }
-    final next = ref
-        .watch(levelCatalogProvider)
-        .value
-        ?.levelAfter(widget.level.id);
-    if (next == null) return null;
-    return () =>
-        leaveFinished(() => context.go(AppRoutes.level(next.level.id)));
   }
 
   /// Plays the level again from the start: a fresh screen and a fresh
@@ -532,7 +571,6 @@ class _GameplayViewState extends ConsumerState<GameplayView> with LevelFlow {
     final reward = finishLevel(
       widget.level,
       misses: next.misses,
-      score: next.score,
       elapsed: next.elapsed!,
       completedAt: next.completedAt!,
     );
@@ -586,8 +624,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> with LevelFlow {
   }
 
   /// The bar over the scene: the pause button and how many are found on
-  /// the left, the lives and the level's difficulty in the middle, the
-  /// score on the right.
+  /// the left, the lives and the level's difficulty on the right.
   Widget _buildTopBar(
     GameSession session,
     LevelDifficulty difficulty,
@@ -600,7 +637,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> with LevelFlow {
         height: _topBar,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
-          // Three parts that share the width; on a narrow screen each
+          // Two parts that share the width; on a narrow screen each
           // shrinks within its share instead of running into the next.
           child: Row(
             spacing: 8,
@@ -623,9 +660,10 @@ class _GameplayViewState extends ConsumerState<GameplayView> with LevelFlow {
                 ),
               ),
               Expanded(
-                flex: 4,
+                flex: 5,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     spacing: 8,
@@ -643,14 +681,6 @@ class _GameplayViewState extends ConsumerState<GameplayView> with LevelFlow {
                         DifficultyBadge(difficulty: difficulty),
                     ],
                   ),
-                ),
-              ),
-              Expanded(
-                flex: 2,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerRight,
-                  child: ScorePill(score: session.score),
                 ),
               ),
             ],
@@ -704,6 +734,21 @@ class _GameplayViewState extends ConsumerState<GameplayView> with LevelFlow {
                 ],
               ),
             ),
+            if (_butterfly && !session.isOver)
+              GoldenButterfly(
+                searching: _searching,
+                hidden: _hiddenAreas,
+                toScreen: (spot) {
+                  final scene = widget.level.scene;
+                  return _game.screenOf((
+                    x: spot.dx * scene.width,
+                    y: spot.dy * scene.height,
+                  ));
+                },
+                size: () => (widget.level.scene.width * 0.09 * _game.zoom)
+                    .clamp(38, 76),
+                onCaught: _catchButterfly,
+              ),
             if (_spotlight case final spot? when playing)
               HintSpotlight(
                 key: spot.key,
@@ -724,15 +769,15 @@ class _GameplayViewState extends ConsumerState<GameplayView> with LevelFlow {
             ],
             if (session.isComplete)
               LevelCompleteOverlay(
-                score: session.score,
                 bestCombo: session.bestCombo,
                 misses: session.misses,
                 elapsed: session.elapsed!,
                 reward: _reward,
                 story: _story,
                 nextStop: watchNextStop(widget.level),
+                find: treasureFind,
                 onExit: () => leaveFinished(() => context.pop()),
-                onNext: _nextLevelAction(),
+                onNext: watchNextLevel(widget.level),
                 onDoubleGold: (gold) =>
                     doubleGold(widget.level, gold, session.completedAt),
                 exitLabel: widget.special?.exitLabel ?? 'Haritaya Dön',
@@ -934,8 +979,8 @@ class _WoodStrip extends StatelessWidget {
   }
 }
 
-/// Height of the bar over the scene: the count, the difficulty and the
-/// score.
+/// Height of the bar over the scene: the count, the lives and the
+/// difficulty.
 const double _topBar = 46;
 
 /// Size of the round buttons in the bar over the scene.

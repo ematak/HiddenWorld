@@ -4,7 +4,7 @@
   "worldId": "history",
   "title": "Dikilitaş",
   "scene": {
-    "asset": "assets/images/scenes/history/level_01.jpg",
+    "asset": "assets/images/scenes/history/level_01.webp",
     "width": 1530,
     "height": 2720
   },
@@ -27,7 +27,7 @@
       "name": "Simit",
       "icon": "assets/images/objects/t01a_simit.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_simit.png",
+        "asset": "assets/images/sprites/t01a_simit.webp",
         "left": 0.323529,
         "top": 0.759559,
         "width": 0.072549,
@@ -158,7 +158,7 @@
       "name": "Kil çaydanlık",
       "icon": "assets/images/objects/t01a_clay_teapot.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_clay_teapot.png",
+        "asset": "assets/images/sprites/t01a_clay_teapot.webp",
         "left": 0.888235,
         "top": 0.700735,
         "width": 0.091503,
@@ -293,7 +293,7 @@
       "name": "Deri çanta",
       "icon": "assets/images/objects/t01a_leather_satchel.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_leather_satchel.png",
+        "asset": "assets/images/sprites/t01a_leather_satchel.webp",
         "left": 0.80915,
         "top": 0.745956,
         "width": 0.099346,
@@ -424,7 +424,7 @@
       "name": "Hasır şapka",
       "icon": "assets/images/objects/t01a_straw_hat.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_straw_hat.png",
+        "asset": "assets/images/sprites/t01a_straw_hat.webp",
         "left": 0.047712,
         "top": 0.545956,
         "width": 0.087582,
@@ -531,7 +531,7 @@
       "name": "Bakır cezve",
       "icon": "assets/images/objects/t01a_coffee_pot.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_coffee_pot.png",
+        "asset": "assets/images/sprites/t01a_coffee_pot.webp",
         "left": 0.055556,
         "top": 0.666176,
         "width": 0.086928,
@@ -646,7 +646,7 @@
       "name": "Nazar boncuğu",
       "icon": "assets/images/objects/t01a_evil_eye.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_evil_eye.png",
+        "asset": "assets/images/sprites/t01a_evil_eye.webp",
         "left": 0.123529,
         "top": 0.601838,
         "width": 0.035294,
@@ -745,7 +745,7 @@
       "name": "Çizgili kedi",
       "icon": "assets/images/objects/t01a_grey_cat.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_grey_cat.png",
+        "asset": "assets/images/sprites/t01a_grey_cat.webp",
         "left": 0.133333,
         "top": 0.927206,
         "width": 0.191503,
@@ -868,7 +868,7 @@
       "name": "Baykuş",
       "icon": "assets/images/objects/t01a_owl.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_owl.png",
+        "asset": "assets/images/sprites/t01a_owl.webp",
         "left": 0.01634,
         "top": 0.317647,
         "width": 0.050327,
@@ -991,7 +991,7 @@
       "name": "Şemsiye",
       "icon": "assets/images/objects/t01a_umbrella.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_umbrella.png",
+        "asset": "assets/images/sprites/t01a_umbrella.webp",
         "left": 0.296078,
         "top": 0.513971,
         "width": 0.035948,
@@ -1074,7 +1074,7 @@
       "name": "Bronz testi",
       "icon": "assets/images/objects/t01a_bronze_jug.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_bronze_jug.png",
+        "asset": "assets/images/sprites/t01a_bronze_jug.webp",
         "left": 0.465359,
         "top": 0.571691,
         "width": 0.038562,
@@ -1177,7 +1177,7 @@
       "name": "At nalı",
       "icon": "assets/images/objects/t01a_horseshoe.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_horseshoe.png",
+        "asset": "assets/images/sprites/t01a_horseshoe.webp",
         "left": 0.689542,
         "top": 0.515809,
         "width": 0.042484,
@@ -1300,7 +1300,7 @@
       "name": "Eski kitap",
       "icon": "assets/images/objects/t01a_old_book.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_old_book.png",
+        "asset": "assets/images/sprites/t01a_old_book.webp",
         "left": 0.921569,
         "top": 0.63125,
         "width": 0.077778,
@@ -1403,7 +1403,7 @@
       "name": "Kirpi",
       "icon": "assets/images/objects/t01a_hedgehog.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_hedgehog.png",
+        "asset": "assets/images/sprites/t01a_hedgehog.webp",
         "left": 0.790196,
         "top": 0.547794,
         "width": 0.066667,
@@ -1538,7 +1538,7 @@
       "name": "Rulo harita",
       "icon": "assets/images/objects/t01a_rolled_map.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_rolled_map.png",
+        "asset": "assets/images/sprites/t01a_rolled_map.webp",
         "left": 0.639216,
         "top": 0.857721,
         "width": 0.122222,
@@ -1661,7 +1661,7 @@
       "name": "Topaç",
       "icon": "assets/images/objects/t01a_spinning_top.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_spinning_top.png",
+        "asset": "assets/images/sprites/t01a_spinning_top.webp",
         "left": 0.505882,
         "top": 0.890074,
         "width": 0.062745,
@@ -1736,7 +1736,7 @@
       "name": "Nar",
       "icon": "assets/images/objects/t01a_pomegranate.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_pomegranate.png",
+        "asset": "assets/images/sprites/t01a_pomegranate.webp",
         "left": 0.65817,
         "top": 0.727574,
         "width": 0.047059,
@@ -1835,7 +1835,7 @@
       "name": "Ney",
       "icon": "assets/images/objects/t01a_reed_flute.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_reed_flute.png",
+        "asset": "assets/images/sprites/t01a_reed_flute.webp",
         "left": 0.773203,
         "top": 0.870221,
         "width": 0.177778,
@@ -1938,7 +1938,7 @@
       "name": "Tavus kuşu tüyü",
       "icon": "assets/images/objects/t01a_peacock_feather.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_peacock_feather.png",
+        "asset": "assets/images/sprites/t01a_peacock_feather.webp",
         "left": 0.171895,
         "top": 0.690809,
         "width": 0.06732,
@@ -2045,7 +2045,7 @@
       "name": "Fener",
       "icon": "assets/images/objects/t01a_lantern.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_lantern.png",
+        "asset": "assets/images/sprites/t01a_lantern.webp",
         "left": 0.73268,
         "top": 0.645956,
         "width": 0.045752,
@@ -2156,7 +2156,7 @@
       "name": "Beyaz güvercin",
       "icon": "assets/images/objects/t01a_dove.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_dove.png",
+        "asset": "assets/images/sprites/t01a_dove.webp",
         "left": 0.551634,
         "top": 0.572059,
         "width": 0.056863,
@@ -2263,7 +2263,7 @@
       "name": "Satranç atı",
       "icon": "assets/images/objects/t01a_chess_knight.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_chess_knight.png",
+        "asset": "assets/images/sprites/t01a_chess_knight.webp",
         "left": 0.459477,
         "top": 0.680147,
         "width": 0.040523,
@@ -2374,7 +2374,7 @@
       "name": "Eski sikke",
       "icon": "assets/images/objects/t01a_old_coin.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_old_coin.png",
+        "asset": "assets/images/sprites/t01a_old_coin.webp",
         "left": 0.500654,
         "top": 0.787868,
         "width": 0.030719,
@@ -2469,7 +2469,7 @@
       "name": "Lale broş",
       "icon": "assets/images/objects/t01a_tulip_brooch.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_tulip_brooch.png",
+        "asset": "assets/images/sprites/t01a_tulip_brooch.webp",
         "left": 0.04902,
         "top": 0.818382,
         "width": 0.063399,
@@ -2556,7 +2556,7 @@
       "name": "Benekli yumurta",
       "icon": "assets/images/objects/t01a_speckled_egg.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_speckled_egg.png",
+        "asset": "assets/images/sprites/t01a_speckled_egg.webp",
         "left": 0.12549,
         "top": 0.762132,
         "width": 0.037255,
@@ -2659,7 +2659,7 @@
       "name": "Demir anahtar",
       "icon": "assets/images/objects/t01a_iron_key.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01a_iron_key.png",
+        "asset": "assets/images/sprites/t01a_iron_key.webp",
         "left": 0.928758,
         "top": 0.384559,
         "width": 0.022876,

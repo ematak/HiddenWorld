@@ -56,14 +56,6 @@ class AppDatabase extends _$AppDatabase {
   Stream<List<LevelProgressRow>> watchLevelProgress() =>
       select(levelProgressTable).watch();
 
-  /// The most points any level has scored; null when none has.
-  Future<int?> bestScoreEver() {
-    final best = levelProgressTable.bestScore.max();
-    return (selectOnly(
-      levelProgressTable,
-    )..addColumns([best])).map((row) => row.read(best)).getSingle();
-  }
-
   Future<LevelProgressRow?> levelProgressById(String levelId) => (select(
     levelProgressTable,
   )..where((t) => t.levelId.equals(levelId))).getSingleOrNull();

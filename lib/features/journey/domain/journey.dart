@@ -96,9 +96,15 @@ class JourneyPlace {
         : LandmarkState.next;
   }
 
-  /// How many of its landmarks have been found.
-  int foundCount(Set<String> finished) =>
-      landmarks.where((l) => l.levels.any(finished.contains)).length;
+  /// How many of its landmarks are finished.
+  int doneCount(Set<String> finished) => statesFor(
+    finished,
+    null,
+  ).where((state) => state == LandmarkState.done).length;
+
+  /// The landmark [level] is played at.
+  Landmark? landmarkOf(String? level) =>
+      landmarks.where((l) => l.levels.contains(level)).firstOrNull;
 
   /// How far the player is with each landmark, see [landmarkState].
   List<LandmarkState> statesFor(Set<String> finished, String? nextLevel) => [
@@ -159,8 +165,8 @@ class MapSpot {
   final List<Offset> road;
 }
 
-/// A building on a city's map, with the levels played there. The game comes
-/// by several times, each time for another kind of play.
+/// A building on a city's map, with the levels played there one after
+/// another, each in another way.
 class Landmark extends MapSpot {
   const Landmark({
     required this.title,
@@ -189,6 +195,12 @@ class Landmark extends MapSpot {
   final String era;
   final List<String> levels;
 }
+
+/// A test build can open every level at once, to look them all through: built
+/// with `--dart-define=OPEN_ALL=true`, no place and no level is locked, and
+/// each level leads on to the one after it. What the player has finished is
+/// left as it is. Off, and so without effect, in a normal build.
+const bool openAllLevels = bool.fromEnvironment('OPEN_ALL');
 
 /// How far the player is with a landmark.
 enum LandmarkState {
@@ -219,5 +231,7 @@ LandmarkState landmarkState(
   final done = landmark.levels.where(finished.contains).length;
   if (landmark.levels.isEmpty) return LandmarkState.coming;
   if (done == landmark.levels.length) return LandmarkState.done;
-  return done > 0 ? LandmarkState.visited : LandmarkState.locked;
+  return done > 0 || openAllLevels
+      ? LandmarkState.visited
+      : LandmarkState.locked;
 }

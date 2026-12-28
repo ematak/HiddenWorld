@@ -4,7 +4,7 @@
   "worldId": "history",
   "title": "Çini Dükkânı",
   "scene": {
-    "asset": "assets/images/scenes/history/level_07.jpg",
+    "asset": "assets/images/scenes/history/level_07.webp",
     "width": 1530,
     "height": 2720
   },
@@ -27,7 +27,7 @@
       "name": "Tembel hayvan",
       "icon": "assets/images/objects/t04b_sloth.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_sloth.png",
+        "asset": "assets/images/sprites/t04b_sloth.webp",
         "left": 0.34902,
         "top": 0.23125,
         "width": 0.133987,
@@ -166,7 +166,7 @@
       "name": "Süpürge",
       "icon": "assets/images/objects/t04b_straw_broom.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_straw_broom.png",
+        "asset": "assets/images/sprites/t04b_straw_broom.webp",
         "left": 0.798039,
         "top": 0.139706,
         "width": 0.137255,
@@ -273,7 +273,7 @@
       "name": "Sucuk",
       "icon": "assets/images/objects/t04b_sausages.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_sausages.png",
+        "asset": "assets/images/sprites/t04b_sausages.webp",
         "left": 0.508497,
         "top": 0.375735,
         "width": 0.039869,
@@ -392,7 +392,7 @@
       "name": "Sinek kuşu",
       "icon": "assets/images/objects/t04b_hummingbird.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_hummingbird.png",
+        "asset": "assets/images/sprites/t04b_hummingbird.webp",
         "left": 0.047712,
         "top": 0.381985,
         "width": 0.068627,
@@ -463,7 +463,7 @@
       "name": "Penguen",
       "icon": "assets/images/objects/t04b_penguin.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_penguin.png",
+        "asset": "assets/images/sprites/t04b_penguin.webp",
         "left": 0.222222,
         "top": 0.498529,
         "width": 0.034641,
@@ -570,7 +570,7 @@
       "name": "Mavi fiyonk",
       "icon": "assets/images/objects/t04b_blue_bow.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_blue_bow.png",
+        "asset": "assets/images/sprites/t04b_blue_bow.webp",
         "left": 0.864706,
         "top": 0.325,
         "width": 0.04902,
@@ -685,7 +685,7 @@
       "name": "Kaykay",
       "icon": "assets/images/objects/t04b_skateboard.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_skateboard.png",
+        "asset": "assets/images/sprites/t04b_skateboard.webp",
         "left": 0.264052,
         "top": 0.512868,
         "width": 0.062745,
@@ -816,7 +816,7 @@
       "name": "Pankek",
       "icon": "assets/images/objects/t04b_pancakes.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_pancakes.png",
+        "asset": "assets/images/sprites/t04b_pancakes.webp",
         "left": 0.735294,
         "top": 0.522426,
         "width": 0.053595,
@@ -911,7 +911,7 @@
       "name": "Pizza",
       "icon": "assets/images/objects/t04b_pizza.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_pizza.png",
+        "asset": "assets/images/sprites/t04b_pizza.webp",
         "left": 0.822876,
         "top": 0.511029,
         "width": 0.062092,
@@ -1050,7 +1050,7 @@
       "name": "Balta",
       "icon": "assets/images/objects/t04b_hatchet.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_hatchet.png",
+        "asset": "assets/images/sprites/t04b_hatchet.webp",
         "left": 0.475817,
         "top": 0.533456,
         "width": 0.080392,
@@ -1149,7 +1149,7 @@
       "name": "Basketbol topu",
       "icon": "assets/images/objects/t04b_basketball.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_basketball.png",
+        "asset": "assets/images/sprites/t04b_basketball.webp",
         "left": 0.504575,
         "top": 0.602574,
         "width": 0.066013,
@@ -1292,7 +1292,7 @@
       "name": "Eski kamera",
       "icon": "assets/images/objects/t04b_old_camera.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_old_camera.png",
+        "asset": "assets/images/sprites/t04b_old_camera.webp",
         "left": 0.742484,
         "top": 0.634191,
         "width": 0.047059,
@@ -1391,7 +1391,7 @@
       "name": "Satranç tahtası",
       "icon": "assets/images/objects/t04b_chessboard.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_chessboard.png",
+        "asset": "assets/images/sprites/t04b_chessboard.webp",
         "left": 0.076471,
         "top": 0.549632,
         "width": 0.073856,
@@ -1534,7 +1534,7 @@
       "name": "Kek",
       "icon": "assets/images/objects/t04b_cupcake.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_cupcake.png",
+        "asset": "assets/images/sprites/t04b_cupcake.webp",
         "left": 0.080392,
         "top": 0.548897,
         "width": 0.138562,
@@ -1677,7 +1677,7 @@
       "name": "Karnabahar",
       "icon": "assets/images/objects/t04b_cauliflower.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_cauliflower.png",
+        "asset": "assets/images/sprites/t04b_cauliflower.webp",
         "left": 0.224183,
         "top": 0.544118,
         "width": 0.073203,
@@ -1820,7 +1820,7 @@
       "name": "Çikolata",
       "icon": "assets/images/objects/t04b_chocolate.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_chocolate.png",
+        "asset": "assets/images/sprites/t04b_chocolate.webp",
         "left": 0.036601,
         "top": 0.709559,
         "width": 0.101961,
@@ -1915,7 +1915,7 @@
       "name": "Hamster",
       "icon": "assets/images/objects/t04b_hamster.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_hamster.png",
+        "asset": "assets/images/sprites/t04b_hamster.webp",
         "left": 0.249673,
         "top": 0.661029,
         "width": 0.073856,
@@ -2022,7 +2022,7 @@
       "name": "Balina",
       "icon": "assets/images/objects/t04b_toy_whale.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_toy_whale.png",
+        "asset": "assets/images/sprites/t04b_toy_whale.webp",
         "left": 0.323529,
         "top": 0.722426,
         "width": 0.122222,
@@ -2125,7 +2125,7 @@
       "name": "Yavru fok",
       "icon": "assets/images/objects/t04b_seal_pup.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_seal_pup.png",
+        "asset": "assets/images/sprites/t04b_seal_pup.webp",
         "left": 0.542484,
         "top": 0.659191,
         "width": 0.147712,
@@ -2232,7 +2232,7 @@
       "name": "Dondurma",
       "icon": "assets/images/objects/t04b_ice_cream.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_ice_cream.png",
+        "asset": "assets/images/sprites/t04b_ice_cream.webp",
         "left": 0.746405,
         "top": 0.685294,
         "width": 0.069281,
@@ -2343,7 +2343,7 @@
       "name": "Kanguru",
       "icon": "assets/images/objects/t04b_kangaroo.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_kangaroo.png",
+        "asset": "assets/images/sprites/t04b_kangaroo.webp",
         "left": 0.820915,
         "top": 0.779412,
         "width": 0.081046,
@@ -2454,7 +2454,7 @@
       "name": "Armadillo",
       "icon": "assets/images/objects/t04b_armadillo.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_armadillo.png",
+        "asset": "assets/images/sprites/t04b_armadillo.webp",
         "left": 0.048366,
         "top": 0.832721,
         "width": 0.224183,
@@ -2589,7 +2589,7 @@
       "name": "Gözlük",
       "icon": "assets/images/objects/t04b_eyeglasses.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_eyeglasses.png",
+        "asset": "assets/images/sprites/t04b_eyeglasses.webp",
         "left": 0.323529,
         "top": 0.845588,
         "width": 0.120915,
@@ -2692,7 +2692,7 @@
       "name": "Zebra",
       "icon": "assets/images/objects/t04b_zebra.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_zebra.png",
+        "asset": "assets/images/sprites/t04b_zebra.webp",
         "left": 0.479739,
         "top": 0.862132,
         "width": 0.119608,
@@ -2815,7 +2815,7 @@
       "name": "Yapboz parçası",
       "icon": "assets/images/objects/t04b_puzzle_piece.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04b_puzzle_piece.png",
+        "asset": "assets/images/sprites/t04b_puzzle_piece.webp",
         "left": 0.149673,
         "top": 0.911765,
         "width": 0.12549,

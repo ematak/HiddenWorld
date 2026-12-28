@@ -131,7 +131,7 @@ class _SudokuScreenState extends ConsumerState<SudokuScreen> {
       paid: paid,
       unpaidText: won ? null : 'Bitirince altın kazanırsın.',
       onAgain: () {
-        final pool = ref.read(objectPicturesProvider).value;
+        final pool = ref.read(todayPicturesProvider).value;
         if (pool != null) _start(pool);
       },
     );
@@ -139,7 +139,7 @@ class _SudokuScreenState extends ConsumerState<SudokuScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final pool = ref.watch(objectPicturesProvider).value;
+    final pool = ref.watch(todayPicturesProvider).value;
     if (_puzzle == null && pool != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _puzzle == null) _start(pool);

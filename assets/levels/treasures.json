@@ -1,0 +1,163 @@
+{
+  "medallion": {
+    "title": "Kayıp Madalyon",
+    "picture": "assets/images/treasures/medallion.webp",
+    "ending": "Arkasında mermer bir cadde kabartması belirdi. Yolculuk bitmedi. Sırada Efes var."
+  },
+  "treasures": [
+    {
+      "place": "Arasta Çarşısı",
+      "title": "Laleli Tabak",
+      "picture": "assets/images/treasures/plate.webp",
+      "about": "Mavi, kırmızı ve yeşil lalelerle bezeli büyük bir çini tabak.",
+      "clues": [
+        "Tozlu bir tezgâhta bir çini parçası buldun. Kenarı daha yeni kırılmış.",
+        "İkinci parça halıların arasındaydı. Biri onu aceleyle saklamış.",
+        "Parçanın yanında siyah bir eldiven izi var. Bu bir kaza değil, hırsızlık!",
+        "Esnaf anlatıyor: Gece pelerinli biri geçmiş. Ona \"Gölge\" diyorlar.",
+        "Tabağın arkasında altın bir dilim parlıyor. Gölge bunu mu arıyordu?",
+        "Tabak tamam! Altından bir not çıktı: \"Altı minarenin gölgesinde.\""
+      ]
+    },
+    {
+      "place": "Sultanahmet Camii",
+      "title": "Sedefli Kutu",
+      "picture": "assets/images/treasures/box.webp",
+      "about": "Kapağında sedef bir yıldız olan ceviz kutu.",
+      "clues": [
+        "Avluda bir sedef parıltısı! Kakmalı bir kutunun köşesi bu.",
+        "Kutunun ikinci parçası lalelerin dibine gömülmüş.",
+        "Parçaya ince bir ip dolanmış. Gölge duvardan inmiş olmalı.",
+        "Kutunun içi boş ama kadife yuva bir dilim biçiminde.",
+        "Yuvaya altın dilim tam oturuyor. Demek birden çok dilim var!",
+        "Kutu tamam! İçinden kum döküldü: atların koştuğu meydanın kumu."
+      ]
+    },
+    {
+      "place": "Dikilitaş",
+      "title": "Yarışçının Kalkanı",
+      "picture": "assets/images/treasures/shield.webp",
+      "about": "Dört koşan at kabartmalı tunç bir kalkan.",
+      "clues": [
+        "Taşın dibinde ezik bir tunç parça var. Üstünde bir at başı seçiliyor.",
+        "İkinci at da bulundu. Kabartmada dört at yan yana koşuyor.",
+        "Yerdeki ayak izleri yılanlı sütunun çevresinde dönüp duruyor.",
+        "Gölge burada oyalanmış. O da bir şeyin yerini arıyormuş.",
+        "Kalkanın içinde bir çizik var: yan yana on bir küçük çentik.",
+        "Kalkan tamam! Kayışına kırmızı bir halı ipi takılmış."
+      ]
+    },
+    {
+      "place": "İbrahim Paşa Sarayı",
+      "title": "Altın Telli Halı",
+      "picture": "assets/images/treasures/carpet.webp",
+      "about": "Kırmızı zeminli, altın telle dokunmuş küçük bir halı.",
+      "clues": [
+        "Bir halı parçası buldun. Telleri arasında gerçek altın parlıyor.",
+        "Halı makasla kesilmiş. Kesen kişi desene hiç acımamış.",
+        "İkinci sıradaki desen bir yol çiziyor. Bu halı bir harita olabilir!",
+        "Yolun ucunda sekiz köşeli bir işaret var.",
+        "Dokumanın altından bir altın dilim daha çıktı.",
+        "Halı tamam! Sekiz köşeli işaret, sekiz köşeli bir çeşmeye benziyor."
+      ]
+    },
+    {
+      "place": "Alman Çeşmesi",
+      "title": "Mozaik Kuş",
+      "picture": "assets/images/treasures/bird.webp",
+      "about": "Altın ve mavi mozaikten yapılmış bir kuş levhası.",
+      "clues": [
+        "Çeşmenin dibinde bir avuç mozaik buldun. Bir kanadın ucu bu.",
+        "Mozaik taşları tek tek sökülmüş. Gölge'nin sabrı çokmuş.",
+        "Kuşun gözü mavi bir taş. Işıkta sanki sana bakıyor.",
+        "Çeşmenin arkasında yarım kalmış bir not: \"Dilimler birleşince...\"",
+        "Kuşun gagası bir yönü gösteriyor: büyük kubbeye doğru.",
+        "Kuş tamam! Baktığı yerde Ayasofya'nın kubbesi yükseliyor."
+      ]
+    },
+    {
+      "place": "Ayasofya",
+      "title": "Bilginlerin Küresi",
+      "picture": "assets/images/treasures/sphere.webp",
+      "about": "İç içe halkalardan oluşan tunç bir gök küresi.",
+      "clues": [
+        "Tunç bir halka buldun. Bir ölçü aletinin parçası olmalı.",
+        "İkinci halka ilkine tam oturdu. Bu bir gök küresi!",
+        "Halkaların üstünde ince ayar çizgileri var. Usta işi.",
+        "Küçük bir kedi bir parçanın üstünde uyuyormuş. Usulca aldın.",
+        "Küreyi çevirince ortasında altın bir dilim göründü.",
+        "Küre tamam! Halkalarından su damlıyor. Yerin altına inmelisin."
+      ]
+    },
+    {
+      "place": "Yerebatan Sarnıcı",
+      "title": "Tunç Medusa",
+      "picture": "assets/images/treasures/medusa.webp",
+      "about": "Yılan saçlı, yeşermiş tunç bir maske.",
+      "clues": [
+        "Suyun içinde tunç bir yılan başı parladı. Neyse ki canlı değil.",
+        "Bir yılan daha! Bunlar bir maskenin saçları.",
+        "Karanlıkta bir ayak sesi duydun. Gölge hâlâ burada!",
+        "Kaçarken bir parça düşürdü. İlk kez ona bu kadar yaklaştın.",
+        "Suda bir mendil yüzüyor. Köşesinde bir gül işlenmiş.",
+        "Maske tamam! Mendildeki gül, sarayın harem bahçesinden."
+      ]
+    },
+    {
+      "place": "Harem",
+      "title": "Kuşlu Müzik Kutusu",
+      "picture": "assets/images/treasures/music_box.webp",
+      "about": "Kapağında gümüş bir bülbül olan müzik kutusu.",
+      "clues": [
+        "Küçük bir gümüş kanat buldun. Bir oyuncağa mı ait?",
+        "İkinci parça bir dişli. Demek bu eser hareket ediyormuş!",
+        "Kurma kolu yastıkların arasındaydı.",
+        "Kutuyu biraz kurdun. Yarım bir ezgi çalıp sustu.",
+        "Ezgi tamamlanınca gizli bir çekmece açıldı: altın bir dilim!",
+        "Kutu tamam! Bülbül dönüp hazinenin kapısına baktı."
+      ]
+    },
+    {
+      "place": "Topkapı Hazinesi",
+      "title": "Zümrüt Gözlü Şahin",
+      "picture": "assets/images/treasures/falcon.webp",
+      "about": "Altın tüylü, zümrüt gözlü bir şahin heykelciği.",
+      "clues": [
+        "Sandıkların arasında altın bir tüy buldun.",
+        "Zümrüt bir göz seni izliyor. Bu bir şahin heykeli.",
+        "Hiçbir mücevher çalınmamış. Gölge yalnız dilimlerin peşinde.",
+        "Şahinin pençesinde bir kâğıt parçası: \"Onu kırmamalıydık.\"",
+        "\"Biz\" kim? Gölge belki de madalyonu onarmaya çalışıyor.",
+        "Şahin tamam! Kanadına tarçın kokusu sinmiş. Mutfaklara!"
+      ]
+    },
+    {
+      "place": "Saray Mutfakları",
+      "title": "Altın Damarlı Kâse",
+      "picture": "assets/images/treasures/bowl.webp",
+      "about": "Kırıkları altınla onarılmış mavi beyaz porselen kâse.",
+      "clues": [
+        "Çuvalların arasında ince bir porselen parçası buldun.",
+        "Kırığın kenarında altın bir çizgi var. Bu kâse daha önce de kırılmış.",
+        "Biri onu altınla onarmış. Kırılan şey daha güzel olabilirmiş.",
+        "Ocağın başında bir not: \"Ben çalmadım, saklamaya çalıştım.\"",
+        "Notun altındaki imza bir gölge resmi. Demek Gölge korkuyor.",
+        "Kâse tamam! Dibinde bir köşk resmi var. Terasta biri seni bekliyor."
+      ]
+    },
+    {
+      "place": "Bağdat Köşkü",
+      "title": "Yıldız Feneri",
+      "picture": "assets/images/treasures/lantern.webp",
+      "about": "Yıldız biçimli delikleri olan firuze camlı bir fener.",
+      "clues": [
+        "Terasta kırık bir firuze cam buldun. Bir fenerden düşmüş.",
+        "Camdaki delikler yıldız biçiminde. Işık yanınca gökyüzü olacak.",
+        "On dilim toplandı. Geriye tek bir dilim kaldı.",
+        "Gölge bir mektup bırakmış: \"Sen benden iyi topladın.\"",
+        "\"Madalyonu ailem kırmıştı. Onu bir araya getirebilecek kişi sensin.\"",
+        "Fener yandı! Işığında son dilim parladı ve madalyon birleşti."
+      ]
+    }
+  ]
+}

@@ -13,11 +13,11 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.getcwd(), "tool", "scenes"))
-from import_drawn import read_icon_sheet, load, save_scaled  # noqa: E402
+from import_drawn import read_icon_sheet, load, save_scaled, without_key  # noqa: E402
 
 SOURCE = os.path.join(os.getcwd(), "art_source", "drawn", "plays")
 DEST = os.path.join(os.getcwd(), "assets", "images", "plays")
-# The names in lib/features/plays/presentation/relics.dart.
+# The names in tool/scenes/build_catalog.py.
 RELICS = [
     "iznik_plate", "copper_ewer", "gold_coin", "astrolabe",
     "amphora", "mosque_lamp", "iron_key", "turban_jewel",
@@ -44,7 +44,7 @@ def main():
     os.makedirs(DEST, exist_ok=True)
     for sheet, names in (("icons.jpg", RELICS), ("icons_b.jpg", MORE)):
         for name, icon in zip(names, read_icon_sheet(os.path.join(SOURCE, sheet), len(names), "plays")):
-            write(name, icon, 320)
+            write(name, without_key(icon), 320)
     chest = os.path.join(SOURCE, "chest.jpg")
     if os.path.exists(chest):
         rgb = load(chest)

@@ -52,7 +52,6 @@ void main() {
         bestStars: 2,
         completions: 1,
         bestTime: const Duration(seconds: 75),
-        bestScore: 0,
       ),
     });
     expect(await repository.watchBalance(Currency.gold).first, reward.gold);

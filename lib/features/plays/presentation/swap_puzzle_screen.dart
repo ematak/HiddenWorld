@@ -9,14 +9,28 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/widgets/game_ui.dart';
 import '../../audio/application/game_feedback.dart';
 import '../../audio/domain/sound.dart';
+import '../../monetization/application/monetization_providers.dart';
+import '../../monetization/presentation/rewarded_ad_button.dart';
 import '../domain/swap_puzzle.dart';
 import 'play_shell.dart';
 
 /// "Yapboz": the place's picture in tiles that have changed places.
 class SwapPuzzleScreen extends StatelessWidget {
-  const SwapPuzzleScreen({super.key, required this.levelId, this.random});
+  const SwapPuzzleScreen({
+    super.key,
+    required this.levelId,
+    this.random,
+    this.special,
+    this.columns = 4,
+    this.rows = 5,
+  });
 
   final String levelId;
+  final PlaySpecial? special;
+
+  /// Pieces across and down.
+  final int columns;
+  final int rows;
 
   /// For tests: a fixed shuffle.
   final math.Random? random;
@@ -24,17 +38,28 @@ class SwapPuzzleScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PlayShell(
     levelId: levelId,
+    special: special,
     music: Music.puzzle,
     rule:
-        'Yapboz: Parçaların yeri karışmış. Bir parçayı sürükleyip başka bir '
-        'parçanın üstüne bırak, yer değiştirsinler. Birbirine uyan parçalar '
-        'yapışır ve birlikte taşınır. Yerini bulan kilitlenir. Süre yok.',
-    builder: (_, parts) => _Puzzle(parts: parts, random: random),
+        'Yapboz: Resme iyi bak, birazdan parçaları dağılacak! Bir parçayı '
+        'sürükleyip başka bir parçanın üstüne bırak, yer değiştirsinler. '
+        'Birbirine uyan parçalar yapışır ve birlikte taşınır. Yerini bulan '
+        'kilitlenir. Resmin tamamına 3 kez bakabilirsin. Süre yok.',
+    builder: (_, parts) =>
+        _Puzzle(parts: parts, random: random, columns: columns, rows: rows),
   );
 }
 
 class _Puzzle extends ConsumerStatefulWidget {
-  const _Puzzle({required this.parts, this.random});
+  const _Puzzle({
+    required this.parts,
+    this.random,
+    required this.columns,
+    required this.rows,
+  });
+
+  final int columns;
+  final int rows;
 
   final PlayParts parts;
   final math.Random? random;
@@ -43,9 +68,25 @@ class _Puzzle extends ConsumerStatefulWidget {
   ConsumerState<_Puzzle> createState() => _PuzzleState();
 }
 
+/// The picture is seen whole first; then its pieces scatter, and it begins.
+enum _Phase { whole, scattering, playing }
+
 class _PuzzleState extends ConsumerState<_Puzzle> {
-  late SwapPuzzle _puzzle = SwapPuzzle.deal(widget.random ?? math.Random());
+  late SwapPuzzle _puzzle = SwapPuzzle.deal(
+    widget.random ?? math.Random(),
+    columns: widget.columns,
+    rows: widget.rows,
+  );
   int _hints = PlayBar.freeHints;
+
+  /// Looks at the whole picture the level gives, and as many for an ad.
+  static const int _freeLooks = 3;
+  int _looks = _freeLooks;
+
+  static const Duration _wholeFor = Duration(milliseconds: 2500);
+  static const Duration _scatterFor = Duration(milliseconds: 900);
+  _Phase _phase = _Phase.whole;
+  Timer? _opening;
 
   /// The place whose piece is under the finger, and how far it has moved.
   int? _held;
@@ -61,8 +102,26 @@ class _PuzzleState extends ConsumerState<_Puzzle> {
   bool _peeking = false;
   Timer? _peek;
 
+  bool get _playing => _phase == _Phase.playing && !_peeking;
+
+  @override
+  void didUpdateWidget(_Puzzle old) {
+    super.didUpdateWidget(old);
+    // The opening card is gone.
+    if (widget.parts.running) _opening ??= Timer(_wholeFor, _scatter);
+  }
+
+  void _scatter() {
+    if (!mounted) return;
+    setState(() => _phase = _Phase.scattering);
+    _opening = Timer(_scatterFor, () {
+      if (mounted) setState(() => _phase = _Phase.playing);
+    });
+  }
+
   @override
   void dispose() {
+    _opening?.cancel();
     _peek?.cancel();
     super.dispose();
   }
@@ -110,7 +169,7 @@ class _PuzzleState extends ConsumerState<_Puzzle> {
 
   void _tap(Offset point, Size size) {
     final place = _placeAt(point, size);
-    if (place == null || _puzzle.isHome(place)) return;
+    if (place == null || _puzzle.isHome(place) || !_playing) return;
     setState(() {
       final from = _picked;
       if (from == null) {
@@ -123,8 +182,12 @@ class _PuzzleState extends ConsumerState<_Puzzle> {
     });
   }
 
-  void _hint() {
-    if (_puzzle.isDone) return;
+  Future<void> _hint() async {
+    if (_puzzle.isDone || !_playing) return;
+    if (_hints == 0) {
+      if (!await widget.parts.getHint() || !mounted) return;
+      _hints++;
+    }
     ref.read(gameFeedbackProvider).hint();
     setState(() {
       _hints--;
@@ -134,11 +197,30 @@ class _PuzzleState extends ConsumerState<_Puzzle> {
   }
 
   void _look() {
-    _peek?.cancel();
-    setState(() => _peeking = true);
-    _peek = Timer(const Duration(seconds: 2), () {
+    if (!_playing || _looks == 0 || _puzzle.isDone) return;
+    setState(() {
+      _looks--;
+      _held = null;
+      _peeking = true;
+    });
+    _peek = Timer(const Duration(seconds: 3), () {
       if (mounted) setState(() => _peeking = false);
     });
+  }
+
+  /// Out of looks: an ad brings as many again, and the first one at once.
+  Future<void> _lookForAd() async {
+    if (!_playing || _puzzle.isDone) return;
+    final watched = await ref.read(adServiceProvider).showRewarded();
+    if (!mounted) return;
+    if (!watched) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text(adUnavailableMessage)));
+      return;
+    }
+    _looks += _freeLooks;
+    _look();
   }
 
   @override
@@ -150,13 +232,26 @@ class _PuzzleState extends ConsumerState<_Puzzle> {
           progress: '${_puzzle.homeCount} / ${_puzzle.pieces.length}',
           hints: _hints,
           onHint: _hint,
-          extra: ArtButton(
-            label: 'Resme Bak',
-            color: ArtButtonColor.blue,
-            height: 40,
-            minWidth: 110,
-            onPressed: _look,
-          ),
+          running: widget.parts.running && _phase == _Phase.playing,
+          lately: _puzzle,
+          offerAfter: 25,
+          // The button stays while the last free look lasts.
+          extra: _looks > 0 || _peeking
+              ? ArtButton(
+                  label: 'Resme Bak ($_looks)',
+                  color: ArtButtonColor.blue,
+                  height: 40,
+                  minWidth: 110,
+                  onPressed: _look,
+                )
+              : RewardedAdButton(
+                  label: 'Resme Bak',
+                  color: ArtButtonColor.blue,
+                  height: 40,
+                  minWidth: 110,
+                  adBadge: true,
+                  onWatch: _lookForAd,
+                ),
         ),
         Expanded(
           child: Padding(
@@ -179,6 +274,7 @@ class _PuzzleState extends ConsumerState<_Puzzle> {
     final tile = Size(size.width / _puzzle.columns, size.height / _puzzle.rows);
     final held = _held == null ? const <int>{} : _puzzle.groupOf(_held!);
     final picked = _picked == null ? const <int>{} : _puzzle.groupOf(_picked!);
+    final whole = _phase == _Phase.whole;
     // The piece that moved last, and the one held, over the others.
     final places = List.generate(_puzzle.pieces.length, (i) => i)
       ..sort((a, b) => _rank(a, held).compareTo(_rank(b, held)));
@@ -189,7 +285,9 @@ class _PuzzleState extends ConsumerState<_Puzzle> {
         onTapUp: (details) => _tap(details.localPosition, size),
         onPanStart: (details) {
           final place = _placeAt(details.localPosition, size);
-          if (place == null || _puzzle.isHome(place) || _peeking) return;
+          if (place == null || _puzzle.isHome(place) || !_playing) {
+            return;
+          }
           setState(() {
             _picked = null;
             _held = place;
@@ -209,13 +307,19 @@ class _PuzzleState extends ConsumerState<_Puzzle> {
                 key: ValueKey(_puzzle.pieces[place]),
                 duration: held.contains(place)
                     ? Duration.zero
+                    : _phase == _Phase.scattering
+                    ? _scatterFor
                     : const Duration(milliseconds: 240),
                 curve: Curves.easeOutCubic,
                 left:
-                    place % _puzzle.columns * tile.width +
+                    (whole ? _puzzle.pieces[place] : place) %
+                        _puzzle.columns *
+                        tile.width +
                     (held.contains(place) ? _moved.dx : 0),
                 top:
-                    place ~/ _puzzle.columns * tile.height +
+                    (whole ? _puzzle.pieces[place] : place) ~/
+                        _puzzle.columns *
+                        tile.height +
                     (held.contains(place) ? _moved.dy : 0),
                 width: tile.width,
                 height: tile.height,
@@ -228,7 +332,7 @@ class _PuzzleState extends ConsumerState<_Puzzle> {
                         scene: scene,
                         puzzle: _puzzle,
                         piece: _puzzle.pieces[place],
-                        home: _puzzle.isHome(place),
+                        home: whole || _puzzle.isHome(place),
                         lit: held.contains(place) || picked.contains(place),
                         place: place,
                       ),

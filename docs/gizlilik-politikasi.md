@@ -1,9 +1,9 @@
-# Gizli Dünya – Gizlilik Politikası
+# Kayıp Eser – Gizlilik Politikası
 
-*Son güncelleme: 13 Aralık 2026*
+*Son güncelleme: 28 Aralık 2026*
 
-Bu politika, AFA Soft ("biz") tarafından geliştirilen **Gizli Dünya**
-mobil oyununun ("Oyun") hangi bilgileri nasıl kullandığını açıklar.
+Bu politika, AFA Soft ("biz") tarafından geliştirilen **Kayıp Eser**
+mobil oyununun (eski adıyla **Gizli Dünya**; "Oyun") hangi bilgileri nasıl kullandığını açıklar.
 
 ## Bizim topladığımız bilgiler
 
@@ -13,7 +13,7 @@ yalnızca cihazınızda saklanır. Oyunu kaldırdığınızda bu bilgiler silini
 
 ## Üçüncü taraf hizmetler
 
-Oyun, aşağıdaki Google hizmetlerini kullanır. Bu hizmetler kendi gizlilik
+Oyun, aşağıdaki hizmetleri kullanır. Bu hizmetler kendi gizlilik
 politikalarına göre bilgi toplayabilir:
 
 - **Google AdMob (reklamlar):** Reklam göstermek, reklam performansını
@@ -25,9 +25,15 @@ politikalarına göre bilgi toplayabilir:
   Kişiselleştirilmiş reklamları cihazınızın ayarlarından da
   kapatabilirsiniz.
   Google'ın politikası: https://policies.google.com/privacy
-- **Google Play Faturalandırma (uygulama içi satın almalar):** Satın alma
-  işlemleri Google Play tarafından yürütülür. Ödeme bilgileriniz bize
+- **Google Play ve Apple App Store (uygulama içi satın almalar):** Satın
+  alma işlemlerini telefonunuzun mağazası yürütür. Ödeme bilgileriniz bize
   ulaşmaz.
+
+## Bildirimler
+
+İzin verirseniz Oyun günlük hatırlatma bildirimleri gösterir. Bunlar yalnızca
+telefonunuzda hazırlanır, bize bilgi gönderilmez. Ayarlar bölümünden
+istediğiniz zaman kapatabilirsiniz.
 
 ## Çocuklar
 
@@ -44,12 +50,12 @@ Sorularınız için: ematak34@hotmail.com
 
 ---
 
-# Gizli Dünya – Privacy Policy
+# Kayıp Eser – Privacy Policy
 
-*Last updated: 13 December 2026*
+*Last updated: 28 December 2026*
 
-This policy explains what information the **Gizli Dünya** mobile game
-("the Game"), developed by AFA Soft ("we"), uses and how.
+This policy explains what information the **Kayıp Eser** mobile game
+(formerly **Gizli Dünya**; "the Game"), developed by AFA Soft ("we"), uses and how.
 
 ## Information we collect
 
@@ -59,7 +65,7 @@ stored only on your device and is deleted when you uninstall the Game.
 
 ## Third-party services
 
-The Game uses the following Google services, which may collect information
+The Game uses the following services, which may collect information
 under their own privacy policies:
 
 - **Google AdMob (ads):** may collect your device's advertising ID, IP
@@ -69,8 +75,14 @@ under their own privacy policies:
   their choice later in Settings → **Gizlilik seçenekleri** (Privacy
   options). Personalised ads can also be turned off in your device settings.
   Google's policy: https://policies.google.com/privacy
-- **Google Play Billing (in-app purchases):** purchases are handled by
-  Google Play; we never receive your payment details.
+- **Google Play and Apple App Store (in-app purchases):** purchases are
+  handled by the store of your phone; we never receive your payment details.
+
+## Notifications
+
+If you allow it, the Game shows daily reminder notifications. They are made on
+your phone only and send us no information. You can turn them off in Settings
+at any time.
 
 ## Children
 

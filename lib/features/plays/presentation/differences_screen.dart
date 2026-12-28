@@ -9,6 +9,7 @@ import '../../../core/widgets/async_value_view.dart';
 import '../../audio/application/game_feedback.dart';
 import '../../audio/domain/sound.dart';
 import '../../gameplay/application/scene_image_provider.dart';
+import '../../gameplay/presentation/widgets/search_ring.dart';
 import '../../level/domain/level_catalog.dart';
 import '../domain/differences.dart';
 import 'play_shell.dart';
@@ -21,8 +22,10 @@ class DifferencesScreen extends StatelessWidget {
     required this.levelId,
     required this.pictures,
     this.random,
+    this.special,
   });
 
+  final PlaySpecial? special;
   final String levelId;
   final DifferencePictures pictures;
 
@@ -32,6 +35,7 @@ class DifferencesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PlayShell(
     levelId: levelId,
+    special: special,
     music: Music.differences,
     rule:
         'Farkı Bul: İki resim arasındaki ${pictures.areas.length} farkı bul '
@@ -125,8 +129,52 @@ class _DifferencesState extends ConsumerState<_Differences>
       ..forward(from: 0);
   }
 
+  /// Time to find something before a life goes; null for the first levels.
+  late final Duration? _limit = switch (widget.parts.level.searchSeconds) {
+    final seconds? => Duration(seconds: seconds),
+    null => null,
+  };
+  late final ValueNotifier<Duration> _left = ValueNotifier(
+    _limit ?? Duration.zero,
+  );
+  Timer? _clock;
+  static const Duration _step = Duration(milliseconds: 250);
+
+  @override
+  void initState() {
+    super.initState();
+    if (_limit != null) _clock = Timer.periodic(_step, (_) => _tick());
+  }
+
+  /// Only time that is played counts.
+  void _tick() {
+    if (!widget.parts.running || !inSight || _game.isDone || _game.isLost) {
+      return;
+    }
+    final before = _seconds(_left.value);
+    _left.value -= _step;
+    if (_left.value <= Duration.zero) {
+      _left.value = _limit!;
+      ref.read(gameFeedbackProvider).missed();
+      _go(_game.lapse());
+      return;
+    }
+    // Heard and felt as the ring turns red, then in the last three seconds.
+    final now = _seconds(_left.value);
+    if (now == before) return;
+    if (now <= 3) {
+      ref.read(gameFeedbackProvider).lastSeconds();
+    } else if (now == SearchRing.warnFrom) {
+      ref.read(gameFeedbackProvider).hurry();
+    }
+  }
+
+  static int _seconds(Duration left) => (left.inMilliseconds / 1000).ceil();
+
   @override
   void dispose() {
+    _clock?.cancel();
+    _left.dispose();
     _glide.dispose();
     _camera.dispose();
     super.dispose();
@@ -139,24 +187,42 @@ class _DifferencesState extends ConsumerState<_Differences>
     if (identical(next, game)) return;
     final feedback = ref.read(gameFeedbackProvider);
     hit == null ? feedback.missed() : feedback.found();
-    setState(() {
-      _game = next;
-      if (hit != null && hit == _hinted) _hinted = null;
-    });
+    if (hit != null) {
+      if (hit == _hinted) _hinted = null;
+      if (_limit case final limit?) _left.value = limit;
+    }
+    _go(next);
+  }
+
+  void _go(DifferencesGame next) {
+    setState(() => _game = next);
     if (next.isDone) {
       Timer(const Duration(milliseconds: 1100), () {
         if (!mounted) return;
         widget.parts.onDone(stars: next.stars, misses: next.misses);
       });
     } else if (next.isLost) {
-      widget.parts.onLost(() => setState(() => _game = _game.revive()));
+      widget.parts.onLost(() {
+        if (_limit case final limit?) _left.value = limit;
+        setState(() => _game = _game.revive());
+      });
     }
   }
 
-  void _hint() {
+  Future<void> _hint() async {
+    if (_game.isDone || _game.isLost) return;
+    // Marked already and not found yet: shown again, for nothing.
+    if (_hinted case final marked?) {
+      _goTo(_game.differences[marked].area.center.dy);
+      return;
+    }
+    if (_hints == 0) {
+      if (!await widget.parts.getHint() || !mounted) return;
+      _hints++;
+    }
     final game = _game;
     final wanted = game.unfound;
-    if (wanted == null || _hinted != null) return;
+    if (wanted == null) return;
     ref.read(gameFeedbackProvider).hint();
     setState(() {
       _hints--;
@@ -176,6 +242,13 @@ class _DifferencesState extends ConsumerState<_Differences>
           lives: DifferencesGame.lives,
           hints: _hints,
           onHint: _hint,
+          extra: switch (_limit) {
+            final limit? => SearchRing(left: _left, limit: limit),
+            null => null,
+          },
+          running: widget.parts.running,
+          lately: (game.found.length, _hints),
+          offerAfter: 15,
         ),
         for (final top in const [true, false])
           Expanded(

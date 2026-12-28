@@ -1,0 +1,13 @@
+T06B ICONS
+
+Draw a new image: an icon sheet, not a scene. The 25 hidden objects of the last picture (T06B FULL), each one alone, looking exactly as in that picture: the same colors, the same material, the same shape and the same side turned to the viewer. But each one is whole, with nothing covering it, in full even light, like a product photo.
+
+Tall vertical 3:4, highest resolution. The background is one flat pure magenta (#FF00FF) everywhere, also seen through gaps in the objects: no gradient, no floor, no shadows, no frames, no pink light on the objects. A grid of 5 columns and 5 rows, every object in the middle of its own cell, about the same size in every cell, with wide magenta gaps, so that none touches another or the edge. In this order, left to right:
+
+Row 1: golden brass celestial globe with rings, bronze door knocker with a plain ring, green silk sash with long fringes, white turban, copper brazier with a domed lid on three feet
+Row 2: brass candlestick without a candle, quill pen of a long cream and grey feather, dark brown clay inkwell, reed pen cut at a slant, cream white ostrich egg
+Row 3: square marble sundial with a metal pointer and plain lines, dark red stick of sealing wax, bookmark with a long red tassel, brass astrolabe with plain rings, red brown leather book cover with one golden flower
+Row 4: rolled cream parchment with a green ribbon and a red wax drop, oval silver hand mirror, folded red and gold kaftan, round brown leather floor cushion, small sleeping tabby kitten
+Row 5: old iron hinge with a leaf shaped end, leather fireplace bellows with wooden handles, small booklet of old gold leaf, brass candle scissors with a small box on the blade, small folded striped kilim
+
+Every object is one single connected piece.  The objects stand alone: nothing of the scene around them. No text, no letters, no numbers, no labels. Exactly 25 objects, each once. Before you finish, count them: 5 rows of 5, in this order.

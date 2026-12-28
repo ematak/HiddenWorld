@@ -1,0 +1,13 @@
+T05A ICONS
+
+Draw a new image: an icon sheet, not a scene. The 25 hidden objects of the last picture (T05A FULL), each one alone, looking exactly as in that picture: the same colors, the same material, the same shape and the same side turned to the viewer. But each one is whole, with nothing covering it, in full even light, like a product photo.
+
+Tall vertical 3:4, highest resolution. The background is one flat pure magenta (#FF00FF) everywhere, also seen through gaps in the objects: no gradient, no floor, no shadows, no frames, no pink light on the objects. A grid of 5 columns and 5 rows, every object in the middle of its own cell, about the same size in every cell, with wide magenta gaps, so that none touches another or the edge. In this order, left to right:
+
+Row 1: brown sparrow, loop of wooden prayer beads with a tassel, wooden walking stick with a curved handle, large beige clay jar, copper drinking bowl
+Row 2: folding wooden book stand shaped like an X, wooden bucket with dark hoops, small green brown prayer rug with one plain arch and fringes, brass water tap, copper ewer with a long curved spout
+Row 3: long wooden shoehorn, dried loofah sponge, beige knitted skullcap, pair of wooden bath clogs touching each other, wide copper basin
+Row 4: folded beige towel with thin blue stripes and fringes, cube of olive soap, brown leather drawstring purse, round bronze incense burner with a pierced lid, grey brown leather ankle boot
+Row 5: red brown leather sandal shoe with a curled toe, greenish glass jug, brass rosewater sprinkler with a long thin neck, short wooden twig with one frayed end, sprig of dates
+
+Every object is one single connected piece. The book stand is empty. The objects stand alone: nothing of the scene around them. No text, no letters, no numbers, no labels. Exactly 25 objects, each once. Before you finish, count them: 5 rows of 5, in this order.

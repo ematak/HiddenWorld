@@ -14,8 +14,16 @@ class SwapPuzzle {
     this.par,
   );
 
-  /// A shuffled puzzle with no piece in its place.
-  factory SwapPuzzle.deal(math.Random random, {int columns = 3, int rows = 5}) {
+  /// A shuffled puzzle with no piece in its place and none joined to another.
+  factory SwapPuzzle.deal(math.Random random, {int columns = 4, int rows = 5}) {
+    // About every fourth shuffle has no two that belong together side by side.
+    while (true) {
+      final puzzle = SwapPuzzle._shuffled(random, columns, rows);
+      if (!puzzle._anyJoined) return puzzle;
+    }
+  }
+
+  factory SwapPuzzle._shuffled(math.Random random, int columns, int rows) {
     final pieces = List.generate(columns * rows, (i) => i);
     // One long ring of pieces (Sattolo's shuffle): none stays at home.
     for (var i = pieces.length - 1; i > 0; i--) {
@@ -79,6 +87,11 @@ class SwapPuzzle {
         p % columns - q % columns == a % columns - b % columns;
   }
 
+  bool get _anyJoined => [
+    for (var place = 0; place < pieces.length; place++)
+      for (final next in _neighbours(place)) joined(place, next),
+  ].contains(true);
+
   Iterable<int> _neighbours(int place) => [
     if (place % columns > 0) place - 1,
     if (place % columns < columns - 1) place + 1,
@@ -125,9 +138,9 @@ class SwapPuzzle {
   }
 
   /// A swap astray now and then still earns all the stars.
-  int get stars => moves <= par + 5
+  int get stars => moves <= par + 6
       ? 3
-      : moves <= par + 15
+      : moves <= par + 20
       ? 2
       : 1;
 

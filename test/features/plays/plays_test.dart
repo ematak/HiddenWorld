@@ -42,6 +42,14 @@ void main() {
         game = game.tap(const Offset(0.02, 0.5)).next;
       }
       expect(game.isLost, isTrue);
+      expect(game.lapse(), same(game));
+    });
+
+    test('too long without a find costs a life', () {
+      final game = deal().lapse();
+      expect(game.livesLeft, DifferencesGame.lives - 1);
+      expect(game.found, isEmpty);
+      expect(game.stars, 2);
     });
   });
 
@@ -50,6 +58,10 @@ void main() {
       for (var seed = 0; seed < 50; seed++) {
         var puzzle = SwapPuzzle.deal(math.Random(seed));
         expect(puzzle.homeCount, 0);
+        // Nor does any lie joined to another.
+        for (var place = 0; place < puzzle.pieces.length; place++) {
+          expect(puzzle.groupOf(place), {place});
+        }
         // The largest groups first would be fewer moves; this is the
         // plain way, from the first place to the last.
         while (!puzzle.isDone) {
@@ -61,23 +73,23 @@ void main() {
         }
         expect(puzzle.moves, lessThanOrEqualTo(puzzle.par));
         expect(puzzle.stars, 3);
-        expect({...puzzle.pieces}, hasLength(15));
+        expect({...puzzle.pieces}, hasLength(20));
       }
     });
 
     test('neighbours stick together and move as one', () {
       var puzzle = SwapPuzzle.deal(math.Random(1));
       // Pieces 0 and 1 side by side, but one row down.
-      while (puzzle.pieces[3] != 0) {
-        puzzle = puzzle.swap(puzzle.pieces.indexOf(0), 3);
+      while (puzzle.pieces[4] != 0) {
+        puzzle = puzzle.swap(puzzle.pieces.indexOf(0), 4);
       }
       // Its neighbour may have to move out of a group first.
-      puzzle = puzzle.swap(puzzle.pieces.indexOf(1), 4);
-      if (puzzle.pieces[3] == 0 && puzzle.pieces[4] == 1) {
-        expect(puzzle.groupOf(3), containsAll([3, 4]));
-        final moved = puzzle.swap(3, 0);
+      puzzle = puzzle.swap(puzzle.pieces.indexOf(1), 5);
+      if (puzzle.pieces[4] == 0 && puzzle.pieces[5] == 1) {
+        expect(puzzle.groupOf(4), containsAll([4, 5]));
+        final moved = puzzle.swap(4, 0);
         expect(moved.pieces.take(2), [0, 1]);
-        expect({...moved.pieces}, hasLength(15));
+        expect({...moved.pieces}, hasLength(20));
       } else {
         fail('the seed no longer sets this up');
       }
@@ -94,12 +106,13 @@ void main() {
 
   group('relic tiles', () {
     final kinds = [for (var i = 0; i < 32; i++) 'kind $i'];
-    RelicTiles deal(int seed) => RelicTiles.hard(kinds, math.Random(seed));
+    RelicTiles deal(int seed) =>
+        RelicTiles.hard(kinds, seed, math.Random(seed));
 
     test('the boards: tiles apart, on the table, each upper one lies on '
         'others', () {
       for (final places in RelicTiles.boards) {
-        expect(places.length, inInclusiveRange(100, 140));
+        expect(places.length, inInclusiveRange(100, 145));
         expect(places.length.isEven, isTrue);
         expect(places.map((p) => p.layer).reduce(math.max), greaterThan(3));
         for (final (i, a) in places.indexed) {
@@ -116,6 +129,40 @@ void main() {
               isTrue,
             );
           }
+        }
+      }
+    });
+
+    test('the small boards: a third of the tiles, each seen in pairs', () {
+      for (final (i, places) in RelicTiles.miniBoards.indexed) {
+        expect(places.length, inInclusiveRange(34, 60), reason: 'board $i');
+        expect(places.length.isEven, isTrue);
+        expect(places.map((p) => p.layer).reduce(math.max), greaterThan(0));
+        final game = RelicTiles.mini(kinds, i, math.Random(i));
+        for (final kind in game.kinds.toSet()) {
+          expect(game.kinds.where((k) => k == kind).length.isEven, isTrue);
+        }
+      }
+    });
+
+    test('two of a kind hardly ever touch, mixed or not', () {
+      var touching = 0;
+      for (var seed = 0; seed < 40; seed++) {
+        final game = deal(seed);
+        for (final on in [game, game.shuffle(math.Random(seed))]) {
+          final now = RelicTiles.crowded(on.places, on.kinds, reach: 3);
+          expect(now, lessThan(15));
+          touching += now;
+        }
+      }
+      expect(touching / 80, lessThan(6));
+    });
+
+    test('no two boards are the same', () {
+      expect(RelicTiles.boards.toSet(), hasLength(8));
+      for (final (i, a) in RelicTiles.boards.indexed) {
+        for (final b in RelicTiles.boards.skip(i + 1)) {
+          expect(a.toSet().intersection(b.toSet()).length, lessThan(100));
         }
       }
     });
@@ -260,6 +307,18 @@ void main() {
       expect(on.stars, 1);
       expect(on.canUndo, isFalse);
       expect([...on.kinds]..sort(), [...game.kinds]..sort());
+    });
+
+    test('a help got on the way is one more', () {
+      var game = deal(3);
+      while (game.helpsLeft > 0) {
+        game = game.useHint();
+      }
+      expect(game.hint, isNull);
+      final more = game.oneMoreHelp();
+      expect(more.helpsLeft, 1);
+      expect(more.useHint().left, game.left - 2);
+      expect(more.useHint().stars, 1);
     });
 
     test('hints take a pair away, first for the tray', () {

@@ -417,25 +417,24 @@ void main() {
     );
 
     testWithGame(
-      'a find in a combo shows its points and the combo',
+      'a find in a combo shows the combo and the time won',
       createLayeredGame,
       (game) async {
         recorder.outcome = ObjectFound(
           cup,
           completesLevel: false,
           combo: 3,
-          points: 300,
           timeBonus: const Duration(seconds: 2),
         );
 
         game.tapAt(screenCenter);
         await game.ready();
 
-        final popup = game.world.children.whereType<ScorePopup>().single;
-        expect(popup.lines, ['Kombo x3', '+300', '+2 sn']);
+        final popup = game.world.children.whereType<ComboPopup>().single;
+        expect(popup.lines, ['Kombo x3', '+2 sn']);
         game.update(2);
         game.update(0);
-        expect(game.world.children.whereType<ScorePopup>(), isEmpty);
+        expect(game.world.children.whereType<ComboPopup>(), isEmpty);
       },
     );
 

@@ -4,7 +4,7 @@
   "worldId": "history",
   "title": "Alman Çeşmesi",
   "scene": {
-    "asset": "assets/images/scenes/history/level_08.jpg",
+    "asset": "assets/images/scenes/history/level_08.webp",
     "width": 1530,
     "height": 2720
   },
@@ -27,7 +27,7 @@
       "name": "Kuş yuvası",
       "icon": "assets/images/objects/t01b_bird_nest.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_bird_nest.png",
+        "asset": "assets/images/sprites/t01b_bird_nest.webp",
         "left": 0.143791,
         "top": 0.229779,
         "width": 0.066013,
@@ -118,7 +118,7 @@
       "name": "Yeşil üzüm",
       "icon": "assets/images/objects/t01b_grapes.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_grapes.png",
+        "asset": "assets/images/sprites/t01b_grapes.webp",
         "left": 0.122222,
         "top": 0.665074,
         "width": 0.049673,
@@ -233,7 +233,7 @@
       "name": "Taş aslan",
       "icon": "assets/images/objects/t01b_stone_lion.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_stone_lion.png",
+        "asset": "assets/images/sprites/t01b_stone_lion.webp",
         "left": 0.245752,
         "top": 0.63125,
         "width": 0.087582,
@@ -336,7 +336,7 @@
       "name": "Beyaz fincan",
       "icon": "assets/images/objects/t01b_porcelain_cup.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_porcelain_cup.png",
+        "asset": "assets/images/sprites/t01b_porcelain_cup.webp",
         "left": 0.900654,
         "top": 0.601471,
         "width": 0.052288,
@@ -439,7 +439,7 @@
       "name": "Yeşil şapka",
       "icon": "assets/images/objects/t01b_felt_hat.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_felt_hat.png",
+        "asset": "assets/images/sprites/t01b_felt_hat.webp",
         "left": 0.85098,
         "top": 0.701838,
         "width": 0.081699,
@@ -558,7 +558,7 @@
       "name": "Yelpaze",
       "icon": "assets/images/objects/t01b_ivory_fan.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_ivory_fan.png",
+        "asset": "assets/images/sprites/t01b_ivory_fan.webp",
         "left": 0.0,
         "top": 0.696691,
         "width": 0.075817,
@@ -653,7 +653,7 @@
       "name": "Tavşan",
       "icon": "assets/images/objects/t01b_rabbit.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_rabbit.png",
+        "asset": "assets/images/sprites/t01b_rabbit.webp",
         "left": 0.694771,
         "top": 0.662868,
         "width": 0.060784,
@@ -768,7 +768,7 @@
       "name": "Mandolin",
       "icon": "assets/images/objects/t01b_mandolin.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_mandolin.png",
+        "asset": "assets/images/sprites/t01b_mandolin.webp",
         "left": 0.039869,
         "top": 0.760662,
         "width": 0.126797,
@@ -887,7 +887,7 @@
       "name": "Kahverengi ayakkabı",
       "icon": "assets/images/objects/t01b_brown_shoe.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_brown_shoe.png",
+        "asset": "assets/images/sprites/t01b_brown_shoe.webp",
         "left": 0.220915,
         "top": 0.867647,
         "width": 0.098039,
@@ -1002,7 +1002,7 @@
       "name": "Tahta kaşık",
       "icon": "assets/images/objects/t01b_wooden_spoon.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_wooden_spoon.png",
+        "asset": "assets/images/sprites/t01b_wooden_spoon.webp",
         "left": 0.724837,
         "top": 0.776103,
         "width": 0.042484,
@@ -1097,7 +1097,7 @@
       "name": "Kuş şeklinde düdük",
       "icon": "assets/images/objects/t01b_bird_whistle.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_bird_whistle.png",
+        "asset": "assets/images/sprites/t01b_bird_whistle.webp",
         "left": 0.708497,
         "top": 0.876838,
         "width": 0.075817,
@@ -1216,7 +1216,7 @@
       "name": "Oyuncak ayı",
       "icon": "assets/images/objects/t01b_teddy_bear.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_teddy_bear.png",
+        "asset": "assets/images/sprites/t01b_teddy_bear.webp",
         "left": 0.036601,
         "top": 0.84375,
         "width": 0.139216,
@@ -1339,7 +1339,7 @@
       "name": "Zarf",
       "icon": "assets/images/objects/t01b_envelope.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_envelope.png",
+        "asset": "assets/images/sprites/t01b_envelope.webp",
         "left": 0.827451,
         "top": 0.898162,
         "width": 0.079085,
@@ -1438,7 +1438,7 @@
       "name": "Sulama kabı",
       "icon": "assets/images/objects/t01b_watering_can.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_watering_can.png",
+        "asset": "assets/images/sprites/t01b_watering_can.webp",
         "left": 0.817647,
         "top": 0.820221,
         "width": 0.170588,
@@ -1565,7 +1565,7 @@
       "name": "Sincap",
       "icon": "assets/images/objects/t01b_squirrel.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_squirrel.png",
+        "asset": "assets/images/sprites/t01b_squirrel.webp",
         "left": 0.793464,
         "top": 0.227206,
         "width": 0.052288,
@@ -1680,7 +1680,7 @@
       "name": "Bronz çan",
       "icon": "assets/images/objects/t01b_bronze_bell.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_bronze_bell.png",
+        "asset": "assets/images/sprites/t01b_bronze_bell.webp",
         "left": 0.462092,
         "top": 0.370588,
         "width": 0.062092,
@@ -1791,7 +1791,7 @@
       "name": "Kertenkele",
       "icon": "assets/images/objects/t01b_lizard.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_lizard.png",
+        "asset": "assets/images/sprites/t01b_lizard.webp",
         "left": 0.745098,
         "top": 0.100735,
         "width": 0.062745,
@@ -1894,7 +1894,7 @@
       "name": "Bronz kaplumbağa",
       "icon": "assets/images/objects/t01b_tortoise.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_tortoise.png",
+        "asset": "assets/images/sprites/t01b_tortoise.webp",
         "left": 0.383007,
         "top": 0.559559,
         "width": 0.058824,
@@ -1985,7 +1985,7 @@
       "name": "Deniz kabuğu",
       "icon": "assets/images/objects/t01b_seashell.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_seashell.png",
+        "asset": "assets/images/sprites/t01b_seashell.webp",
         "left": 0.394118,
         "top": 0.616176,
         "width": 0.028758,
@@ -2096,7 +2096,7 @@
       "name": "Asma kilit",
       "icon": "assets/images/objects/t01b_padlock.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_padlock.png",
+        "asset": "assets/images/sprites/t01b_padlock.webp",
         "left": 0.487582,
         "top": 0.658824,
         "width": 0.026144,
@@ -2171,7 +2171,7 @@
       "name": "Mum",
       "icon": "assets/images/objects/t01b_candle.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_candle.png",
+        "asset": "assets/images/sprites/t01b_candle.webp",
         "left": 0.373203,
         "top": 0.696324,
         "width": 0.049673,
@@ -2278,7 +2278,7 @@
       "name": "Altın renkli kelebek",
       "icon": "assets/images/objects/t01b_butterfly.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_butterfly.png",
+        "asset": "assets/images/sprites/t01b_butterfly.webp",
         "left": 0.320915,
         "top": 0.251103,
         "width": 0.040523,
@@ -2381,7 +2381,7 @@
       "name": "Domino taşı",
       "icon": "assets/images/objects/t01b_domino.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_domino.png",
+        "asset": "assets/images/sprites/t01b_domino.webp",
         "left": 0.600654,
         "top": 0.838603,
         "width": 0.062745,
@@ -2484,7 +2484,7 @@
       "name": "Altın yüzük",
       "icon": "assets/images/objects/t01b_gold_ring.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_gold_ring.png",
+        "asset": "assets/images/sprites/t01b_gold_ring.webp",
         "left": 0.332026,
         "top": 0.923897,
         "width": 0.037255,
@@ -2583,7 +2583,7 @@
       "name": "Meşe palamudu",
       "icon": "assets/images/objects/t01b_acorn.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t01b_acorn.png",
+        "asset": "assets/images/sprites/t01b_acorn.webp",
         "left": 0.578431,
         "top": 0.951103,
         "width": 0.070588,

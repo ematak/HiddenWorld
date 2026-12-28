@@ -332,6 +332,9 @@ class _ReliefMapState extends State<ReliefMap>
   }
 }
 
+/// A point of the road in the view, and half the road's width there.
+typedef _RoadPoint = ({Offset at, double half});
+
 /// The picture through the shader, then the road over it.
 class _MapPainter extends CustomPainter {
   _MapPainter({
@@ -345,8 +348,25 @@ class _MapPainter extends CustomPainter {
   /// In parts of the map's width.
   static const double _mistRadius = 0.15;
 
+  /// Points of the smooth road for each one given.
+  static const int _parts = 8;
+
   final _ReliefMapState state;
   final ReliefMap map;
+
+  /// The road as one smooth line over the map.
+  late final List<Offset> _way = _smooth([
+    for (final spot in map.spots) ...spot.road,
+  ]);
+
+  /// Where on [_way] each spot is reached.
+  late final List<int> _stops = () {
+    var points = 0;
+    return [
+      for (final spot in map.spots)
+        math.max(0, (points += spot.road.length) - 1) * _parts,
+    ];
+  }();
 
   /// Only to tell a moved still map from an unmoved one.
   final Offset center;
@@ -401,15 +421,20 @@ class _MapPainter extends CustomPainter {
     _paintRoad(canvas, camera, time);
   }
 
-  /// Dots along the one way through all the spots: gold as far as the player
-  /// has ever come, pale beyond; toward the next place they walk.
+  /// The one way through all the spots, a ribbon lying on the ground: gold as
+  /// far as the player has ever come, with light running along it, frosted
+  /// glass beyond. A medal lies where it reaches a spot.
   void _paintRoad(Canvas canvas, MapCamera camera, double time) {
+    if (_way.length < 2) return;
     final scale = camera.extent.width / 420;
-    final gap = 11.0 * scale;
-    final edge = Paint()..color = const Color(0xB3341F10);
-    final gold = Paint()..color = const Color(0xFFFFD66B);
-    final pale = Paint()..color = const Color(0x8CFFFFFF);
-    Offset? last;
+    final road = [
+      for (final p in _way)
+        (
+          at: camera.project(p, map.art.nearnessAt(p)),
+          // Broader near the eye.
+          half: (1.6 + 1.5 * p.dy) * scale,
+        ),
+    ];
     final farthest = map.states.lastIndexWhere(
       (state) => switch (state) {
         LandmarkState.done ||
@@ -418,56 +443,214 @@ class _MapPainter extends CustomPainter {
         LandmarkState.locked || LandmarkState.coming => false,
       },
     );
-    for (final (i, landmark) in map.spots.indexed) {
-      final walking = map.states[i] == LandmarkState.next;
-      final reached = i <= farthest;
-      final way = [?last, ...landmark.road];
-      last = landmark.road.lastOrNull ?? last;
-      if (way.length < 2) continue;
-      final points = [
-        for (final p in _smooth(way)) camera.project(p, map.art.nearnessAt(p)),
-      ];
-      // The way to a new place grows with the flight.
-      var end = double.infinity;
-      if (walking && i == farthest) {
-        var length = 0.0;
-        for (var s = 1; s < points.length; s++) {
-          length += (points[s] - points[s - 1]).distance;
-        }
-        end = length * ((state._sinceFlight - 0.6) / 2).clamp(0.0, 1.0);
-      }
-      var next = walking ? (time * 14 * scale) % gap : gap / 2;
-      var gone = 0.0;
-      for (var s = 1; s < points.length; s++) {
-        final from = points[s - 1];
-        final to = points[s];
-        final length = (to - from).distance;
-        while (next <= gone + length && next <= end && length > 0) {
-          final at = Offset.lerp(from, to, (next - gone) / length)!;
-          if (reached) canvas.drawCircle(at, 3.4 * scale, edge);
-          canvas.drawCircle(
-            at,
-            (reached ? 2.4 : 1.8) * scale,
-            reached ? gold : pale,
-          );
-          next += gap;
-        }
-        gone += length;
+    var gold = const <_RoadPoint>[];
+    if (farthest != -1) {
+      gold = road.sublist(0, _stops[farthest] + 1);
+      if (map.states[farthest] == LandmarkState.next) {
+        // The way to a new place grows with the flight.
+        final before = farthest == 0 ? 0 : _stops[farthest - 1];
+        final grown = ((state._sinceFlight - 0.6) / 2).clamp(0.0, 1.0);
+        gold = [
+          ...road.sublist(0, before + 1),
+          ..._begin(road.sublist(before, _stops[farthest] + 1), grown).skip(1),
+        ];
       }
     }
+
+    final drop = Offset(0, 1.6 * scale);
+    void lay(List<_RoadPoint> part, double width, Color color, [Offset? by]) {
+      if (part.length < 2) return;
+      final path = _ribbon(part, width);
+      canvas.drawPath(
+        by == null ? path : path.shift(by),
+        Paint()..color = color,
+      );
+    }
+
+    // Under the gold while that grows.
+    final frosted = farthest == -1
+        ? road
+        : road.sublist(
+            map.states[farthest] != LandmarkState.next
+                ? _stops[farthest]
+                : farthest == 0
+                ? 0
+                : _stops[farthest - 1],
+          );
+    lay(frosted, 0.95, const Color(0x33101820), drop);
+    lay(frosted, 0.8, const Color(0x99FFFFFF));
+    lay(frosted, 0.45, const Color(0x59DDEBF2));
+
+    lay(gold, 2, const Color(0x2EFFC94D));
+    lay(gold, 1.35, const Color(0x59201005), drop);
+    lay(gold, 1.3, const Color(0xFFFFF6DC));
+    lay(gold, 0.95, const Color(0xFFE9A020));
+    lay(gold, 0.55, const Color(0xFFFFCF57));
+    if (!state._still) _paintLights(canvas, gold, time, scale);
+
+    for (final (i, spot) in map.spots.indexed) {
+      if (spot.road.isEmpty) continue;
+      _paintMedal(canvas, road[_stops[i]], map.states[i], time);
+    }
+  }
+
+  /// Glints running along the way walked.
+  void _paintLights(
+    Canvas canvas,
+    List<_RoadPoint> road,
+    double time,
+    double scale,
+  ) {
+    final gap = 64 * scale;
+    final glow = Paint()..color = const Color(0x66FFFFFF);
+    final core = Paint()..color = const Color(0xFFFFFFFF);
+    var next = (time * 26 * scale) % gap;
+    var gone = 0.0;
+    for (var s = 1; s < road.length; s++) {
+      final from = road[s - 1];
+      final to = road[s];
+      final length = (to.at - from.at).distance;
+      while (next <= gone + length && length > 0) {
+        final at = Offset.lerp(from.at, to.at, (next - gone) / length)!;
+        canvas
+          ..drawCircle(at, to.half * 0.95, glow)
+          ..drawCircle(at, to.half * 0.45, core);
+        next += gap;
+      }
+      gone += length;
+    }
+  }
+
+  /// Where the road reaches a spot: ticked once it is done, with rings
+  /// spreading from it while it is the way on.
+  void _paintMedal(
+    Canvas canvas,
+    _RoadPoint point,
+    LandmarkState standing,
+    double time,
+  ) {
+    final radius = point.half * 2.6;
+    final at = point.at;
+    // It lies on the ground, seen from above at a slant.
+    Rect disc(double r) =>
+        Rect.fromCenter(center: at, width: r * 2, height: r * 1.56);
+    final open =
+        standing != LandmarkState.locked && standing != LandmarkState.coming;
+    if (standing == LandmarkState.next && !state._still) {
+      final spread = (time / 1.6) % 1;
+      canvas.drawOval(
+        disc(radius * (1 + 1.3 * spread)),
+        Paint()
+          ..color = const Color(0xFFFFE08A)
+              .withValues(alpha: 0.6 * (1 - spread)),
+      );
+    }
+    canvas
+      ..drawOval(
+        disc(radius * 1.08).shift(Offset(0, radius * 0.22)),
+        Paint()..color = const Color(0x59201005),
+      )
+      ..drawOval(
+        disc(radius),
+        Paint()..color = Color(open ? 0xFFFFF6DC : 0xCCFFFFFF),
+      )
+      ..drawOval(
+        disc(radius * 0.74),
+        Paint()
+          ..color = switch (standing) {
+            LandmarkState.done => const Color(0xFF3C9A44),
+            LandmarkState.next ||
+            LandmarkState.visited => const Color(0xFFF0A92A),
+            LandmarkState.locked ||
+            LandmarkState.coming => const Color(0x99AEBCC4),
+          },
+      );
+    if (standing == LandmarkState.done) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(at.dx - radius * 0.34, at.dy)
+          ..lineTo(at.dx - radius * 0.08, at.dy + radius * 0.24)
+          ..lineTo(at.dx + radius * 0.38, at.dy - radius * 0.26),
+        Paint()
+          ..color = const Color(0xFFFFFFFF)
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round
+          ..strokeWidth = radius * 0.2,
+      );
+    } else if (standing == LandmarkState.next) {
+      canvas.drawOval(
+        disc(radius * 0.3),
+        Paint()..color = const Color(0xFFFFFFFF),
+      );
+    }
+  }
+
+  /// The first [part] of [road], 0..1 of its length.
+  static List<_RoadPoint> _begin(List<_RoadPoint> road, double part) {
+    if (part == 1) return road;
+    var left = 0.0;
+    for (var s = 1; s < road.length; s++) {
+      left += (road[s].at - road[s - 1].at).distance;
+    }
+    left *= part;
+    final result = [road.first];
+    for (var s = 1; s < road.length; s++) {
+      final from = road[s - 1];
+      final to = road[s];
+      final length = (to.at - from.at).distance;
+      if (length > left) {
+        final at = Offset.lerp(from.at, to.at, left / length)!;
+        return [...result, (at: at, half: to.half)];
+      }
+      left -= length;
+      result.add(to);
+    }
+    return result;
+  }
+
+  /// The outline of a ribbon along [road], [width] times as wide as it is.
+  static Path _ribbon(List<_RoadPoint> road, double width) {
+    final left = <Offset>[];
+    final right = <Offset>[];
+    for (var i = 0; i < road.length; i++) {
+      final along =
+          road[math.min(i + 1, road.length - 1)].at -
+          road[math.max(i - 1, 0)].at;
+      if (along == Offset.zero) continue;
+      final side =
+          Offset(-along.dy, along.dx) / along.distance * (road[i].half * width);
+      left.add(road[i].at + side);
+      right.add(road[i].at - side);
+    }
+    final path = Path();
+    if (left.isEmpty) return path;
+    // Round where it begins.
+    final middle = Offset.lerp(left.first, right.first, 0.5)!;
+    final side = left.first - middle;
+    final back = Offset(-side.dy, side.dx);
+    path.addPolygon([
+      ...left,
+      ...right.reversed,
+      for (var k = 1; k < 8; k++)
+        middle -
+            side * math.cos(k * math.pi / 8) +
+            back * math.sin(k * math.pi / 8),
+    ], true);
+    return path;
   }
 
   /// A curve through [points] (Catmull-Rom).
   static List<Offset> _smooth(List<Offset> points) {
-    const parts = 8;
+    if (points.isEmpty) return const [];
     final result = <Offset>[points.first];
     for (var i = 0; i + 1 < points.length; i++) {
       final a = points[math.max(0, i - 1)];
       final b = points[i];
       final c = points[i + 1];
       final d = points[math.min(points.length - 1, i + 2)];
-      for (var k = 1; k <= parts; k++) {
-        final t = k / parts;
+      for (var k = 1; k <= _parts; k++) {
+        final t = k / _parts;
         result.add(
           (b * 2 +
                   (c - a) * t +

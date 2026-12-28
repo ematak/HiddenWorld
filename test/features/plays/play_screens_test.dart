@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/features/audio/application/game_feedback.dart';
 import 'package:hidden_world/features/audio/domain/sound.dart';
 import 'package:hidden_world/features/gameplay/application/scene_image_provider.dart';
+import 'package:hidden_world/features/gameplay/presentation/widgets/search_ring.dart';
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/monetization/application/monetization_providers.dart';
@@ -23,6 +24,7 @@ import 'package:hidden_world/features/plays/presentation/swap_puzzle_screen.dart
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
 import 'package:hidden_world/features/settings/application/settings_providers.dart';
 import 'package:hidden_world/features/treasure_road/application/treasure_road_providers.dart';
+import 'package:hidden_world/features/treasures/application/treasure_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/fake_audio_and_settings.dart';
@@ -34,6 +36,9 @@ import '../../helpers/fake_treasure_road_repository.dart';
 const _shots = String.fromEnvironment('SHOTS');
 
 void main() {
+  // Each test loads the shipped files in its own fake time.
+  setUp(rootBundle.clear);
+
   final page = GlobalKey();
   late FakeAudioPlayer audio;
   late FakeAdService ads;
@@ -85,6 +90,7 @@ void main() {
           'Nunito',
         )..addFont(rootBundle.load('assets/fonts/Nunito.ttf'))).load();
       }
+      await container.read(treasuresProvider.future);
       final level = await container.read(levelProvider(levelId).future);
       container
         ..listen(sceneImageProvider(level.scene.asset), (_, _) {})
@@ -102,8 +108,8 @@ void main() {
         }
       }
       if (screen is RelicTilesScreen) {
-        container.listen(relicArtProvider, (_, _) {});
-        await container.read(relicArtProvider.future);
+        container.listen(relicArtProvider(levelId), (_, _) {});
+        await container.read(relicArtProvider(levelId).future);
       }
     });
     await tester.pumpWidget(
@@ -166,12 +172,13 @@ void main() {
     await shot(tester, 't02a_4');
 
     // Paving stones, with nothing near them.
-    await tester.tapAt(top.bottomCenter - const Offset(0, 8));
+    final paving = top.bottomLeft + Offset(top.width * 0.3, -8);
+    await tester.tapAt(paving);
     await settle(tester);
     expect(find.bySemanticsLabel('Can: 4 / 5'), findsOneWidget);
     expect(DifferencesGame.lives, 5);
     for (var i = 0; i < 4; i++) {
-      await tester.tapAt(top.bottomCenter - const Offset(0, 8));
+      await tester.tapAt(paving);
       await tester.pump();
     }
     await settle(tester);
@@ -183,12 +190,145 @@ void main() {
     expect(find.bySemanticsLabel('Can: 1 / 5'), findsOneWidget);
   });
 
+  testWidgets('differences: the clock takes a life, a hint is offered', (
+    tester,
+  ) async {
+    final catalog = await tester.runAsync(
+      AssetLevelRepository(bundle: rootBundle).loadCatalog,
+    );
+    const id = 't05b_differences';
+    await open(
+      tester,
+      DifferencesScreen(
+        levelId: id,
+        pictures: catalog!.levelById(id)!.differences!,
+        random: math.Random(3),
+      ),
+      id,
+    );
+    Future<void> wait(int seconds) async {
+      for (var i = 0; i < seconds * 4; i++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+    }
+
+    final offer = find.text('Takıldın mı? İpucu al!');
+    expect(offer, findsNothing);
+    await wait(15);
+    expect(offer, findsOneWidget);
+    await shot(tester, 't05b_5');
+    // The bubble gives the hint, and a hint ends the offer.
+    await tester.tap(offer);
+    await settle(tester, 2);
+    expect(offer, findsNothing);
+    expect(find.byType(PlayRing), findsNWidgets(2));
+    expect(find.bySemanticsLabel('Can: 5 / 5'), findsOneWidget);
+    await wait(30);
+    expect(find.bySemanticsLabel('Can: 4 / 5'), findsOneWidget);
+
+    // A find starts the clock again.
+    await wait(20);
+    await tester.tapAt(tester.getCenter(find.byType(PlayRing).first));
+    await wait(35);
+    expect(find.bySemanticsLabel('Can: 4 / 5'), findsOneWidget);
+    await wait(45 * 4);
+    expect(find.text('Canın Bitti!'), findsOneWidget);
+    expect(offer, findsNothing);
+  });
+
+  testWidgets('out of hints, more are offered and the clock waits', (
+    tester,
+  ) async {
+    final catalog = await tester.runAsync(
+      AssetLevelRepository(bundle: rootBundle).loadCatalog,
+    );
+    const id = 't05b_differences';
+    await open(
+      tester,
+      DifferencesScreen(
+        levelId: id,
+        pictures: catalog!.levelById(id)!.differences!,
+        random: math.Random(3),
+      ),
+      id,
+    );
+    for (var i = 1; i <= 3; i++) {
+      await tester.tap(find.byTooltip('İpucu'));
+      await settle(tester);
+      // A second tap shows the same one again and takes no hint.
+      await tester.tap(find.byTooltip('İpucu'));
+      await settle(tester);
+      final marks = find.byWidgetPredicate(
+        (w) => w is PlayRing && w.color == PlayRing.hintColor,
+      );
+      await tester.tapAt(tester.getCenter(marks.first));
+      await settle(tester);
+      expect(find.text('$i / 10'), findsOneWidget);
+    }
+    await tester.tap(find.byTooltip('İpucu'));
+    await settle(tester);
+    expect(find.bySemanticsLabel('Reklam izle: 1 ipucu'), findsOneWidget);
+    // Longer than the clock gives: it does not run meanwhile.
+    for (var i = 0; i < 50 * 4; i++) {
+      await tester.pump(const Duration(milliseconds: 250));
+    }
+    expect(find.bySemanticsLabel('Can: 5 / 5'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Reklam izle: 1 ipucu'));
+    await settle(tester);
+    expect(ads.rewardedShown, 1);
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is PlayRing && w.color == PlayRing.hintColor,
+      ),
+      findsNWidgets(2),
+    );
+  });
+
+  testWidgets('a hint is offered at the puzzle and the tiles, no clock', (
+    tester,
+  ) async {
+    for (final (id, screen) in [
+      (
+        't03a_puzzle',
+        SwapPuzzleScreen(levelId: 't03a_puzzle', random: math.Random(4)),
+      ),
+      (
+        't05a_tiles',
+        RelicTilesScreen(levelId: 't05a_tiles', random: math.Random(4)),
+      ),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await open(tester, screen, id);
+      // The puzzle opens with its whole picture; no wait counts yet.
+      if (screen is SwapPuzzleScreen) await settle(tester, 9);
+      expect(find.byType(SearchRing), findsNothing);
+      final offer = find.text('Takıldın mı? İpucu al!');
+      for (var i = 0; i < 22; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      expect(offer, findsNothing);
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      expect(offer, findsOneWidget);
+      await shot(tester, '${id}_offer');
+      // Unheeded, it goes by itself.
+      for (var i = 0; i < 9; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      expect(offer, findsNothing);
+    }
+  });
+
   testWidgets('puzzle: pieces dragged home make the picture', (tester) async {
     await open(
       tester,
       SwapPuzzleScreen(levelId: 't03a_puzzle', random: math.Random(4)),
       't03a_puzzle',
     );
+    // The whole picture first, then the pieces fly apart.
+    await settle(tester, 14);
+    await shot(tester, 't03a_puzzle_scattered');
     var puzzle = SwapPuzzle.deal(math.Random(4));
     final board = tester.getRect(find.bySemanticsLabel('Yapboz'));
     Offset middle(int place) =>
@@ -213,7 +353,7 @@ void main() {
       }
       puzzle = puzzle.swap(from, place);
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.text('${puzzle.homeCount} / 15'), findsOneWidget);
+      expect(find.text('${puzzle.homeCount} / 20'), findsOneWidget);
       if (place == 6) await shot(tester, 't03a_3');
     }
     await settle(tester, 24);
@@ -224,9 +364,63 @@ void main() {
     await shot(tester, 't03a_4');
     await tester.tap(find.text('Devam'));
     await settle(tester);
+    // A piece of the place's treasure first.
+    expect(find.text('Yeni Parça!'), findsOneWidget);
+    await tester.tap(find.text('Devam'));
+    await settle(tester);
     expect(find.text('Biliyor muydun?'), findsOneWidget);
+    expect(find.text('Sonraki Bölüm'), findsOneWidget);
     // What this visit tells, not the first one.
     expect(find.textContaining('Maktul'), findsOneWidget);
+  });
+
+  testWidgets('puzzle: whole first, three looks, more for an ad', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      SwapPuzzleScreen(levelId: 't03a_puzzle', random: math.Random(4)),
+      't03a_puzzle',
+    );
+    final board = tester.getRect(find.bySemanticsLabel('Yapboz'));
+    Finder whole() => find.descendant(
+      of: find.bySemanticsLabel('Yapboz'),
+      matching: find.byType(RawImage),
+    );
+    Offset piece(int n) => tester.getTopLeft(
+      find.byWidgetPredicate(
+        (w) => w is AnimatedPositioned && w.key == ValueKey(n),
+      ),
+    );
+    // Every piece at home, and too early for a look.
+    expect(piece(0), board.topLeft);
+    await tester.tap(find.text('Resme Bak (3)'));
+    await tester.pump();
+    expect(find.text('Resme Bak (3)'), findsOneWidget);
+    await settle(tester, 14);
+    expect(piece(0), isNot(board.topLeft));
+    for (var left = 2; left >= 0; left--) {
+      await tester.tap(find.textContaining('Resme Bak ('));
+      await tester.pump();
+      expect(whole(), findsOneWidget);
+      expect(find.text('Resme Bak ($left)'), findsOneWidget);
+      // Another tap meanwhile costs nothing.
+      await tester.tap(find.textContaining('Resme Bak ('));
+      await tester.pump(const Duration(milliseconds: 3100));
+      expect(whole(), findsNothing);
+    }
+    expect(ads.rewardedShown, 0);
+    ads.rewards = false;
+    await tester.tap(find.text('Resme Bak'));
+    await settle(tester, 2);
+    expect(whole(), findsNothing);
+    ads.rewards = true;
+    await tester.tap(find.text('Resme Bak'));
+    await settle(tester, 2);
+    expect(ads.rewardedShown, 2);
+    expect(whole(), findsOneWidget);
+    expect(find.text('Resme Bak (2)'), findsOneWidget);
+    await settle(tester, 14);
   });
 
   testWidgets('tiles: to the tray, back, in pairs away, and lost', (
@@ -234,11 +428,19 @@ void main() {
   ) async {
     await open(
       tester,
-      RelicTilesScreen(levelId: 't04a', random: math.Random(2)),
-      't04a',
+      RelicTilesScreen(levelId: 't04b_tiles', random: math.Random(2)),
+      't04b_tiles',
     );
+    final catalog = await tester.runAsync(
+      AssetLevelRepository(bundle: rootBundle).loadCatalog,
+    );
+    final kinds = catalog!.levelById('t04b_tiles')!.tiles!.keys.toList();
     // The same tiles as on the screen.
-    var game = RelicTiles.hard(relics.keys.toList(), math.Random(2));
+    var game = RelicTiles.hard(
+      kinds,
+      catalog.turnOf('t04b_tiles'),
+      math.Random(2),
+    );
     final all = game.left;
     expect(find.text('Kalan: $all'), findsOneWidget);
     final table = tester.getRect(find.bySemanticsLabel('Taşlar'));

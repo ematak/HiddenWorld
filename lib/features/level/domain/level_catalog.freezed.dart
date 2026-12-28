@@ -865,8 +865,12 @@ mixin _$LevelEntry {
  bool get mirror; LevelKind get kind;/// What this visit tells about the place; null for the story in the
 /// level's file. With one, the file belongs to another level, of the
 /// same place.
- LevelStory? get story;/// Set for [LevelKind.differences].
- DifferencePictures? get differences;
+ LevelStory? get story;/// A picture of its own, shown instead of the scene's: a puzzle does not
+/// show again what was searched. Null for the scene's.
+ String? get picture;/// Set for [LevelKind.differences].
+ DifferencePictures? get differences;/// Set for [LevelKind.tiles]: what is on the tiles, by asset path, with
+/// their names. Every such level has its own.
+ Map<String, String>? get tiles;
 /// Create a copy of LevelEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -880,20 +884,20 @@ $LevelEntryCopyWith<LevelEntry> get copyWith => _$LevelEntryCopyWithImpl<LevelEn
 @override
 bool operator ==(Object other) {
   final _this = this as LevelEntry;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.asset, _this.asset) || other.asset == _this.asset)&&const DeepCollectionEquality().equals(other.find, _this.find)&&(identical(other.mirror, _this.mirror) || other.mirror == _this.mirror)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.story, _this.story) || other.story == _this.story)&&(identical(other.differences, _this.differences) || other.differences == _this.differences));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.asset, _this.asset) || other.asset == _this.asset)&&const DeepCollectionEquality().equals(other.find, _this.find)&&(identical(other.mirror, _this.mirror) || other.mirror == _this.mirror)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.story, _this.story) || other.story == _this.story)&&(identical(other.picture, _this.picture) || other.picture == _this.picture)&&(identical(other.differences, _this.differences) || other.differences == _this.differences)&&const DeepCollectionEquality().equals(other.tiles, _this.tiles));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LevelEntry;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.asset,const DeepCollectionEquality().hash(_this.find),_this.mirror,_this.kind,_this.story,_this.differences);
+  return Object.hash(runtimeType,_this.id,_this.title,_this.asset,const DeepCollectionEquality().hash(_this.find),_this.mirror,_this.kind,_this.story,_this.picture,_this.differences,const DeepCollectionEquality().hash(_this.tiles));
 }
 
 @override
 String toString() {
   final _this = this as LevelEntry;
-  return 'LevelEntry(id: ${_this.id}, title: ${_this.title}, asset: ${_this.asset}, find: ${_this.find}, mirror: ${_this.mirror}, kind: ${_this.kind}, story: ${_this.story}, differences: ${_this.differences})';
+  return 'LevelEntry(id: ${_this.id}, title: ${_this.title}, asset: ${_this.asset}, find: ${_this.find}, mirror: ${_this.mirror}, kind: ${_this.kind}, story: ${_this.story}, picture: ${_this.picture}, differences: ${_this.differences}, tiles: ${_this.tiles})';
 }
 
 
@@ -904,7 +908,7 @@ abstract mixin class $LevelEntryCopyWith<$Res>  {
   factory $LevelEntryCopyWith(LevelEntry value, $Res Function(LevelEntry) _then) = _$LevelEntryCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String asset, List<String>? find, bool mirror, LevelKind kind, LevelStory? story, DifferencePictures? differences
+ String id, String title, String asset, List<String>? find, bool mirror, LevelKind kind, LevelStory? story, String? picture, DifferencePictures? differences, Map<String, String>? tiles
 });
 
 
@@ -921,7 +925,7 @@ class _$LevelEntryCopyWithImpl<$Res>
 
 /// Create a copy of LevelEntry
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? asset = null,Object? find = freezed,Object? mirror = null,Object? kind = null,Object? story = freezed,Object? differences = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? asset = null,Object? find = freezed,Object? mirror = null,Object? kind = null,Object? story = freezed,Object? picture = freezed,Object? differences = freezed,Object? tiles = freezed,}) {
   return _then(LevelEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -930,8 +934,10 @@ as String,find: freezed == find ? _self.find : find // ignore: cast_nullable_to_
 as List<String>?,mirror: null == mirror ? _self.mirror : mirror // ignore: cast_nullable_to_non_nullable
 as bool,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
 as LevelKind,story: freezed == story ? _self.story : story // ignore: cast_nullable_to_non_nullable
-as LevelStory?,differences: freezed == differences ? _self.differences : differences // ignore: cast_nullable_to_non_nullable
-as DifferencePictures?,
+as LevelStory?,picture: freezed == picture ? _self.picture : picture // ignore: cast_nullable_to_non_nullable
+as String?,differences: freezed == differences ? _self.differences : differences // ignore: cast_nullable_to_non_nullable
+as DifferencePictures?,tiles: freezed == tiles ? _self.tiles : tiles // ignore: cast_nullable_to_non_nullable
+as Map<String, String>?,
   ));
 }
 /// Create a copy of LevelEntry
@@ -1040,10 +1046,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String asset,  List<String>? find,  bool mirror,  LevelKind kind,  LevelStory? story,  DifferencePictures? differences)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String asset,  List<String>? find,  bool mirror,  LevelKind kind,  LevelStory? story,  String? picture,  DifferencePictures? differences,  Map<String, String>? tiles)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LevelEntry() when $default != null:
-return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror,_that.kind,_that.story,_that.differences);case _:
+return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror,_that.kind,_that.story,_that.picture,_that.differences,_that.tiles);case _:
   return orElse();
 
 }
@@ -1061,10 +1067,10 @@ return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror,_that.k
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String asset,  List<String>? find,  bool mirror,  LevelKind kind,  LevelStory? story,  DifferencePictures? differences)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String asset,  List<String>? find,  bool mirror,  LevelKind kind,  LevelStory? story,  String? picture,  DifferencePictures? differences,  Map<String, String>? tiles)  $default,) {final _that = this;
 switch (_that) {
 case _LevelEntry():
-return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror,_that.kind,_that.story,_that.differences);case _:
+return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror,_that.kind,_that.story,_that.picture,_that.differences,_that.tiles);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1081,10 +1087,10 @@ return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror,_that.k
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String asset,  List<String>? find,  bool mirror,  LevelKind kind,  LevelStory? story,  DifferencePictures? differences)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String asset,  List<String>? find,  bool mirror,  LevelKind kind,  LevelStory? story,  String? picture,  DifferencePictures? differences,  Map<String, String>? tiles)?  $default,) {final _that = this;
 switch (_that) {
 case _LevelEntry() when $default != null:
-return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror,_that.kind,_that.story,_that.differences);case _:
+return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror,_that.kind,_that.story,_that.picture,_that.differences,_that.tiles);case _:
   return null;
 
 }
@@ -1096,7 +1102,7 @@ return $default(_that.id,_that.title,_that.asset,_that.find,_that.mirror,_that.k
 @JsonSerializable()
 
 class _LevelEntry implements LevelEntry {
-  const _LevelEntry({required this.id, required this.title, required this.asset,  List<String>? find, this.mirror = false, this.kind = LevelKind.search, this.story, this.differences}): _find = find;
+  const _LevelEntry({required this.id, required this.title, required this.asset,  List<String>? find, this.mirror = false, this.kind = LevelKind.search, this.story, this.picture, this.differences,  Map<String, String>? tiles}): _find = find,_tiles = tiles;
   factory _LevelEntry.fromJson(Map<String, dynamic> json) => _$LevelEntryFromJson(json);
 
 @override final  String id;
@@ -1126,8 +1132,24 @@ class _LevelEntry implements LevelEntry {
 /// level's file. With one, the file belongs to another level, of the
 /// same place.
 @override final  LevelStory? story;
+/// A picture of its own, shown instead of the scene's: a puzzle does not
+/// show again what was searched. Null for the scene's.
+@override final  String? picture;
 /// Set for [LevelKind.differences].
 @override final  DifferencePictures? differences;
+/// Set for [LevelKind.tiles]: what is on the tiles, by asset path, with
+/// their names. Every such level has its own.
+ final  Map<String, String>? _tiles;
+/// Set for [LevelKind.tiles]: what is on the tiles, by asset path, with
+/// their names. Every such level has its own.
+@override Map<String, String>? get tiles {
+  final value = _tiles;
+  if (value == null) return null;
+  if (_tiles is EqualUnmodifiableMapView) return _tiles;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(value);
+}
+
 
 /// Create a copy of LevelEntry
 /// with the given fields replaced by the non-null parameter values.
@@ -1142,18 +1164,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.asset, asset) || other.asset == asset)&&const DeepCollectionEquality().equals(other.find, _find)&&(identical(other.mirror, mirror) || other.mirror == mirror)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.story, story) || other.story == story)&&(identical(other.differences, differences) || other.differences == differences));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.asset, asset) || other.asset == asset)&&const DeepCollectionEquality().equals(other.find, _find)&&(identical(other.mirror, mirror) || other.mirror == mirror)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.story, story) || other.story == story)&&(identical(other.picture, picture) || other.picture == picture)&&(identical(other.differences, differences) || other.differences == differences)&&const DeepCollectionEquality().equals(other.tiles, _tiles));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,asset,const DeepCollectionEquality().hash(_find),mirror,kind,story,differences);
+    return Object.hash(runtimeType,id,title,asset,const DeepCollectionEquality().hash(_find),mirror,kind,story,picture,differences,const DeepCollectionEquality().hash(_tiles));
 }
 
 @override
 String toString() {
-    return 'LevelEntry(id: $id, title: $title, asset: $asset, find: $find, mirror: $mirror, kind: $kind, story: $story, differences: $differences)';
+    return 'LevelEntry(id: $id, title: $title, asset: $asset, find: $find, mirror: $mirror, kind: $kind, story: $story, picture: $picture, differences: $differences, tiles: $tiles)';
 }
 
 
@@ -1164,7 +1186,7 @@ abstract mixin class _$LevelEntryCopyWith<$Res> implements $LevelEntryCopyWith<$
   factory _$LevelEntryCopyWith(_LevelEntry value, $Res Function(_LevelEntry) _then) = __$LevelEntryCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String asset, List<String>? find, bool mirror, LevelKind kind, LevelStory? story, DifferencePictures? differences
+ String id, String title, String asset, List<String>? find, bool mirror, LevelKind kind, LevelStory? story, String? picture, DifferencePictures? differences, Map<String, String>? tiles
 });
 
 
@@ -1181,7 +1203,7 @@ class __$LevelEntryCopyWithImpl<$Res>
 
 /// Create a copy of LevelEntry
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? asset = null,Object? find = freezed,Object? mirror = null,Object? kind = null,Object? story = freezed,Object? differences = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? asset = null,Object? find = freezed,Object? mirror = null,Object? kind = null,Object? story = freezed,Object? picture = freezed,Object? differences = freezed,Object? tiles = freezed,}) {
   return _then(_LevelEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -1190,8 +1212,10 @@ as String,find: freezed == find ? _self._find : find // ignore: cast_nullable_to
 as List<String>?,mirror: null == mirror ? _self.mirror : mirror // ignore: cast_nullable_to_non_nullable
 as bool,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
 as LevelKind,story: freezed == story ? _self.story : story // ignore: cast_nullable_to_non_nullable
-as LevelStory?,differences: freezed == differences ? _self.differences : differences // ignore: cast_nullable_to_non_nullable
-as DifferencePictures?,
+as LevelStory?,picture: freezed == picture ? _self.picture : picture // ignore: cast_nullable_to_non_nullable
+as String?,differences: freezed == differences ? _self.differences : differences // ignore: cast_nullable_to_non_nullable
+as DifferencePictures?,tiles: freezed == tiles ? _self._tiles : tiles // ignore: cast_nullable_to_non_nullable
+as Map<String, String>?,
   ));
 }
 

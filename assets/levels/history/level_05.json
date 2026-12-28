@@ -4,7 +4,7 @@
   "worldId": "history",
   "title": "Halı Salonu",
   "scene": {
-    "asset": "assets/images/scenes/history/level_05.jpg",
+    "asset": "assets/images/scenes/history/level_05.webp",
     "width": 1530,
     "height": 2720
   },
@@ -27,7 +27,7 @@
       "name": "Maymun",
       "icon": "assets/images/objects/t03b_brown_monkey.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_brown_monkey.png",
+        "asset": "assets/images/sprites/t03b_brown_monkey.webp",
         "left": 0.433987,
         "top": 0.067647,
         "width": 0.05098,
@@ -126,7 +126,7 @@
       "name": "Kuş evi",
       "icon": "assets/images/objects/t03b_birdhouse.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_birdhouse.png",
+        "asset": "assets/images/sprites/t03b_birdhouse.webp",
         "left": 0.737908,
         "top": 0.134559,
         "width": 0.069935,
@@ -233,7 +233,7 @@
       "name": "Kızılgerdan",
       "icon": "assets/images/objects/t03b_robin.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_robin.png",
+        "asset": "assets/images/sprites/t03b_robin.webp",
         "left": 0.875163,
         "top": 0.190809,
         "width": 0.05098,
@@ -332,7 +332,7 @@
       "name": "Yılan",
       "icon": "assets/images/objects/t03b_beige_snake.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_beige_snake.png",
+        "asset": "assets/images/sprites/t03b_beige_snake.webp",
         "left": 0.327451,
         "top": 0.208824,
         "width": 0.048366,
@@ -419,7 +419,7 @@
       "name": "Kravat",
       "icon": "assets/images/objects/t03b_necktie.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_necktie.png",
+        "asset": "assets/images/sprites/t03b_necktie.webp",
         "left": 0.618954,
         "top": 0.210294,
         "width": 0.037908,
@@ -518,7 +518,7 @@
       "name": "Kutup ayısı",
       "icon": "assets/images/objects/t03b_polar_bear.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_polar_bear.png",
+        "asset": "assets/images/sprites/t03b_polar_bear.webp",
         "left": 0.193464,
         "top": 0.304412,
         "width": 0.052941,
@@ -609,7 +609,7 @@
       "name": "Arp",
       "icon": "assets/images/objects/t03b_harp.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_harp.png",
+        "asset": "assets/images/sprites/t03b_harp.webp",
         "left": 0.219608,
         "top": 0.552574,
         "width": 0.106536,
@@ -716,7 +716,7 @@
       "name": "Spor ayakkabı",
       "icon": "assets/images/objects/t03b_sneaker.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_sneaker.png",
+        "asset": "assets/images/sprites/t03b_sneaker.webp",
         "left": 0.018301,
         "top": 0.562132,
         "width": 0.075817,
@@ -823,7 +823,7 @@
       "name": "Uyuyan köpek",
       "icon": "assets/images/objects/t03b_sleeping_dog.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_sleeping_dog.png",
+        "asset": "assets/images/sprites/t03b_sleeping_dog.webp",
         "left": 0.326797,
         "top": 0.568015,
         "width": 0.084967,
@@ -922,7 +922,7 @@
       "name": "Eski radyo",
       "icon": "assets/images/objects/t03b_old_radio.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_old_radio.png",
+        "asset": "assets/images/sprites/t03b_old_radio.webp",
         "left": 0.44183,
         "top": 0.511397,
         "width": 0.052288,
@@ -1005,7 +1005,7 @@
       "name": "Akordeon",
       "icon": "assets/images/objects/t03b_accordion.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_accordion.png",
+        "asset": "assets/images/sprites/t03b_accordion.webp",
         "left": 0.605229,
         "top": 0.528676,
         "width": 0.073856,
@@ -1120,7 +1120,7 @@
       "name": "Oyuncak lokomotif",
       "icon": "assets/images/objects/t03b_toy_locomotive.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_toy_locomotive.png",
+        "asset": "assets/images/sprites/t03b_toy_locomotive.webp",
         "left": 0.746405,
         "top": 0.555882,
         "width": 0.073856,
@@ -1223,7 +1223,7 @@
       "name": "Kuzu",
       "icon": "assets/images/objects/t03b_lamb.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_lamb.png",
+        "asset": "assets/images/sprites/t03b_lamb.webp",
         "left": 0.176471,
         "top": 0.636029,
         "width": 0.186928,
@@ -1354,7 +1354,7 @@
       "name": "Matruşka",
       "icon": "assets/images/objects/t03b_matryoshka.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_matryoshka.png",
+        "asset": "assets/images/sprites/t03b_matryoshka.webp",
         "left": 0.335294,
         "top": 0.654044,
         "width": 0.105882,
@@ -1453,7 +1453,7 @@
       "name": "Gelincik",
       "icon": "assets/images/objects/t03b_ferret.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_ferret.png",
+        "asset": "assets/images/sprites/t03b_ferret.webp",
         "left": 0.646405,
         "top": 0.609191,
         "width": 0.068627,
@@ -1552,7 +1552,7 @@
       "name": "Rulo pasta",
       "icon": "assets/images/objects/t03b_swiss_roll.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_swiss_roll.png",
+        "asset": "assets/images/sprites/t03b_swiss_roll.webp",
         "left": 0.503268,
         "top": 0.725735,
         "width": 0.057516,
@@ -1639,7 +1639,7 @@
       "name": "Civciv",
       "icon": "assets/images/objects/t03b_yellow_chick.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_yellow_chick.png",
+        "asset": "assets/images/sprites/t03b_yellow_chick.webp",
         "left": 0.079085,
         "top": 0.665441,
         "width": 0.073856,
@@ -1742,7 +1742,7 @@
       "name": "Ksilofon",
       "icon": "assets/images/objects/t03b_xylophone.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_xylophone.png",
+        "asset": "assets/images/sprites/t03b_xylophone.webp",
         "left": 0.713072,
         "top": 0.688235,
         "width": 0.118954,
@@ -1845,7 +1845,7 @@
       "name": "Eldiven",
       "icon": "assets/images/objects/t03b_glove.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_glove.png",
+        "asset": "assets/images/sprites/t03b_glove.webp",
         "left": 0.119608,
         "top": 0.743382,
         "width": 0.13268,
@@ -1964,7 +1964,7 @@
       "name": "Hamburger",
       "icon": "assets/images/objects/t03b_hamburger.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_hamburger.png",
+        "asset": "assets/images/sprites/t03b_hamburger.webp",
         "left": 0.731373,
         "top": 0.777574,
         "width": 0.09085,
@@ -2059,7 +2059,7 @@
       "name": "Kurşun kalem",
       "icon": "assets/images/objects/t03b_pencil.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_pencil.png",
+        "asset": "assets/images/sprites/t03b_pencil.webp",
         "left": 0.623529,
         "top": 0.758456,
         "width": 0.129412,
@@ -2170,7 +2170,7 @@
       "name": "Kurşun asker",
       "icon": "assets/images/objects/t03b_tin_soldier.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_tin_soldier.png",
+        "asset": "assets/images/sprites/t03b_tin_soldier.webp",
         "left": 0.112418,
         "top": 0.851471,
         "width": 0.071895,
@@ -2245,7 +2245,7 @@
       "name": "Gül",
       "icon": "assets/images/objects/t03b_red_rose.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_red_rose.png",
+        "asset": "assets/images/sprites/t03b_red_rose.webp",
         "left": 0.315686,
         "top": 0.847794,
         "width": 0.081699,
@@ -2364,7 +2364,7 @@
       "name": "Istakoz",
       "icon": "assets/images/objects/t03b_lobster.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_lobster.png",
+        "asset": "assets/images/sprites/t03b_lobster.webp",
         "left": 0.567974,
         "top": 0.838235,
         "width": 0.132026,
@@ -2463,7 +2463,7 @@
       "name": "Patlıcan",
       "icon": "assets/images/objects/t03b_eggplant.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t03b_eggplant.png",
+        "asset": "assets/images/sprites/t03b_eggplant.webp",
         "left": 0.700654,
         "top": 0.901471,
         "width": 0.137255,

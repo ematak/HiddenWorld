@@ -13,6 +13,8 @@ import 'package:hidden_world/features/journey/domain/journey.dart';
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
+import 'package:hidden_world/features/mini_games/domain/daily_program.dart';
+import 'package:hidden_world/features/mini_games/domain/mini_games.dart';
 import 'package:hidden_world/features/monetization/application/monetization_providers.dart';
 import 'package:hidden_world/features/monetization/presentation/rewarded_ad_button.dart';
 import 'package:hidden_world/features/progress/application/progress_providers.dart';
@@ -325,9 +327,14 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Oyunlar: Oyna!'));
       await tester.pumpAndSettle();
       expect(find.text('Günün Bulmacası'), findsOneWidget);
-      expect(find.textContaining('nesneyi 2 dakikada bul.'), findsOneWidget);
-      expect(find.text('Hafıza Kartları'), findsOneWidget);
-      expect(find.text('Kelime Tahmini'), findsOneWidget);
+      final day = dayNumber(DateTime.now());
+      for (final game in DailyProgram.of(day).games) {
+        expect(find.text(game.title), findsOneWidget);
+      }
+      for (final game in DailyProgram.of(day + 1).games) {
+        expect(find.textContaining(game.title), findsOneWidget);
+      }
+      expect(find.text('Yarın'), findsOneWidget);
       expect(find.textContaining('Seri başlat'), findsOneWidget);
       await _back(tester);
       expect(_play, findsOneWidget);

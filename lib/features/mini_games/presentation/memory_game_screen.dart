@@ -89,7 +89,7 @@ class _MemoryGameScreenState extends ConsumerState<MemoryGameScreen> {
       text: '${game.moves} hamlede bitirdin.',
       paid: paid,
       onAgain: () {
-        final pictures = ref.read(objectPicturesProvider).value;
+        final pictures = ref.read(todayPicturesProvider).value;
         if (pictures != null) _deal(pictures);
       },
     );
@@ -97,7 +97,7 @@ class _MemoryGameScreenState extends ConsumerState<MemoryGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final pictures = ref.watch(objectPicturesProvider);
+    final pictures = ref.watch(todayPicturesProvider);
     if (_game == null && pictures.value != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _game == null) _deal(pictures.value!);

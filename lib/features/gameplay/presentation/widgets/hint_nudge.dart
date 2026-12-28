@@ -112,7 +112,10 @@ class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
 /// The speech bubble over the hint button offering a hint; a tap on it
 /// asks for one, as the button does.
 class HintNudgeBubble extends StatelessWidget {
-  const HintNudgeBubble({super.key, required this.onTap});
+  const HintNudgeBubble({super.key, required this.onTap, this.below = false});
+
+  /// Under a button in the right corner, not over one in the middle.
+  final bool below;
 
   static const String text = 'Takıldın mı? İpucu al!';
 
@@ -125,6 +128,12 @@ class HintNudgeBubble extends StatelessWidget {
       onTap: onTap,
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: below
+            ? CrossAxisAlignment.end
+            : CrossAxisAlignment.center,
+        verticalDirection: below
+            ? VerticalDirection.up
+            : VerticalDirection.down,
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
@@ -149,10 +158,13 @@ class HintNudgeBubble extends StatelessWidget {
               ),
             ),
           ),
-          // The tail, pointing down at the button.
+          // The tail, pointing at the button.
           Transform.translate(
-            offset: const Offset(0, -2),
-            child: CustomPaint(size: const Size(16, 9), painter: _Tail()),
+            offset: Offset(below ? -21 : 0, below ? 2 : -2),
+            child: Transform.flip(
+              flipY: below,
+              child: CustomPaint(size: const Size(16, 9), painter: _Tail()),
+            ),
           ),
         ],
       ),

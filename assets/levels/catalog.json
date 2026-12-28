@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "world_main",
-      "title": "Gizli Dünya",
+      "title": "Kayıp Eser",
       "levels": [
         {
           "id": "t04a",
@@ -10,111 +10,78 @@
           "asset": "assets/levels/history/level_06.json"
         },
         {
-          "id": "t01a_differences",
-          "title": "Dikilitaş",
-          "asset": "assets/levels/history/level_01.json",
-          "kind": "differences",
-          "story": {
-            "intro": "Meydandan iki resim, iki an. Dev taş yerinde duruyor ama çevresinde bir şeyler değişmiş: hangileri?",
-            "outro": "Taşın yüzlerindeki hiyeroglifler, Firavun III. Thutmose'un Fırat kıyısında kazandığı zaferi kutlar.",
-            "outroTitle": "Dikilitaş",
-            "era": "MS 390",
-            "builder": "Diktiren: İmparator I. Theodosius",
-            "teaser": "Dev taşın üstü baştan aşağı işaretlerle dolu. Ne anlatıyorlar?",
-            "more": "Kaidenin bir yüzünde taşın dikilişi, bir yüzünde araba yarışı oyulmuş. İmparator Theodosius da sahnenin içinde."
-          },
-          "differences": {
-            "picture": "assets/images/plays/t01a_a.jpg",
-            "changed": "assets/images/plays/t01a_b.jpg",
-            "areas": [
-              [0.001, 0.31, 0.082, 0.365],
-              [0.914, 0.374, 0.974, 0.421],
-              [0.676, 0.508, 0.749, 0.554],
-              [0.054, 0.539, 0.135, 0.574],
-              [0.537, 0.561, 0.626, 0.61],
-              [0.111, 0.598, 0.174, 0.633],
-              [0.877, 0.692, 0.992, 0.742],
-              [0.644, 0.717, 0.718, 0.758],
-              [0.757, 0.863, 0.966, 0.92],
-              [0.501, 0.886, 0.579, 0.93]
-            ]
-          }
-        },
-        {
-          "id": "t03a",
-          "title": "İbrahim Paşa Sarayı",
-          "asset": "assets/levels/history/level_04.json"
-        },
-        {
-          "id": "t01b_puzzle",
-          "title": "Alman Çeşmesi",
-          "asset": "assets/levels/history/level_08.json",
+          "id": "t04b_puzzle",
+          "title": "Çini Dükkânı",
+          "asset": "assets/levels/history/level_07.json",
           "kind": "puzzle",
           "story": {
-            "intro": "Meydanın ucunda yeşil kubbeli bir çeşme var. Parçaları karışmış: yerine koy, kubbenin altındaki sütunları say.",
-            "outro": "Kubbenin içindeki altın mozaiklerde iki hükümdarın işareti yan yana duruyor: II. Abdülhamid'in tuğrası ve II. Wilhelm'in W harfi.",
-            "outroTitle": "Alman Çeşmesi",
-            "era": "1901",
-            "builder": "Yaptıran: İmparator II. Wilhelm",
-            "teaser": "Bir çeşmenin tavanında iki hükümdar yan yana imza attı. Kimler?",
-            "more": "Çeşmenin planını, İmparator Wilhelm'in kendi çizdiği bir taslaktan yola çıkan mimar Max Spitta hazırladı."
+            "intro": "Çarşının çini dükkânındasın. Raflar karışmış: parçaları yerine koy, dükkân toparlansın.",
+            "outro": "İznik çinisinin hamurunda kilden çok kuvars var: oranı yüzde 85'e kadar çıkıyor. Kuvars, yarı değerli bir taştır.",
+            "outroTitle": "Çini Dükkânı",
+            "era": "17. yüzyıl",
+            "builder": "Ustalık: İznik çinisi",
+            "teaser": "İznik çinisi sıradan çamurdan yapılmazdı. Hamurunda ne var?",
+            "more": "Desen önce fırça ile çizilir, sonra üstü cam gibi bir sırla kaplanıp fırınlanır. Renkler bu yüzden solmaz."
           }
         },
         {
-          "id": "t02a_tiles",
-          "title": "Yerebatan Sarnıcı",
-          "asset": "assets/levels/history/level_02.json",
+          "id": "t04c",
+          "title": "Bakırcılar Köşesi",
+          "asset": "assets/levels/history/level_09.json"
+        },
+        {
+          "id": "t04b_tiles",
+          "title": "Çini Dükkânı",
+          "asset": "assets/levels/history/level_07.json",
           "kind": "tiles",
           "story": {
-            "intro": "Meydanın altına iniyorsun. Loş ışıkta sudan yükselen sütunlar sıra sıra uzanıyor, eski eserler taşların üstünde seni bekliyor.",
-            "outro": "Tam 336 sütun var: 12 sıra, her sırada 28 sütun. Hepsi, üstündeki şehre su saklayan dev salonun tavanını taşıyor.",
-            "outroTitle": "Yerebatan Sarnıcı",
-            "era": "6. yüzyıl",
-            "builder": "Yaptıran: İmparator I. Justinianus",
-            "teaser": "Bir şehrin altında, sıra sıra dizilmiş yüzlerce sütun var. Tam kaç tane?",
-            "more": "Yerebatan'a \"Bazilika Sarnıcı\" da denir. Adı, bir zamanlar burada duran büyük bazilikadan gelir."
-          }
-        },
-        {
-          "id": "t04b",
-          "title": "Çini Dükkânı",
-          "asset": "assets/levels/history/level_07.json"
-        },
-        {
-          "id": "t03b_differences",
-          "title": "Halı Salonu",
-          "asset": "assets/levels/history/level_05.json",
-          "kind": "differences",
-          "story": {
-            "intro": "Halı salonundan iki resim. Desenler gözünü almasın: halıların arasında bir şeyler değişmiş.",
-            "outro": "Gezgin Marco Polo Anadolu'dan 1200'lerde geçti. Burada dokunan halıları, dünyanın en güzelleri diye anlattı.",
-            "outroTitle": "Halı Salonu",
-            "era": "16. yüzyıl",
-            "builder": "Bugün: Türk ve İslam Eserleri Müzesi",
-            "teaser": "Ünlü bir gezgin, dünyanın en güzel halılarını Anadolu'da gördüğünü yazdı. Kimdi?",
-            "more": "Eski halılardaki kırmızı çoğunlukla kökboyadan gelir: bitkinin toprak altındaki kökünden elde edilir."
+            "intro": "Çini ustası tezgâhını topladı, yerine eski eserleri dizdi. Eşlerini bul, tezgâh boşalsın.",
+            "outro": "Çarşının üstünde yükselen caminin altı minaresi var. Minarelerin balkonlarına şerefe denir: altısında toplam 16 şerefe bulunur.",
+            "outroTitle": "Çini Dükkânı",
+            "era": "17. yüzyıl",
+            "builder": "Ustalık: İznik çinisi",
+            "teaser": "Çarşıdan başını kaldırınca altı minare görürsün. Üstlerinde toplam kaç balkon var?",
+            "more": "Avlunun köşelerindeki iki minare ötekilerden kısadır: onlarda ikişer, diğer dördünde üçer şerefe vardır."
           },
-          "differences": {
-            "picture": "assets/images/plays/t03b_a.jpg",
-            "changed": "assets/images/plays/t03b_b.jpg",
-            "areas": [
-              [0.735, 0.13, 0.82, 0.19],
-              [0.87, 0.188, 0.925, 0.213],
-              [0.615, 0.205, 0.665, 0.288],
-              [0.185, 0.295, 0.255, 0.34],
-              [0.43, 0.505, 0.502, 0.54],
-              [0.74, 0.55, 0.83, 0.592],
-              [0.64, 0.603, 0.725, 0.65],
-              [0.115, 0.66, 0.175, 0.685],
-              [0.73, 0.778, 0.83, 0.835],
-              [0.705, 0.9, 0.875, 0.965]
-            ]
+          "tiles": {
+            "assets/images/plays/iznik_plate.webp": "İznik tabağı",
+            "assets/images/plays/copper_ewer.webp": "Bakır ibrik",
+            "assets/images/plays/gold_coin.webp": "Bizans altını",
+            "assets/images/plays/astrolabe.webp": "Usturlap",
+            "assets/images/plays/amphora.webp": "Amfora",
+            "assets/images/plays/mosque_lamp.webp": "Cam kandil",
+            "assets/images/plays/iron_key.webp": "Demir anahtar",
+            "assets/images/plays/turban_jewel.webp": "Zümrüt sorguç",
+            "assets/images/plays/sealed_scroll.webp": "Mühürlü ferman",
+            "assets/images/plays/brass_bell.webp": "Pirinç çan",
+            "assets/images/plays/pearl_box.webp": "Sedef kutu",
+            "assets/images/plays/coffee_pot.webp": "Bakır cezve",
+            "assets/images/plays/marble_capital.webp": "Mermer sütun başlığı",
+            "assets/images/plays/leather_book.webp": "Deri ciltli kitap",
+            "assets/images/plays/hourglass.webp": "Kum saati",
+            "assets/images/plays/medusa.webp": "Medusa madalyonu",
+            "assets/images/plays/fez.webp": "Fes",
+            "assets/images/plays/coffee_cup.webp": "Kahve fincanı",
+            "assets/images/plays/oud.webp": "Ut",
+            "assets/images/plays/dagger.webp": "Hançer",
+            "assets/images/plays/prayer_beads.webp": "Kehribar tespih",
+            "assets/images/plays/carpet.webp": "Halı",
+            "assets/images/plays/gold_crown.webp": "Bizans tacı",
+            "assets/images/plays/telescope.webp": "Dürbün",
+            "assets/images/plays/dove_mosaic.webp": "Güvercin mozaiği",
+            "assets/images/plays/galley.webp": "Kadırga",
+            "assets/images/plays/hand_mirror.webp": "Gümüş ayna",
+            "assets/images/plays/inkwell.webp": "Hokka ve tüy kalem",
+            "assets/images/plays/star_tile.webp": "Yıldız çini",
+            "assets/images/plays/glass_lantern.webp": "Cam fener",
+            "assets/images/plays/glass_bottle.webp": "Gülsuyu şişesi",
+            "assets/images/plays/helmet.webp": "Miğfer"
           }
         },
         {
-          "id": "t02b",
-          "title": "Medusa Başları",
-          "asset": "assets/levels/history/level_03.json"
+          "id": "t04d",
+          "title": "Çömlek Atölyesi",
+          "asset": "assets/levels/history/level_10.json"
         },
         {
           "id": "t04a_differences",
@@ -131,19 +98,130 @@
             "more": "Mozaikte avcılar, yabani hayvanlar, oyun oynayan çocuklar ve masal yaratıkları var."
           },
           "differences": {
-            "picture": "assets/images/plays/t04a_a.jpg",
-            "changed": "assets/images/plays/t04a_b.jpg",
+            "picture": "assets/images/plays/t04a_a.webp",
+            "changed": "assets/images/plays/t04a_b.webp",
             "areas": [
-              [0.302, 0.346, 0.414, 0.412],
-              [0.624, 0.385, 0.694, 0.452],
-              [0.893, 0.537, 1.0, 0.637],
-              [0.278, 0.548, 0.352, 0.627],
-              [0.127, 0.59, 0.221, 0.643],
-              [0.446, 0.611, 0.535, 0.651],
-              [0.26, 0.636, 0.354, 0.677],
-              [0.872, 0.745, 1.0, 0.796],
-              [0.597, 0.82, 0.741, 0.89],
-              [0.788, 0.88, 0.893, 0.935]
+              [0.827, 0.171, 0.938, 0.246],
+              [0.304, 0.347, 0.405, 0.415],
+              [0.627, 0.379, 0.694, 0.447],
+              [0.863, 0.528, 0.938, 0.61],
+              [0.683, 0.647, 0.784, 0.691],
+              [0.062, 0.665, 0.15, 0.728],
+              [0.873, 0.746, 1.0, 0.798],
+              [0.418, 0.746, 0.549, 0.816],
+              [0.794, 0.884, 0.895, 0.936],
+              [0.137, 0.89, 0.32, 0.971]
+            ]
+          }
+        },
+        {
+          "id": "t05b",
+          "title": "Mavi Cami",
+          "asset": "assets/levels/history/level_12.json"
+        },
+        {
+          "id": "t05a_puzzle",
+          "title": "Sultanahmet Camii",
+          "asset": "assets/levels/history/level_11.json",
+          "kind": "puzzle",
+          "story": {
+            "intro": "Gün batıyor, altı minare havuzun üstünde yükseliyor. Resim parça parça: kubbeleri yerine sen oturt.",
+            "outro": "Caminin yapımı 1609'da başladı. Anlatılana göre temel kazılırken Sultan Ahmed de işçilerle birlikte çalışmış, eteğinde toprak taşımış.",
+            "outroTitle": "Sultanahmet Camii",
+            "era": "1616",
+            "builder": "Mimar: Sedefkâr Mehmed Ağa",
+            "teaser": "Bu caminin temelini kazan işçilerin arasında çok şaşırtıcı biri vardı. Kim?",
+            "more": "Koca cami yaklaşık yedi yılda bitti. Ahmed, inşaat başladığında 19 yaşındaydı."
+          },
+          "picture": "assets/images/plays/t05_puzzle.webp"
+        },
+        {
+          "id": "t05a",
+          "title": "Sultanahmet Camii",
+          "asset": "assets/levels/history/level_11.json"
+        },
+        {
+          "id": "t05a_tiles",
+          "title": "Sultanahmet Camii",
+          "asset": "assets/levels/history/level_11.json",
+          "kind": "tiles",
+          "story": {
+            "intro": "Avluda biraz soluklan. Avludaki ve camideki eşyalar taşların üstüne dizilmiş: eşlerini bul, ortalık toparlansın.",
+            "outro": "Eskiden camilerde kandillerin arasına devekuşu yumurtası asılırdı. Örümcekleri uzak tuttuğuna, ağ yapmalarını önlediğine inanılırdı.",
+            "outroTitle": "Sultanahmet Camii",
+            "era": "1616",
+            "builder": "Mimar: Sedefkâr Mehmed Ağa",
+            "teaser": "Eskiden camilerin kandilleri arasına kocaman yumurtalar asılırdı. Neden?",
+            "more": "Kandiller zeytinyağıyla yanardı. Yüzlerce küçük cam kap, bugün elektrikle aydınlanan demir halkalara asılıydı."
+          },
+          "tiles": {
+            "assets/images/objects/t05a_sparrow.webp": "Serçe",
+            "assets/images/objects/t05a_walking_cane.webp": "Baston",
+            "assets/images/objects/t05a_clay_jar.webp": "Kil küp",
+            "assets/images/objects/t05a_wooden_bucket.webp": "Tahta kova",
+            "assets/images/objects/t05a_brass_tap.webp": "Musluk",
+            "assets/images/objects/t05a_loofah.webp": "Kabak lifi",
+            "assets/images/objects/t05a_skullcap.webp": "Takke",
+            "assets/images/objects/t05a_wooden_clogs.webp": "Takunya",
+            "assets/images/objects/t05a_copper_basin.webp": "Leğen",
+            "assets/images/objects/t05a_bath_towel.webp": "Havlu",
+            "assets/images/objects/t05a_soap_bar.webp": "Sabun",
+            "assets/images/objects/t05a_money_pouch.webp": "Para kesesi",
+            "assets/images/objects/t05a_incense_burner.webp": "Buhurdan",
+            "assets/images/objects/t05a_ankle_boot.webp": "Mest",
+            "assets/images/objects/t05a_leather_slipper.webp": "Çarık",
+            "assets/images/objects/t05a_glass_jug.webp": "Cam sürahi",
+            "assets/images/objects/t05a_rosewater_sprinkler.webp": "Gülabdan",
+            "assets/images/objects/t05a_dates.webp": "Hurma",
+            "assets/images/objects/t05b_wooden_mallet.webp": "Tokmak",
+            "assets/images/objects/t05b_pulley.webp": "Makara",
+            "assets/images/objects/t05b_ladder.webp": "Merdiven",
+            "assets/images/objects/t05b_iron_chain.webp": "Zincir",
+            "assets/images/objects/t05b_iznik_vase.webp": "Çini vazo",
+            "assets/images/objects/t05b_tulip.webp": "Lale",
+            "assets/images/objects/t05b_wood_plane.webp": "Rende",
+            "assets/images/objects/t05b_wheelbarrow.webp": "El arabası",
+            "assets/images/objects/t05b_trowel.webp": "Mala",
+            "assets/images/objects/t05b_anvil.webp": "Örs",
+            "assets/images/objects/t05b_pincers.webp": "Kerpeten",
+            "assets/images/objects/t05b_carnation.webp": "Karanfil",
+            "assets/images/objects/t05b_stained_glass.webp": "Renkli cam",
+            "assets/images/objects/t05b_hyacinth.webp": "Sümbül"
+          }
+        },
+        {
+          "id": "t05c",
+          "title": "Laleli Bahçe",
+          "asset": "assets/levels/history/level_17.json"
+        },
+        {
+          "id": "t05b_differences",
+          "title": "Mavi Cami",
+          "asset": "assets/levels/history/level_12.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Çarşıdan çıktın, altı minareli camiye girdin. İçeriden iki resim: çiniler gözünü almasın, taşların ve sandıkların üstünde bir şeyler değişmiş.",
+            "outro": "İçerisi 200'den fazla pencereyle aydınlanır. İlk renkli camların bir kısmı Venedik'ten hediye gelmişti.",
+            "outroTitle": "Mavi Cami",
+            "era": "1616",
+            "builder": "Yaptıran: Sultan I. Ahmed",
+            "teaser": "Bu caminin renkli camları çok uzaktan, denizci bir şehirden gelmişti. Hangi şehirden?",
+            "more": "Eski camların çoğu zamanla kırıldı ya da yıprandı; bugün gördüklerinin çoğu sonradan yapıldı."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t05b_a.webp",
+            "changed": "assets/images/plays/t05b_b.webp",
+            "areas": [
+              [0.471, 0.189, 0.618, 0.241],
+              [0.062, 0.147, 0.173, 0.228],
+              [0.673, 0.403, 0.84, 0.449],
+              [0.627, 0.572, 0.706, 0.634],
+              [0.327, 0.608, 0.493, 0.673],
+              [0.0, 0.697, 0.105, 0.767],
+              [0.882, 0.684, 1.0, 0.754],
+              [0.605, 0.741, 0.739, 0.798],
+              [0.859, 0.853, 1.0, 0.915],
+              [0.304, 0.897, 0.386, 0.954]
             ]
           }
         },
@@ -153,68 +231,108 @@
           "asset": "assets/levels/history/level_01.json"
         },
         {
-          "id": "t03a_puzzle",
-          "title": "İbrahim Paşa Sarayı",
-          "asset": "assets/levels/history/level_04.json",
+          "id": "t01a_puzzle",
+          "title": "Dikilitaş",
+          "asset": "assets/levels/history/level_01.json",
           "kind": "puzzle",
           "story": {
-            "intro": "Yine sadrazamın sarayının önündesin. Resim parçalanmış: onu birleştirirken taş duvarlara ve ahşap balkona dikkat et.",
-            "outro": "Halk İbrahim Paşa'ya önce \"Makbul\", yani sevilen dedi. 1536'da padişahın emriyle öldürülünce adı \"Maktul\", yani öldürülen oldu.",
-            "outroTitle": "İbrahim Paşa Sarayı",
-            "era": "16. yüzyıl",
-            "builder": "Sahibi: Sadrazam İbrahim Paşa",
-            "teaser": "Tek harf değişti, bir sadrazamın lakabı tersine döndü. Ne oldu?",
-            "more": "İbrahim Paşa on üç yıl sadrazamlık yaptı. Kanuni ile dostlukları, Kanuni daha şehzadeyken başlamıştı."
-          }
+            "intro": "Sonbahar sabahı, meydan bomboş. Parçaları yerine koy; Dikilitaş'ın arkasında, uzakta duran burgulu tunç sütunu da ara.",
+            "outro": "Yılanlı Sütun'un başları 1600'lerin sonuna kadar yerindeydi. Biri sonradan bulundu; bugün İstanbul Arkeoloji Müzeleri'nde duruyor.",
+            "outroTitle": "Dikilitaş",
+            "era": "MS 390",
+            "builder": "Diktiren: İmparator I. Theodosius",
+            "teaser": "Dikilitaş'ın arkasındaki burgulu sütunun tepesinde bir zamanlar üç yılan başı vardı. Şimdi neredeler?",
+            "more": "Sütunun tepesindeki altın kazan ise çok daha önce, sütun daha Delfi'deyken eritilip gitti."
+          },
+          "picture": "assets/images/plays/t01a_puzzle.webp"
         },
         {
-          "id": "t01b_tiles",
-          "title": "Alman Çeşmesi",
-          "asset": "assets/levels/history/level_08.json",
+          "id": "t01c",
+          "title": "Yılanlı Sütun",
+          "asset": "assets/levels/history/level_15.json"
+        },
+        {
+          "id": "t01a_tiles",
+          "title": "Dikilitaş",
+          "asset": "assets/levels/history/level_01.json",
           "kind": "tiles",
           "story": {
-            "intro": "Çeşmenin serinliğinde biraz dur. Meydandan geçen her devir ardında bir eser bıraktı: eşlerini bul.",
-            "outro": "II. Wilhelm İstanbul'a üç kez geldi: 1889, 1898 ve 1917'de. Bu çeşme ikinci ziyaretinin hatırası.",
-            "outroTitle": "Alman Çeşmesi",
-            "era": "1901",
-            "builder": "Yaptıran: İmparator II. Wilhelm",
-            "teaser": "Bir imparator bu şehri o kadar sevdi ki tekrar tekrar geldi. Kaç kez?",
-            "more": "Çeşme Almanya'da yapıldı, parçalara ayrılıp gemiyle getirildi ve burada yeniden kuruldu."
+            "intro": "Bir zamanlar burada araba yarışları yapılırdı. Seyircilerin geride bıraktıkları taşların üstünde: eşlerini bul.",
+            "outro": "Gördüğün, taşın yalnızca üst kısmı. İlk hâlinin 30 metreden uzun olduğu düşünülüyor; bugünkü taş 20 metreye yakın.",
+            "outroTitle": "Dikilitaş",
+            "era": "MS 390",
+            "builder": "Diktiren: İmparator I. Theodosius",
+            "teaser": "Bu dev taşın bir parçası eksik. Aslında ne kadar uzundu?",
+            "more": "Taş, mermer kaidesine doğrudan değmez: köşelerindeki dört tunç takozun üstünde durur."
+          },
+          "tiles": {
+            "assets/images/objects/t04c_saddle.webp": "Eyer",
+            "assets/images/objects/t04c_stirrup.webp": "Üzengi",
+            "assets/images/objects/t02a_iron_helmet.webp": "Demir miğfer",
+            "assets/images/objects/t04c_round_shield.webp": "Kalkan",
+            "assets/images/objects/t04c_wagon_wheel.webp": "Büyük tekerlek",
+            "assets/images/objects/t04c_cymbals.webp": "Zil",
+            "assets/images/objects/t01a_old_coin.webp": "Eski sikke",
+            "assets/images/objects/t04c_bracelet.webp": "Bilezik",
+            "assets/images/objects/t01a_straw_hat.webp": "Hasır şapka",
+            "assets/images/objects/t01a_bronze_jug.webp": "Bronz testi",
+            "assets/images/objects/t01a_grey_cat.webp": "Çizgili kedi",
+            "assets/images/objects/t01a_old_book.webp": "Eski kitap",
+            "assets/images/objects/t01a_rolled_map.webp": "Rulo harita",
+            "assets/images/objects/t01a_reed_flute.webp": "Ney",
+            "assets/images/objects/t01a_lantern.webp": "Fener",
+            "assets/images/objects/t01a_dove.webp": "Beyaz güvercin",
+            "assets/images/objects/t01a_chess_knight.webp": "Satranç atı",
+            "assets/images/objects/t01a_tulip_brooch.webp": "Lale broş",
+            "assets/images/objects/t01a_speckled_egg.webp": "Benekli yumurta",
+            "assets/images/objects/t01a_iron_key.webp": "Demir anahtar",
+            "assets/images/objects/t04c_bird_cage.webp": "Kuş kafesi",
+            "assets/images/objects/t04c_balance_scale.webp": "Terazi",
+            "assets/images/objects/t04c_barrel.webp": "Fıçı",
+            "assets/images/objects/t04c_goose.webp": "Kaz",
+            "assets/images/objects/t04c_leather_belt.webp": "Kemer",
+            "assets/images/objects/t01a_coffee_pot.webp": "Bakır cezve",
+            "assets/images/objects/t04a_pocket_watch.webp": "Cep saati",
+            "assets/images/objects/t04a_paper_kite.webp": "Uçurtma",
+            "assets/images/objects/t02b_leather_football.webp": "Deri top",
+            "assets/images/objects/t03a_hourglass.webp": "Kum saati",
+            "assets/images/objects/t03a_green_bottle.webp": "Yeşil şişe",
+            "assets/images/objects/t01b_bronze_bell.webp": "Bronz çan"
           }
         },
         {
-          "id": "t02a",
-          "title": "Yerebatan Sarnıcı",
-          "asset": "assets/levels/history/level_02.json"
+          "id": "t01e",
+          "title": "Yarış Günü",
+          "asset": "assets/levels/history/level_18.json"
         },
         {
-          "id": "t04b_differences",
-          "title": "Çini Dükkânı",
-          "asset": "assets/levels/history/level_07.json",
+          "id": "t01a_differences",
+          "title": "Dikilitaş",
+          "asset": "assets/levels/history/level_01.json",
           "kind": "differences",
           "story": {
-            "intro": "Çini dükkânından iki resim. Karolar aynı, ama rafların ve tezgâhın üstünde bir şeyler değişmiş.",
-            "outro": "İznik çinisinin hamurunda kilden çok kuvars var: oranı yüzde 85'e kadar çıkıyor. Kuvars, yarı değerli bir taştır.",
-            "outroTitle": "Çini Dükkânı",
-            "era": "17. yüzyıl",
-            "builder": "Ustalık: İznik çinisi",
-            "teaser": "İznik çinisi sıradan çamurdan yapılmazdı. Hamurunda ne var?",
-            "more": "Desen önce fırça ile çizilir, sonra üstü cam gibi bir sırla kaplanıp fırınlanır. Renkler bu yüzden solmaz."
+            "intro": "Meydandan iki resim, iki an. Dev taş yerinde duruyor ama çevresinde bir şeyler değişmiş: hangileri?",
+            "outro": "Taşın yüzlerindeki hiyeroglifler, Firavun III. Thutmose'un Fırat kıyısında kazandığı zaferi kutlar.",
+            "outroTitle": "Dikilitaş",
+            "era": "MS 390",
+            "builder": "Diktiren: İmparator I. Theodosius",
+            "teaser": "Dev taşın üstü baştan aşağı işaretlerle dolu. Ne anlatıyorlar?",
+            "more": "Kaidenin bir yüzünde taşın dikilişi, bir yüzünde araba yarışı oyulmuş. İmparator Theodosius da sahnenin içinde."
           },
           "differences": {
-            "picture": "assets/images/plays/t04b_a.jpg",
-            "changed": "assets/images/plays/t04b_b.jpg",
+            "picture": "assets/images/plays/t01a_a.webp",
+            "changed": "assets/images/plays/t01a_b.webp",
             "areas": [
-              [0.707, 0.133, 0.948, 0.31],
-              [0.281, 0.279, 0.446, 0.393],
-              [0.851, 0.317, 0.927, 0.38],
-              [0.472, 0.326, 0.566, 0.454],
-              [0.041, 0.374, 0.135, 0.426],
-              [0.461, 0.526, 0.571, 0.608],
-              [0.273, 0.565, 0.367, 0.599],
-              [0.15, 0.574, 0.226, 0.611],
-              [0.807, 0.773, 0.919, 0.865],
-              [0.163, 0.915, 0.263, 0.964]
+              [0.007, 0.309, 0.082, 0.364],
+              [0.294, 0.515, 0.35, 0.572],
+              [0.775, 0.54, 0.873, 0.579],
+              [0.539, 0.566, 0.618, 0.603],
+              [0.052, 0.665, 0.118, 0.715],
+              [0.696, 0.634, 0.794, 0.697],
+              [0.807, 0.741, 0.915, 0.803],
+              [0.307, 0.754, 0.405, 0.796],
+              [0.761, 0.86, 0.961, 0.915],
+              [0.131, 0.915, 0.327, 0.996]
             ]
           }
         },
@@ -224,39 +342,25 @@
           "asset": "assets/levels/history/level_05.json"
         },
         {
-          "id": "t02b_puzzle",
-          "title": "Medusa Başları",
-          "asset": "assets/levels/history/level_03.json",
+          "id": "t03a_puzzle",
+          "title": "İbrahim Paşa Sarayı",
+          "asset": "assets/levels/history/level_04.json",
           "kind": "puzzle",
           "story": {
-            "intro": "Sarnıcın dibindeki taş yüzler bu kez parça parça. Birleştir ama gözlerine fazla bakma!",
-            "outro": "Eski çağda Medusa'nın yüzü korkutmak için değil, korumak için de yapılırdı: kötülüğü uzaklaştırsın diye yapılara ve kalkanlara konurdu.",
-            "outroTitle": "Medusa Başları",
-            "era": "6. yüzyıl",
-            "builder": "Yaptıran: İmparator I. Justinianus",
-            "teaser": "İnsanlar korkunç bir yüzü kapılarına, kalkanlarına neden koyardı?",
-            "more": "Efsanede Medusa üç kız kardeşin tek ölümlü olanıydı. Onu, yüzüne bakmadan yaklaşan Perseus yendi."
-          }
+            "intro": "Yıl 1530: sarayın önünde büyük bir şenlik hazırlanıyor. İpek çadırlar, fenerler, meyveler… Parçaları yerine koy, şenlik başlasın.",
+            "outro": "Halk İbrahim Paşa'ya önce \"Makbul\", yani sevilen dedi. 1536'da padişahın emriyle öldürülünce adı \"Maktul\", yani öldürülen oldu.",
+            "outroTitle": "İbrahim Paşa Sarayı",
+            "era": "16. yüzyıl",
+            "builder": "Sahibi: Sadrazam İbrahim Paşa",
+            "teaser": "Tek harf değişti, bir sadrazamın lakabı tersine döndü. Ne oldu?",
+            "more": "İbrahim Paşa on üç yıl sadrazamlık yaptı. Kanuni ile dostlukları, Kanuni daha şehzadeyken başlamıştı."
+          },
+          "picture": "assets/images/plays/t03_puzzle.webp"
         },
         {
-          "id": "t04a2",
-          "title": "Arasta Çarşısı",
-          "asset": "assets/levels/history/level_09.json"
-        },
-        {
-          "id": "t01a_puzzle",
-          "title": "Dikilitaş",
-          "asset": "assets/levels/history/level_01.json",
-          "kind": "puzzle",
-          "story": {
-            "intro": "Meydanın ortasındaki dev taşa geri döndün. Onu bu kez sen dikeceksin: parçaları yerine koy.",
-            "outro": "Gördüğün, taşın yalnızca üst kısmı. İlk hâlinin 30 metreden uzun olduğu düşünülüyor; bugünkü taş 20 metreye yakın.",
-            "outroTitle": "Dikilitaş",
-            "era": "MS 390",
-            "builder": "Diktiren: İmparator I. Theodosius",
-            "teaser": "Bu dev taşın bir parçası eksik. Aslında ne kadar uzundu?",
-            "more": "Taş, mermer kaidesine doğrudan değmez: köşelerindeki dört tunç takozun üstünde durur."
-          }
+          "id": "t03a",
+          "title": "İbrahim Paşa Sarayı",
+          "asset": "assets/levels/history/level_04.json"
         },
         {
           "id": "t03a_tiles",
@@ -264,13 +368,83 @@
           "asset": "assets/levels/history/level_04.json",
           "kind": "tiles",
           "story": {
-            "intro": "Sarayın kapıları açık. İçeride yüzyıllardır toplanmış eserler var: sen de taşların üstündeki eserleri eşleştir.",
+            "intro": "Sarayın kapıları açık. İçeride çalgılar, oyuncaklar ve daha neler var: taşların üstündekileri eşleştir.",
             "outro": "Bu saray bugün Türk ve İslam Eserleri Müzesi. Müze 1983'te buraya taşındı.",
             "outroTitle": "İbrahim Paşa Sarayı",
             "era": "16. yüzyıl",
             "builder": "Sahibi: Sadrazam İbrahim Paşa",
             "teaser": "Bir sadrazamın evi bugün herkese açık. İçinde ne saklanıyor?",
             "more": "Müze ilk kez 1914'te, Süleymaniye Külliyesi'nin yoksullara yemek dağıtılan imaretinde açıldı."
+          },
+          "tiles": {
+            "assets/images/objects/t03a_violin.webp": "Keman",
+            "assets/images/objects/t03a_camel.webp": "Deve",
+            "assets/images/objects/t03a_top_hat.webp": "Silindir şapka",
+            "assets/images/objects/t03a_trumpet.webp": "Trompet",
+            "assets/images/objects/t03a_tobacco_pipe.webp": "Pipo",
+            "assets/images/objects/t03a_tennis_racket.webp": "Tenis raketi",
+            "assets/images/objects/t03a_toy_truck.webp": "Oyuncak kamyon",
+            "assets/images/objects/t03a_woodpecker.webp": "Ağaçkakan",
+            "assets/images/objects/t03a_brown_hen.webp": "Tavuk",
+            "assets/images/objects/t03a_fawn.webp": "Ceylan yavrusu",
+            "assets/images/objects/t03a_grasshopper.webp": "Çekirge",
+            "assets/images/objects/t03a_cactus.webp": "Kaktüs",
+            "assets/images/objects/t03a_flowerpot.webp": "Saksı",
+            "assets/images/objects/t03a_chestnut.webp": "Kestane",
+            "assets/images/objects/t03a_banana.webp": "Muz",
+            "assets/images/objects/t03a_pineapple.webp": "Ananas",
+            "assets/images/objects/t03a_strawberry.webp": "Çilek",
+            "assets/images/objects/t03a_chili_pepper.webp": "Kırmızı biber",
+            "assets/images/objects/t03a_stone_rhino.webp": "Gergedan",
+            "assets/images/objects/t03a_koala.webp": "Koala",
+            "assets/images/objects/t03a_paper_airplane.webp": "Kâğıt uçak",
+            "assets/images/objects/t03b_harp.webp": "Arp",
+            "assets/images/objects/t03b_accordion.webp": "Akordeon",
+            "assets/images/objects/t03b_matryoshka.webp": "Matruşka",
+            "assets/images/objects/t03b_toy_locomotive.webp": "Oyuncak lokomotif",
+            "assets/images/objects/t03b_old_radio.webp": "Eski radyo",
+            "assets/images/objects/t03b_xylophone.webp": "Ksilofon",
+            "assets/images/objects/t03b_tin_soldier.webp": "Kurşun asker",
+            "assets/images/objects/t03b_red_rose.webp": "Gül",
+            "assets/images/objects/t03b_birdhouse.webp": "Kuş evi",
+            "assets/images/objects/t03b_robin.webp": "Kızılgerdan",
+            "assets/images/objects/t03b_lobster.webp": "Istakoz"
+          }
+        },
+        {
+          "id": "t03c",
+          "title": "Sarayın Avlusu",
+          "asset": "assets/levels/history/level_19.json"
+        },
+        {
+          "id": "t03b_differences",
+          "title": "Halı Salonu",
+          "asset": "assets/levels/history/level_05.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Halı salonundan iki resim. Desenler gözünü almasın: halıların arasında bir şeyler değişmiş.",
+            "outro": "Gezgin Marco Polo Anadolu'dan 1200'lerde geçti. Burada dokunan halıları, dünyanın en güzelleri diye anlattı.",
+            "outroTitle": "Halı Salonu",
+            "era": "16. yüzyıl",
+            "builder": "Bugün: Türk ve İslam Eserleri Müzesi",
+            "teaser": "Ünlü bir gezgin, dünyanın en güzel halılarını Anadolu'da gördüğünü yazdı. Kimdi?",
+            "more": "Eski halılardaki kırmızı çoğunlukla kökboyadan gelir: bitkinin toprak altındaki kökünden elde edilir."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t03b_a.webp",
+            "changed": "assets/images/plays/t03b_b.webp",
+            "areas": [
+              [0.418, 0.059, 0.493, 0.11],
+              [0.729, 0.134, 0.817, 0.191],
+              [0.32, 0.204, 0.392, 0.303],
+              [0.608, 0.204, 0.67, 0.29],
+              [0.007, 0.553, 0.105, 0.616],
+              [0.186, 0.627, 0.359, 0.684],
+              [0.108, 0.733, 0.261, 0.803],
+              [0.729, 0.778, 0.84, 0.835],
+              [0.307, 0.84, 0.395, 0.89],
+              [0.712, 0.903, 0.843, 0.96]
+            ]
           }
         },
         {
@@ -279,12 +453,234 @@
           "asset": "assets/levels/history/level_08.json"
         },
         {
-          "id": "t02a_differences",
-          "title": "Yerebatan Sarnıcı",
-          "asset": "assets/levels/history/level_02.json",
+          "id": "t01b_puzzle",
+          "title": "Alman Çeşmesi",
+          "asset": "assets/levels/history/level_08.json",
+          "kind": "puzzle",
+          "story": {
+            "intro": "Bahar gelmiş, çeşmenin çevresinde ağaçlar çiçek açmış. Parçaları karışmış: yerine koy, kubbenin altındaki sütunları say.",
+            "outro": "Kubbenin içindeki altın mozaiklerde iki hükümdarın işareti yan yana duruyor: II. Abdülhamid'in tuğrası ve II. Wilhelm'in W harfi.",
+            "outroTitle": "Alman Çeşmesi",
+            "era": "1901",
+            "builder": "Yaptıran: İmparator II. Wilhelm",
+            "teaser": "Bir çeşmenin tavanında iki hükümdar yan yana imza attı. Kimler?",
+            "more": "Çeşmenin planını, İmparator Wilhelm'in kendi çizdiği bir taslaktan yola çıkan mimar Max Spitta hazırladı."
+          },
+          "picture": "assets/images/plays/t01b_puzzle.webp"
+        },
+        {
+          "id": "t01d",
+          "title": "Altın Kubbenin Altı",
+          "asset": "assets/levels/history/level_16.json"
+        },
+        {
+          "id": "t01b_tiles",
+          "title": "Alman Çeşmesi",
+          "asset": "assets/levels/history/level_08.json",
+          "kind": "tiles",
+          "story": {
+            "intro": "Çeşmenin serinliğinde biraz dur. Meydandan gelip geçenler ardında bir sürü şey bırakmış: eşlerini bul.",
+            "outro": "II. Wilhelm İstanbul'a üç kez geldi: 1889, 1898 ve 1917'de. Bu çeşme ikinci ziyaretinin hatırası.",
+            "outroTitle": "Alman Çeşmesi",
+            "era": "1901",
+            "builder": "Yaptıran: İmparator II. Wilhelm",
+            "teaser": "Bir imparator bu şehri o kadar sevdi ki tekrar tekrar geldi. Kaç kez?",
+            "more": "Çeşme Almanya'da yapıldı, parçalara ayrılıp gemiyle getirildi ve burada yeniden kuruldu."
+          },
+          "tiles": {
+            "assets/images/objects/t01b_bird_nest.webp": "Kuş yuvası",
+            "assets/images/objects/t01b_grapes.webp": "Yeşil üzüm",
+            "assets/images/objects/t01b_stone_lion.webp": "Taş aslan",
+            "assets/images/objects/t01b_porcelain_cup.webp": "Beyaz fincan",
+            "assets/images/objects/t01b_felt_hat.webp": "Yeşil şapka",
+            "assets/images/objects/t01b_ivory_fan.webp": "Yelpaze",
+            "assets/images/objects/t01b_rabbit.webp": "Tavşan",
+            "assets/images/objects/t01b_mandolin.webp": "Mandolin",
+            "assets/images/objects/t01b_bird_whistle.webp": "Kuş şeklinde düdük",
+            "assets/images/objects/t01b_teddy_bear.webp": "Oyuncak ayı",
+            "assets/images/objects/t01b_envelope.webp": "Zarf",
+            "assets/images/objects/t01b_watering_can.webp": "Sulama kabı",
+            "assets/images/objects/t01b_squirrel.webp": "Sincap",
+            "assets/images/objects/t01b_lizard.webp": "Kertenkele",
+            "assets/images/objects/t01b_tortoise.webp": "Bronz kaplumbağa",
+            "assets/images/objects/t01b_seashell.webp": "Deniz kabuğu",
+            "assets/images/objects/t01b_padlock.webp": "Asma kilit",
+            "assets/images/objects/t01b_candle.webp": "Mum",
+            "assets/images/objects/t01b_butterfly.webp": "Altın renkli kelebek",
+            "assets/images/objects/t01b_gold_ring.webp": "Altın yüzük",
+            "assets/images/objects/t01b_acorn.webp": "Meşe palamudu",
+            "assets/images/objects/t01a_simit.webp": "Simit",
+            "assets/images/objects/t01a_clay_teapot.webp": "Kil çaydanlık",
+            "assets/images/objects/t01a_leather_satchel.webp": "Deri çanta",
+            "assets/images/objects/t01a_evil_eye.webp": "Nazar boncuğu",
+            "assets/images/objects/t01a_owl.webp": "Baykuş",
+            "assets/images/objects/t01a_umbrella.webp": "Şemsiye",
+            "assets/images/objects/t01a_horseshoe.webp": "At nalı",
+            "assets/images/objects/t01a_hedgehog.webp": "Kirpi",
+            "assets/images/objects/t01a_spinning_top.webp": "Topaç",
+            "assets/images/objects/t01a_pomegranate.webp": "Nar",
+            "assets/images/objects/t01a_peacock_feather.webp": "Tavus kuşu tüyü"
+          }
+        },
+        {
+          "id": "t01f",
+          "title": "Karlı Çeşme",
+          "asset": "assets/levels/history/level_20.json"
+        },
+        {
+          "id": "t01b_differences",
+          "title": "Alman Çeşmesi",
+          "asset": "assets/levels/history/level_08.json",
           "kind": "differences",
           "story": {
-            "intro": "Sarnıçta iki resim, iki an. Suyun ve taşların arasında bir şeyler değişmiş: hangileri?",
+            "intro": "Çeşmeden iki resim, iki an. Kubbenin altına, sarmaşığa ve basamaklara iyi bak: bir şeyler değişmiş.",
+            "outro": "Çeşmenin üstünde, Osmanlıca yazılmış sekiz beyitlik bir şiir var. Hattat İzzet Efendi'nin eliyle taşa geçti.",
+            "outroTitle": "Alman Çeşmesi",
+            "era": "1901",
+            "builder": "Yaptıran: İmparator II. Wilhelm",
+            "teaser": "Bu çeşmenin üstünde sadece süsler yok, bir de şiir var. Kaç beyit?",
+            "more": "Bir beyit iki dizedir: yani suyunu içen, on altı dizelik bir şiirin altında dururdu."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t01b_a.webp",
+            "changed": "assets/images/plays/t01b_b.webp",
+            "areas": [
+              [0.788, 0.226, 0.853, 0.261],
+              [0.444, 0.211, 0.556, 0.272],
+              [0.464, 0.358, 0.533, 0.415],
+              [0.379, 0.557, 0.448, 0.581],
+              [0.124, 0.667, 0.173, 0.697],
+              [0.693, 0.66, 0.758, 0.695],
+              [0.861, 0.818, 0.987, 0.879],
+              [0.031, 0.838, 0.15, 0.882],
+              [0.699, 0.877, 0.788, 0.912],
+              [0.216, 0.903, 0.438, 0.993]
+            ]
+          }
+        },
+        {
+          "id": "t06b",
+          "title": "Ayasofya Kütüphanesi",
+          "asset": "assets/levels/history/level_14.json"
+        },
+        {
+          "id": "t06a_puzzle",
+          "title": "Ayasofya",
+          "asset": "assets/levels/history/level_13.json",
+          "kind": "puzzle",
+          "story": {
+            "intro": "Güneş Boğaz'ın üstünden doğuyor, Ayasofya pembeye boyanmış. Parçalarını topla, onu bir de sen kur.",
+            "outro": "Bu dev yapı yalnızca beş yılda bitti ve 537'de açıldı. Onu tasarlayan Anthemios ile İsidoros, matematik ve geometri bilginiydi.",
+            "outroTitle": "Ayasofya",
+            "era": "537",
+            "builder": "Yaptıran: İmparator Justinianus",
+            "teaser": "Ayasofya'yı tasarlayan iki kişinin asıl uğraşı mimarlık değildi. Neydi?",
+            "more": "Ayasofya bu yerdeki üçüncü yapıdır: önceki ikisi ayaklanmalarda yandı."
+          },
+          "picture": "assets/images/plays/t06_puzzle.webp"
+        },
+        {
+          "id": "t06a",
+          "title": "Ayasofya",
+          "asset": "assets/levels/history/level_13.json"
+        },
+        {
+          "id": "t06a_tiles",
+          "title": "Ayasofya",
+          "asset": "assets/levels/history/level_13.json",
+          "kind": "tiles",
+          "story": {
+            "intro": "Bahçedeki mermerlerin yanına oturdun. Taşların üstünde aşevinin yemekleri ve kütüphanenin eşyaları var: eşlerini bul.",
+            "outro": "Ayasofya neredeyse bin yıl boyunca dünyanın en büyük katedraliydi. 1453'te cami oldu.",
+            "outroTitle": "Ayasofya",
+            "era": "537",
+            "builder": "Yaptıran: İmparator Justinianus",
+            "teaser": "Ayasofya bir dünya rekorunu neredeyse bin yıl elinde tuttu. Hangi rekoru?",
+            "more": "Yapıyı ayakta tutan dış desteklerin bir kısmını 16. yüzyılda Mimar Sinan ekledi."
+          },
+          "tiles": {
+            "assets/images/objects/t06a_olive_branch.webp": "Zeytin dalı",
+            "assets/images/objects/t06a_lemon.webp": "Limon",
+            "assets/images/objects/t06a_flour_sieve.webp": "Elek",
+            "assets/images/objects/t06a_honey_jar.webp": "Bal kavanozu",
+            "assets/images/objects/t06a_copper_cauldron.webp": "Bakır kazan",
+            "assets/images/objects/t06a_skimmer.webp": "Kevgir",
+            "assets/images/objects/t06a_sherbet_glass.webp": "Şerbet bardağı",
+            "assets/images/objects/t06a_pide_bread.webp": "Pide",
+            "assets/images/objects/t06a_fire_tongs.webp": "Maşa",
+            "assets/images/objects/t06a_salt_pot.webp": "Tuzluk",
+            "assets/images/objects/t06a_stone_mortar.webp": "Havan",
+            "assets/images/objects/t06a_turkish_delight.webp": "Lokum",
+            "assets/images/objects/t06b_folded_kilim.webp": "Kilim",
+            "assets/images/objects/t06a_fig.webp": "İncir",
+            "assets/images/objects/t06a_wheat_ear.webp": "Buğday başağı",
+            "assets/images/objects/t06a_wooden_ladle.webp": "Kepçe",
+            "assets/images/objects/t06a_almond.webp": "Badem",
+            "assets/images/objects/t06a_tin_lunchbox.webp": "Sefer tası",
+            "assets/images/objects/t06a_baklava.webp": "Baklava",
+            "assets/images/objects/t06a_dried_apricot.webp": "Kuru kayısı",
+            "assets/images/objects/t06b_sky_globe.webp": "Gök küresi",
+            "assets/images/objects/t06b_door_knocker.webp": "Kapı tokmağı",
+            "assets/images/objects/t06b_green_sash.webp": "Kuşak",
+            "assets/images/objects/t06b_turban.webp": "Sarık",
+            "assets/images/objects/t06b_brazier.webp": "Mangal",
+            "assets/images/objects/t06b_candlestick.webp": "Şamdan",
+            "assets/images/objects/t06b_quill.webp": "Tüy kalem",
+            "assets/images/objects/t06b_sundial.webp": "Güneş saati",
+            "assets/images/objects/t06b_ribbon_scroll.webp": "Tomar",
+            "assets/images/objects/t06b_tabby_kitten.webp": "Yavru kedi",
+            "assets/images/objects/t06b_bellows.webp": "Körük",
+            "assets/images/objects/t06b_kaftan.webp": "Kaftan"
+          }
+        },
+        {
+          "id": "t06c",
+          "title": "Üst Galeri",
+          "asset": "assets/levels/history/level_21.json"
+        },
+        {
+          "id": "t06b_differences",
+          "title": "Ayasofya Kütüphanesi",
+          "asset": "assets/levels/history/level_14.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Ayasofya'nın kapısından girdin. İçeriden iki resim, iki an. Halıların, kitapların ve kerevetin çevresinde bir şeyler değişmiş.",
+            "outro": "İlk kubbe 558'de, depremlerin ardından çöktü. Yerine daha yüksek olanı yapıldı; bugünkü kubbe onun onarılmış hâlidir.",
+            "outroTitle": "Ayasofya Kütüphanesi",
+            "era": "1739",
+            "builder": "Kitaplığı yaptıran: Sultan I. Mahmud",
+            "teaser": "Gördüğün kubbe Ayasofya'nın ilk kubbesi değil. İlkine ne oldu?",
+            "more": "Kubbenin genişliği 31 metre, tepesi yerden 55 metre yüksekte."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t06b_a.webp",
+            "changed": "assets/images/plays/t06b_b.webp",
+            "areas": [
+              [0.627, 0.665, 0.706, 0.715],
+              [0.66, 0.254, 0.752, 0.329],
+              [0.337, 0.408, 0.428, 0.46],
+              [0.337, 0.564, 0.65, 0.623],
+              [0.892, 0.502, 0.974, 0.585],
+              [0.294, 0.678, 0.373, 0.741],
+              [0.859, 0.79, 1.0, 0.86],
+              [0.0, 0.814, 0.173, 0.897],
+              [0.294, 0.871, 0.683, 0.978],
+              [0.706, 0.89, 0.827, 0.936]
+            ]
+          }
+        },
+        {
+          "id": "t02a",
+          "title": "Yerebatan Sarnıcı",
+          "asset": "assets/levels/history/level_02.json"
+        },
+        {
+          "id": "t02a_puzzle",
+          "title": "Yerebatan Sarnıcı",
+          "asset": "assets/levels/history/level_02.json",
+          "kind": "puzzle",
+          "story": {
+            "intro": "Sarnıcın en ünlü sütunu karşında: üstü göz ve gözyaşı dolu. Parçalarını yerine koy.",
             "outro": "Göz ve gözyaşı desenli sütuna \"Ağlayan Sütun\" denir. Üstünden sızan su, onu gerçekten ağlıyormuş gibi gösterir.",
             "outroTitle": "Yerebatan Sarnıcı",
             "era": "6. yüzyıl",
@@ -292,56 +688,540 @@
             "teaser": "Yerin altında bir sütun yüzyıllardır ağlıyor. Neden?",
             "more": "Sarnıç 2017'de onarıma alındı, depreme karşı güçlendirildi ve 2022'de yeniden açıldı."
           },
+          "picture": "assets/images/plays/t02_puzzle.webp"
+        },
+        {
+          "id": "t02b",
+          "title": "Medusa Başları",
+          "asset": "assets/levels/history/level_03.json"
+        },
+        {
+          "id": "t02a_tiles",
+          "title": "Yerebatan Sarnıcı",
+          "asset": "assets/levels/history/level_02.json",
+          "kind": "tiles",
+          "story": {
+            "intro": "Sütunlar sıra sıra uzanıyor. Suyun yıllar boyunca getirdikleri taşların üstünde seni bekliyor: eşlerini bul.",
+            "outro": "Tam 336 sütun var: 12 sıra, her sırada 28 sütun. Hepsi, üstündeki şehre su saklayan dev salonun tavanını taşıyor.",
+            "outroTitle": "Yerebatan Sarnıcı",
+            "era": "6. yüzyıl",
+            "builder": "Yaptıran: İmparator I. Justinianus",
+            "teaser": "Bir şehrin altında, sıra sıra dizilmiş yüzlerce sütun var. Tam kaç tane?",
+            "more": "Yerebatan'a \"Bazilika Sarnıcı\" da denir. Adı, bir zamanlar burada duran büyük bazilikadan gelir."
+          },
+          "tiles": {
+            "assets/images/objects/t02a_green_parrot.webp": "Yeşil papağan",
+            "assets/images/objects/t02a_theater_mask.webp": "Tiyatro maskesi",
+            "assets/images/objects/t02a_red_fox.webp": "Uyuyan tilki",
+            "assets/images/objects/t02a_green_frog.webp": "Kurbağa",
+            "assets/images/objects/t02a_carp.webp": "Sazan balığı",
+            "assets/images/objects/t02a_rag_doll.webp": "Bez bebek",
+            "assets/images/objects/t02a_leather_sandal.webp": "Deri sandalet",
+            "assets/images/objects/t02a_marble_hand.webp": "Mermer el",
+            "assets/images/objects/t02a_white_swan.webp": "Kuğu",
+            "assets/images/objects/t02a_starfish.webp": "Denizyıldızı",
+            "assets/images/objects/t02a_green_pear.webp": "Armut",
+            "assets/images/objects/t02a_clay_oil_lamp.webp": "Kandil",
+            "assets/images/objects/t02a_slingshot.webp": "Sapan",
+            "assets/images/objects/t02a_bread_loaf.webp": "Ekmek",
+            "assets/images/objects/t02a_brown_bat.webp": "Yarasa",
+            "assets/images/objects/t02a_stone_seahorse.webp": "Denizatı",
+            "assets/images/objects/t02a_iron_scissors.webp": "Eski makas",
+            "assets/images/objects/t02a_wool_sock.webp": "Kırmızı çorap",
+            "assets/images/objects/t02a_red_crab.webp": "Yengeç",
+            "assets/images/objects/t02a_brass_goblet.webp": "Pirinç kadeh",
+            "assets/images/objects/t02a_toy_sailboat.webp": "Yelkenli",
+            "assets/images/objects/t02a_snail.webp": "Salyangoz",
+            "assets/images/objects/t02a_white_die.webp": "Oyun zarı",
+            "assets/images/objects/t02a_brown_mushroom.webp": "Mantar",
+            "assets/images/objects/t04a_white_stork.webp": "Leylek",
+            "assets/images/objects/t04a_dragonfly.webp": "Yusufçuk",
+            "assets/images/objects/t04a_ship_wheel.webp": "Gemi dümeni",
+            "assets/images/objects/t04a_stone_crocodile.webp": "Timsah",
+            "assets/images/objects/t04a_pumpkin.webp": "Balkabağı",
+            "assets/images/objects/t04a_tambourine.webp": "Tef",
+            "assets/images/objects/t04a_garlic_braid.webp": "Sarımsak",
+            "assets/images/objects/t04a_watermelon.webp": "Karpuz"
+          }
+        },
+        {
+          "id": "t02c",
+          "title": "Sarnıçta Kayık",
+          "asset": "assets/levels/history/level_22.json"
+        },
+        {
+          "id": "t02a_differences",
+          "title": "Yerebatan Sarnıcı",
+          "asset": "assets/levels/history/level_02.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Loş ışıkta sudan sıra sıra sütunlar yükseliyor. İki resim, iki an. Suyun ve taşların arasında neler değişmiş?",
+            "outro": "Eski çağda Medusa'nın yüzü korkutmak için değil, korumak için de yapılırdı: kötülüğü uzaklaştırsın diye yapılara ve kalkanlara konurdu.",
+            "outroTitle": "Yerebatan Sarnıcı",
+            "era": "6. yüzyıl",
+            "builder": "Yaptıran: İmparator I. Justinianus",
+            "teaser": "İnsanlar korkunç bir yüzü kapılarına, kalkanlarına neden koyardı?",
+            "more": "Efsanede Medusa üç kız kardeşin tek ölümlü olanıydı. Onu, yüzüne bakmadan yaklaşan Perseus yendi."
+          },
           "differences": {
-            "picture": "assets/images/plays/t02a_a.jpg",
-            "changed": "assets/images/plays/t02a_b.jpg",
+            "picture": "assets/images/plays/t02a_a.webp",
+            "changed": "assets/images/plays/t02a_b.webp",
             "areas": [
-              [0.845, 0.085, 0.92, 0.18],
-              [0.795, 0.185, 0.89, 0.25],
-              [0.42, 0.268, 0.52, 0.345],
-              [0.82, 0.47, 0.9, 0.54],
-              [0.485, 0.55, 0.565, 0.63],
-              [0.24, 0.575, 0.37, 0.638],
-              [0.02, 0.65, 0.25, 0.722],
-              [0.865, 0.765, 1.0, 0.825],
-              [0.765, 0.827, 0.87, 0.862],
-              [0.03, 0.905, 0.135, 0.965]
+              [0.089, 0.079, 0.173, 0.162],
+              [0.467, 0.162, 0.533, 0.208],
+              [0.846, 0.088, 0.922, 0.175],
+              [0.827, 0.48, 0.895, 0.533],
+              [0.242, 0.586, 0.382, 0.634],
+              [0.608, 0.686, 0.725, 0.733],
+              [0.297, 0.737, 0.392, 0.8],
+              [0.895, 0.767, 1.0, 0.827],
+              [0.441, 0.91, 0.559, 0.976],
+              [0.029, 0.91, 0.16, 0.971]
             ]
           }
         },
         {
-          "id": "t04b2",
-          "title": "Çini Dükkânı",
-          "asset": "assets/levels/history/level_10.json"
+          "id": "t07a",
+          "title": "Valide Taşlığı",
+          "asset": "assets/levels/history/level_23.json"
         },
         {
-          "id": "t03b_puzzle",
-          "title": "Halı Salonu",
-          "asset": "assets/levels/history/level_05.json",
+          "id": "t07a_puzzle",
+          "title": "Valide Taşlığı",
+          "asset": "assets/levels/history/level_23.json",
           "kind": "puzzle",
           "story": {
-            "intro": "Halı salonunda desenler birbirine karışmış. Parçaları, bir dokumacı sabrıyla yerine yerleştir.",
-            "outro": "Anadolu halısında her ilmek iki ipe birden bağlanır. Buna Türk düğümü ya da Gördes düğümü denir; halıyı çok sağlam yapar.",
-            "outroTitle": "Halı Salonu",
+            "intro": "Bu küçük odanın her duvarı meyve ve çiçek resimleriyle dolu. Parçaları yerine koy, oda yeniden tamamlansın.",
+            "outro": "Buraya Yemiş Odası denir. III. Ahmed için 1705'te yapılan bu odanın duvarlarında meyve kâseleri ve çiçekli vazolar var.",
+            "outroTitle": "Valide Taşlığı",
             "era": "16. yüzyıl",
-            "builder": "Bugün: Türk ve İslam Eserleri Müzesi",
-            "teaser": "Bazı halılar yedi yüzyıldır dağılmadan duruyor. Sır, tek bir düğümde mi?",
-            "more": "Salonda, camilerin tabanını boydan boya kaplamak için dokunmuş dev halılar var."
+            "builder": "Yaptıran: III. Murad ve sonraki padişahlar",
+            "teaser": "Sarayda duvarları meyvelerle kaplı bir oda var. Bu odanın adı ne?",
+            "more": "III. Ahmed lale sevgisiyle tanınır. Onun yıllarına sonradan \"Lale Devri\" adı verildi."
+          },
+          "picture": "assets/images/plays/t07_puzzle.webp"
+        },
+        {
+          "id": "t07b",
+          "title": "Hünkâr Sofası",
+          "asset": "assets/levels/history/level_24.json"
+        },
+        {
+          "id": "t07a_tiles",
+          "title": "Valide Taşlığı",
+          "asset": "assets/levels/history/level_23.json",
+          "kind": "tiles",
+          "story": {
+            "intro": "Haremin sandıklarından çıkan eşyalar üst üste yığılmış. Açıkta kalanlardan başla ve eşlerini bul.",
+            "outro": "Harem tek bir bina değil, küçük bir mahalle gibiydi: yüzlerce oda, avlular, hamamlar, mutfak, hatta bir hastane vardı.",
+            "outroTitle": "Valide Taşlığı",
+            "era": "16. yüzyıl",
+            "builder": "Yaptıran: III. Murad ve sonraki padişahlar",
+            "teaser": "Haremin kapısından giren, tek bir ev mi bulurdu?",
+            "more": "Bu odalar bir seferde yapılmadı. Her padişah bir şey ekledi; bu yüzden koridorlar bir labirente benzer."
+          },
+          "tiles": {
+            "assets/images/objects/t07a_cockatoo.webp": "Kakadu",
+            "assets/images/objects/t07a_weather_vane.webp": "Rüzgâr gülü",
+            "assets/images/objects/t07a_pheasant.webp": "Sülün",
+            "assets/images/objects/t07a_hammock.webp": "Hamak",
+            "assets/images/objects/t07a_embroidery_hoop.webp": "Nakış kasnağı",
+            "assets/images/objects/t07a_bath_wrap.webp": "Peştamal",
+            "assets/images/objects/t07a_tape_measure.webp": "Mezura",
+            "assets/images/objects/t07a_safety_pin.webp": "Çengelli iğne",
+            "assets/images/objects/t07a_powder_compact.webp": "Pudra kutusu",
+            "assets/images/objects/t07a_fez.webp": "Fes",
+            "assets/images/objects/t07a_tambur.webp": "Tambur",
+            "assets/images/objects/t07a_glass_marble.webp": "Bilye",
+            "assets/images/objects/t07a_roly_poly.webp": "Hacıyatmaz",
+            "assets/images/objects/t07a_toy_block.webp": "Tahta küp",
+            "assets/images/objects/t07a_stuffed_elephant.webp": "Bez fil",
+            "assets/images/objects/t07b_cello.webp": "Çello",
+            "assets/images/objects/t07b_saxophone.webp": "Saksafon",
+            "assets/images/objects/t07b_gong.webp": "Gong",
+            "assets/images/objects/t07b_maraca.webp": "Marakas",
+            "assets/images/objects/t07b_metronome.webp": "Metronom",
+            "assets/images/objects/t07b_gramophone.webp": "Gramofon",
+            "assets/images/objects/t07b_feather_mask.webp": "Tüylü maske",
+            "assets/images/objects/t07b_orchid.webp": "Orkide",
+            "assets/images/objects/t07b_gecko.webp": "Geko",
+            "assets/images/objects/t07b_chess_king.webp": "Satranç şahı",
+            "assets/images/objects/t07b_glass_slipper.webp": "Cam ayakkabı",
+            "assets/images/objects/t07c_toucan.webp": "Tukan",
+            "assets/images/objects/t07c_lemur.webp": "Lemur",
+            "assets/images/objects/t07c_turtle.webp": "Su kaplumbağası",
+            "assets/images/objects/t07c_paper_lantern.webp": "Kâğıt fener",
+            "assets/images/objects/t07c_white_lily.webp": "Zambak",
+            "assets/images/objects/t07c_steamboat.webp": "Buharlı gemi"
           }
         },
         {
-          "id": "t02b_tiles",
-          "title": "Medusa Başları",
-          "asset": "assets/levels/history/level_03.json",
+          "id": "t07c",
+          "title": "Gözdeler Taşlığı",
+          "asset": "assets/levels/history/level_25.json"
+        },
+        {
+          "id": "t07a_differences",
+          "title": "Valide Taşlığı",
+          "asset": "assets/levels/history/level_23.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Valide Taşlığı'na geri döndün. İki resim aynı avludan ama aynı anda değil: değişenleri bul.",
+            "outro": "Fatih zamanında padişahın ailesi başka bir sarayda, Eski Saray'da otururdu. Aile, Kanuni'nin eşi Hürrem Sultan'dan sonra yavaş yavaş buraya taşındı.",
+            "outroTitle": "Valide Taşlığı",
+            "era": "16. yüzyıl",
+            "builder": "Yaptıran: III. Murad ve sonraki padişahlar",
+            "teaser": "Padişahın ailesi bu sarayda baştan beri oturmuyordu. Önceleri neredeydi?",
+            "more": "Eski Saray, bugün Beyazıt'ta İstanbul Üniversitesi'nin bulunduğu yerdeydi."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t07a_a.webp",
+            "changed": "assets/images/plays/t07a_b.webp",
+            "areas": [
+              [0.306, 0.062, 0.367, 0.118],
+              [0.796, 0.135, 0.864, 0.177],
+              [0.678, 0.389, 0.759, 0.424],
+              [0.286, 0.547, 0.341, 0.615],
+              [0.535, 0.547, 0.655, 0.585],
+              [0.888, 0.613, 0.969, 0.648],
+              [0.018, 0.654, 0.132, 0.688],
+              [0.652, 0.661, 0.812, 0.754],
+              [0.463, 0.746, 0.521, 0.782],
+              [0.241, 0.768, 0.335, 0.802]
+            ]
+          }
+        },
+        {
+          "id": "t08a",
+          "title": "Fatih Köşkü",
+          "asset": "assets/levels/history/level_26.json"
+        },
+        {
+          "id": "t08a_puzzle",
+          "title": "Fatih Köşkü",
+          "asset": "assets/levels/history/level_26.json",
+          "kind": "puzzle",
+          "story": {
+            "intro": "Sarayın en önemli kapısı parçalara ayrılmış. Saçağını, sütunlarını ve kubbesini yerine koy.",
+            "outro": "Bu kapının adı Bâbüssaâde, yani Mutluluk Kapısı. Bayramlarda padişahın altın tahtı tam bu kapının önüne kurulurdu.",
+            "outroTitle": "Fatih Köşkü",
+            "era": "15. yüzyıl",
+            "builder": "Yaptıran: Fatih Sultan Mehmed",
+            "teaser": "Bayram sabahı padişahın tahtı sarayın içinden çıkarılıp bir kapının önüne konurdu. Hangi kapının?",
+            "more": "Yeni padişahın tahta çıkış töreni de bu kapının önünde yapılırdı. Kapının ardına izinsiz geçmek yasaktı."
+          },
+          "picture": "assets/images/plays/t08_puzzle.webp"
+        },
+        {
+          "id": "t08b",
+          "title": "Hazine Odası",
+          "asset": "assets/levels/history/level_27.json"
+        },
+        {
+          "id": "t08a_tiles",
+          "title": "Fatih Köşkü",
+          "asset": "assets/levels/history/level_26.json",
           "kind": "tiles",
           "story": {
-            "intro": "Medusa'nın yanı başındasın. Taş yüzler susuyor, ama taşların üstündeki eserler eşini arıyor.",
-            "outro": "Medusa başları süs değil: iki sütunun kaidesi. Sütunlar kısa kaldığı için altlarına konmuş olabilirler.",
-            "outroTitle": "Medusa Başları",
-            "era": "6. yüzyıl",
-            "builder": "Yaptıran: İmparator I. Justinianus",
-            "teaser": "Medusa'nın başı bir sütunun altında ne arıyor?",
-            "more": "Sarnıcı yapanlar yeni taş yontmak yerine eski yapılardan topladıklarını kullandı. Bu yüzden sütunların hepsi aynı değil."
+            "intro": "Hazinenin parçaları üst üste dizildi. Üstü ve bir yanı boş olanları eşleştir.",
+            "outro": "Hazinenin en ünlü taşı 86 karatlık Kaşıkçı Elması'dır. Söylentiye göre onu bulan kişi taşı bir kaşıkçıya üç kaşığa vermiş.",
+            "outroTitle": "Fatih Köşkü",
+            "era": "15. yüzyıl",
+            "builder": "Yaptıran: Fatih Sultan Mehmed",
+            "teaser": "Dünyanın en ünlü elmaslarından birinin adı neden \"Kaşıkçı\"?",
+            "more": "Kaşıkçı Elması'nın çevresinde iki sıra halinde 49 küçük elmas daha parlar."
+          },
+          "tiles": {
+            "assets/images/objects/t08a_vulture.webp": "Akbaba",
+            "assets/images/objects/t08a_scimitar.webp": "Pala",
+            "assets/images/objects/t08a_breastplate.webp": "Göğüs zırhı",
+            "assets/images/objects/t08a_flintlock.webp": "Çakmaklı tabanca",
+            "assets/images/objects/t08a_mace.webp": "Gürz",
+            "assets/images/objects/t08a_arrow.webp": "Ok",
+            "assets/images/objects/t08a_kettledrum.webp": "Kös",
+            "assets/images/objects/t08a_sceptre.webp": "Asa",
+            "assets/images/objects/t08a_ruby.webp": "Yakut",
+            "assets/images/objects/t08a_amethyst.webp": "Ametist",
+            "assets/images/objects/t08a_scorpion.webp": "Akrep",
+            "assets/images/objects/t08a_gauntlet.webp": "Zırh eldiveni",
+            "assets/images/objects/t08a_money_box.webp": "Kumbara",
+            "assets/images/objects/t08a_gold_medallion.webp": "Madalyon",
+            "assets/images/objects/t08b_diamond.webp": "Elmas",
+            "assets/images/objects/t08b_emerald.webp": "Zümrüt",
+            "assets/images/objects/t08b_genie_lamp.webp": "Sihirli lamba",
+            "assets/images/objects/t08b_golden_apple.webp": "Altın elma",
+            "assets/images/objects/t08b_wall_clock.webp": "Duvar saati",
+            "assets/images/objects/t08b_narghile.webp": "Nargile",
+            "assets/images/objects/t08b_goblet_with_lid.webp": "Kapaklı kupa",
+            "assets/images/objects/t08b_dragon.webp": "Ejderha",
+            "assets/images/objects/t08b_tiara.webp": "Prenses tacı",
+            "assets/images/objects/t08b_crystal_ball.webp": "Kristal küre",
+            "assets/images/objects/t08b_scales.webp": "El terazisi",
+            "assets/images/objects/t08c_hot_air_balloon.webp": "Sıcak hava balonu",
+            "assets/images/objects/t08c_lighthouse.webp": "Deniz feneri",
+            "assets/images/objects/t08c_shark.webp": "Köpekbalığı",
+            "assets/images/objects/t08c_sailor_hat.webp": "Denizci şapkası",
+            "assets/images/objects/t08c_parachute.webp": "Paraşüt",
+            "assets/images/objects/t08c_seaplane.webp": "Çift kanatlı uçak",
+            "assets/images/objects/t08c_puffin.webp": "Deniz papağanı"
+          }
+        },
+        {
+          "id": "t08c",
+          "title": "Boğaz Terası",
+          "asset": "assets/levels/history/level_28.json"
+        },
+        {
+          "id": "t08a_differences",
+          "title": "Fatih Köşkü",
+          "asset": "assets/levels/history/level_26.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Fatih Köşkü'nün önüne geri geldin. İki resmin arasında on fark var. Hepsini görebilir misin?",
+            "outro": "Saray 3 Nisan 1924'te müze oldu. Yüzyıllarca pek az kişinin görebildiği hazineyi artık herkes görebiliyor.",
+            "outroTitle": "Fatih Köşkü",
+            "era": "15. yüzyıl",
+            "builder": "Yaptıran: Fatih Sultan Mehmed",
+            "teaser": "Bu hazineyi eskiden pek az kişi görebilirdi. Kapılar herkese ne zaman açıldı?",
+            "more": "Topkapı Sarayı, Cumhuriyet'in ilk müzesidir. Kararı Mustafa Kemal Atatürk'ün isteğiyle hükümet aldı."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t08a_a.webp",
+            "changed": "assets/images/plays/t08a_b.webp",
+            "areas": [
+              [0.875, 0.179, 0.949, 0.214],
+              [0.051, 0.242, 0.125, 0.291],
+              [0.442, 0.548, 0.571, 0.59],
+              [0.708, 0.549, 0.776, 0.583],
+              [0.244, 0.558, 0.299, 0.591],
+              [0.914, 0.635, 0.988, 0.681],
+              [0.79, 0.738, 0.897, 0.857],
+              [0.126, 0.828, 0.184, 0.859],
+              [0.424, 0.834, 0.524, 0.872],
+              [0.659, 0.878, 0.779, 0.916]
+            ]
+          }
+        },
+        {
+          "id": "t09a",
+          "title": "Mutfaklar Avlusu",
+          "asset": "assets/levels/history/level_29.json"
+        },
+        {
+          "id": "t09a_puzzle",
+          "title": "Mutfaklar Avlusu",
+          "asset": "assets/levels/history/level_29.json",
+          "kind": "puzzle",
+          "story": {
+            "intro": "Gün batıyor, sarayın bacaları göğe uzanıyor. Parçaları yerine koyup bu görüntüyü tamamla.",
+            "outro": "Bu mutfaklarda her gün binlerce kişiye yemek pişerdi. Kutlama günlerinde sayı daha da artardı.",
+            "outroTitle": "Mutfaklar Avlusu",
+            "era": "16. yüzyıl",
+            "builder": "Genişleten: Mimar Sinan",
+            "teaser": "Bu bacalar İstanbul'un her yanından görülür. Altlarında her gün kaç kişilik yemek pişerdi?",
+            "more": "Bacalar yüksek yapıldı: hem dumanı uzağa atsın hem de ocaklar iyi yansın diye."
+          },
+          "picture": "assets/images/plays/t09_puzzle.webp"
+        },
+        {
+          "id": "t09b",
+          "title": "Büyük Mutfak",
+          "asset": "assets/levels/history/level_30.json"
+        },
+        {
+          "id": "t09a_tiles",
+          "title": "Mutfaklar Avlusu",
+          "asset": "assets/levels/history/level_29.json",
+          "kind": "tiles",
+          "story": {
+            "intro": "Mutfağın ve kilerin eşyaları birbirine karışmış. Eşleri bul, tezgâhı boşalt.",
+            "outro": "Yazın şerbetleri soğutmak için kar ve buz Uludağ'dan getirilirdi. Erimesin diye keçelere sarılırdı.",
+            "outroTitle": "Mutfaklar Avlusu",
+            "era": "16. yüzyıl",
+            "builder": "Genişleten: Mimar Sinan",
+            "teaser": "Buzdolabı yokken padişah yaz günü buz gibi şerbet içerdi. Buz nereden gelirdi?",
+            "more": "Şerbetler gülden, demirhindiden, vişneden ve menekşeden yapılırdı."
+          },
+          "tiles": {
+            "assets/images/objects/t09a_black_kite.webp": "Çaylak",
+            "assets/images/objects/t09a_donkey.webp": "Eşek",
+            "assets/images/objects/t09a_beet.webp": "Pancar",
+            "assets/images/objects/t09a_broccoli.webp": "Brokoli",
+            "assets/images/objects/t09a_zucchini.webp": "Kabak",
+            "assets/images/objects/t09a_okra.webp": "Bamya",
+            "assets/images/objects/t09a_ginger.webp": "Zencefil",
+            "assets/images/objects/t09a_cleaver.webp": "Satır",
+            "assets/images/objects/t09a_milk_can.webp": "Güğüm",
+            "assets/images/objects/t09a_chef_hat.webp": "Aşçı şapkası",
+            "assets/images/objects/t09a_egg_basket.webp": "Yumurta sepeti",
+            "assets/images/objects/t09a_guinea_fowl.webp": "Beç tavuğu",
+            "assets/images/objects/t09a_millstone.webp": "Değirmen taşı",
+            "assets/images/objects/t09a_pepper_string.webp": "Biber dizisi",
+            "assets/images/objects/t09a_oven_mitt.webp": "Fırın eldiveni",
+            "assets/images/objects/t09a_grater.webp": "Mutfak rendesi",
+            "assets/images/objects/t09b_whisk.webp": "Çırpıcı",
+            "assets/images/objects/t09b_skewer.webp": "Kebap şişi",
+            "assets/images/objects/t09b_butter_block.webp": "Tereyağı",
+            "assets/images/objects/t09b_fried_egg.webp": "Sahanda yumurta",
+            "assets/images/objects/t09b_boerek.webp": "Börek",
+            "assets/images/objects/t09b_honey_dipper.webp": "Bal kaşığı",
+            "assets/images/objects/t09b_marten.webp": "Sansar",
+            "assets/images/objects/t09b_egg_cup.webp": "Yumurtalık",
+            "assets/images/objects/t09b_candy_mould.webp": "Kurabiye kalıbı",
+            "assets/images/objects/t09c_panda.webp": "Panda",
+            "assets/images/objects/t09c_bonsai.webp": "Bonsai",
+            "assets/images/objects/t09c_rice_hat.webp": "Hasır külah",
+            "assets/images/objects/t09c_lucky_cat.webp": "El sallayan kedi",
+            "assets/images/objects/t09c_dragonfruit.webp": "Ejder meyvesi",
+            "assets/images/objects/t09c_rickshaw.webp": "Çekçek",
+            "assets/images/objects/t09c_firecracker.webp": "Kestane fişeği"
+          }
+        },
+        {
+          "id": "t09c",
+          "title": "Porselen Odası",
+          "asset": "assets/levels/history/level_31.json"
+        },
+        {
+          "id": "t09a_differences",
+          "title": "Mutfaklar Avlusu",
+          "asset": "assets/levels/history/level_29.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Mutfak sokağına geri döndün. İki resimden birinde bir şeyler yer değiştirmiş, bir şeyler kaybolmuş.",
+            "outro": "Ramazanın on beşinde saray mutfağından yeniçerilere tepsi tepsi baklava verilirdi. Bu yürüyüşün adı Baklava Alayı'ydı.",
+            "outroTitle": "Mutfaklar Avlusu",
+            "era": "16. yüzyıl",
+            "builder": "Genişleten: Mimar Sinan",
+            "teaser": "Yılda bir gün askerler sarayın mutfağına silahla değil, tepsi taşımaya gelirdi. Ne almaya?",
+            "more": "Her on askere bir tepsi baklava düşerdi. Boş tepsiler ertesi gün geri getirilirdi."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t09a_a.webp",
+            "changed": "assets/images/plays/t09a_b.webp",
+            "areas": [
+              [0.633, 0.051, 0.72, 0.107],
+              [0.172, 0.387, 0.227, 0.453],
+              [0.587, 0.514, 0.668, 0.556],
+              [0.044, 0.532, 0.178, 0.589],
+              [0.829, 0.554, 0.936, 0.589],
+              [0.548, 0.659, 0.639, 0.692],
+              [0.848, 0.679, 0.942, 0.729],
+              [0.391, 0.731, 0.492, 0.795],
+              [0.633, 0.819, 0.851, 0.894],
+              [0.071, 0.863, 0.224, 0.938]
+            ]
+          }
+        },
+        {
+          "id": "t10a",
+          "title": "Mermer Teras",
+          "asset": "assets/levels/history/level_32.json"
+        },
+        {
+          "id": "t10a_puzzle",
+          "title": "Mermer Teras",
+          "asset": "assets/levels/history/level_32.json",
+          "kind": "puzzle",
+          "story": {
+            "intro": "Haliç'in üstünde altın renkli küçük bir çardak parlıyor. Parçalarını yerine koy.",
+            "outro": "Buraya İftariye Kameriyesi denir. Sultan İbrahim 1640'ta yaptırdı; padişah Ramazanda burada, manzaraya karşı orucunu açardı.",
+            "outroTitle": "Mermer Teras",
+            "era": "17. yüzyıl",
+            "builder": "Yaptıran: IV. Murad",
+            "teaser": "Sarayın terasındaki bu altın çardak, yılın yalnızca bir ayında asıl işini görürdü. Hangi ayda?",
+            "more": "Çardağın damı bronzdandır ve altınla kaplanmıştır. Bu yüzden güneş batarken ışıldar."
+          },
+          "picture": "assets/images/plays/t10_puzzle.webp"
+        },
+        {
+          "id": "t10b",
+          "title": "Köşkün İçi",
+          "asset": "assets/levels/history/level_33.json"
+        },
+        {
+          "id": "t10a_tiles",
+          "title": "Mermer Teras",
+          "asset": "assets/levels/history/level_32.json",
+          "kind": "tiles",
+          "story": {
+            "intro": "Terastaki sandıklar açılmış, içindekiler üst üste yığılmış. Eşleri bul, sandıkları boşalt.",
+            "outro": "Aynı terasta ikinci bir köşk daha var: Revan Köşkü. IV. Murad onu Revan'ı almasının anısına, Bağdat Köşkü'nden birkaç yıl önce yaptırdı.",
+            "outroTitle": "Mermer Teras",
+            "era": "17. yüzyıl",
+            "builder": "Yaptıran: IV. Murad",
+            "teaser": "Bağdat Köşkü'nün aynı padişahtan bir kardeşi var. O hangi şehrin adını taşıyor?",
+            "more": "Revan, bugün Ermenistan'ın başkenti olan Erivan'dır."
+          },
+          "tiles": {
+            "assets/images/objects/t10a_ibis.webp": "Kelaynak",
+            "assets/images/objects/t10a_yak.webp": "Lama",
+            "assets/images/objects/t10a_tent.webp": "Çadır",
+            "assets/images/objects/t10a_iguana.webp": "İguana",
+            "assets/images/objects/t10a_cobra.webp": "Kobra",
+            "assets/images/objects/t10a_flying_carpet.webp": "Uçan halı",
+            "assets/images/objects/t10a_zinc_bucket.webp": "Çinko kova",
+            "assets/images/objects/t10a_lion_cub.webp": "Aslan yavrusu",
+            "assets/images/objects/t10a_kiwi_bird.webp": "Kivi kuşu",
+            "assets/images/objects/t10a_target.webp": "Ok hedefi",
+            "assets/images/objects/t10a_bumblebee.webp": "Eşek arısı",
+            "assets/images/objects/t10a_cotton_candy.webp": "Pamuk şeker",
+            "assets/images/objects/t10a_puppet_horse.webp": "Çubuk at",
+            "assets/images/objects/t10b_typewriter.webp": "Daktilo",
+            "assets/images/objects/t10b_orrery.webp": "Güneş sistemi maketi",
+            "assets/images/objects/t10b_ukulele.webp": "Bağlama",
+            "assets/images/objects/t10b_clarinet.webp": "Klarnet",
+            "assets/images/objects/t10b_picture_frame.webp": "Resim çerçevesi",
+            "assets/images/objects/t10b_bedside_lamp.webp": "Gece lambası",
+            "assets/images/objects/t10b_nightcap.webp": "Uyku şapkası",
+            "assets/images/objects/t10b_ammonite.webp": "Fosil",
+            "assets/images/objects/t10b_dried_rose.webp": "Kuru gül",
+            "assets/images/objects/t10b_domino_box.webp": "Renkli küp",
+            "assets/images/objects/t10c_gorilla.webp": "Goril",
+            "assets/images/objects/t10c_skunk.webp": "Kokarca",
+            "assets/images/objects/t10c_mammoth.webp": "Mamut",
+            "assets/images/objects/t10c_stag_beetle.webp": "Geyik böceği",
+            "assets/images/objects/t10c_scarecrow.webp": "Korkuluk",
+            "assets/images/objects/t10c_garden_gnome.webp": "Bahçe cücesi",
+            "assets/images/objects/t10c_raincoat.webp": "Yağmurluk",
+            "assets/images/objects/t10c_bicycle.webp": "Bisiklet",
+            "assets/images/objects/t10c_grapefruit.webp": "Greyfurt"
+          }
+        },
+        {
+          "id": "t10c",
+          "title": "Köşkün Altındaki Bahçe",
+          "asset": "assets/levels/history/level_34.json"
+        },
+        {
+          "id": "t10a_differences",
+          "title": "Mermer Teras",
+          "asset": "assets/levels/history/level_32.json",
+          "kind": "differences",
+          "story": {
+            "intro": "Mermer terasa son kez bak. İki resim, iki an: aralarındaki on farkı bul.",
+            "outro": "Evliya Çelebi'nin anlattığına göre Hezarfen Ahmed Çelebi, IV. Murad zamanında kanat takıp Galata Kulesi'nden Üsküdar'a uçmuş.",
+            "outroTitle": "Mermer Teras",
+            "era": "17. yüzyıl",
+            "builder": "Yaptıran: IV. Murad",
+            "teaser": "Bu terastan görünen bir kuleden, bir adamın kanat takıp uçtuğu anlatılır. Kim?",
+            "more": "Evliya Çelebi'ye göre padişah bu uçuşu sahildeki bir köşkten izlemiş. Olayı ondan başka anlatan yok."
+          },
+          "differences": {
+            "picture": "assets/images/plays/t10a_a.webp",
+            "changed": "assets/images/plays/t10a_b.webp",
+            "areas": [
+              [0.146, 0.292, 0.23, 0.324],
+              [0.42, 0.503, 0.482, 0.543],
+              [0.642, 0.523, 0.694, 0.569],
+              [0.85, 0.606, 1.0, 0.66],
+              [0.254, 0.617, 0.341, 0.694],
+              [0.456, 0.665, 0.59, 0.714],
+              [0.698, 0.705, 0.769, 0.74],
+              [0.227, 0.749, 0.328, 0.795],
+              [0.783, 0.838, 0.858, 0.872],
+              [0.283, 0.882, 0.426, 0.94]
+            ]
           }
         }
       ]

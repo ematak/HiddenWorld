@@ -5,6 +5,8 @@ import 'package:hidden_world/features/economy/domain/ledger_reason.dart';
 import 'package:hidden_world/features/home/presentation/home_screen.dart';
 import 'package:hidden_world/features/journey/application/journey_providers.dart';
 import 'package:hidden_world/features/journey/domain/journey.dart';
+import 'package:hidden_world/features/journey/presentation/map_plate.dart';
+import 'package:hidden_world/features/journey/presentation/place_card.dart';
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level.dart';
@@ -177,8 +179,10 @@ void main() {
     expect(find.text('A'), findsOneWidget);
     // The way on, small under the map.
     expect(find.text('Nesne Bul'), findsOneWidget);
-    expect(find.text('Yıl B'), findsOneWidget);
-    expect(find.text('B'), findsNothing);
+    // Its place by name, on the sign and over the button.
+    expect(find.text('B'), findsNWidgets(2));
+    expect(find.byType(LevelDots), findsOneWidget);
+    expect(find.text('Yıl B'), findsNothing);
     expect(find.text('Yıl C'), findsOneWidget);
     expect(find.text('C'), findsNothing);
   });
@@ -200,27 +204,78 @@ void main() {
     await tester.tap(find.text('A'));
     await tester.pumpAndSettle();
     expect(find.text('Bölüm 1'), findsOneWidget);
-    await tester.tap(find.text('Yeniden Oyna'));
+    await tester.tap(find.byTooltip('Yeniden Oyna'));
     await tester.pumpAndSettle();
     expect(find.text('Bölüm a'), findsOneWidget);
   });
 
-  testWidgets('a place finished in part offers both its levels', (
-    tester,
-  ) async {
+  testWidgets('a place finished in part lists all its levels', (tester) async {
     final half = [
-      landmark('A', ['a', 'b']),
+      landmark('A', ['a', 'b', 'c']),
     ];
     await pump(tester, landmarks: half);
-    await tester.tap(find.text('A'));
+    await tester.tap(find.text('A').first);
     await tester.pumpAndSettle();
+    expect(find.text('Sıradaki'), findsOneWidget);
+    expect(find.byTooltip('Oyna'), findsOneWidget);
+    // The one after the next is there too, but cannot be started.
+    expect(find.text('Bölüm 3'), findsOneWidget);
+    expect(find.text('Kilitli'), findsOneWidget);
+    expect(find.byIcon(Icons.lock_rounded), findsOneWidget);
     // Only what is finished tells its story and can be repeated.
     expect(find.text('Bilgi a'), findsOneWidget);
     expect(find.text('Bilgi b'), findsNothing);
-    expect(find.text('Yeniden Oyna'), findsOneWidget);
+    expect(find.byTooltip('Yeniden Oyna'), findsOneWidget);
     await tester.tap(find.text('Sıradaki Bölüm'));
     await tester.pumpAndSettle();
     expect(find.text('Bölüm b'), findsOneWidget);
+  });
+
+  testWidgets('many levels stay readable on a small phone', (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PlaceCard(
+          title: 'Yer',
+          era: 'Yıl',
+          nextLevel: 'l8',
+          levels: [
+            for (var i = 1; i <= 9; i++)
+              (
+                level: testLevel(id: 'l$i').copyWith(
+                  story: LevelStory(
+                    intro: '',
+                    outro: 'Bilgi $i',
+                    more: 'Fazlası $i',
+                  ),
+                ),
+                number: i,
+                kind: 'Tarihi Mahjong',
+                stars: i < 8 ? 3 : null,
+                tiles: i.isEven ? ['a', 'b', 'c', 'd'] : null,
+              ),
+          ],
+        ),
+      ),
+    );
+    await tester.pump();
+    // As large as it was written, and the way on in sight.
+    expect(find.text('Bölüm 8').hitTestable(), findsOneWidget);
+    final name = tester.getRect(find.text('Bölüm 1'));
+    expect(name.height, greaterThan(16));
+    expect(tester.getRect(find.text('Sıradaki Bölüm')).bottom, lessThan(568));
+    // Only the story that was asked for is open.
+    expect(find.textContaining('Bilgi '), findsNothing);
+    await tester.ensureVisible(find.text('Bölüm 5'));
+    await tester.tap(find.text('Bölüm 5'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Bilgi '), findsOneWidget);
+    expect(find.text('Fazlası 5').hitTestable(), findsOneWidget);
+    await tester.tap(find.text('Bölüm 5'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Bilgi '), findsNothing);
   });
 
   testWidgets('a locked place says so, the next one opens its level', (
@@ -230,7 +285,7 @@ void main() {
     await tester.tap(find.text('Yıl C'));
     await tester.pumpAndSettle();
     expect(find.textContaining('önce sıradaki yeri'), findsOneWidget);
-    await tester.tap(find.text('Yıl B'));
+    await tester.tap(find.text('B').first);
     await tester.pumpAndSettle();
     expect(find.text('Bölüm b'), findsOneWidget);
   });

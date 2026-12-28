@@ -92,11 +92,18 @@ _LevelEntry _$LevelEntryFromJson(Map<String, dynamic> json) =>
           (v) =>
               v == null ? null : LevelStory.fromJson(v as Map<String, dynamic>),
         ),
+        picture: $checkedConvert('picture', (v) => v as String?),
         differences: $checkedConvert(
           'differences',
           (v) => v == null
               ? null
               : DifferencePictures.fromJson(v as Map<String, dynamic>),
+        ),
+        tiles: $checkedConvert(
+          'tiles',
+          (v) => (v as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(k, e as String),
+          ),
         ),
       );
       return val;
@@ -111,7 +118,9 @@ Map<String, dynamic> _$LevelEntryToJson(_LevelEntry instance) =>
       'mirror': instance.mirror,
       'kind': _$LevelKindEnumMap[instance.kind]!,
       'story': instance.story?.toJson(),
+      'picture': instance.picture,
       'differences': instance.differences?.toJson(),
+      'tiles': instance.tiles,
     };
 
 const _$LevelKindEnumMap = {

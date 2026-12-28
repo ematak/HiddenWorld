@@ -1,65 +1,74 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/retry_policies.dart';
 import '../../gameplay/application/scene_image_provider.dart';
+import '../../level/application/level_providers.dart';
 
-/// The old things on the tiles, by the names of their pictures.
-const Map<String, String> relics = {
-  'iznik_plate': 'İznik tabağı',
-  'copper_ewer': 'Bakır ibrik',
-  'gold_coin': 'Bizans altını',
-  'astrolabe': 'Usturlap',
-  'amphora': 'Amfora',
-  'mosque_lamp': 'Cam kandil',
-  'iron_key': 'Demir anahtar',
-  'turban_jewel': 'Zümrüt sorguç',
-  'sealed_scroll': 'Mühürlü ferman',
-  'brass_bell': 'Pirinç çan',
-  'pearl_box': 'Sedef kutu',
-  'coffee_pot': 'Bakır cezve',
-  'marble_capital': 'Mermer sütun başlığı',
-  'leather_book': 'Deri ciltli kitap',
-  'hourglass': 'Kum saati',
-  'medusa': 'Medusa madalyonu',
-  'fez': 'Fes',
-  'coffee_cup': 'Kahve fincanı',
-  'oud': 'Ut',
-  'dagger': 'Hançer',
-  'prayer_beads': 'Kehribar tespih',
-  'carpet': 'Halı',
-  'gold_crown': 'Bizans tacı',
-  'telescope': 'Dürbün',
-  'dove_mosaic': 'Güvercin mozaiği',
-  'galley': 'Kadırga',
-  'hand_mirror': 'Gümüş ayna',
-  'inkwell': 'Hokka ve tüy kalem',
-  'star_tile': 'Yıldız çini',
-  'glass_lantern': 'Cam fener',
-  'glass_bottle': 'Gülsuyu şişesi',
-  'helmet': 'Miğfer',
-};
-
-/// The pictures of the tile game, ready to draw.
+/// The pictures of the tile game, ready to draw: [pictures] are the things
+/// on the tiles, and [names] what they are called, both by asset path. The
+/// tiles lie as [board] says.
 typedef RelicArt = ({
   ui.Image chest,
   ui.Image shelf,
   Map<String, ui.Image> pictures,
+  Map<String, String> names,
+  int board,
 });
 
+/// The art of the tile level with the given id, which has tiles of its own.
 /// Decoded once for a game, freed with it.
-final relicArtProvider = FutureProvider.autoDispose<RelicArt>((ref) async {
+final relicArtProvider = FutureProvider.autoDispose.family<RelicArt, String>((
+  ref,
+  levelId,
+) async {
+  final catalog = await ref.watch(levelCatalogProvider.future);
+  return _load(
+    ref,
+    catalog.levelById(levelId)!.tiles!,
+    catalog.turnOf(levelId),
+  );
+}, retry: noRetry);
+
+/// Kinds of tiles in a game.
+const int _kinds = 32;
+
+/// The art of a game with tiles from all the tile levels, mixed by the given
+/// number, on another board each time.
+final mixedRelicArtProvider = FutureProvider.autoDispose.family<RelicArt, int>((
+  ref,
+  mix,
+) async {
+  final catalog = await ref.watch(levelCatalogProvider.future);
+  // One of each name: two different keys would look like a pair.
+  final byName = {
+    for (final world in catalog.worlds)
+      for (final level in world.levels)
+        for (final MapEntry(key: picture, value: name)
+            in (level.tiles ?? const {}).entries)
+          name: picture,
+  };
+  final names = byName.keys.toList()..shuffle(math.Random(mix));
+  return _load(ref, {
+    for (final name in names.take(_kinds)) byName[name]!: name,
+  }, mix);
+}, retry: noRetry);
+
+Future<RelicArt> _load(Ref ref, Map<String, String> names, int board) async {
   const folder = 'assets/images/plays';
   final images = await Future.wait([
     ref.watch(sceneImageProvider('$folder/chest.webp').future),
     ref.watch(sceneImageProvider('$folder/shelf.webp').future),
-    for (final kind in relics.keys)
-      ref.watch(sceneImageProvider('$folder/$kind.webp').future),
+    for (final picture in names.keys)
+      ref.watch(sceneImageProvider(picture).future),
   ]);
   return (
     chest: images[0],
     shelf: images[1],
-    pictures: Map.fromIterables(relics.keys, images.skip(2)),
+    pictures: Map.fromIterables(names.keys, images.skip(2)),
+    names: names,
+    board: board,
   );
-}, retry: noRetry);
+}

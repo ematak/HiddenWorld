@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/features/gameplay/presentation/widgets/level_complete_overlay.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
@@ -24,6 +25,9 @@ class _OneLevel implements LevelRepository {
 }
 
 void main() {
+  // Each test loads the shipped files in its own fake time.
+  setUp(rootBundle.clear);
+
   const story = LevelStory(
     intro: 'Burası eski bir meydan.',
     outro: 'Taş çok uzaktan geldi.',
@@ -99,8 +103,8 @@ void main() {
     await pumpFrames(tester);
     expect(find.text('Sıradaki durak'), findsOneWidget);
     expect(find.text('MS 390'), findsOneWidget);
-    // The way on is the map.
-    expect(find.text('Sonraki Bölüm'), findsNothing);
+    // On to it at once, or to the map.
+    expect(find.text('Sonraki Bölüm'), findsOneWidget);
     expect(find.text('Haritaya Dön'), findsOneWidget);
     expect(find.text(story.teaser!), findsOneWidget);
     // Its name stays a surprise.

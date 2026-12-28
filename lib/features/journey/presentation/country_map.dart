@@ -63,7 +63,7 @@ class CountryMapView extends ConsumerWidget {
               detail: Text(
                 state == LandmarkState.coming
                     ? 'Yakında'
-                    : '${city.foundCount(finished)} / '
+                    : '${city.doneCount(finished)} / '
                           '${city.landmarks.length} yer',
                 style: gameLettering(12, color: GameArt.gold),
               ),

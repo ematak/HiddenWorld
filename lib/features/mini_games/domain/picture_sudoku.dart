@@ -89,9 +89,9 @@ class PictureSudoku {
 
   static Prize prizeFor(int stars) => Prize(
     gold: switch (stars) {
-      3 => 120,
-      2 => 90,
-      _ => 60,
+      3 => 180,
+      2 => 135,
+      _ => 90,
     },
   );
 

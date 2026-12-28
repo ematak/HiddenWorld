@@ -69,6 +69,10 @@ class DifferencesGame {
     return (next: _with(misses: misses + 1), hit: null);
   }
 
+  /// Nothing found for too long: it costs a life, like a wrong tap.
+  DifferencesGame lapse() =>
+      isDone || isLost ? this : _with(misses: misses + 1);
+
   /// Goes on with one more life.
   DifferencesGame revive() => isLost ? _with(extraLives: extraLives + 1) : this;
 

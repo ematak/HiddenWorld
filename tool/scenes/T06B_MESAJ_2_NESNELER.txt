@@ -1,0 +1,45 @@
+T06B FULL
+
+Edit the T06B EMPTY picture you just drew (the last, richer one), never a new drawing: the domes, the columns, the marble walls, the gallery, the grille, the camera, the light and everything else stay exactly as they are, pixel for pixel. Hide these 25 objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the same color and the same brightness as what is right around it. Cloth, paper, carpets, leather, wood or stone cover about a third of EVERY object. No object stands free on top of something, none lies open on the bare floor. A player who looks at the whole picture sees only the great room and its library; only when searching place by place does the player find the objects.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5 (right). Each object is in its own place:
+1. golden brass celestial globe with rings - row 3, place 4, foot of the golden grille: standing in front of it, the same dull gold
+2. door knocker of bronze, a plain ring - row 3, place 5, dark carved screen: hanging on its frame, dark brown
+3. large green sash of silk - row 3, place 2, railing of the platform: hanging over it, dull green, long fringes
+4. white turban on its round cap - row 4, place 1, cushions on the platform: lying between them, cream white
+5. brazier of copper on three feet - row 3, place 3, corner of the platform beside the steps: dull brown, low and wide, domed lid
+6. old candlestick of brass, without a candle - row 3, place 3, dark door at the back: standing beside its frame, dull gold
+7. quill pen, a long feather - row 4, place 2, stacks of cream paper on the desk: stuck between two sheets, cream and grey
+8. inkwell of brown glazed clay - row 4, place 2, leather folders on the desk: standing behind them, dark brown
+9. reed pen, cut at a slant - row 4, place 1, folded green cloth on the desk: lying in a fold, light brown
+10. ostrich egg - row 4, place 1, pieces of carved marble at the foot of the column: lying between two pieces, cream white like the marble
+11. sundial, a small plain marble plate with a metal pointer - row 4, place 2, carved marble slab: leaning against it, the same grey, only plain lines
+12. stick of sealing wax - row 4, place 2, red cloth on the desk: lying at its edge, dull dark red
+13. bookmark with a long tassel - row 5, place 2, front end of the desk: hanging down from a folder, dull red silk
+14. astrolabe of brass - row 4, place 4, open chest: standing between the rolls of paper, dull gold brown, only lines and rings
+15. leather book cover with a pressed golden flower - row 4, place 5, open shelves: standing among the folders, red brown
+16. rolled parchment with a wax seal ribbon - row 4, place 4, rolls in the chest at its left end: one roll with a dull green ribbon
+17. silver hand mirror - row 4, place 4, inlaid shutter leaning at the chest: in front of it, dull grey, oval, carved rim
+18. folded kaftan with a flower pattern - row 4, place 4, pile of rolled carpets: lying between two rolls, dull red and gold, one sleeve hanging out
+19. small round floor cushion of leather - row 4, place 5, cushions beside the carpets: behind the olive one, dull brown, stitched star of seams
+20. small tabby kitten - row 4, place 5, carpets at the right end of the pile: sleeping on a roll, grey brown stripes
+21. old iron hinge, long with a leaf shaped end - row 5, place 5, coil of rope at the right: lying in the coil, dark rusty brown
+22. fireplace bellows of wood and leather - row 5, place 4, right edge of the front carpet: under the turned corner, dull brown
+23. small booklet of gold leaf - row 5, place 3, blank sheets on the front carpet: between two sheets, one dull gold leaf sticking out
+24. candle scissors with a small box on the blade - row 5, place 4, wood shavings beside the carpet: lying in them, dull brass
+25. small folded kilim with stripes - row 5, place 2, front carpet, left half: lying in its deep fold, dull red, ochre and blue stripes
+
+SIZE
+Every object about 1/13 of the picture's width; the long ones about 1/9 long. Those high up or far back keep these sizes too, so they can be seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by side; at least 1/8 of the picture's width between any two. Nothing else in the picture is of the same kind.
+- Not invisible: about two thirds of each object can be seen, and its shape can be recognized when one looks right at it. Its own details are sharp and few, never smeared. No object is at the same time small, flat and of the color of its ground.
+- No object in a black shadow: each one gets enough light to be seen on a small phone in daylight.
+- No bright or pure colors on any object, no glow, no outline, no spotlight, no clear space around an object.
+- They lie in the scene's light, with real shadows. Everything looks real.
+- No people, no animals except one in the list, no writing, no letters, no numbers, no religious symbols on the objects.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp everywhere. Before you finish, look at the picture as a whole: any object that catches the eye at once is wrong; dull its color or let more of what lies around cover it. Then go through the 25 lines and count each object: exactly one, and none is missing.

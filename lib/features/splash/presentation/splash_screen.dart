@@ -51,7 +51,7 @@ const List<String> menuArt = [
 const List<String> splashTips = [
   'İki parmağınla sahneyi yakınlaştırabilirsin.',
   'Takıldığında büyüteç sana bir ipucu gösterir.',
-  'Art arda hızlı bul, kombo puanın katlansın!',
+  'Art arda hızlı bul, kombo yakala!',
   'Her gün uğra, günlük ödülünü kap.',
   'Her 5. bölüm Zorlu, her 10. bölüm Usta!',
   'Altının mı bitti? Mağazada reklam izle, altın kazan.',
@@ -285,10 +285,16 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                                       ),
                                       child: Image.asset(
                                         GameArt.logo,
+                                        // Wide screens: room for the bar.
+                                        height: math.min(
+                                          MediaQuery.sizeOf(context).height *
+                                              0.36,
+                                          420,
+                                        ),
                                         filterQuality: FilterQuality.medium,
-                                        semanticLabel: 'Gizli Dünya',
+                                        semanticLabel: 'Kayıp Eser',
                                         errorBuilder: (_, _, _) => Text(
-                                          'Gizli Dünya',
+                                          'Kayıp Eser',
                                           style: gameLettering(40),
                                         ),
                                       ),

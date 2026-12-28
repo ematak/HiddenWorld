@@ -144,5 +144,5 @@ class WordPuzzle {
   }
 
   /// The reward for [right] words of a round.
-  static Prize prizeFor(int right) => Prize(gold: 30 + 10 * right);
+  static Prize prizeFor(int right) => Prize(gold: 45 + 15 * right);
 }

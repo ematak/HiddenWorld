@@ -4,12 +4,12 @@
   "worldId": "history",
   "title": "Medusa Başları",
   "scene": {
-    "asset": "assets/images/scenes/history/level_03.jpg",
+    "asset": "assets/images/scenes/history/level_03.webp",
     "width": 1530,
     "height": 2720
   },
   "story": {
-    "intro": "Sarnıcın en uzak köşesinde iki dev taş yüz sütunları sırtında taşıyor. Efsaneye göre Medusa'nın gözüne bakan taşa dönermiş.",
+    "intro": "Meydanın altındaki eski sarnıca indin. İki dev taş yüz sütunları sırtında taşıyor. Efsaneye göre Medusa'nın gözüne bakan taşa dönermiş.",
     "outro": "Başlardan biri yan, biri baş aşağı. Nedeni kesin bilinmiyor; eski bir Roma yapısından getirildikleri düşünülüyor.",
     "outroTitle": "Medusa Başları",
     "era": "6. yüzyıl",
@@ -27,7 +27,7 @@
       "name": "İpli kukla",
       "icon": "assets/images/objects/t02b_marionette.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_marionette.png",
+        "asset": "assets/images/sprites/t02b_marionette.webp",
         "left": 0.436601,
         "top": 0.067647,
         "width": 0.085621,
@@ -142,7 +142,7 @@
       "name": "Fil",
       "icon": "assets/images/objects/t02b_stone_elephant.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_stone_elephant.png",
+        "asset": "assets/images/sprites/t02b_stone_elephant.webp",
         "left": 0.739869,
         "top": 0.21875,
         "width": 0.047059,
@@ -241,7 +241,7 @@
       "name": "Hasır sepet",
       "icon": "assets/images/objects/t02b_wicker_basket.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_wicker_basket.png",
+        "asset": "assets/images/sprites/t02b_wicker_basket.webp",
         "left": 0.056209,
         "top": 0.227941,
         "width": 0.098039,
@@ -336,7 +336,7 @@
       "name": "Deri top",
       "icon": "assets/images/objects/t02b_leather_football.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_leather_football.png",
+        "asset": "assets/images/sprites/t02b_leather_football.webp",
         "left": 0.888889,
         "top": 0.476471,
         "width": 0.077778,
@@ -443,7 +443,7 @@
       "name": "Karga",
       "icon": "assets/images/objects/t02b_black_raven.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_black_raven.png",
+        "asset": "assets/images/sprites/t02b_black_raven.webp",
         "left": 0.123529,
         "top": 0.447059,
         "width": 0.066013,
@@ -562,7 +562,7 @@
       "name": "Eski ütü",
       "icon": "assets/images/objects/t02b_clothes_iron.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_clothes_iron.png",
+        "asset": "assets/images/sprites/t02b_clothes_iron.webp",
         "left": 0.515686,
         "top": 0.466176,
         "width": 0.043137,
@@ -637,7 +637,7 @@
       "name": "Bale ayakkabısı",
       "icon": "assets/images/objects/t02b_ballet_shoe.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_ballet_shoe.png",
+        "asset": "assets/images/sprites/t02b_ballet_shoe.webp",
         "left": 0.006536,
         "top": 0.571691,
         "width": 0.06732,
@@ -740,7 +740,7 @@
       "name": "Ahtapot",
       "icon": "assets/images/objects/t02b_grey_octopus.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_grey_octopus.png",
+        "asset": "assets/images/sprites/t02b_grey_octopus.webp",
         "left": 0.718301,
         "top": 0.559191,
         "width": 0.096732,
@@ -859,7 +859,7 @@
       "name": "Boks eldiveni",
       "icon": "assets/images/objects/t02b_boxing_glove.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_boxing_glove.png",
+        "asset": "assets/images/sprites/t02b_boxing_glove.webp",
         "left": 0.873856,
         "top": 0.588971,
         "width": 0.055556,
@@ -970,7 +970,7 @@
       "name": "Çapa",
       "icon": "assets/images/objects/t02b_rusty_anchor.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_rusty_anchor.png",
+        "asset": "assets/images/sprites/t02b_rusty_anchor.webp",
         "left": 0.642484,
         "top": 0.680882,
         "width": 0.087582,
@@ -1073,7 +1073,7 @@
       "name": "Su aygırı",
       "icon": "assets/images/objects/t02b_stone_hippo.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_stone_hippo.png",
+        "asset": "assets/images/sprites/t02b_stone_hippo.webp",
         "left": 0.687582,
         "top": 0.717279,
         "width": 0.133333,
@@ -1216,7 +1216,7 @@
       "name": "Enginar",
       "icon": "assets/images/objects/t02b_artichoke.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_artichoke.png",
+        "asset": "assets/images/sprites/t02b_artichoke.webp",
         "left": 0.905229,
         "top": 0.716544,
         "width": 0.094771,
@@ -1359,7 +1359,7 @@
       "name": "Dürbün",
       "icon": "assets/images/objects/t02b_binoculars.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_binoculars.png",
+        "asset": "assets/images/sprites/t02b_binoculars.webp",
         "left": 0.15817,
         "top": 0.811029,
         "width": 0.236601,
@@ -1474,7 +1474,7 @@
       "name": "Dinozor",
       "icon": "assets/images/objects/t02b_toy_dinosaur.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_toy_dinosaur.png",
+        "asset": "assets/images/sprites/t02b_toy_dinosaur.webp",
         "left": 0.815033,
         "top": 0.672426,
         "width": 0.163399,
@@ -1617,7 +1617,7 @@
       "name": "Tahta ayakkabı",
       "icon": "assets/images/objects/t02b_wooden_clog.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_wooden_clog.png",
+        "asset": "assets/images/sprites/t02b_wooden_clog.webp",
         "left": 0.0,
         "top": 0.836029,
         "width": 0.14183,
@@ -1732,7 +1732,7 @@
       "name": "Yün yumağı",
       "icon": "assets/images/objects/t02b_wool_ball.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_wool_ball.png",
+        "asset": "assets/images/sprites/t02b_wool_ball.webp",
         "left": 0.611765,
         "top": 0.208456,
         "width": 0.041176,
@@ -1855,7 +1855,7 @@
       "name": "Askı",
       "icon": "assets/images/objects/t02b_coat_hanger.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_coat_hanger.png",
+        "asset": "assets/images/sprites/t02b_coat_hanger.webp",
         "left": 0.501961,
         "top": 0.252574,
         "width": 0.095425,
@@ -1922,7 +1922,7 @@
       "name": "Mızıka",
       "icon": "assets/images/objects/t02b_harmonica.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_harmonica.png",
+        "asset": "assets/images/sprites/t02b_harmonica.webp",
         "left": 0.384314,
         "top": 0.326103,
         "width": 0.06732,
@@ -2033,7 +2033,7 @@
       "name": "Tırtıl",
       "icon": "assets/images/objects/t02b_green_caterpillar.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_green_caterpillar.png",
+        "asset": "assets/images/sprites/t02b_green_caterpillar.webp",
         "left": 0.140523,
         "top": 0.340441,
         "width": 0.054902,
@@ -2144,7 +2144,7 @@
       "name": "Elma",
       "icon": "assets/images/objects/t02b_red_apple.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_red_apple.png",
+        "asset": "assets/images/sprites/t02b_red_apple.webp",
         "left": 0.603268,
         "top": 0.730882,
         "width": 0.066013,
@@ -2263,7 +2263,7 @@
       "name": "Havuç",
       "icon": "assets/images/objects/t02b_carrot.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_carrot.png",
+        "asset": "assets/images/sprites/t02b_carrot.webp",
         "left": 0.570588,
         "top": 0.521324,
         "width": 0.091503,
@@ -2362,7 +2362,7 @@
       "name": "Japon balığı",
       "icon": "assets/images/objects/t02b_goldfish.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_goldfish.png",
+        "asset": "assets/images/sprites/t02b_goldfish.webp",
         "left": 0.395425,
         "top": 0.771324,
         "width": 0.138562,
@@ -2477,7 +2477,7 @@
       "name": "Ceviz",
       "icon": "assets/images/objects/t02b_walnut.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_walnut.png",
+        "asset": "assets/images/sprites/t02b_walnut.webp",
         "left": 0.118954,
         "top": 0.781985,
         "width": 0.054248,
@@ -2580,7 +2580,7 @@
       "name": "Tuzlu kraker",
       "icon": "assets/images/objects/t02b_pretzel.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_pretzel.png",
+        "asset": "assets/images/sprites/t02b_pretzel.webp",
         "left": 0.475163,
         "top": 0.862132,
         "width": 0.10719,
@@ -2723,7 +2723,7 @@
       "name": "Gri fare",
       "icon": "assets/images/objects/t02b_grey_mouse.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02b_grey_mouse.png",
+        "asset": "assets/images/sprites/t02b_grey_mouse.webp",
         "left": 0.829412,
         "top": 0.766176,
         "width": 0.147712,

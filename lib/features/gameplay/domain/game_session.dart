@@ -15,7 +15,6 @@ final class ObjectFound extends TapOutcome {
     this.object, {
     required this.completesLevel,
     this.combo = 1,
-    this.points = 0,
     this.timeBonus = Duration.zero,
   });
 
@@ -24,9 +23,6 @@ final class ObjectFound extends TapOutcome {
 
   /// Place of this find in the current combo: 1 for a find on its own.
   final int combo;
-
-  /// Points the find scored.
-  final int points;
 
   /// Time added to the clock by the find.
   final Duration timeBonus;
@@ -72,7 +68,6 @@ class GameSession {
     bool paused = false,
   }) : _hitTester = SceneHitTester(level),
        foundIds = const {},
-       score = 0,
        combo = 0,
        bestCombo = 0,
        lastFindAt = null,
@@ -95,7 +90,6 @@ class GameSession {
     required this.missPenalty,
     required this.comboRules,
     required this.foundIds,
-    required this.score,
     required this.combo,
     required this.bestCombo,
     required this.lastFindAt,
@@ -127,9 +121,6 @@ class GameSession {
   final ComboRules comboRules;
 
   final Set<String> foundIds;
-
-  /// Points scored so far; finds in a combo score more.
-  final int score;
 
   /// Length of the running combo; 0 after a miss.
   final int combo;
@@ -294,16 +285,12 @@ class GameSession {
       final last = live.lastFindAt;
       final chained = last != null && now - last <= comboRules.window;
       final combo = chained ? live.combo + 1 : 1;
-      final points =
-          comboRules.pointsPerFind *
-          math.min<int>(combo, comboRules.maxMultiplier);
       final bonus = chained && timeLimit != null && !completes
           ? comboRules.timeBonusPerCombo
           : Duration.zero;
       final next = live._copy(
         foundIds: found,
         endedAt: completes ? at : null,
-        score: score + points,
         combo: combo,
         bestCombo: math.max(bestCombo, combo),
         lastFindAt: now,
@@ -314,7 +301,6 @@ class GameSession {
         newObject,
         completesLevel: completes,
         combo: combo,
-        points: points,
         timeBonus: bonus,
       );
       return (next, outcome);
@@ -343,7 +329,6 @@ class GameSession {
       missPenalty: missPenalty,
       comboRules: comboRules,
       foundIds: foundIds,
-      score: score,
       combo: combo,
       bestCombo: bestCombo,
       lastFindAt: lastFindAt,
@@ -365,7 +350,6 @@ class GameSession {
 
   GameSession _copy({
     Set<String>? foundIds,
-    int? score,
     int? combo,
     int? bestCombo,
     Duration? lastFindAt,
@@ -387,7 +371,6 @@ class GameSession {
     missPenalty: missPenalty,
     comboRules: comboRules,
     foundIds: foundIds ?? this.foundIds,
-    score: score ?? this.score,
     combo: combo ?? this.combo,
     bestCombo: bestCombo ?? this.bestCombo,
     lastFindAt: lastFindAt ?? this.lastFindAt,

@@ -1,0 +1,11 @@
+Edit the attached photo to make the second picture of a "spot the difference" game. Keep the same camera, framing, tall 9:16 size, light and every other detail and object exactly as they are, pixel for pixel. Make only these 7 changes. Each must be plain to see on a phone once the two pictures are compared, never a tiny detail or a faint change of shade, and each must look like a real part of the photo, with the same light and shadows. The changes lie far from each other; change nothing else near them:
+
+1. The dark round medallion with the golden star, in the painted wall to the right above the middle arch, has a deep red ground instead of the dark one.
+2. The wide blue painted band with flowers round the top of the big left column has a deep red ground instead of the blue one.
+3. The striped beige towel hanging on the scaffold, at the lower left of it, is plain dark red.
+4. The wooden mallet lying on the boards in the middle of the floor is gone; the boards stay.
+5. The blue hyacinth on the coil of rope at the lower right is gone; the rope stays.
+6. The pair of brass compasses lying on the carpet is gone; the carpet pattern goes on there.
+7. The red carnation lying on the carpet at the lower left is bright yellow.
+
+No writing, no people, no border. Output one single full picture, not a comparison, in the highest resolution, sharp everywhere.

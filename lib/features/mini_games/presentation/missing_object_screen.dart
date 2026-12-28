@@ -144,7 +144,7 @@ class _MissingObjectScreenState extends ConsumerState<MissingObjectScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final pool = ref.watch(objectPicturesProvider).value;
+    final pool = ref.watch(todayPicturesProvider).value;
     if (_question == null && pool != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _question == null) _start(pool);

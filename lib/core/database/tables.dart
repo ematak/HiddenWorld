@@ -17,8 +17,8 @@ class LevelProgressTable extends Table {
   IntColumn get bestStars => integer().check(bestStars.isBetweenValues(1, 3))();
   IntColumn get bestTimeMs => integer().nullable()();
 
-  /// The play's points (added in schema v3; null for levels finished
-  /// before).
+  /// Points of the plays (added in schema v3). The game has none any more;
+  /// the column stays so that saved games need no migration.
   IntColumn get bestScore => integer().nullable()();
   IntColumn get completions =>
       // ignore: recursive_getters

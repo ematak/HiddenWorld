@@ -28,8 +28,8 @@ research-portal.st-andrews.ac.uk ("By Scottish Munificence")
 Kesin değil, karta yazılmadı: yangının yılı, "Sipahi Çarşısı" adı, çininin
 fiyatının padişahça sabitlenmesi.
 
-## İkinci listeler ve öteki oyunların bilgileri
-t04a2 ve t04b2 metinleri `levels_drawn.json`, öteki oyunlarınki `visits.json`
+## Öteki sahneler ve öteki oyunların bilgileri
+t04c (Bakırcılar Köşesi) ve t04d (Çömlek Atölyesi) metinleri `levels_drawn.json`, öteki oyunlarınki `visits.json`
 içindedir. Kaynaklar (arama özetinden okundu):
 en.wikipedia.org/wiki/Sedefkar_Mehmed_Agha ·
 dailysabah.com (31.12.2016, Sedefkar Mehmet Agha) · archnet.org/sites/2026 ·

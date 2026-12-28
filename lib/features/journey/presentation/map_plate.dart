@@ -110,6 +110,39 @@ class MapPlate extends StatelessWidget {
   }
 }
 
+/// The levels of a place, a dot each: gold once finished.
+class LevelDots extends StatelessWidget {
+  const LevelDots({super.key, required this.done});
+
+  final List<bool> done;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 2, bottom: 3),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 4,
+      children: [
+        for (final finished in done)
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: finished ? GameArt.gold : const Color(0x59000000),
+              border: Border.all(
+                color: finished
+                    ? const Color(0xFF7A4B12)
+                    : const Color(0xCCFFFFFF),
+                width: 1.2,
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
 /// Hops gently while active, to call the player.
 class _Hopping extends StatefulWidget {
   const _Hopping({required this.active, required this.child});

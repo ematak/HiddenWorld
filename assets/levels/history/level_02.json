@@ -4,7 +4,7 @@
   "worldId": "history",
   "title": "Yerebatan Sarnıcı",
   "scene": {
-    "asset": "assets/images/scenes/history/level_02.jpg",
+    "asset": "assets/images/scenes/history/level_02.webp",
     "width": 1530,
     "height": 2720
   },
@@ -27,7 +27,7 @@
       "name": "Yeşil papağan",
       "icon": "assets/images/objects/t02a_green_parrot.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_green_parrot.png",
+        "asset": "assets/images/sprites/t02a_green_parrot.webp",
         "left": 0.078431,
         "top": 0.087868,
         "width": 0.09281,
@@ -138,7 +138,7 @@
       "name": "Tiyatro maskesi",
       "icon": "assets/images/objects/t02a_theater_mask.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_theater_mask.png",
+        "asset": "assets/images/sprites/t02a_theater_mask.webp",
         "left": 0.803268,
         "top": 0.186397,
         "width": 0.07451,
@@ -273,7 +273,7 @@
       "name": "Uyuyan tilki",
       "icon": "assets/images/objects/t02a_red_fox.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_red_fox.png",
+        "asset": "assets/images/sprites/t02a_red_fox.webp",
         "left": 0.256209,
         "top": 0.595956,
         "width": 0.116993,
@@ -400,7 +400,7 @@
       "name": "Kurbağa",
       "icon": "assets/images/objects/t02a_green_frog.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_green_frog.png",
+        "asset": "assets/images/sprites/t02a_green_frog.webp",
         "left": 0.884314,
         "top": 0.895956,
         "width": 0.103268,
@@ -519,7 +519,7 @@
       "name": "Sazan balığı",
       "icon": "assets/images/objects/t02a_carp.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_carp.png",
+        "asset": "assets/images/sprites/t02a_carp.webp",
         "left": 0.455556,
         "top": 0.680515,
         "width": 0.110458,
@@ -646,7 +646,7 @@
       "name": "Demir miğfer",
       "icon": "assets/images/objects/t02a_iron_helmet.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_iron_helmet.png",
+        "asset": "assets/images/sprites/t02a_iron_helmet.webp",
         "left": 0.024183,
         "top": 0.563971,
         "width": 0.062745,
@@ -749,7 +749,7 @@
       "name": "Bez bebek",
       "icon": "assets/images/objects/t02a_rag_doll.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_rag_doll.png",
+        "asset": "assets/images/sprites/t02a_rag_doll.webp",
         "left": 0.055556,
         "top": 0.644485,
         "width": 0.112418,
@@ -876,7 +876,7 @@
       "name": "Deri sandalet",
       "icon": "assets/images/objects/t02a_leather_sandal.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_leather_sandal.png",
+        "asset": "assets/images/sprites/t02a_leather_sandal.webp",
         "left": 0.860784,
         "top": 0.721691,
         "width": 0.108497,
@@ -999,7 +999,7 @@
       "name": "Mermer el",
       "icon": "assets/images/objects/t02a_marble_hand.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_marble_hand.png",
+        "asset": "assets/images/sprites/t02a_marble_hand.webp",
         "left": 0.159477,
         "top": 0.838971,
         "width": 0.169935,
@@ -1134,7 +1134,7 @@
       "name": "Kuğu",
       "icon": "assets/images/objects/t02a_white_swan.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_white_swan.png",
+        "asset": "assets/images/sprites/t02a_white_swan.webp",
         "left": 0.3,
         "top": 0.739338,
         "width": 0.085621,
@@ -1245,7 +1245,7 @@
       "name": "Denizyıldızı",
       "icon": "assets/images/objects/t02a_starfish.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_starfish.png",
+        "asset": "assets/images/sprites/t02a_starfish.webp",
         "left": 0.775817,
         "top": 0.828676,
         "width": 0.088235,
@@ -1320,7 +1320,7 @@
       "name": "Armut",
       "icon": "assets/images/objects/t02a_green_pear.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_green_pear.png",
+        "asset": "assets/images/sprites/t02a_green_pear.webp",
         "left": 0.037908,
         "top": 0.915074,
         "width": 0.103922,
@@ -1459,7 +1459,7 @@
       "name": "Kandil",
       "icon": "assets/images/objects/t02a_clay_oil_lamp.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_clay_oil_lamp.png",
+        "asset": "assets/images/sprites/t02a_clay_oil_lamp.webp",
         "left": 0.437908,
         "top": 0.910662,
         "width": 0.113725,
@@ -1578,7 +1578,7 @@
       "name": "Sapan",
       "icon": "assets/images/objects/t02a_slingshot.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_slingshot.png",
+        "asset": "assets/images/sprites/t02a_slingshot.webp",
         "left": 0.662092,
         "top": 0.902206,
         "width": 0.175817,
@@ -1693,7 +1693,7 @@
       "name": "Ekmek",
       "icon": "assets/images/objects/t02a_bread_loaf.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_bread_loaf.png",
+        "asset": "assets/images/sprites/t02a_bread_loaf.webp",
         "left": 0.908497,
         "top": 0.772794,
         "width": 0.091503,
@@ -1808,7 +1808,7 @@
       "name": "Yarasa",
       "icon": "assets/images/objects/t02a_brown_bat.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_brown_bat.png",
+        "asset": "assets/images/sprites/t02a_brown_bat.webp",
         "left": 0.479739,
         "top": 0.163235,
         "width": 0.043137,
@@ -1895,7 +1895,7 @@
       "name": "Denizatı",
       "icon": "assets/images/objects/t02a_stone_seahorse.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_stone_seahorse.png",
+        "asset": "assets/images/sprites/t02a_stone_seahorse.webp",
         "left": 0.279739,
         "top": 0.3,
         "width": 0.045752,
@@ -2006,7 +2006,7 @@
       "name": "Eski makas",
       "icon": "assets/images/objects/t02a_iron_scissors.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_iron_scissors.png",
+        "asset": "assets/images/sprites/t02a_iron_scissors.webp",
         "left": 0.443137,
         "top": 0.279044,
         "width": 0.060131,
@@ -2101,7 +2101,7 @@
       "name": "Kırmızı çorap",
       "icon": "assets/images/objects/t02a_wool_sock.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_wool_sock.png",
+        "asset": "assets/images/sprites/t02a_wool_sock.webp",
         "left": 0.853595,
         "top": 0.088971,
         "width": 0.057516,
@@ -2236,7 +2236,7 @@
       "name": "Yengeç",
       "icon": "assets/images/objects/t02a_red_crab.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_red_crab.png",
+        "asset": "assets/images/sprites/t02a_red_crab.webp",
         "left": 0.616993,
         "top": 0.693015,
         "width": 0.108497,
@@ -2371,7 +2371,7 @@
       "name": "Pirinç kadeh",
       "icon": "assets/images/objects/t02a_brass_goblet.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_brass_goblet.png",
+        "asset": "assets/images/sprites/t02a_brass_goblet.webp",
         "left": 0.710458,
         "top": 0.637868,
         "width": 0.054902,
@@ -2478,7 +2478,7 @@
       "name": "Yelkenli",
       "icon": "assets/images/objects/t02a_toy_sailboat.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_toy_sailboat.png",
+        "asset": "assets/images/sprites/t02a_toy_sailboat.webp",
         "left": 0.496078,
         "top": 0.554044,
         "width": 0.056863,
@@ -2561,7 +2561,7 @@
       "name": "Salyangoz",
       "icon": "assets/images/objects/t02a_snail.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_snail.png",
+        "asset": "assets/images/sprites/t02a_snail.webp",
         "left": 0.833333,
         "top": 0.480147,
         "width": 0.052288,
@@ -2660,7 +2660,7 @@
       "name": "Oyun zarı",
       "icon": "assets/images/objects/t02a_white_die.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_white_die.png",
+        "asset": "assets/images/sprites/t02a_white_die.webp",
         "left": 0.620261,
         "top": 0.827941,
         "width": 0.047059,
@@ -2767,7 +2767,7 @@
       "name": "Mantar",
       "icon": "assets/images/objects/t02a_brown_mushroom.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t02a_brown_mushroom.png",
+        "asset": "assets/images/sprites/t02a_brown_mushroom.webp",
         "left": 0.042484,
         "top": 0.758824,
         "width": 0.083007,

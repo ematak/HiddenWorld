@@ -4,7 +4,7 @@
   "worldId": "history",
   "title": "Arasta Çarşısı",
   "scene": {
-    "asset": "assets/images/scenes/history/level_06.jpg",
+    "asset": "assets/images/scenes/history/level_06.webp",
     "width": 1530,
     "height": 2720
   },
@@ -27,7 +27,7 @@
       "name": "Rakun",
       "icon": "assets/images/objects/t04a_raccoon.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_raccoon.png",
+        "asset": "assets/images/sprites/t04a_raccoon.webp",
         "left": 0.837908,
         "top": 0.176838,
         "width": 0.091503,
@@ -138,7 +138,7 @@
       "name": "Leylek",
       "icon": "assets/images/objects/t04a_white_stork.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_white_stork.png",
+        "asset": "assets/images/sprites/t04a_white_stork.webp",
         "left": 0.316993,
         "top": 0.355147,
         "width": 0.081046,
@@ -245,7 +245,7 @@
       "name": "Uçurtma",
       "icon": "assets/images/objects/t04a_paper_kite.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_paper_kite.png",
+        "asset": "assets/images/sprites/t04a_paper_kite.webp",
         "left": 0.728105,
         "top": 0.329412,
         "width": 0.084967,
@@ -332,7 +332,7 @@
       "name": "Salatalık",
       "icon": "assets/images/objects/t04a_cucumber.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_cucumber.png",
+        "asset": "assets/images/sprites/t04a_cucumber.webp",
         "left": 0.643137,
         "top": 0.391176,
         "width": 0.031373,
@@ -451,7 +451,7 @@
       "name": "Yusufçuk",
       "icon": "assets/images/objects/t04a_dragonfly.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_dragonfly.png",
+        "asset": "assets/images/sprites/t04a_dragonfly.webp",
         "left": 0.230065,
         "top": 0.447059,
         "width": 0.075163,
@@ -522,10 +522,10 @@
       "name": "Zürafa",
       "icon": "assets/images/objects/t04a_wooden_giraffe.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_wooden_giraffe.png",
+        "asset": "assets/images/sprites/t04a_wooden_giraffe.webp",
         "left": 0.904575,
         "top": 0.544118,
-        "width": 0.044444,
+        "width": 0.081699,
         "height": 0.084559,
         "layer": 0
       },
@@ -665,7 +665,7 @@
       "name": "Peynir",
       "icon": "assets/images/objects/t04a_cheese.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_cheese.png",
+        "asset": "assets/images/sprites/t04a_cheese.webp",
         "left": 0.140523,
         "top": 0.548897,
         "width": 0.043137,
@@ -756,7 +756,7 @@
       "name": "Tef",
       "icon": "assets/images/objects/t04a_tambourine.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_tambourine.png",
+        "asset": "assets/images/sprites/t04a_tambourine.webp",
         "left": 0.14183,
         "top": 0.599632,
         "width": 0.062092,
@@ -891,7 +891,7 @@
       "name": "Sarımsak",
       "icon": "assets/images/objects/t04a_garlic_braid.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_garlic_braid.png",
+        "asset": "assets/images/sprites/t04a_garlic_braid.webp",
         "left": 0.296732,
         "top": 0.568015,
         "width": 0.036601,
@@ -978,7 +978,7 @@
       "name": "Balkabağı",
       "icon": "assets/images/objects/t04a_pumpkin.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_pumpkin.png",
+        "asset": "assets/images/sprites/t04a_pumpkin.webp",
         "left": 0.45098,
         "top": 0.618382,
         "width": 0.069281,
@@ -1121,7 +1121,7 @@
       "name": "Keçi",
       "icon": "assets/images/objects/t04a_brown_goat.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_brown_goat.png",
+        "asset": "assets/images/sprites/t04a_brown_goat.webp",
         "left": 0.702614,
         "top": 0.580882,
         "width": 0.055556,
@@ -1200,7 +1200,7 @@
       "name": "Gemi dümeni",
       "icon": "assets/images/objects/t04a_ship_wheel.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_ship_wheel.png",
+        "asset": "assets/images/sprites/t04a_ship_wheel.webp",
         "left": 0.869281,
         "top": 0.526103,
         "width": 0.044444,
@@ -1343,7 +1343,7 @@
       "name": "Kunduz",
       "icon": "assets/images/objects/t04a_beaver.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_beaver.png",
+        "asset": "assets/images/sprites/t04a_beaver.webp",
         "left": 0.69281,
         "top": 0.653309,
         "width": 0.105882,
@@ -1458,7 +1458,7 @@
       "name": "Beyzbol sopası",
       "icon": "assets/images/objects/t04a_baseball_bat.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_baseball_bat.png",
+        "asset": "assets/images/sprites/t04a_baseball_bat.webp",
         "left": 0.699346,
         "top": 0.690441,
         "width": 0.169281,
@@ -1593,7 +1593,7 @@
       "name": "Mirket",
       "icon": "assets/images/objects/t04a_meerkat.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_meerkat.png",
+        "asset": "assets/images/sprites/t04a_meerkat.webp",
         "left": 0.857516,
         "top": 0.685662,
         "width": 0.065359,
@@ -1716,7 +1716,7 @@
       "name": "Karpuz",
       "icon": "assets/images/objects/t04a_watermelon.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_watermelon.png",
+        "asset": "assets/images/sprites/t04a_watermelon.webp",
         "left": 0.267974,
         "top": 0.643015,
         "width": 0.076471,
@@ -1827,7 +1827,7 @@
       "name": "Ördek",
       "icon": "assets/images/objects/t04a_brown_duck.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_brown_duck.png",
+        "asset": "assets/images/sprites/t04a_brown_duck.webp",
         "left": 0.004575,
         "top": 0.631618,
         "width": 0.119608,
@@ -1930,7 +1930,7 @@
       "name": "Kurabiye adam",
       "icon": "assets/images/objects/t04a_gingerbread_man.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_gingerbread_man.png",
+        "asset": "assets/images/sprites/t04a_gingerbread_man.webp",
         "left": 0.072549,
         "top": 0.672059,
         "width": 0.065359,
@@ -2013,7 +2013,7 @@
       "name": "Merdane",
       "icon": "assets/images/objects/t04a_rolling_pin.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_rolling_pin.png",
+        "asset": "assets/images/sprites/t04a_rolling_pin.webp",
         "left": 0.135948,
         "top": 0.774265,
         "width": 0.129412,
@@ -2112,7 +2112,7 @@
       "name": "Mısır",
       "icon": "assets/images/objects/t04a_corn_cob.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_corn_cob.png",
+        "asset": "assets/images/sprites/t04a_corn_cob.webp",
         "left": 0.175817,
         "top": 0.8125,
         "width": 0.103922,
@@ -2183,7 +2183,7 @@
       "name": "Timsah",
       "icon": "assets/images/objects/t04a_stone_crocodile.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_stone_crocodile.png",
+        "asset": "assets/images/sprites/t04a_stone_crocodile.webp",
         "left": 0.422222,
         "top": 0.75625,
         "width": 0.114379,
@@ -2298,7 +2298,7 @@
       "name": "Cep saati",
       "icon": "assets/images/objects/t04a_pocket_watch.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_pocket_watch.png",
+        "asset": "assets/images/sprites/t04a_pocket_watch.webp",
         "left": 0.792157,
         "top": 0.793382,
         "width": 0.060784,
@@ -2409,7 +2409,7 @@
       "name": "Uğur böceği",
       "icon": "assets/images/objects/t04a_ladybug.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_ladybug.png",
+        "asset": "assets/images/sprites/t04a_ladybug.webp",
         "left": 0.615686,
         "top": 0.854044,
         "width": 0.073203,
@@ -2520,7 +2520,7 @@
       "name": "Eski telefon",
       "icon": "assets/images/objects/t04a_old_telephone.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_old_telephone.png",
+        "asset": "assets/images/sprites/t04a_old_telephone.webp",
         "left": 0.144444,
         "top": 0.896324,
         "width": 0.169935,
@@ -2663,7 +2663,7 @@
       "name": "Çam kozalağı",
       "icon": "assets/images/objects/t04a_pine_cone.webp",
       "sprite": {
-        "asset": "assets/images/sprites/t04a_pine_cone.png",
+        "asset": "assets/images/sprites/t04a_pine_cone.webp",
         "left": 0.811765,
         "top": 0.887868,
         "width": 0.068627,

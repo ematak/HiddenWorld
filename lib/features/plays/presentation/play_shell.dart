@@ -13,6 +13,8 @@ import '../../audio/domain/sound.dart';
 import '../../audio/presentation/play_music.dart';
 import '../../gameplay/application/scene_image_provider.dart';
 import '../../gameplay/presentation/level_flow.dart';
+import '../../gameplay/presentation/widgets/hint_buying.dart';
+import '../../gameplay/presentation/widgets/hint_nudge.dart';
 import '../../gameplay/presentation/widgets/hud_controls.dart';
 import '../../gameplay/presentation/widgets/level_complete_overlay.dart';
 import '../../gameplay/presentation/widgets/lives_hearts.dart';
@@ -30,6 +32,8 @@ class PlayParts {
     required this.level,
     required this.scene,
     required this.sprites,
+    required this.running,
+    required this.getHint,
     required this.onDone,
     required this.onLost,
   });
@@ -39,6 +43,13 @@ class PlayParts {
   /// The place without its objects, and the picture of each object.
   final ui.Image scene;
   final Map<String, ui.Image> sprites;
+
+  /// It is being played: no card lies over it.
+  final bool running;
+
+  /// Out of hints: offers more, while the play waits. Completes with whether
+  /// the player has one to use now, paid for.
+  final Future<bool> Function() getHint;
 
   /// Finished, with [stars] and [misses].
   final void Function({required int stars, required int misses}) onDone;
@@ -57,6 +68,26 @@ typedef LostWords = ({
   String? icon,
 });
 
+/// A play outside the game's levels, as in the games corner: it takes no step
+/// along the road, and its end is told by whoever asked for it.
+class PlaySpecial {
+  /// Ends with the window of a level, which shows what [pay] paid.
+  const PlaySpecial.paying({
+    required this.level,
+    required Future<LevelReward> Function({required int stars}) this.pay,
+  }) : onEnd = null;
+
+  /// Ends with what [onEnd] shows.
+  const PlaySpecial.ending({
+    required this.level,
+    required void Function({required int stars}) this.onEnd,
+  }) : pay = null;
+
+  final Level level;
+  final Future<LevelReward> Function({required int stars})? pay;
+  final void Function({required int stars})? onEnd;
+}
+
 /// A level of a kind of play other than the search: the place's own opening
 /// card with the [rule], the play, then what is worth knowing.
 class PlayShell extends ConsumerStatefulWidget {
@@ -73,8 +104,12 @@ class PlayShell extends ConsumerStatefulWidget {
       lost: 'Canların bitti. Bölüme baştan başlayabilirsin.',
       icon: null,
     ),
+    this.special,
     required this.builder,
   });
+
+  /// Set for a play outside the game's levels.
+  final PlaySpecial? special;
 
   final String levelId;
   final String rule;
@@ -87,7 +122,13 @@ class PlayShell extends ConsumerStatefulWidget {
 }
 
 class _PlayShellState extends ConsumerState<PlayShell> with LevelFlow {
+  @override
+  bool get isSpecial => widget.special != null;
+
   bool _started = false;
+
+  /// The window with more hints is open.
+  bool _shopping = false;
 
   /// Set while the play is lost.
   VoidCallback? _goOn;
@@ -98,6 +139,16 @@ class _PlayShellState extends ConsumerState<PlayShell> with LevelFlow {
   DateTime? _startedAt;
   ({int misses, Duration elapsed, DateTime completedAt})? _result;
   Future<LevelReward>? _reward;
+
+  Future<bool> _getHint() async {
+    if (_shopping) return false;
+    setState(() => _shopping = true);
+    try {
+      return await getHintFromShop(context, ref, referenceId: widget.levelId);
+    } finally {
+      if (mounted) setState(() => _shopping = false);
+    }
+  }
 
   void _start() => setState(() {
     _started = true;
@@ -133,13 +184,17 @@ class _PlayShellState extends ConsumerState<PlayShell> with LevelFlow {
     ref.read(gameFeedbackProvider).levelComplete();
     final now = ref.read(clockProvider)();
     final elapsed = now.difference(_startedAt!);
-    final reward = finishLevel(
-      level,
-      misses: misses,
-      stars: stars,
-      elapsed: elapsed,
-      completedAt: now,
-    );
+    final special = widget.special;
+    final reward = special == null
+        ? finishLevel(
+            level,
+            misses: misses,
+            stars: stars,
+            elapsed: elapsed,
+            completedAt: now,
+          )
+        : special.pay?.call(stars: stars);
+    special?.onEnd?.call(stars: stars);
     setState(() {
       _result = (misses: misses, elapsed: elapsed, completedAt: now);
       _reward = reward;
@@ -152,7 +207,10 @@ class _PlayShellState extends ConsumerState<PlayShell> with LevelFlow {
     body: PlayMusic(
       music: widget.music,
       child: AsyncValueView<Level>(
-        value: ref.watch(levelProvider(widget.levelId)),
+        value: switch (widget.special) {
+          final special? => AsyncData(special.level),
+          null => ref.watch(levelProvider(widget.levelId)),
+        },
         onRetry: () => ref.invalidate(levelProvider(widget.levelId)),
         data: (level) => AsyncValueView<ui.Image>(
           value: ref.watch(sceneImageProvider(level.scene.asset)),
@@ -188,6 +246,9 @@ class _PlayShellState extends ConsumerState<PlayShell> with LevelFlow {
                 level: level,
                 scene: scene,
                 sprites: sprites,
+                running:
+                    _started && !_shopping && result == null && _goOn == null,
+                getHint: _getHint,
                 onDone: ({required stars, required misses}) =>
                     _done(level, stars: stars, misses: misses),
                 onLost: (goOn) {
@@ -203,20 +264,31 @@ class _PlayShellState extends ConsumerState<PlayShell> with LevelFlow {
             era: story?.era,
             builder: story?.builder,
             intro: story?.intro ?? '',
-            rule: widget.rule,
+            banner: watchFinaleBanner(level),
+            rule: [
+              widget.rule,
+              if (level.searchSeconds case final seconds?)
+                SearchIntroOverlay.ruleFor(seconds),
+            ].join(' '),
             onStart: _start,
           )
-        else if (result != null)
-          LevelCompleteOverlay(
-            misses: result.misses,
-            elapsed: result.elapsed,
-            reward: _reward,
-            story: story,
-            nextStop: watchNextStop(level),
-            onDoubleGold: (gold) => doubleGold(level, gold, result.completedAt),
-            onExit: () => leaveFinished(() => context.pop()),
-          )
-        else if (_goOn != null)
+        else if (result != null) ...[
+          // Else the window of the games corner comes.
+          if (widget.special?.onEnd == null)
+            LevelCompleteOverlay(
+              misses: result.misses,
+              elapsed: result.elapsed,
+              reward: _reward,
+              story: story,
+              nextStop: watchNextStop(level),
+              find: treasureFind,
+              onDoubleGold: (gold) =>
+                  doubleGold(level, gold, result.completedAt),
+              onExit: () => leaveFinished(() => context.pop()),
+              onNext: watchNextLevel(level),
+              exitLabel: isSpecial ? 'Oyunlar' : 'Haritaya Dön',
+            ),
+        ] else if (_goOn != null)
           OutOfLivesOverlay(
             title: widget.lost.title,
             offerText: widget.lost.offer,
@@ -239,8 +311,9 @@ class _PlayShellState extends ConsumerState<PlayShell> with LevelFlow {
 }
 
 /// The way back, how far the play has come, its lives and hints. The
-/// hints come with the level and cost nothing.
-class PlayBar extends StatelessWidget {
+/// first hints come with the level and cost nothing, and one of them is
+/// offered to a player who seems stuck. After them [onHint] offers more.
+class PlayBar extends StatefulWidget {
   const PlayBar({
     super.key,
     required this.progress,
@@ -249,7 +322,20 @@ class PlayBar extends StatelessWidget {
     this.extra,
     required this.hints,
     required this.onHint,
+    required this.running,
+    required this.lately,
+    required this.offerAfter,
   });
+
+  /// It is being played; else no hint is offered.
+  final bool running;
+
+  /// What the player has done so far: once this is another, the wait for the
+  /// offer of a hint starts again.
+  final Object lately;
+
+  /// Seconds without anything done until a hint is offered.
+  final int offerAfter;
 
   final String progress;
 
@@ -264,6 +350,46 @@ class PlayBar extends StatelessWidget {
   static const int freeHints = 3;
 
   @override
+  State<PlayBar> createState() => _PlayBarState();
+}
+
+class _PlayBarState extends State<PlayBar> {
+  late final HintNudgeRules _nudge = HintNudgeRules(after: widget.offerAfter);
+  late final Timer _seconds;
+  final OverlayPortalController _offer = OverlayPortalController();
+  final LayerLink _button = LayerLink();
+
+  @override
+  void initState() {
+    super.initState();
+    _seconds = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!widget.running || widget.hints == 0 || !inSight) return;
+      if (_nudge.tick()) _show();
+    });
+  }
+
+  @override
+  void didUpdateWidget(PlayBar old) {
+    super.didUpdateWidget(old);
+    final stopped = !widget.running || widget.hints == 0;
+    if (!stopped && widget.lately == old.lately) return;
+    if (_nudge.progress()) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _show();
+      });
+    }
+  }
+
+  void _show() =>
+      setState(() => _nudge.showing ? _offer.show() : _offer.hide());
+
+  @override
+  void dispose() {
+    _seconds.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(10, 4, 10, 4),
     child: Row(
@@ -276,23 +402,54 @@ class PlayBar extends StatelessWidget {
             child: Row(
               spacing: 14,
               children: [
-                Text(progress, style: gameLettering(24)),
-                if (livesLeft case final left?)
-                  LivesHearts(left: left, total: lives),
-                ?extra,
+                Text(widget.progress, style: gameLettering(24)),
+                if (widget.livesLeft case final left?)
+                  LivesHearts(left: left, total: widget.lives),
+                ?widget.extra,
               ],
             ),
           ),
         ),
-        HintButton(
-          size: 46,
-          hints: hints,
-          onPressed: hints > 0 ? onHint : null,
+        CompositedTransformTarget(
+          link: _button,
+          child: OverlayPortal(
+            controller: _offer,
+            // Under the button, over the play.
+            overlayChildBuilder: (_) => Positioned(
+              left: 0,
+              top: 0,
+              child: CompositedTransformFollower(
+                link: _button,
+                targetAnchor: Alignment.bottomRight,
+                followerAnchor: Alignment.topRight,
+                child: HintNudgeBubble(
+                  below: true,
+                  onTap: () {
+                    if (widget.running && widget.hints > 0) widget.onHint();
+                  },
+                ),
+              ),
+            ),
+            child: Pulse(
+              active: _nudge.showing,
+              child: HintButton(
+                size: 46,
+                hints: widget.hints,
+                onPressed: widget.onHint,
+              ),
+            ),
+          ),
         ),
       ],
     ),
   );
 }
+
+/// The game is on the screen, not behind another app.
+bool get inSight => switch (WidgetsBinding.instance.lifecycleState) {
+  null || AppLifecycleState.resumed => true,
+  _ => false,
+};
 
 /// A ring that pops in round something found, or pulses round a hint.
 class PlayRing extends StatelessWidget {

@@ -1,0 +1,45 @@
+T04C FULL
+
+Edit the T04C EMPTY picture you just drew (the last, richer one), never a new drawing: the arch, the vault, the lamps, the dome, the shop, the stairway, the camera, the light and everything else stay exactly as they are, pixel for pixel. Hide these 25 objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the same color and the same brightness as what is right around it. Leaves, cloth, leather, copper, straw, wood or stone cover about a third of EVERY object. No object stands free on top of something, none lies open on the bare paving. A player who looks at the whole picture sees only the great arch and the coppersmiths' yard; only when searching place by place does the player find the objects.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5 (right). Each object is in its own place:
+1. small wooden bird cage, empty - row 2, place 5, railing of the wooden gallery: hanging at a post, brown, wisteria leaves over it
+2. rooster - row 2, place 1, small tiled roof at the left edge: sitting behind its ridge, red brown like the tiles
+3. orange - row 3, place 5, wisteria leaves on the wall: half behind the leaves, dull, in shade
+4. copper funnel - row 3, place 2, row of hanging pans in the shop: hanging between two pans
+5. riding saddle of brown leather - row 3, place 4, upper steps of the stairway: between the folded kilims
+6. wooden hay fork with three tines - row 3, place 1, wall at the left edge: leaning among the dark poles there
+7. copper samovar with a small tap - row 3, place 1, table in front of the shop: among the copper pots
+8. old brass balance scale with two pans - row 3, place 2, second small table at the shop: among the pots
+9. spinning wheel of wood - row 3, place 3, door of the second shop in the middle distance: beside it, brown
+10. round old shield with a boss and rivets - row 4, place 2, leaning copper trays: between two trays, copper brown
+11. small wooden barrel - row 4, place 3, small crates in front of the second shop: behind them, brown
+12. goose - row 3, place 4, crate with wood wool on the lower steps: sitting in it, cream and pale brown
+13. wooden wagon wheel with spokes - row 3, place 5, firewood in the niche: half behind the logs
+14. sickle with a wooden handle - row 4, place 4, brushwood beside the stairway: stuck in it, rusty brown
+15. horseshoe magnet, its red paint dull and worn - row 4, place 5, open charcoal sack: half in the charcoal
+16. small wooden rocking horse - row 4, place 3, rolled mats on the paving: behind the roll, straw brown
+17. leather belt with a brass buckle - row 4, place 1, leather on top of the tree trunk: hanging down over the edge
+18. fishing rod with a small wooden reel - row 4, place 2, handcart: lying between the rolls, its end sticking out, brown
+19. old black hand sewing machine - row 4, place 1, stacks of copper at the left edge behind the tree trunk: dark, half hidden
+20. brass compass with an open lid, a plain needle and no letters - row 4, place 1, coil of copper wire: lying in the coil
+21. iron stirrup - row 5, place 2, stack of leather and beige cloth: sticking out between two layers
+22. pair of copper cymbals with leather loops - row 4, place 5, big open crate: among the copper lids in the paper
+23. broad copper bracelet - row 5, place 4, copper shavings in the straw: standing upright in them
+24. onion - row 5, place 5, crumpled brown paper in the front: in a fold, its dry skin as brown as the paper
+25. old crown of dull gold - row 5, place 2, front kilim: sunk in a deep fold
+
+SIZE
+Every object about 1/13 of the picture's width; the long ones about 1/9 long. Those high up or far back keep these sizes too, so they can be seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by side; at least 1/8 of the picture's width between any two. Nothing else in the picture is of the same kind.
+- Not invisible: about two thirds of each object can be seen, and its shape can be recognized when one looks right at it. Its own details are sharp and few, never smeared. No object is at the same time small, flat and of the color of its ground.
+- No object in a black shadow: each one gets enough light to be seen on a small phone in daylight.
+- No bright or pure colors on any object, no glow, no outline, no spotlight, no clear space around an object.
+- They lie in the scene's light, with real shadows. Everything looks real.
+- No people, no animals except the rooster and the goose, no writing, no letters, no numbers.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp everywhere. Before you finish, look at the picture as a whole: any object that catches the eye at once is wrong; dull its color or let more of what lies around cover it. Then go through the 25 lines and count each object: exactly one, and none is missing.

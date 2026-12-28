@@ -221,21 +221,3 @@ class WholeSceneButton extends StatelessWidget {
     );
   }
 }
-
-/// The play's points.
-class ScorePill extends StatelessWidget {
-  const ScorePill({super.key, required this.score});
-
-  final int score;
-
-  @override
-  Widget build(BuildContext context) {
-    return HudPill(
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 4,
-        children: [const GameIcon(GameArt.bolt, size: 22), Text('$score')],
-      ),
-    );
-  }
-}

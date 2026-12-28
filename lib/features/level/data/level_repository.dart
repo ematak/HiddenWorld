@@ -109,8 +109,12 @@ class AssetLevelRepository implements LevelRepository {
           'id "${file.id}" does not match catalog id "$levelId"',
         ..._validator.validateLevel(file),
       ]);
+      final picture = entry.picture;
       return file.copyWith(
         id: levelId,
+        scene: picture == null
+            ? file.scene
+            : file.scene.copyWith(asset: picture),
         story: entry.story ?? file.story,
         searchSeconds: catalog.searchSecondsOf(levelId),
       );

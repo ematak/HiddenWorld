@@ -59,6 +59,15 @@ abstract class LevelCatalog with _$LevelCatalog {
     return index == -1 ? null : index + 1;
   }
 
+  /// Place of [levelId] among the levels of its own kind, from 0.
+  int turnOf(String levelId) {
+    final kind = levelById(levelId)?.kind;
+    return [
+      for (final (world: _, :level) in _all)
+        if (level.kind == kind) level.id,
+    ].indexOf(levelId);
+  }
+
   /// How hard [levelId] is, from its place in the game.
   LevelDifficulty difficultyOf(String levelId) {
     final number = numberOf(levelId);
@@ -76,8 +85,13 @@ abstract class LevelCatalog with _$LevelCatalog {
   int? searchSecondsOf(String levelId) {
     final number = numberOf(levelId);
     if (number == null || number <= calmLevels) return null;
-    if (levelById(levelId)!.kind != LevelKind.search) return null;
-    return difficultyOf(levelId).searchSeconds;
+    return switch (levelById(levelId)!.kind) {
+      LevelKind.search => difficultyOf(levelId).searchSeconds,
+      // Small differences on two pictures: never less than this.
+      LevelKind.differences => LevelDifficulty.normal.searchSeconds,
+      // These want thought, not haste.
+      LevelKind.puzzle || LevelKind.tiles => null,
+    };
   }
 
   LevelEntry? levelById(String levelId) {
@@ -154,8 +168,16 @@ abstract class LevelEntry with _$LevelEntry {
     /// same place.
     LevelStory? story,
 
+    /// A picture of its own, shown instead of the scene's: a puzzle does not
+    /// show again what was searched. Null for the scene's.
+    String? picture,
+
     /// Set for [LevelKind.differences].
     DifferencePictures? differences,
+
+    /// Set for [LevelKind.tiles]: what is on the tiles, by asset path, with
+    /// their names. Every such level has its own.
+    Map<String, String>? tiles,
   }) = _LevelEntry;
 
   factory LevelEntry.fromJson(Map<String, dynamic> json) =>

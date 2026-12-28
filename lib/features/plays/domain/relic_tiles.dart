@@ -3,6 +3,8 @@ import 'dart:math' as math;
 /// Where a tile lies: its left upper corner in half tiles, and its [layer].
 typedef TilePlace = ({int layer, int x, int y});
 
+typedef _Ways = ({List<int> over, List<int> left, List<int> right});
+
 /// Mahjong with a tray of four: a tile can be taken if nothing lies on it
 /// and its left or its right side is open. It goes to the tray, where two of
 /// a kind leave together; the tray full of four different ones is the end.
@@ -18,6 +20,7 @@ class RelicTiles {
     this.undos = 0,
     this.hints = 0,
     this.revived = false,
+    this.extraHelps = 0,
     this.before,
   });
 
@@ -45,22 +48,82 @@ class RelicTiles {
     const {},
   );
 
-  /// One of the [boards], as tangled as it has to be to need thought:
-  /// whoever takes every pair in sight and else whatever comes hardly ever
-  /// clears it. Whoever looks at what opens the most clears one in three, and
-  /// with the four helps three in four.
-  factory RelicTiles.hard(List<String> kinds, math.Random random) =>
+  /// The board with this number of the [boards], round and round, as tangled
+  /// as it has to be to need thought: whoever takes every pair in sight and
+  /// else whatever comes hardly ever clears it.
+  factory RelicTiles.hard(List<String> kinds, int board, math.Random random) =>
       RelicTiles.deal(
-        boards[random.nextInt(boards.length)],
+        boards[board % boards.length],
         [...kinds]..shuffle(random),
         random,
-        tangled: 0.8,
+        tangled: _tangled[board % boards.length],
       );
+
+  /// A quick game on the small board with this number, round and round, with
+  /// fewer kinds.
+  factory RelicTiles.mini(List<String> kinds, int board, math.Random random) =>
+      RelicTiles.deal(
+        miniBoards[board % miniBoards.length],
+        ([...kinds]..shuffle(random)).take(16).toList(),
+        random,
+        tangled: 0.6,
+      );
+
+  /// How far apart two places are, in half tiles, whatever their layers: up
+  /// to 2 they touch or lie on each other.
+  static int gap(TilePlace a, TilePlace b) =>
+      math.max((a.x - b.x).abs(), (a.y - b.y).abs());
+
+  /// Two of a kind less than this apart look like neighbours.
+  static const int apart = 4;
+
+  /// How many tiles of [kinds] on the board have one of their kind closer
+  /// than [reach].
+  static int crowded(
+    List<TilePlace> places,
+    List<String> kinds, {
+    int reach = apart,
+    Set<int> away = const {},
+  }) {
+    final near = <int>{};
+    for (var a = 0; a < places.length; a++) {
+      if (away.contains(a)) continue;
+      for (var b = a + 1; b < places.length; b++) {
+        if (kinds[a] != kinds[b] || away.contains(b)) continue;
+        if (gap(places[a], places[b]) < reach) near.addAll([a, b]);
+      }
+    }
+    return near.length;
+  }
+
+  /// The most scattered of some ways to deal: touching is worse than near.
+  static List<String> _deal(
+    List<TilePlace> places,
+    Set<int> away,
+    List<String> pairs,
+    List<String> held,
+    math.Random random,
+    double tangled,
+  ) {
+    var best = const <String>[];
+    int? least;
+    for (var i = 0; i < 24 && least != 0; i++) {
+      final dealt = _dealOnce(places, away, pairs, held, random, tangled);
+      final near =
+          crowded(places, dealt, away: away) +
+          crowded(places, dealt, away: away, reach: 3) * 3;
+      if (least != null && near >= least) continue;
+      least = near;
+      best = dealt;
+    }
+    return best;
+  }
 
   /// Gives kinds out to the places not in [away] while taking them apart as
   /// a player would: two each of [pairs], and one each of [held], which the
-  /// tray has already. The tray never fills on the way.
-  static List<String> _deal(
+  /// tray has already. The tray never fills on the way. Tiles of a kind lie
+  /// [apart] if that can be.
+  static List<String> _dealOnce(
     List<TilePlace> places,
     Set<int> away,
     List<String> pairs,
@@ -70,35 +133,80 @@ class RelicTiles {
   ) {
     final dealt = List.filled(places.length, '');
     final taken = {...away};
+    final ways = _ways(places);
+    bool isFree(int tile) {
+      if (taken.contains(tile)) return false;
+      final (:over, :left, :right) = ways[tile];
+      return over.every(taken.contains) &&
+          (left.every(taken.contains) || right.every(taken.contains));
+    }
+
     final fresh = [...pairs]..shuffle(random);
+    final lie = <String, List<TilePlace>>{};
+    int room(String kind, int tile) => (lie[kind] ?? const [])
+        .map((other) => gap(places[tile], other))
+        .fold(apart, math.min);
+    void put(String kind, int tile) {
+      dealt[tile] = kind;
+      taken.add(tile);
+      lie.putIfAbsent(kind, () => []).add(places[tile]);
+    }
+
     // What the tray holds, and what else was free when it came there.
     final open = <(String, Set<int>)>[for (final kind in held) (kind, {})];
     while (taken.length < places.length) {
       final free = [
         for (var i = 0; i < places.length; i++)
-          if (_isFree(places, taken, i)) i,
+          if (isFree(i)) i,
       ]..shuffle(random);
       final hides = random.nextDouble() < tangled;
-      if (fresh.isNotEmpty &&
-          (open.isEmpty || (open.length < slots - 1 && hides))) {
+      final canOpen = fresh.isNotEmpty && open.length < slots - 1;
+
+      // The best place for the second of a pair: far from the first, and
+      // if it hides, not seen yet when that one was taken.
+      ((String, Set<int>), int)? close;
+      var most = -1;
+      for (final held in [...open]..shuffle(random)) {
+        final (kind, seen) = held;
+        for (final tile in free) {
+          final worth =
+              room(kind, tile) * 2 + (hides && !seen.contains(tile) ? 3 : 0);
+          if (worth <= most) continue;
+          most = worth;
+          close = (held, tile);
+        }
+      }
+      if (canOpen && (close == null || hides || most < apart * 2 + 3)) {
         final tile = free.first;
-        dealt[tile] = fresh.removeLast();
-        taken.add(tile);
-        open.add((dealt[tile], free.toSet()));
+        final far = fresh.lastIndexWhere((kind) => room(kind, tile) >= apart);
+        final kind = fresh.removeAt(far < 0 ? fresh.length - 1 : far);
+        put(kind, tile);
+        open.add((kind, free.toSet()));
       } else {
-        final (kind, seen) = open.removeAt(random.nextInt(open.length));
-        final tile = hides
-            ? free.firstWhere(
-                (i) => !seen.contains(i),
-                orElse: () => free.first,
-              )
-            : free.first;
-        dealt[tile] = kind;
-        taken.add(tile);
+        final (held, tile) = close!;
+        open.remove(held);
+        put(held.$1, tile);
       }
     }
     return dealt;
   }
+
+  /// What can keep each tile from being taken, found once for each board.
+  static final _waysOf = Expando<List<_Ways>>();
+  static List<_Ways> _ways(List<TilePlace> places) => _waysOf[places] ??= [
+    for (final at in places)
+      () {
+        List<int> where(bool Function(TilePlace p) test) => [
+          for (final (i, p) in places.indexed)
+            if ((p.y - at.y).abs() < 2 && test(p)) i,
+        ];
+        return (
+          over: where((p) => p.layer > at.layer && (p.x - at.x).abs() < 2),
+          left: where((p) => p.layer == at.layer && p.x == at.x - 2),
+          right: where((p) => p.layer == at.layer && p.x == at.x + 2),
+        );
+      }(),
+  ];
 
   static bool _isFree(List<TilePlace> places, Set<int> away, int tile) {
     if (away.contains(tile)) return false;
@@ -131,60 +239,128 @@ class RelicTiles {
   static const int columns = 7;
   static const int rows = 8;
 
-  /// The ways the tiles can lie: heaps that look good and are not too long.
+  /// The ways the tiles can lie, each another shape. Levels take them in
+  /// turn, so two that follow each other never look the same.
   static final List<List<TilePlace>> boards = [
-    for (final seed in const [0, 3, 5, 6, 7, 8, 9, 11]) heap(seed),
+    // Two hills.
+    _pile(
+      3,
+      _Twin.leftRight,
+      (x, y) => _peak(x.abs() - 0.55, y * 0.75, 6.6, 7.4),
+    ),
+    // A dome between four minarets.
+    _pile(
+      8,
+      _Twin.leftRight,
+      (x, y) => math.max(
+        _peak(x, y, 6.4, 6.4),
+        _peak((x.abs() - 0.92) * 1.6, (y.abs() - 0.88) * 1.3, 5.2, 6),
+      ),
+    ),
+    // A road that winds from corner to corner.
+    _pile(
+      5,
+      _Twin.turned,
+      (x, y) => 5.6 - (x - 0.75 * math.sin(y * 3.4)).abs() * 6.6,
+    ),
+    // A court with walls around it.
+    _pile(2, _Twin.leftRight, (x, y) {
+      final out = math.max(x.abs(), y.abs());
+      return out < 0.36 ? -1 : 5.4 - (out - 0.72).abs() * 9;
+    }),
+    // Steps up to one corner.
+    _pile(4, _Twin.none, (x, y) => 2.7 + (x - y) * 2.2),
+    // Two roads that cross.
+    _pile(7, _Twin.leftRight, (x, y) => 5.6 - (x.abs() - y.abs()).abs() * 8.6),
+    // Three walls, higher in turn at one and the other end.
+    _pile(6, _Twin.none, (x, y) {
+      final wall = (y * 1.5).round().clamp(-1, 1);
+      return 4 + (wall.isOdd ? x : -x) * 1.9 - (y - wall * 0.68).abs() * 7;
+    }),
+    // A lozenge.
+    _pile(9, _Twin.turned, (x, y) => 6.8 - (x.abs() + y.abs()) * 4.8),
   ];
+
+  /// Small boards, with less than half of the tiles.
+  static final List<List<TilePlace>> miniBoards = [
+    // A low hill.
+    _pile(3, _Twin.leftRight, (x, y) => _peak(x, y, 3.4, 4.6)),
+    // Two hills, one over the other.
+    _pile(
+      5,
+      _Twin.leftRight,
+      (x, y) => _peak(x * 0.9, y.abs() - 0.5, 3.2, 5.6),
+    ),
+    // A lozenge.
+    _pile(9, _Twin.turned, (x, y) => 3.6 - (x.abs() + y.abs()) * 3.4),
+    // Three towers.
+    _pile(
+      7,
+      _Twin.none,
+      (x, y) => _peak(
+        x - (y * 1.5).round() * 0.45,
+        y - (y * 1.5).round() * 0.62,
+        3.6,
+        7,
+      ),
+    ),
+  ];
+
+  /// How tangled each of the [boards] has to be: then whoever looks at what
+  /// opens the most clears one in three without help.
+  static const List<double> _tangled = [
+    0.75, 0.8, 0.65, 0.8, 0.9, 0.85, 1, 0.7, //
+  ];
+
+  /// A hill as high as [top] in the middle, falling by [slope].
+  static double _peak(double x, double y, double top, double slope) =>
+      top - math.sqrt(x * x + y * y) * slope;
 
   /// The most tiles on top of each other.
   static const int layers = 6;
 
-  /// A heap of tiles, the same on its left and right, drawn from [seed]:
-  /// one to four hills on a full table. Each layer lies across the joints of
-  /// the one below, and its columns are shifted against each other, so that
-  /// a tile keeps several others from being taken.
-  static List<TilePlace> heap(int seed) {
+  /// Tiles piled up as [height] says, from -1 to 1 across and down. Each
+  /// layer lies across the joints of the one below, and its columns are
+  /// shifted against each other, so that a tile keeps several others from
+  /// being taken.
+  static List<TilePlace> _pile(
+    int seed,
+    _Twin twin,
+    double Function(double x, double y) height,
+  ) {
     final random = math.Random(seed);
-    const middle = columns - 1.0;
-    final hills = [
-      for (var i = 0; i < 2 + random.nextInt(2); i++)
-        (
-          // How far from the middle, and how far down.
-          x: i == 0 && random.nextBool() ? 0.0 : 1.5 + random.nextDouble() * 3,
-          y: 2.5 + random.nextDouble() * (2 * rows - 7),
-          top: layers - 0.4 - (i == 0 ? 0 : random.nextDouble() * 1.5),
-        ),
-    ];
-    double height(int x, int y) => hills
-        .map((hill) {
-          final dx = (x - middle).abs() - hill.x;
-          final dy = (y - hill.y) * 0.8;
-          return hill.top - math.sqrt(dx * dx + dy * dy) * 0.95;
-        })
-        .reduce(math.max);
-
+    const right = 2 * columns - 2;
+    const bottom = 2 * rows - 2;
     final places = <TilePlace>[];
     var below = <(int, int)>{};
     for (var layer = 0; layer < layers; layer++) {
       final cells = <(int, int)>{};
-      for (var x = layer.isOdd ? 1 : 0; x <= middle; x += 2) {
-        for (var y = random.nextInt(2); y <= 2 * rows - 2; y += 2) {
-          final under = [
-            for (final dx in const [0, 1])
-              for (final dy in const [0, 1])
-                if (below.contains((x + dx, y + dy))) 1,
-          ].length;
-          final lies = layer == 0
-              ? height(x, y) > -0.6 || random.nextDouble() < 0.4
-              : under >= 3 && height(x, y) + random.nextDouble() > layer;
-          if (!lies) continue;
-          for (final at in {x, 2 * columns - 2 - x}) {
-            places.add((layer: layer, x: at, y: y));
-            cells.addAll([
-              for (final dx in const [0, 1])
-                for (final dy in const [0, 1]) (at + dx, y + dy),
-            ]);
+      List<(int, int)> under((int, int) at) => [
+        for (final dx in const [0, 1])
+          for (final dy in const [0, 1]) (at.$1 + dx, at.$2 + dy),
+      ];
+      for (var x = layer.isOdd ? 1 : 0; x <= right; x += 2) {
+        for (var y = random.nextInt(2); y <= bottom; y += 2) {
+          final both = {
+            (x, y),
+            if (twin == _Twin.leftRight) (right - x, y),
+            if (twin == _Twin.turned) (right - x, bottom - y),
+          };
+          final high = height(x * 2 / right - 1, y * 2 / bottom - 1);
+          final all = [for (final at in both) ...under(at)];
+          if (high + random.nextDouble() * 0.6 <= layer ||
+              all.toSet().length < all.length ||
+              all.any(cells.contains) ||
+              (layer > 0 &&
+                  both.any(
+                    (at) => under(at).where(below.contains).length < 3,
+                  ))) {
+            continue;
           }
+          cells.addAll(all);
+          places.addAll([
+            for (final (x, y) in both) (layer: layer, x: x, y: y),
+          ]);
         }
       }
       below = cells;
@@ -212,6 +388,9 @@ class RelicTiles {
   /// It went on after it was lost.
   final bool revived;
 
+  /// Helps got on the way, over those a level gives.
+  final int extraHelps;
+
   /// As it was before the last tile was taken; null if that cannot be undone.
   final RelicTiles? before;
 
@@ -219,11 +398,12 @@ class RelicTiles {
   bool get isDone => left == 0;
   bool get isLost => tray.length >= slots;
   bool get isOver => isDone || isLost;
-  int get helpsLeft => helps - hints - undos - shuffles;
+  int get helpsLeft => helps + extraHelps - _helpsUsed;
+  int get _helpsUsed => hints + undos + shuffles;
 
   /// Three without help, two with one or two, else one, as when it was lost
   /// on the way.
-  int get stars => revived ? 1 : 3 - (helps - helpsLeft + 1) ~/ 2;
+  int get stars => revived ? 1 : math.max(1, 3 - (_helpsUsed + 1) ~/ 2);
 
   bool onBoard(int tile) => !gone.contains(tile) && !tray.contains(tile);
 
@@ -289,6 +469,7 @@ class RelicTiles {
       undos: undos,
       hints: hints,
       revived: revived,
+      extraHelps: extraHelps,
       before: this,
     );
   }
@@ -308,6 +489,7 @@ class RelicTiles {
       undos: undos + 1,
       hints: hints,
       revived: revived,
+      extraHelps: extraHelps,
       before: before.before,
     );
   }
@@ -350,8 +532,23 @@ class RelicTiles {
       undos: undos,
       hints: hints + 1,
       revived: revived,
+      extraHelps: extraHelps,
     );
   }
+
+  /// One help more, got in the hint shop.
+  RelicTiles oneMoreHelp() => RelicTiles._(
+    places,
+    kinds,
+    tray,
+    gone,
+    shuffles: shuffles,
+    undos: undos,
+    hints: hints,
+    revived: revived,
+    extraHelps: extraHelps + 1,
+    before: before,
+  );
 
   bool get canShuffle => !isOver && helpsLeft > 0;
 
@@ -402,6 +599,10 @@ class RelicTiles {
       undos: undos,
       hints: hints,
       revived: revived,
+      extraHelps: extraHelps,
     );
   }
 }
+
+/// What lies opposite of each tile of a board.
+enum _Twin { none, leftRight, turned }

@@ -28,6 +28,7 @@ import '../../progress/application/progress_providers.dart';
 import '../../settings/application/settings_providers.dart';
 import '../../settings/domain/app_settings.dart';
 import '../../treasure_road/presentation/treasure_road_button.dart';
+import '../../treasures/application/treasure_providers.dart';
 import '../../update/app_update.dart';
 
 /// A test build can open one level again: built with
@@ -186,9 +187,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           children: [
             Text(
               settings.returning
-                  ? 'Gizli Dünya artık gerçek tarihi yerlerde geçiyor: yeni '
-                        'bir harita, yepyeni bölümler ve nesneler seni '
-                        'bekliyor.\n\n'
+                  ? 'Gizli Dünya artık Kayıp Eser! Yeni adıyla oyun gerçek '
+                        'tarihi yerlerde geçiyor: yeni bir harita, '
+                        'yepyeni bölümler ve nesneler seni bekliyor.\n\n'
                         'Altınların, ipuçların ve satın aldıkların seninle. '
                         'Harita ise en baştan açılıyor!'
                   : 'Eski bir harita buldun. Bu toprakların yüzyıllardır '
@@ -320,7 +321,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     title: city?.title,
                     line: city == null
                         ? ''
-                        : '${city.foundCount(progress?.keys.toSet() ?? const {})}'
+                        : '${city.doneCount(progress?.keys.toSet() ?? const {})}'
                               ' / ${city.landmarks.length} yer',
                   ),
                 Expanded(
@@ -330,16 +331,29 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                       // Off the map of the country: the cities lie there.
                       if (!country) const _Events(),
                       const Spacer(),
-                      if (journey?.map != null && !country)
-                        _CountryButton(
-                          title: journey!.title,
-                          onPressed: () => unawaited(_goTo(null)),
+                      if (!country)
+                        Column(
+                          children: [
+                            if (journey?.map != null)
+                              _CountryButton(
+                                title: journey!.title,
+                                onPressed: () => unawaited(_goTo(null)),
+                              ),
+                            const _MuseumButton(),
+                          ],
                         ),
                     ],
                   ),
                 ),
                 Center(
-                  child: _NextButton(next: next, allDone: allDone),
+                  child: _NextButton(
+                    next: next,
+                    place: journey
+                        ?.homeFor(next?.level.id)
+                        ?.landmarkOf(next?.level.id)
+                        ?.title,
+                    allDone: allDone,
+                  ),
                 ),
               ],
             ),
@@ -390,13 +404,6 @@ class _Header extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   spacing: 8,
                   children: [
-                    // The most points of any level: the bolt of the score
-                    // in play.
-                    StatChip(
-                      icon: GameArt.bolt,
-                      value: ref.watch(bestScoreProvider),
-                      label: 'Rekor',
-                    ),
                     StatChip(
                       icon: GameArt.star,
                       value: ref.watch(totalStarsProvider),
@@ -470,6 +477,35 @@ class _CountryButton extends StatelessWidget {
   );
 }
 
+/// The way to the museum, with how many of its treasures are whole.
+class _MuseumButton extends ConsumerWidget {
+  const _MuseumButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final treasures = ref.watch(treasuresProvider).value;
+    if (treasures == null) return const SizedBox.shrink();
+    final finished =
+        ref.watch(levelProgressProvider).value?.keys.toSet() ??
+        const <String>{};
+    final whole = treasures.completeAmong(finished).length;
+    return Padding(
+      padding: const EdgeInsets.only(top: 6, right: 8),
+      child: EventButton(
+        label: 'Müze',
+        caption: 'Müze $whole/${treasures.all.length}',
+        onPressed: () => context.go(AppRoutes.museum),
+        picture: Image.asset(
+          treasures.medallion.picture,
+          cacheWidth: 180,
+          excludeFromSemantics: true,
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
+      ),
+    );
+  }
+}
+
 /// What is seen while going down through the clouds.
 class _Clouds extends StatelessWidget {
   const _Clouds();
@@ -517,9 +553,16 @@ class _Events extends ConsumerWidget {
 /// The way on: one button at the foot of the map, with the level it opens on
 /// a small tag. Small, to leave the city in sight.
 class _NextButton extends StatelessWidget {
-  const _NextButton({required this.next, required this.allDone});
+  const _NextButton({
+    required this.next,
+    required this.place,
+    required this.allDone,
+  });
 
   final ({int number, LevelEntry level})? next;
+
+  /// Where the level is played.
+  final String? place;
   final bool allDone;
 
   @override
@@ -548,29 +591,36 @@ class _NextButton extends StatelessWidget {
                   horizontal: 12,
                   vertical: 3,
                 ),
-                child: Row(
+                child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  spacing: 7,
                   children: [
-                    if (next == null)
-                      Text(
-                        'Yeni yerler yakında',
-                        style: gameLettering(14, color: GameArt.gold),
-                      )
-                    else ...[
-                      Text(
-                        'Bölüm ${next.number}',
-                        style: gameLettering(14, color: GameArt.gold),
-                      ),
-                      if (harder)
-                        GameIcon(
-                          difficulty == LevelDifficulty.hard
-                              ? GameArt.flame
-                              : GameArt.bolt,
-                          size: 16,
-                        ),
-                      Text(next.level.kind.label, style: gameLettering(14)),
-                    ],
+                    if (place case final place?)
+                      Text(place, style: gameLettering(15)),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 7,
+                      children: [
+                        if (next == null)
+                          Text(
+                            'Yeni yerler yakında',
+                            style: gameLettering(14, color: GameArt.gold),
+                          )
+                        else ...[
+                          Text(
+                            'Bölüm ${next.number}',
+                            style: gameLettering(14, color: GameArt.gold),
+                          ),
+                          if (harder)
+                            GameIcon(
+                              difficulty == LevelDifficulty.hard
+                                  ? GameArt.flame
+                                  : GameArt.bolt,
+                              size: 16,
+                            ),
+                          Text(next.level.kind.label, style: gameLettering(14)),
+                        ],
+                      ],
+                    ),
                   ],
                 ),
               ),
