@@ -53,26 +53,31 @@ class GameplayScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final level = ref.watch(levelProvider(levelId));
 
-    return Scaffold(
-      body: AsyncValueView<Level>(
-        value: level,
-        onRetry: () => ref.invalidate(levelProvider(levelId)),
-        data: (level) {
-          final asset = level.scene.asset;
-          return AsyncValueView<ui.Image>(
-            value: ref.watch(sceneImageProvider(asset)),
-            onRetry: () => ref.invalidate(sceneImageProvider(asset)),
-            data: (image) => AsyncValueView<Map<String, ui.Image>>(
-              value: ref.watch(objectSpritesProvider(level)),
-              onRetry: () => ref.invalidate(objectSpritesProvider(level)),
-              data: (sprites) => GameplayView(
-                level: level,
-                sceneImage: image,
-                objectSprites: sprites,
+    // From the first moment, also while the pictures load: otherwise the
+    // music of the map came in between two levels.
+    return PlayMusic(
+      music: Music.search,
+      child: Scaffold(
+        body: AsyncValueView<Level>(
+          value: level,
+          onRetry: () => ref.invalidate(levelProvider(levelId)),
+          data: (level) {
+            final asset = level.scene.asset;
+            return AsyncValueView<ui.Image>(
+              value: ref.watch(sceneImageProvider(asset)),
+              onRetry: () => ref.invalidate(sceneImageProvider(asset)),
+              data: (image) => AsyncValueView<Map<String, ui.Image>>(
+                value: ref.watch(objectSpritesProvider(level)),
+                onRetry: () => ref.invalidate(objectSpritesProvider(level)),
+                data: (sprites) => GameplayView(
+                  level: level,
+                  sceneImage: image,
+                  objectSprites: sprites,
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

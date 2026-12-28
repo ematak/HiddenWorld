@@ -26,6 +26,7 @@ class CityMapView extends ConsumerWidget {
     required this.progress,
     required this.nextLevel,
     this.held = false,
+    this.covers = const [],
   });
 
   final JourneyPlace city;
@@ -36,6 +37,9 @@ class CityMapView extends ConsumerWidget {
 
   /// Waits on the whole city, while something is read over it.
   final bool held;
+
+  /// What lies over the map (see [ReliefMap.covers]).
+  final List<GlobalKey> covers;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -57,6 +61,7 @@ class CityMapView extends ConsumerWidget {
       spots: city.landmarks,
       states: states,
       held: held,
+      covers: covers,
       target: target == -1 ? null : city.landmarks[target].middle,
       mists: [
         for (final (i, landmark) in city.landmarks.indexed)
@@ -71,6 +76,7 @@ class CityMapView extends ConsumerWidget {
           MapSign(
             point: landmark.marker,
             below: landmark.markerBelow,
+            calls: i == target,
             child: MapPlate(
               state: states[i],
               // The name of a place is a surprise until the road leads there.

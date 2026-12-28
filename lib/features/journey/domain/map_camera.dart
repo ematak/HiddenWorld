@@ -86,6 +86,61 @@ class MapCamera {
     );
   }
 
+  /// This camera moved as little as it takes for a sign to be in sight and
+  /// off all [covers], what lies over the map; closer when moving is not
+  /// enough, as near the map's edges. [signAt] tells where the sign shows for
+  /// a camera. Unmoved when there is no such place.
+  MapCamera showing(Rect Function(MapCamera camera) signAt, List<Rect> covers) {
+    for (var closer = zoom; closer <= maxZoom; closer += 0.1) {
+      final moved = lookingAt(center, closer)._moved(signAt, covers);
+      if (moved != null) return moved;
+    }
+    return this;
+  }
+
+  MapCamera? _moved(Rect Function(MapCamera camera) signAt, List<Rect> covers) {
+    final whole = Offset.zero & view;
+    bool free(Rect sign) =>
+        whole.contains(sign.topLeft) &&
+        whole.contains(sign.bottomRight) &&
+        !covers.any(sign.overlaps);
+
+    final sign = signAt(this);
+    if (free(sign)) return this;
+    // A little more than needed: near and far slide differently on the way.
+    const more = 4.0;
+    final across = [
+      0.0,
+      more - sign.left,
+      view.width - more - sign.right,
+      for (final cover in covers) ...[
+        cover.right + more - sign.left,
+        cover.left - more - sign.right,
+      ],
+    ];
+    final down = [
+      0.0,
+      more - sign.top,
+      view.height - more - sign.bottom,
+      for (final cover in covers) ...[
+        cover.bottom + more - sign.top,
+        cover.top - more - sign.bottom,
+      ],
+    ];
+    final moves = [
+      for (final dx in across)
+        for (final dy in down) Offset(dx, dy),
+    ]..sort((a, b) => a.distanceSquared.compareTo(b.distanceSquared));
+    for (final move in moves) {
+      final moved = lookingAt(
+        center - Offset(move.dx / extent.width, move.dy / extent.height),
+        zoom,
+      );
+      if (free(signAt(moved))) return moved;
+    }
+    return null;
+  }
+
   MapCamera swayed(Offset sway) => MapCamera(
     view: view,
     aspect: aspect,

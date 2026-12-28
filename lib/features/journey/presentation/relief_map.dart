@@ -12,10 +12,18 @@ import '../domain/map_camera.dart';
 /// Something standing on a [ReliefMap]: its foot (or head, when [below]) at
 /// the map's [point].
 class MapSign {
-  const MapSign({required this.point, required this.child, this.below = false});
+  const MapSign({
+    required this.point,
+    required this.child,
+    this.below = false,
+    this.calls = false,
+  });
 
   final Offset point;
   final bool below;
+
+  /// The sign of the target: the map opens with all of it in sight.
+  final bool calls;
   final Widget child;
 }
 
@@ -41,6 +49,7 @@ class ReliefMap extends StatefulWidget {
     this.held = false,
     this.start = const Offset(0.5, 0.5),
     this.dive = false,
+    this.covers = const [],
   });
 
   final MapArt art;
@@ -65,6 +74,9 @@ class ReliefMap extends StatefulWidget {
   /// the map of that place.
   final bool dive;
 
+  /// What lies over the map and could hide the sign that calls.
+  final List<GlobalKey> covers;
+
   @override
   State<ReliefMap> createState() => _ReliefMapState();
 }
@@ -84,7 +96,16 @@ class _ReliefMapState extends State<ReliefMap>
   /// How thick the mist that stays lies, a small picture of the whole map.
   ui.Image? _mist;
 
+  /// On the sign that calls, to know how large it is.
+  final GlobalKey _calling = GlobalKey();
+
   late Offset _center = widget.start;
+
+  /// The view the last flight ended on.
+  MapCamera? _landed;
+
+  /// The player has moved the map since.
+  bool _moved = false;
   double _zoom = 1;
 
   /// Parts of the map per second, dying away after a drag.
@@ -122,8 +143,8 @@ class _ReliefMapState extends State<ReliefMap>
         // From the place just finished, wherever the map was dragged to.
         if (!_flying) {
           final here = widget.dive || old.target == null;
-          _from = here ? _center : old.target!;
-          _fromZoom = here ? _zoom : _closeUp;
+          _from = here ? _center : _landed?.center ?? old.target!;
+          _fromZoom = here ? _zoom : _landed?.zoom ?? _closeUp;
           _center = _from;
           _zoom = _fromZoom;
         }
@@ -197,9 +218,56 @@ class _ReliefMapState extends State<ReliefMap>
   void _land() {
     _flying = false;
     if (widget.target case final target?) {
-      _center = target;
-      _zoom = _closeUp;
+      _moved = false;
+      _show(_goal(target));
+      // A still map lands before anything has been laid out.
+      if (_still) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || widget.target != target || _moved) return;
+          setState(() => _show(_goal(target)));
+        });
+      }
     }
+  }
+
+  void _show(MapCamera goal) {
+    _landed = goal;
+    _center = goal.center;
+    _zoom = goal.zoom;
+  }
+
+  /// The view of [target] with its sign in the clear.
+  MapCamera _goal(Offset target) {
+    final map = context.findRenderObject();
+    final sign = _calling.currentContext?.findRenderObject();
+    final ready = map is RenderBox && map.hasSize;
+    final close = MapCamera(
+      view: ready ? map.size : Size.zero,
+      aspect: widget.art.aspect,
+      center: target,
+      zoom: _closeUp,
+    );
+    if (!ready || sign is! RenderBox || !sign.hasSize) return close;
+    final calls = widget.signs.firstWhere((sign) => sign.calls);
+    final nearness = widget.art.nearnessAt(calls.point);
+    final size = sign.size;
+    final corner = map.localToGlobal(Offset.zero);
+    return close.showing(
+      (camera) {
+        final at = camera.project(calls.point, nearness);
+        final foot = calls.below ? size.height : 0;
+        final box =
+            Offset(at.dx - size.width / 2, at.dy - size.height + foot) & size;
+        // Its room for a fingertip may touch the others.
+        return box.deflate(5);
+      },
+      [
+        for (final cover in widget.covers)
+          if (cover.currentContext?.findRenderObject() case final RenderBox box
+              when box.hasSize)
+            box.localToGlobal(Offset.zero) - corner & box.size,
+      ],
+    );
   }
 
   void _tick(Duration elapsed) {
@@ -211,8 +279,9 @@ class _ReliefMapState extends State<ReliefMap>
       final part = ((gone - _flightWait) / _flightTime).clamp(0.0, 1.0);
       final eased = Curves.easeInOutCubic.transform(part);
       if (widget.target case final target?) {
-        _center = Offset.lerp(_from, target, eased)!;
-        _zoom = _fromZoom + (_closeUp - _fromZoom) * eased;
+        final goal = _goal(target);
+        _center = Offset.lerp(_from, goal.center, eased)!;
+        _zoom = _fromZoom + (goal.zoom - _fromZoom) * eased;
       }
       if (part == 1) _land();
     } else if (_speed != Offset.zero) {
@@ -254,6 +323,7 @@ class _ReliefMapState extends State<ReliefMap>
       _flying = false;
       _flightStart ??= _time.value;
     }
+    _moved = true;
     _speed = Offset.zero;
     _zoomBefore = _zoom;
     _held = details.localFocalPoint;
@@ -320,7 +390,9 @@ class _ReliefMapState extends State<ReliefMap>
                     },
                     child: FractionalTranslation(
                       translation: Offset(-0.5, sign.below ? 0 : -1),
-                      child: sign.child,
+                      child: sign.calls
+                          ? KeyedSubtree(key: _calling, child: sign.child)
+                          : sign.child,
                     ),
                   ),
               ],

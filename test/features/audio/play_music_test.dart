@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/features/audio/application/game_feedback.dart';
 import 'package:hidden_world/features/audio/domain/sound.dart';
 import 'package:hidden_world/features/audio/presentation/play_music.dart';
+import 'package:hidden_world/features/gameplay/presentation/gameplay_screen.dart';
+import 'package:hidden_world/features/level/application/level_providers.dart';
+import 'package:hidden_world/features/level/domain/level.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/fake_audio_and_settings.dart';
@@ -50,5 +54,19 @@ void main() {
     expect(audio.music, Music.mahjong);
     await show([]);
     expect(audio.music, Music.map);
+  });
+
+  testWidgets('a search has its music while it still loads', (tester) async {
+    final audio = FakeAudioPlayer();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          audioPlayerProvider.overrideWithValue(audio),
+          levelProvider.overrideWith((ref, id) => Completer<Level>().future),
+        ],
+        child: const MaterialApp(home: GameplayScreen(levelId: 'any')),
+      ),
+    );
+    expect(audio.music, Music.search);
   });
 }

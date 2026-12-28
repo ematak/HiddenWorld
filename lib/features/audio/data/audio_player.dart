@@ -5,6 +5,7 @@ import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/foundation.dart';
 
 import '../domain/sound.dart';
+import 'music_switch.dart';
 
 /// Plays sounds and music. Game code goes through `GameFeedback`, which
 /// applies the player's settings; widget tests use a silent fake.
@@ -54,13 +55,10 @@ class FlameAudioPlayer implements AudioPlayer {
   /// One long-lived player for each music, made when it is first needed.
   /// Its source is set once; afterwards music is paused and resumed, never
   /// reloaded (reloading the same file stalls on some Android devices).
-  final Map<Music, ap.AudioPlayer> _music = {};
+  final MusicSwitch _music = MusicSwitch(_newMusicTrack);
   Music _current = Music.map;
   bool _wantMusic = false;
   bool _inBackground = false;
-
-  /// Serializes music commands so quick toggles apply in order.
-  Future<void> _musicQueue = Future.value();
 
   @override
   Future<void> preload() => _guard('preload', () async {
@@ -128,21 +126,10 @@ class FlameAudioPlayer implements AudioPlayer {
     return _applyMusic();
   }
 
-  Future<void> _applyMusic() => _musicQueue = _musicQueue.then(
-    (_) => _guard('music', () async {
-      final wanted = _wantMusic && !_inBackground ? _current : null;
-      for (final MapEntry(key: music, value: player) in _music.entries) {
-        if (music != wanted && player.state == ap.PlayerState.playing) {
-          await player.pause();
-        }
-      }
-      if (wanted == null) return;
-      final player = _music[wanted] ??= await _newMusicPlayer(wanted);
-      if (player.state != ap.PlayerState.playing) await player.resume();
-    }),
-  );
+  Future<void> _applyMusic() =>
+      _music.want(_wantMusic && !_inBackground ? _current : null);
 
-  static Future<ap.AudioPlayer> _newMusicPlayer(Music music) async {
+  static Future<MusicTrack> _newMusicTrack(Music music) async {
     final player = ap.AudioPlayer()
       ..audioCache = FlameAudio.audioCache
       // Its position is never shown; asking for it every frame costs a
@@ -151,7 +138,7 @@ class FlameAudioPlayer implements AudioPlayer {
     await player.setReleaseMode(ap.ReleaseMode.loop);
     await player.setVolume(_musicVolume);
     await player.setSource(ap.AssetSource(music.file));
-    return player;
+    return _PlayerTrack(player);
   }
 
   static Future<void> _guard(String what, Future<void> Function() action) {
@@ -162,4 +149,16 @@ class FlameAudioPlayer implements AudioPlayer {
           onError: (Object error) => debugPrint('Audio $what failed: $error'),
         );
   }
+}
+
+class _PlayerTrack implements MusicTrack {
+  const _PlayerTrack(this._player);
+
+  final ap.AudioPlayer _player;
+
+  @override
+  Future<void> resume() => _player.resume();
+
+  @override
+  Future<void> pause() => _player.pause();
 }

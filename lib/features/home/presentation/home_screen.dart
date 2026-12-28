@@ -137,6 +137,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     }
   }
 
+  /// What lies over the map, which keeps the sign of the next place clear
+  /// of it.
+  final GlobalKey _header = GlobalKey();
+  final GlobalKey _events = GlobalKey();
+  final GlobalKey _ways = GlobalKey();
+  final GlobalKey _onward = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -302,6 +309,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 progress: progress,
                 nextLevel: next?.level.id,
                 held: _held,
+                covers: [_header, _events, _ways, _onward],
               ),
             IgnorePointer(
               child: FadeTransition(opacity: _clouds, child: const _Clouds()),
@@ -318,6 +326,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                   )
                 else
                   _Header(
+                    key: _header,
                     title: city?.title,
                     line: city == null
                         ? ''
@@ -329,10 +338,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Off the map of the country: the cities lie there.
-                      if (!country) const _Events(),
+                      if (!country) _Events(key: _events),
                       const Spacer(),
                       if (!country)
                         Column(
+                          key: _ways,
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             if (journey?.map != null)
                               _CountryButton(
@@ -347,6 +358,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 ),
                 Center(
                   child: _NextButton(
+                    key: _onward,
                     next: next,
                     place: journey
                         ?.homeFor(next?.level.id)
@@ -366,7 +378,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
 /// The player's counters and the city's name, over the sky of the map.
 class _Header extends ConsumerWidget {
-  const _Header({required this.title, required this.line});
+  const _Header({super.key, required this.title, required this.line});
 
   final String? title;
   final String line;
@@ -523,7 +535,7 @@ class _Clouds extends StatelessWidget {
 
 /// The events, down the left side over the map.
 class _Events extends ConsumerWidget {
-  const _Events();
+  const _Events({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -554,6 +566,7 @@ class _Events extends ConsumerWidget {
 /// a small tag. Small, to leave the city in sight.
 class _NextButton extends StatelessWidget {
   const _NextButton({
+    super.key,
     required this.next,
     required this.place,
     required this.allDone,
