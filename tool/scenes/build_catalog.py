@@ -6,6 +6,10 @@ left out. The search of a picture is its own file (see import_drawn.py), and a
 picture is searched only once; another visit plays that file in another way
 and tells something new.
 
+A later city (HW_CITY, see city.py) gets all of it in one file, the
+content.json of its pack: its levels, its place from place.json and its
+treasures from treasures.json.
+
 Run with any Python 3:
     python tool/scenes/build_catalog.py
 """
@@ -14,8 +18,9 @@ import json
 import os
 import re
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+from city import CITY, LISTS, named, place
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 CATALOG = os.path.join(ROOT, "assets", "levels", "catalog.json")
 JOURNEY = os.path.join(ROOT, "assets", "levels", "journey.json")
 
@@ -70,10 +75,10 @@ def load(*path):
 def files():
     """The level file of each picture that has been imported."""
     found = {}
-    for world in load(HERE, "levels_drawn.json")["worlds"]:
+    for world in load(LISTS, "levels_drawn.json")["worlds"]:
         for number, level in enumerate(world["levels"], start=1):
-            asset = f"assets/levels/{world['id']}/level_{number:02d}.json"
-            if os.path.exists(os.path.join(ROOT, asset)):
+            asset = named(f"assets/levels/{world['id']}/level_{number:02d}.json")
+            if os.path.exists(place(asset)):
                 found[level["id"]] = asset
     return found
 
@@ -82,7 +87,7 @@ def icons(assets):
     """Picture and name of every object there is to find, by its id."""
     found = {}
     for asset in assets.values():
-        for thing in load(ROOT, asset)["objects"]:
+        for thing in load(place(asset))["objects"]:
             if thing["id"] in found:
                 raise SystemExit(f"two objects are called {thing['id']}")
             found[thing["id"]] = (thing["icon"], thing["name"])
@@ -101,7 +106,7 @@ def entry(visit, assets, differences, things):
     of, kind = visit["of"], visit["kind"]
     if of not in assets:
         return None
-    level = load(ROOT, assets[of])
+    level = load(place(assets[of]))
     if kind == "search":
         return {"id": of, "title": level["title"], "asset": assets[of]}
     if kind == "differences" and of not in differences:
@@ -111,8 +116,8 @@ def entry(visit, assets, differences, things):
     story = {**level["story"], **{k: visit[k] for k in ("intro", "outro", "teaser", "more")}}
     made = {"id": f"{of}_{kind}", "title": level["title"], "asset": assets[of], "kind": kind, "story": story}
     if "picture" in visit:
-        made["picture"] = f"assets/images/plays/{visit['picture']}.webp"
-        if not os.path.exists(os.path.join(ROOT, made["picture"])):
+        made["picture"] = named(f"assets/images/plays/{visit['picture']}.webp")
+        if not os.path.exists(place(made["picture"])):
             return None
     if kind == "tiles":
         made["tiles"] = tiles(visit, things)
@@ -140,10 +145,10 @@ def write(path, data):
 
 
 def main():
-    assets, differences = files(), load(HERE, "differences.json")
+    assets, differences = files(), load(LISTS, "differences.json")
     things = icons(assets)
     levels, places, shown = [], {}, None
-    for visit in load(HERE, "visits.json")["levels"]:
+    for visit in load(LISTS, "visits.json")["levels"]:
         made = entry(visit, assets, differences, things)
         if made is None:
             print(f"not yet: {visit['of']} {visit['kind']}")
@@ -155,13 +160,25 @@ def main():
         shown = picture
         levels.append(made)
         places.setdefault(visit["of"], []).append(made["id"])
-    write(CATALOG, {"worlds": [{"id": "world_main", "title": "Kayıp Eser", "levels": levels}]})
+    if CITY:
+        city = load(LISTS, "place.json")
+        fill([city], levels, places)
+        content = {"levels": levels, "place": city, "treasures": load(LISTS, "treasures.json")}
+        write(os.path.join(LISTS, "content.json"), content)
+    else:
+        write(CATALOG, {"worlds": [{"id": "world_main", "title": "Kayıp Eser", "levels": levels}]})
+        journey = load(JOURNEY)
+        fill(journey["places"], levels, places)
+        write(JOURNEY, journey)
+    print(f"{len(levels)} levels")
 
-    journey = load(JOURNEY)
+
+def fill(cities, levels, places):
+    """Gives every landmark of [cities] its levels."""
     order = [level["id"] for level in levels]
     kinds = {level["id"]: level.get("kind", "search") for level in levels}
-    for place in journey["places"]:
-        for landmark in place.get("landmarks", []):
+    for city in cities:
+        for landmark in city.get("landmarks", []):
             landmark["levels"] = sorted(
                 (id for of in landmark["pictures"] for id in places.get(of, [])), key=order.index
             )
@@ -170,8 +187,6 @@ def main():
                     print(f"{landmark['title']}: {id} should be a {wanted}")
             if len(landmark["levels"]) not in (0, len(ORDER)):
                 print(f"{landmark['title']}: {len(landmark['levels'])} levels, not {len(ORDER)}")
-    write(JOURNEY, journey)
-    print(f"{len(levels)} levels")
 
 
 if __name__ == "__main__":

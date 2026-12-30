@@ -54,6 +54,12 @@ const _replayLevel = String.fromEnvironment('REPLAY_LEVEL');
   return next ?? catalog.nextToPlay(finished);
 }
 
+/// [id] with its place in the whole game; null if it is not in [catalog].
+({int number, LevelEntry level})? _entryOf(LevelCatalog catalog, String? id) {
+  final level = id == null ? null : catalog.levelById(id);
+  return level == null ? null : (number: catalog.numberOf(id!)!, level: level);
+}
+
 /// The game's front page: the city the player is in, as a living map, with
 /// the way on at the foot. The game goes on from where it was left.
 class HomeScreen extends ConsumerStatefulWidget {
@@ -271,6 +277,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     });
   }
 
+  /// Opens [level]; the map stays with the city it is in.
+  void _play(Journey? journey, String level) {
+    if (_city != null) _city = journey?.homeFor(level);
+    context.go(AppRoutes.level(level));
+  }
+
   Future<void> _claim(Gift gift, String message) async {
     final paid = await ref
         .read(progressRepositoryProvider)
@@ -311,6 +323,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
     final journey = ref.watch(journeyProvider).value;
     final city = _city ?? journey?.homeFor(next?.level.id);
+    // The way on in the city that was picked; once that is finished, the
+    // game's.
+    final onward = _replayLevel.isEmpty && progress != null && catalog != null
+        ? _entryOf(catalog, city?.nextLevel(progress.keys.toSet())) ?? next
+        : next;
     final country = _country && journey?.map != null;
 
     return PopScope(
@@ -338,7 +355,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 key: ValueKey(city.title),
                 city: city,
                 progress: progress,
-                nextLevel: next?.level.id,
+                nextLevel: onward?.level.id,
                 held: _held,
                 covers: [_header, _events, _ways, _onward],
               ),
@@ -390,11 +407,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 Center(
                   child: _NextButton(
                     key: _onward,
-                    next: next,
+                    next: onward,
                     place: journey
-                        ?.homeFor(next?.level.id)
-                        ?.landmarkOf(next?.level.id)
+                        ?.homeFor(onward?.level.id)
+                        ?.landmarkOf(onward?.level.id)
                         ?.title,
+                    onPlay: () => _play(journey, onward!.level.id),
                     allDone: allDone,
                     packs: packs,
                     onCity: () => unawaited(askForCity(context, ref)),
@@ -605,6 +623,7 @@ class _NextButton extends StatelessWidget {
     required this.allDone,
     required this.packs,
     required this.onCity,
+    required this.onPlay,
   });
 
   final ({int number, LevelEntry level})? next;
@@ -618,6 +637,9 @@ class _NextButton extends StatelessWidget {
 
   /// Offers that city.
   final VoidCallback onCity;
+
+  /// Opens [next].
+  final VoidCallback onPlay;
 
   @override
   Widget build(BuildContext context) {
@@ -704,7 +726,7 @@ class _NextButton extends StatelessWidget {
                 ? () => context.go(AppRoutes.games)
                 : next == null
                 ? null
-                : () => context.go(AppRoutes.level(next.level.id)),
+                : onPlay,
           ),
         ],
       ),

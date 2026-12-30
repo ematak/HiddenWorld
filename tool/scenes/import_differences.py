@@ -21,6 +21,9 @@ import sys
 import bpy
 import numpy as np
 
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import city
+
 ROOT = os.getcwd()
 FEATHER = 14  # px
 
@@ -66,7 +69,7 @@ def blurred(a, r):
 
 def main():
     check = "--check" in sys.argv
-    with open(os.path.join(ROOT, "tool", "scenes", "differences.json"), encoding="utf-8") as f:
+    with open(os.path.join(city.LISTS, "differences.json"), encoding="utf-8") as f:
         spec = json.load(f)
     only = sys.argv[sys.argv.index("--level") + 1] if "--level" in sys.argv else None
     for level_id, level in spec.items():
@@ -117,8 +120,10 @@ def main():
             save(os.path.join(ROOT, "build", "scene_preview", f"{level_id}_apart.jpg"), shown.astype(np.float32))
             continue
         out = scene + (changed - scene) * mask[..., None]
-        save(os.path.join(ROOT, level["to"] + "_a.webp"), scene)
-        save(os.path.join(ROOT, level["to"] + "_b.webp"), out.astype(np.float32))
+        to = city.place(level["to"])
+        os.makedirs(os.path.dirname(to), exist_ok=True)
+        save(to + "_a.webp", scene)
+        save(to + "_b.webp", out.astype(np.float32))
 
 
 main()

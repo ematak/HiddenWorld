@@ -1,0 +1,58 @@
+{
+  "medallion": {
+    "title": "Arılı Mühür",
+    "picture": "packs/efes/images/treasures/bee_seal.webp",
+    "ending": "Mühür tamamlandı. Balmumuna basınca bacaları peri masalından çıkmış bir vadi belirdi: Kapadokya!"
+  },
+  "treasures": [
+    {
+      "place": "Ticaret Agorası",
+      "title": "Arılı Terazi",
+      "picture": "packs/efes/images/treasures/scale.webp",
+      "about": "Kefesinde küçük bir arı duran tunç bir terazi.",
+      "clues": [
+        "Bir küpün dibinde tunç bir zincir buldun. Yanında bir mektup: \"Hoş geldin. Gölge.\"",
+        "\"Bu kez kaçmıyorum,\" yazmış Gölge. \"Ailemin eserleri bu şehre dağıldı.\"",
+        "Rıhtımda tunç bir kefe parladı. İçine küçücük bir arı kazınmış.",
+        "Mektubun devamı: \"Dedem tüccardı. Terazisi hiç yanlış tartmazdı.\"",
+        "Kefenin altında bir mührün dilimi var. Üstünde bir kanat görünüyor.",
+        "Terazi tamam! Gölge'nin yeni mektubu: \"Binlerce kişinin aynı anda sustuğu yere git.\""
+      ]
+    },
+    {
+      "place": "Büyük Tiyatro",
+      "title": "Gümüş Maske",
+      "picture": "packs/efes/images/treasures/mask.webp",
+      "about": "Gülen bir oyuncunun gümüş maskesi.",
+      "clues": [
+        "Basamakların arasında ince bir gümüş parçası parladı. Bir kaş kıvrımına benziyor.",
+        "Gölge'den bir not: \"Büyükannem bu sahnede güldürürdü. İnsanlar onu maskesinden tanırdı.\"",
+        "Kostüm sandığının dibinde gümüş bir yanak buldun. Kenarında minik bir arı var.",
+        "Not sürüyor: \"Maske çalınınca bir daha sahneye çıkmadı. Ben de o gün hırsız olmaya karar verdim.\"",
+        "Maskenin arkasında mührün ikinci dilimi saklıymış. Arının gövdesi belirdi.",
+        "Maske tamam, gülümsüyor! Yeni mektup: \"Binlerce tomarın uyuduğu yere git. Orada sessiz ol.\""
+      ]
+    },
+    {
+      "place": "Celsus Kütüphanesi",
+      "title": "Gizli Tomar Kutusu",
+      "picture": "packs/efes/images/treasures/scroll_box.webp",
+      "about": "Tomarların saklandığı işlemeli bir kutu.",
+      "clues": []
+    },
+    {
+      "place": "Yamaç Evler",
+      "title": "Mozaik Yunus",
+      "picture": "packs/efes/images/treasures/dolphin.webp",
+      "about": "Küçücük taşlardan yapılmış bir yunus.",
+      "clues": []
+    },
+    {
+      "place": "Artemis Tapınağı",
+      "title": "Altın Geyik",
+      "picture": "packs/efes/images/treasures/golden_deer.webp",
+      "about": "Artemis'in yanından ayrılmayan altın bir geyik.",
+      "clues": []
+    }
+  ]
+}

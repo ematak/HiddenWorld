@@ -25,3 +25,16 @@
 - [ ] Liste ve paketler için yer (GitHub) açılır; kullanıcı onayı gerekir. Kullanım sınırları o gün kontrol edilir.
 - [ ] Gizlilik politikasına, şehir indirirken sunucunun IP adresini gördüğü yazılır; mağazalardaki veri formları buna göre gözden geçirilir.
 - [ ] iPhone derlemesi (`AppDelegate.swift` değişti) Codemagic'te denenir.
+
+## Yeni bir şehrin içeriği
+
+Şehrin listeleri ve dosyaları `cities/<id>/` klasöründedir (örnek: `cities/efes/`). Resim kaynakları her zamanki gibi `art_source/drawn/` altındadır. `HW_CITY=<id>` verilince aynı araçlar oyunun yerine bu klasöre çalışır (`tool/scenes/city.py`):
+
+1. `import_drawn.py`, `import_puzzles.py`, `import_differences.py`, `tool/ui/import_treasures.py`
+2. `build_map.py -- cities/<id>/map.json`
+3. `build_catalog.py` → `cities/<id>/content.json`
+4. `build_pack.py cities/<id> <çıktı> <adres>` → indirilen dosya
+
+`test/content/` testleri `cities/` altındaki şehirleri de oyunun kendi bölümleri gibi denetler.
+
+Resimler baştan 1530×2720 çizdirilir (yapbozlar da dikeydir, kare olmaz), küçük resim büyütülmez. İçe aktarmadan önce netlik İstanbul sahneleriyle karşılaştırılır: boyut doğru olsa da büyütülmüş resim yakınlaştırınca bulanık görünür.

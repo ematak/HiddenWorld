@@ -1,0 +1,22 @@
+[
+  [
+    "efes_1.jpg",
+    2,
+    2,
+    [
+      "scale",
+      "mask",
+      "scroll_box",
+      "dolphin"
+    ]
+  ],
+  [
+    "efes_2.jpg",
+    2,
+    1,
+    [
+      "golden_deer",
+      "bee_seal"
+    ]
+  ]
+]

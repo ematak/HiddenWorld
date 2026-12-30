@@ -1,0 +1,147 @@
+{
+  "about": "The levels of Ephesus in play order, as tool/scenes/visits.json.",
+  "levels": [
+    {
+      "of": "e01a",
+      "kind": "search"
+    },
+    {
+      "of": "e01a",
+      "kind": "puzzle",
+      "picture": "e01p",
+      "intro": "Gün batıyor, çarşı boşalıyor. Resim dağılmış: tezgâhları ve sütunları yerine koy.",
+      "outro": "Bu çarşının çevresinde taştan bir su saatinin parçası bulundu. MÖ 250 dolaylarından kalmış olabilir.",
+      "teaser": "Efesliler güneş batınca saati nasıl biliyordu?",
+      "more": "Su saatinin parçası bugün Selçuk'taki Efes Müzesi'nde."
+    },
+    {
+      "of": "e01b",
+      "kind": "search"
+    },
+    {
+      "of": "e01b",
+      "kind": "tiles",
+      "tiles": [
+        "bronze_bee",
+        "olive_bowl",
+        "black_grapes",
+        "clay_horse",
+        "honeycomb",
+        "vine_leaf",
+        "dove",
+        "key_bunch",
+        "cornel_twig",
+        "crayfish",
+        "tangerine",
+        "kale",
+        "galley_model",
+        "wooden_chair",
+        "tuna",
+        "giant_clam",
+        "copper_ingot",
+        "murex",
+        "moray_eel",
+        "anglerfish",
+        "passion_fruit",
+        "megaphone",
+        "beach_ball",
+        "chickpea_pouch",
+        "purple_cloth",
+        "dye_pot",
+        "thread_box",
+        "flower_basket",
+        "baby_bootie",
+        "loom_weight",
+        "parrot_feather",
+        "velvet_pouch"
+      ],
+      "intro": "Tüccarın sandığı devrildi, mallar üst üste yığıldı. Eşlerini bul, sandık boşalsın.",
+      "outro": "Efes'in gümüş paralarında bir arı vardı. Artemis'in rahibelerine de \"bal arıları\" denirdi.",
+      "teaser": "Efesliler paralarının üstüne kral değil, bir böcek basmıştı. Hangisi?",
+      "more": "Paranın öbür yüzünde bir geyik ile bir palmiye dururdu. İkisi de Artemis'i anlatır."
+    },
+    {
+      "of": "e01c",
+      "kind": "search"
+    },
+    {
+      "of": "e01a",
+      "kind": "differences",
+      "intro": "Aynı avlu, iki ayrı an. Çatıya, sütunlara ve tezgâhlara iyi bak: on şey değişmiş.",
+      "outro": "Çarşının güneydoğu kapısını, özgürlüğüne kavuşan iki köle yaptırdı: Mazaeus ve Mithridates. Bu, bir teşekkürdü.",
+      "teaser": "Bu çarşının en güzel kapısını bir kral mı yaptırdı, iki eski köle mi?",
+      "more": "Kapı MÖ 4-3 yıllarından. Üstünde hem Latince hem Yunanca yazıtlar var; İmparator Augustus'un ailesine adanmış."
+    },
+    {
+      "of": "e02a",
+      "kind": "search"
+    },
+    {
+      "of": "e02a",
+      "kind": "puzzle",
+      "picture": "e02p",
+      "intro": "Güneş alçaldı, sıralar altın rengi. Resim dağılmış: tiyatroyu ve limanı yerine koy.",
+      "outro": "Kente su getiren bir kanal, tiyatronun üst sıralarının içinden geçerdi. MS 2. yüzyılın başında açıldı.",
+      "teaser": "Tiyatronun üst sıralarının içinden ne geçerdi?",
+      "more": "Tiyatronun yapımına daha Hellenistik dönemde başlanmıştı."
+    },
+    {
+      "of": "e02b",
+      "kind": "search"
+    },
+    {
+      "of": "e02b",
+      "kind": "tiles",
+      "tiles": [
+        "kithara",
+        "double_flute",
+        "marble_bust",
+        "snare_drum",
+        "crested_helmet",
+        "sun_disc",
+        "kettledrum",
+        "silver_ewer",
+        "maple_leaf",
+        "wild_rose",
+        "blackbird",
+        "bongos",
+        "eye_patch",
+        "pirate_hook",
+        "curly_wig",
+        "cowboy_hat",
+        "witch_hat",
+        "bell_bracelet",
+        "jester_cap",
+        "puppet_theatre",
+        "tuba",
+        "high_heel",
+        "blush_box",
+        "ukulele",
+        "banjo",
+        "begonia",
+        "well_pulley",
+        "marble_fish",
+        "racing_chariot",
+        "hawthorn",
+        "coin_box",
+        "dalmatian"
+      ],
+      "intro": "Sahne sandıkları karışmış, eşyalar üst üste. Eşlerini bul, sandıklar boşalsın.",
+      "outro": "MS 104'te Salutaris adlı zengin bir Efesli büyük bir bağış yaptı. Tiyatroya bunu anlatan 568 satır kazındı!",
+      "teaser": "Zengin bir Efesli bağışını tiyatroya kaç satırla kazıttı dersin?",
+      "more": "Bağışladığı altın ve gümüş heykelcikler, alayla bu tiyatroya taşınırdı."
+    },
+    {
+      "of": "e02c",
+      "kind": "search"
+    },
+    {
+      "of": "e02a",
+      "kind": "differences",
+      "intro": "Aynı tiyatro, iki ayrı an. Kemerlere, sahneye ve basamaklara iyi bak: on şey değişmiş.",
+      "outro": "Tiyatronun çatısı hiç olmadı. MS 2. yüzyılın ortasında izleyicilere güneşten ve yağmurdan koruyan bir tente eklendi.",
+      "teaser": "Tiyatroda yağmur başlayınca 24.000 kişi ne yapardı?",
+      "more": "Tenteyle aynı yıllarda sahne binası da üçüncü katına kavuştu."
+    }
+  ]
+}

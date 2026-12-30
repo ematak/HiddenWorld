@@ -8,6 +8,7 @@ Run from the project root:
   blender -b --factory-startup --python-exit-code 1 -P tool/ui/import_treasures.py
 """
 
+import json
 import os
 import sys
 
@@ -17,9 +18,12 @@ import numpy as np
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import import_opening as pictures
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scenes"))
+import city
+
 ROOT = os.getcwd()
 SOURCE = os.path.join(ROOT, "art_source", "treasures")
-OUT = os.path.join(ROOT, "assets", "images", "treasures")
+OUT = city.folder("assets/images/treasures")
 
 SHEETS = [
     ("sheet_1.jpg", 2, 2, ["plate", "box", "shield", "carpet"]),
@@ -28,6 +32,10 @@ SHEETS = [
     ("sheet_3.jpg", 3, 2, ["falcon", "bowl", "lantern", None, "butterfly"]),
     ("medallion.jpg", 1, 1, ["medallion"]),
 ]
+if city.CITY:
+    # A later city lists its own.
+    with open(os.path.join(city.LISTS, "sheets.json"), encoding="utf-8") as file:
+        SHEETS = json.load(file)
 SIZE = {"medallion": 720, "butterfly": 256}
 # Share of the square the treasure fills.
 FILL = 0.96

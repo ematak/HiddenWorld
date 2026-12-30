@@ -112,7 +112,7 @@ void main() {
     expect(of(['a', 'c']), LandmarkState.visited);
   });
 
-  test('a city after the one being played is locked', () {
+  test('each city goes on by itself', () {
     const map = CityMap(picture: 'p', depth: 'd');
     final journey = Journey([
       JourneyPlace(
@@ -133,9 +133,12 @@ void main() {
     ]);
     expect(journey.statesFor({}), [
       LandmarkState.next,
-      LandmarkState.locked,
+      LandmarkState.next,
       LandmarkState.coming,
     ]);
+    expect(journey.places[0].nextLevel({}), 'a');
+    expect(journey.places[1].nextLevel({}), 'b');
+    expect(journey.places[1].nextLevel({'b'}), null);
     expect(journey.statesFor({'a'}), [
       LandmarkState.done,
       LandmarkState.next,
@@ -151,6 +154,7 @@ void main() {
     List<Landmark>? landmarks,
     _Cities? cities,
     List<String> finished = const ['a'],
+    JourneyPlace? second,
   }) async {
     final progress = FakeProgressRepository(
       progress: {
@@ -200,13 +204,14 @@ void main() {
                         landmark('D', []),
                       ],
                 ),
-                const JourneyPlace(
-                  title: 'Efes',
-                  sign: MapSpot(
-                    marker: Offset(0.5, 0.6),
-                    middle: Offset(0.5, 0.65),
-                  ),
-                ),
+                second ??
+                    const JourneyPlace(
+                      title: 'Efes',
+                      sign: MapSpot(
+                        marker: Offset(0.5, 0.6),
+                        middle: Offset(0.5, 0.65),
+                      ),
+                    ),
               ],
               title: 'Ülke',
               map: const CityMap(picture: 'c', depth: 'e'),
@@ -482,6 +487,49 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('1 / 4 yer'), findsOneWidget);
+  });
+
+  testWidgets('the button goes on in the city that was picked', (tester) async {
+    await pump(
+      tester,
+      landmarks: [
+        landmark('A', ['a', 'b']),
+      ],
+      second: JourneyPlace(
+        title: 'Efes',
+        map: const CityMap(picture: 'p', depth: 'd'),
+        sign: const MapSpot(
+          marker: Offset(0.5, 0.6),
+          middle: Offset(0.5, 0.65),
+        ),
+        landmarks: [
+          landmark('B', ['c']),
+        ],
+      ),
+    );
+    expect(find.text('Bölüm 2'), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Şehirler: Ülke'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Efes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bölüm 3'), findsOneWidget);
+
+    // It stays so on the map of the country.
+    await tester.tap(find.bySemanticsLabel('Şehirler: Ülke'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bölüm 3'), findsOneWidget);
+    await tester.tap(find.text('Şehir'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bölüm 2'), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Şehirler: Ülke'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Efes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(HomeScreen.playKey));
+    await tester.pumpAndSettle();
+    expect(find.text('Bölüm c'), findsOneWidget);
   });
 
   testWidgets('the clouds close and open between the two maps', (tester) async {

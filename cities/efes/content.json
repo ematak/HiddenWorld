@@ -1,0 +1,400 @@
+{
+  "levels": [
+    {
+      "id": "e01a",
+      "title": "Ticaret Agorası",
+      "asset": "packs/efes/levels/efes/level_01.json"
+    },
+    {
+      "id": "e01a_puzzle",
+      "title": "Ticaret Agorası",
+      "asset": "packs/efes/levels/efes/level_01.json",
+      "kind": "puzzle",
+      "story": {
+        "intro": "Gün batıyor, çarşı boşalıyor. Resim dağılmış: tezgâhları ve sütunları yerine koy.",
+        "outro": "Bu çarşının çevresinde taştan bir su saatinin parçası bulundu. MÖ 250 dolaylarından kalmış olabilir.",
+        "outroTitle": "Ticaret Agorası",
+        "era": "MÖ 3. yüzyıl",
+        "builder": "Bugünkü biçimi: İmparator Augustus dönemi",
+        "teaser": "Efesliler güneş batınca saati nasıl biliyordu?",
+        "more": "Su saatinin parçası bugün Selçuk'taki Efes Müzesi'nde."
+      },
+      "picture": "packs/efes/images/plays/e01p.webp"
+    },
+    {
+      "id": "e01b",
+      "title": "Liman Kapısı",
+      "asset": "packs/efes/levels/efes/level_02.json"
+    },
+    {
+      "id": "e01b_tiles",
+      "title": "Liman Kapısı",
+      "asset": "packs/efes/levels/efes/level_02.json",
+      "kind": "tiles",
+      "story": {
+        "intro": "Tüccarın sandığı devrildi, mallar üst üste yığıldı. Eşlerini bul, sandık boşalsın.",
+        "outro": "Efes'in gümüş paralarında bir arı vardı. Artemis'in rahibelerine de \"bal arıları\" denirdi.",
+        "outroTitle": "Liman Kapısı",
+        "era": "Roma dönemi",
+        "builder": "Çarşının denize bakan yanı",
+        "teaser": "Efesliler paralarının üstüne kral değil, bir böcek basmıştı. Hangisi?",
+        "more": "Paranın öbür yüzünde bir geyik ile bir palmiye dururdu. İkisi de Artemis'i anlatır."
+      },
+      "tiles": {
+        "packs/efes/images/objects/e01a_bronze_bee.webp": "Bronz arı",
+        "packs/efes/images/objects/e01a_olive_bowl.webp": "Zeytin kâsesi",
+        "packs/efes/images/objects/e01a_black_grapes.webp": "Siyah üzüm",
+        "packs/efes/images/objects/e01a_clay_horse.webp": "Pişmiş toprak at",
+        "packs/efes/images/objects/e01a_honeycomb.webp": "Petek bal",
+        "packs/efes/images/objects/e01a_vine_leaf.webp": "Asma yaprağı",
+        "packs/efes/images/objects/e01a_dove.webp": "Kumru",
+        "packs/efes/images/objects/e01a_key_bunch.webp": "Anahtar demeti",
+        "packs/efes/images/objects/e01a_cornel_twig.webp": "Kızılcık dalı",
+        "packs/efes/images/objects/e01a_crayfish.webp": "Kerevit",
+        "packs/efes/images/objects/e01a_tangerine.webp": "Mandalina",
+        "packs/efes/images/objects/e01a_kale.webp": "Karalahana",
+        "packs/efes/images/objects/e01b_galley_model.webp": "Kadırga maketi",
+        "packs/efes/images/objects/e01b_wooden_chair.webp": "Tahta sandalye",
+        "packs/efes/images/objects/e01b_tuna.webp": "Ton balığı",
+        "packs/efes/images/objects/e01b_giant_clam.webp": "Dev midye kabuğu",
+        "packs/efes/images/objects/e01b_copper_ingot.webp": "Bakır külçe",
+        "packs/efes/images/objects/e01b_murex.webp": "Dikenli deniz salyangozu",
+        "packs/efes/images/objects/e01b_moray_eel.webp": "Müren",
+        "packs/efes/images/objects/e01b_anglerfish.webp": "Fener balığı",
+        "packs/efes/images/objects/e01b_passion_fruit.webp": "Çarkıfelek meyvesi",
+        "packs/efes/images/objects/e01b_megaphone.webp": "Megafon",
+        "packs/efes/images/objects/e01b_beach_ball.webp": "Plaj topu",
+        "packs/efes/images/objects/e01b_chickpea_pouch.webp": "Nohut kesesi",
+        "packs/efes/images/objects/e01c_purple_cloth.webp": "Mor kumaş topu",
+        "packs/efes/images/objects/e01c_dye_pot.webp": "Boya küpü",
+        "packs/efes/images/objects/e01c_thread_box.webp": "İp yumağı kutusu",
+        "packs/efes/images/objects/e01c_flower_basket.webp": "Çiçek sepeti",
+        "packs/efes/images/objects/e01c_baby_bootie.webp": "Bebek patiği",
+        "packs/efes/images/objects/e01c_loom_weight.webp": "Dokuma ağırlığı",
+        "packs/efes/images/objects/e01c_parrot_feather.webp": "Papağan tüyü",
+        "packs/efes/images/objects/e01c_velvet_pouch.webp": "Kadife kese"
+      }
+    },
+    {
+      "id": "e01c",
+      "title": "Boyacı Dükkânı",
+      "asset": "packs/efes/levels/efes/level_03.json"
+    },
+    {
+      "id": "e01a_differences",
+      "title": "Ticaret Agorası",
+      "asset": "packs/efes/levels/efes/level_01.json",
+      "kind": "differences",
+      "story": {
+        "intro": "Aynı avlu, iki ayrı an. Çatıya, sütunlara ve tezgâhlara iyi bak: on şey değişmiş.",
+        "outro": "Çarşının güneydoğu kapısını, özgürlüğüne kavuşan iki köle yaptırdı: Mazaeus ve Mithridates. Bu, bir teşekkürdü.",
+        "outroTitle": "Ticaret Agorası",
+        "era": "MÖ 3. yüzyıl",
+        "builder": "Bugünkü biçimi: İmparator Augustus dönemi",
+        "teaser": "Bu çarşının en güzel kapısını bir kral mı yaptırdı, iki eski köle mi?",
+        "more": "Kapı MÖ 4-3 yıllarından. Üstünde hem Latince hem Yunanca yazıtlar var; İmparator Augustus'un ailesine adanmış."
+      },
+      "differences": {
+        "picture": "packs/efes/images/plays/e01a_a.webp",
+        "changed": "packs/efes/images/plays/e01a_b.webp",
+        "areas": [
+          [0.273, 0.188, 0.333, 0.243],
+          [0.403, 0.293, 0.477, 0.346],
+          [0.695, 0.307, 0.763, 0.376],
+          [0.183, 0.399, 0.244, 0.444],
+          [0.858, 0.451, 0.935, 0.501],
+          [0.771, 0.575, 0.844, 0.617],
+          [0.0, 0.66, 0.196, 0.746],
+          [0.617, 0.651, 0.686, 0.727],
+          [0.342, 0.782, 0.45, 0.823],
+          [0.746, 0.898, 0.831, 0.944]
+        ]
+      }
+    },
+    {
+      "id": "e02a",
+      "title": "Büyük Tiyatro",
+      "asset": "packs/efes/levels/efes/level_04.json"
+    },
+    {
+      "id": "e02a_puzzle",
+      "title": "Büyük Tiyatro",
+      "asset": "packs/efes/levels/efes/level_04.json",
+      "kind": "puzzle",
+      "story": {
+        "intro": "Güneş alçaldı, sıralar altın rengi. Resim dağılmış: tiyatroyu ve limanı yerine koy.",
+        "outro": "Kente su getiren bir kanal, tiyatronun üst sıralarının içinden geçerdi. MS 2. yüzyılın başında açıldı.",
+        "outroTitle": "Büyük Tiyatro",
+        "era": "Hellenistik dönem",
+        "builder": "İmparator Claudius zamanında büyütüldü",
+        "teaser": "Tiyatronun üst sıralarının içinden ne geçerdi?",
+        "more": "Tiyatronun yapımına daha Hellenistik dönemde başlanmıştı."
+      },
+      "picture": "packs/efes/images/plays/e02p.webp"
+    },
+    {
+      "id": "e02b",
+      "title": "Kostüm Odası",
+      "asset": "packs/efes/levels/efes/level_05.json"
+    },
+    {
+      "id": "e02b_tiles",
+      "title": "Kostüm Odası",
+      "asset": "packs/efes/levels/efes/level_05.json",
+      "kind": "tiles",
+      "story": {
+        "intro": "Sahne sandıkları karışmış, eşyalar üst üste. Eşlerini bul, sandıklar boşalsın.",
+        "outro": "MS 104'te Salutaris adlı zengin bir Efesli büyük bir bağış yaptı. Tiyatroya bunu anlatan 568 satır kazındı!",
+        "outroTitle": "Kostüm Odası",
+        "era": "MS 1-2. yüzyıl",
+        "builder": "Sahne binası: İmparator Nero dönemi",
+        "teaser": "Zengin bir Efesli bağışını tiyatroya kaç satırla kazıttı dersin?",
+        "more": "Bağışladığı altın ve gümüş heykelcikler, alayla bu tiyatroya taşınırdı."
+      },
+      "tiles": {
+        "packs/efes/images/objects/e02a_kithara.webp": "Kitara",
+        "packs/efes/images/objects/e02a_double_flute.webp": "Çift kaval",
+        "packs/efes/images/objects/e02a_marble_bust.webp": "Mermer büst",
+        "packs/efes/images/objects/e02a_snare_drum.webp": "Trampet",
+        "packs/efes/images/objects/e02a_crested_helmet.webp": "Tüylü miğfer",
+        "packs/efes/images/objects/e02a_sun_disc.webp": "Güneş diski",
+        "packs/efes/images/objects/e02a_kettledrum.webp": "Timbal",
+        "packs/efes/images/objects/e02a_silver_ewer.webp": "Gümüş sürahi",
+        "packs/efes/images/objects/e02a_maple_leaf.webp": "Akçaağaç yaprağı",
+        "packs/efes/images/objects/e02a_wild_rose.webp": "Yaban gülü",
+        "packs/efes/images/objects/e02a_blackbird.webp": "Karatavuk",
+        "packs/efes/images/objects/e02a_bongos.webp": "Bongo",
+        "packs/efes/images/objects/e02b_eye_patch.webp": "Göz bandı",
+        "packs/efes/images/objects/e02b_pirate_hook.webp": "Korsan kancası",
+        "packs/efes/images/objects/e02b_curly_wig.webp": "Peruk",
+        "packs/efes/images/objects/e02b_cowboy_hat.webp": "Kovboy şapkası",
+        "packs/efes/images/objects/e02b_witch_hat.webp": "Cadı şapkası",
+        "packs/efes/images/objects/e02b_bell_bracelet.webp": "Zilli bilezik",
+        "packs/efes/images/objects/e02b_jester_cap.webp": "Soytarı şapkası",
+        "packs/efes/images/objects/e02b_puppet_theatre.webp": "Kukla sahnesi",
+        "packs/efes/images/objects/e02b_tuba.webp": "Tuba",
+        "packs/efes/images/objects/e02b_high_heel.webp": "Topuklu ayakkabı",
+        "packs/efes/images/objects/e02b_blush_box.webp": "Allık kutusu",
+        "packs/efes/images/objects/e02b_ukulele.webp": "Ukulele",
+        "packs/efes/images/objects/e02c_banjo.webp": "Banjo",
+        "packs/efes/images/objects/e02c_begonia.webp": "Begonya",
+        "packs/efes/images/objects/e02c_well_pulley.webp": "Kuyu makarası",
+        "packs/efes/images/objects/e02c_marble_fish.webp": "Mermer balık",
+        "packs/efes/images/objects/e02c_racing_chariot.webp": "Savaş arabası",
+        "packs/efes/images/objects/e02c_hawthorn.webp": "Alıç",
+        "packs/efes/images/objects/e02c_coin_box.webp": "Bozuk para kutusu",
+        "packs/efes/images/objects/e02c_dalmatian.webp": "Dalmaçyalı"
+      }
+    },
+    {
+      "id": "e02c",
+      "title": "Liman Caddesi",
+      "asset": "packs/efes/levels/efes/level_06.json"
+    },
+    {
+      "id": "e02a_differences",
+      "title": "Büyük Tiyatro",
+      "asset": "packs/efes/levels/efes/level_04.json",
+      "kind": "differences",
+      "story": {
+        "intro": "Aynı tiyatro, iki ayrı an. Kemerlere, sahneye ve basamaklara iyi bak: on şey değişmiş.",
+        "outro": "Tiyatronun çatısı hiç olmadı. MS 2. yüzyılın ortasında izleyicilere güneşten ve yağmurdan koruyan bir tente eklendi.",
+        "outroTitle": "Büyük Tiyatro",
+        "era": "Hellenistik dönem",
+        "builder": "İmparator Claudius zamanında büyütüldü",
+        "teaser": "Tiyatroda yağmur başlayınca 24.000 kişi ne yapardı?",
+        "more": "Tenteyle aynı yıllarda sahne binası da üçüncü katına kavuştu."
+      },
+      "differences": {
+        "picture": "packs/efes/images/plays/e02a_a.webp",
+        "changed": "packs/efes/images/plays/e02a_b.webp",
+        "areas": [
+          [0.184, 0.178, 0.239, 0.23],
+          [0.655, 0.261, 0.724, 0.3],
+          [0.183, 0.421, 0.268, 0.453],
+          [0.033, 0.906, 0.183, 0.995],
+          [0.869, 0.529, 0.966, 0.572],
+          [0.12, 0.592, 0.254, 0.679],
+          [0.409, 0.587, 0.497, 0.624],
+          [0.837, 0.685, 0.949, 0.762],
+          [0.175, 0.804, 0.305, 0.86],
+          [0.393, 0.912, 0.478, 0.951]
+        ]
+      }
+    }
+  ],
+  "place": {
+    "title": "Efes",
+    "sign": {
+      "marker": [175, 1040],
+      "below": true,
+      "middle": [185, 975],
+      "road": [
+        [195, 832],
+        [178, 880],
+        [205, 930]
+      ]
+    },
+    "map": {
+      "picture": "packs/efes/images/maps/efes.jpg",
+      "depth": "packs/efes/images/maps/efes_depth.png",
+      "width": 1000,
+      "height": 1778
+    },
+    "landmarks": [
+      {
+        "title": "Ticaret Agorası",
+        "era": "MÖ 3. yüzyıl",
+        "marker": [680, 1190],
+        "middle": [694, 1346],
+        "road": [
+          [290, 1498],
+          [331, 1422],
+          [386, 1363],
+          [442, 1322]
+        ],
+        "pictures": [
+          "e01a",
+          "e01b",
+          "e01c"
+        ],
+        "levels": [
+          "e01a",
+          "e01a_puzzle",
+          "e01b",
+          "e01b_tiles",
+          "e01c",
+          "e01a_differences"
+        ]
+      },
+      {
+        "title": "Büyük Tiyatro",
+        "era": "Hellenistik dönem",
+        "marker": [221, 939],
+        "middle": [255, 1118],
+        "road": [
+          [442, 1322],
+          [497, 1263],
+          [524, 1235]
+        ],
+        "pictures": [
+          "e02a",
+          "e02b",
+          "e02c"
+        ],
+        "levels": [
+          "e02a",
+          "e02a_puzzle",
+          "e02b",
+          "e02b_tiles",
+          "e02c",
+          "e02a_differences"
+        ]
+      },
+      {
+        "title": "Celsus Kütüphanesi",
+        "era": "MS 2. yüzyıl",
+        "marker": [766, 759],
+        "middle": [766, 870],
+        "road": [
+          [524, 1235],
+          [621, 1187],
+          [666, 1132],
+          [642, 1063],
+          [594, 1021]
+        ],
+        "pictures": [],
+        "levels": []
+      },
+      {
+        "title": "Yamaç Evler",
+        "era": "MS 1. yüzyıl",
+        "marker": [228, 562],
+        "middle": [262, 718],
+        "road": [
+          [594, 1021],
+          [497, 973],
+          [407, 918],
+          [373, 856],
+          [428, 821]
+        ],
+        "pictures": [],
+        "levels": []
+      },
+      {
+        "title": "Artemis Tapınağı",
+        "era": "MÖ 6. yüzyıl",
+        "marker": [697, 359],
+        "middle": [690, 483],
+        "road": [
+          [428, 821],
+          [524, 773],
+          [552, 725],
+          [497, 669],
+          [476, 645],
+          [504, 607]
+        ],
+        "pictures": [],
+        "levels": []
+      }
+    ]
+  },
+  "treasures": {
+    "medallion": {
+      "title": "Arılı Mühür",
+      "picture": "packs/efes/images/treasures/bee_seal.webp",
+      "ending": "Mühür tamamlandı. Balmumuna basınca bacaları peri masalından çıkmış bir vadi belirdi: Kapadokya!"
+    },
+    "treasures": [
+      {
+        "place": "Ticaret Agorası",
+        "title": "Arılı Terazi",
+        "picture": "packs/efes/images/treasures/scale.webp",
+        "about": "Kefesinde küçük bir arı duran tunç bir terazi.",
+        "clues": [
+          "Bir küpün dibinde tunç bir zincir buldun. Yanında bir mektup: \"Hoş geldin. Gölge.\"",
+          "\"Bu kez kaçmıyorum,\" yazmış Gölge. \"Ailemin eserleri bu şehre dağıldı.\"",
+          "Rıhtımda tunç bir kefe parladı. İçine küçücük bir arı kazınmış.",
+          "Mektubun devamı: \"Dedem tüccardı. Terazisi hiç yanlış tartmazdı.\"",
+          "Kefenin altında bir mührün dilimi var. Üstünde bir kanat görünüyor.",
+          "Terazi tamam! Gölge'nin yeni mektubu: \"Binlerce kişinin aynı anda sustuğu yere git.\""
+        ]
+      },
+      {
+        "place": "Büyük Tiyatro",
+        "title": "Gümüş Maske",
+        "picture": "packs/efes/images/treasures/mask.webp",
+        "about": "Gülen bir oyuncunun gümüş maskesi.",
+        "clues": [
+          "Basamakların arasında ince bir gümüş parçası parladı. Bir kaş kıvrımına benziyor.",
+          "Gölge'den bir not: \"Büyükannem bu sahnede güldürürdü. İnsanlar onu maskesinden tanırdı.\"",
+          "Kostüm sandığının dibinde gümüş bir yanak buldun. Kenarında minik bir arı var.",
+          "Not sürüyor: \"Maske çalınınca bir daha sahneye çıkmadı. Ben de o gün hırsız olmaya karar verdim.\"",
+          "Maskenin arkasında mührün ikinci dilimi saklıymış. Arının gövdesi belirdi.",
+          "Maske tamam, gülümsüyor! Yeni mektup: \"Binlerce tomarın uyuduğu yere git. Orada sessiz ol.\""
+        ]
+      },
+      {
+        "place": "Celsus Kütüphanesi",
+        "title": "Gizli Tomar Kutusu",
+        "picture": "packs/efes/images/treasures/scroll_box.webp",
+        "about": "Tomarların saklandığı işlemeli bir kutu.",
+        "clues": []
+      },
+      {
+        "place": "Yamaç Evler",
+        "title": "Mozaik Yunus",
+        "picture": "packs/efes/images/treasures/dolphin.webp",
+        "about": "Küçücük taşlardan yapılmış bir yunus.",
+        "clues": []
+      },
+      {
+        "place": "Artemis Tapınağı",
+        "title": "Altın Geyik",
+        "picture": "packs/efes/images/treasures/golden_deer.webp",
+        "about": "Artemis'in yanından ayrılmayan altın bir geyik.",
+        "clues": []
+      }
+    ]
+  }
+}

@@ -54,21 +54,10 @@ class Journey {
           .firstOrNull ??
       home;
 
-  /// How far the player is with each city. Only one is the way on: those
-  /// after it are locked until it is finished.
-  List<LandmarkState> statesFor(Set<String> finished) {
-    var reached = true;
-    return [
-      for (final place in places)
-        () {
-          final state = place.stateFor(finished);
-          if (state != LandmarkState.next) return state;
-          final open = reached || openAllLevels;
-          reached = false;
-          return open ? state : LandmarkState.locked;
-        }(),
-    ];
-  }
+  /// How far the player is with each city. Each goes on by itself.
+  List<LandmarkState> statesFor(Set<String> finished) => [
+    for (final place in places) place.stateFor(finished),
+  ];
 
   /// Every level on the maps, in order.
   Iterable<String> get levelIds => [
@@ -114,8 +103,14 @@ class JourneyPlace {
   /// Where it is on the country's map.
   final MapSpot? sign;
 
-  /// How far the player is with the city. One with a map is open: its
-  /// levels are played in the game's order, whichever city is looked at.
+  /// Where the player goes on in this city: its first level not in
+  /// [finished]. Null once all are, or while it has none.
+  String? nextLevel(Set<String> finished) => landmarks
+      .expand((landmark) => landmark.levels)
+      .where((level) => !finished.contains(level))
+      .firstOrNull;
+
+  /// How far the player is with the city. One with a map is open.
   LandmarkState stateFor(Set<String> finished) {
     if (map == null) return LandmarkState.coming;
     final states = statesFor(finished, null);

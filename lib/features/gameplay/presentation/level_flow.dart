@@ -208,7 +208,12 @@ mixin LevelFlow<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     if (openAllLevels || after == null || !finished.containsKey(after.id)) {
       return after;
     }
-    return catalog.nextToPlay({...finished.keys, level.id})?.level;
+    // The rest of its own city comes before another one.
+    final done = {...finished.keys, level.id};
+    final city = ref.watch(journeyProvider).value?.homeFor(level.id);
+    final here = city?.nextLevel(done);
+    return (here == null ? null : catalog.levelById(here)) ??
+        catalog.nextToPlay(done)?.level;
   }
 
   /// Opens the level after the finished [level]; null if there is none. For

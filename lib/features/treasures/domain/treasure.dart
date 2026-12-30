@@ -121,7 +121,9 @@ class Treasure {
       if (finished.contains(level)) i,
   };
 
-  bool isComplete(Set<String> finished) => levels.every(finished.contains);
+  /// One whose place is still to come has no levels, and is not complete.
+  bool isComplete(Set<String> finished) =>
+      levels.isNotEmpty && levels.every(finished.contains);
 
   /// The last level of the place is its finale.
   bool isFinale(String level) => levels.last == level;
