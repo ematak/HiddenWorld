@@ -1,0 +1,45 @@
+T05A FULL
+
+Edit the T05A EMPTY picture you just drew (the last, richer one), never a new drawing: the mosque, the arcade, the fountain house, the tree, the camera, the light and everything else stay exactly as they are, pixel for pixel. Hide these 25 objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the same color and the same brightness as what is right around it. Leaves, cloth, wood, stone or moss cover about a third of EVERY object. No object stands free on top of something, none lies open on the bare floor. A player who looks at the whole picture sees only the mosque and its courtyard; only when searching place by place does the player find the objects.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5 (right). Each object is in its own place:
+1. sparrow - row 1, place 4, branches of the plane tree: sitting among the leaves, brown grey, head and beak visible
+2. string of prayer beads - row 2, place 5, trunk of the plane tree: hanging from a short dry twig, wooden brown beads like the bark, a small tassel
+3. wooden walking stick - row 3, place 5, arcade column at the right behind the tree: leaning against it, grey brown, curved handle visible
+4. large clay jar - row 3, place 4, at the foot of an arcade column at the back: standing half behind the column, sand beige like the wall
+5. copper drinking bowl - row 3, place 2, edge of the fountain house: standing on the marble rim between two columns, dull grey brown
+6. folding wooden book stand, empty, shaped like an X - row 3, place 1, low platform in front of the left arcade: standing between the cushions, brown like the platform
+7. wooden bucket - row 4, place 3, foot of the fountain house: standing half behind its step, grey wood with two dark hoops
+8. small prayer rug - row 4, place 1, rolled carpets at the back of the left heap: hanging over a roll, dull green and brown with one plain arch and fringes
+9. brass water tap - row 4, place 2, marble trough: fixed in its front wall like a part of it, dull brass gone green
+10. copper ewer with a long curved spout - row 4, place 2, behind the leaning marble reliefs: grey brown, spout and handle visible
+11. long wooden shoehorn - row 4, place 3, carved shutters: stuck between the slats, the same brown, its spoon shaped end sticking out
+12. dried loofah sponge - row 4, place 3, bundle of brushwood: stuck in the twigs, beige brown, its net of fibres visible
+13. white knitted skullcap - row 4, place 1, stack of folded carpets: lying in a fold at the right side of the stack, dull cream
+14. pair of wooden bath clogs - row 5, place 1, pallet under the carpets: standing between its boards, the same grey brown wood, leather straps visible
+15. wide copper basin - row 4, place 4, coils of rope on the steps: leaning behind the rope, dull brown, its broad rim visible
+16. folded striped towel with fringes - row 4, place 4, heap of beige cloths: between the folds, beige with thin dull blue stripes
+17. cube of olive soap - row 4, place 5, wicker trays: lying at the edge between two trays, dull olive green, a rounded corner
+18. small drawstring purse - row 4, place 5, dark wooden bench under the tree: dull brown leather, the cord pulled tight
+19. bronze incense burner with a pierced round lid - row 4, place 5, thick roots of the plane tree: standing between two roots, brown green
+20. soft leather ankle boot - row 5, place 4, lower stone step: leaning against the step, dull brown, dry leaves on it
+21. old rawhide sandal shoe with a curled toe - row 5, place 5, drift of dry leaves at the right: half sunk in the leaves, reddish brown
+22. glass jug - row 4, place 3, left side of the stone steps, ferns: standing behind the ferns, dull greenish glass, handle and rim visible
+23. slender rosewater sprinkler with a long thin neck - row 5, place 3, turned over corner of the front carpet: lying in the fold, dull brass
+24. short tooth-cleaning twig with one end frayed like a brush - row 5, place 4, joint between the paving slabs: lying in the moss, light brown, thick as a finger
+25. sprig of dates - row 5, place 2, front carpet: lying in a fold among the dry leaves, dark reddish brown
+
+SIZE
+Every object about 1/13 of the picture's width; the long ones about 1/9 long. Those high up or far back keep these sizes too, so they can be seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by side; at least 1/8 of the picture's width between any two. Nothing else in the picture is of the same kind.
+- Not invisible: about two thirds of each object can be seen, and its shape can be recognized when one looks right at it. Its own details are sharp and few, never smeared. No object is at the same time small, flat and of the color of its ground.
+- No object in a black shadow: each one gets enough light to be seen on a small phone in daylight.
+- No bright or pure colors on any object, no glow, no outline, no spotlight, no clear space around an object.
+- They lie in the scene's light, with real shadows. Everything looks real.
+- No people, no animals except one in the list, no writing, no letters, no numbers, no religious symbols on the objects.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp everywhere. Before you finish, look at the picture as a whole: any object that catches the eye at once is wrong; dull its color or let more of what lies around cover it. Then go through the 25 lines and count each object: exactly one, and none is missing.

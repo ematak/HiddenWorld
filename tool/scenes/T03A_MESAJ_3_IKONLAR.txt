@@ -1,0 +1,25 @@
+T03A ICONS
+
+Draw a new image: an icon sheet, not a scene. The 25 hidden objects of the
+ATTACHED picture (T03A FULL, the final one), each one alone, looking exactly
+as in that picture: the same colors, the same material, the same shape and
+the same side turned to the viewer. But each one is whole, with nothing
+covering it, in full even light, like a product photo.
+
+Tall vertical 3:4, highest resolution. The background is one flat pure
+magenta (#FF00FF) everywhere: no gradient, no floor, no shadows, no
+frames. A grid of 5 columns and 5 rows, every object in the middle of its
+own cell, about the same size in every cell, with wide magenta gaps, so
+that none touches another or the edge. In this order, left to right:
+
+Row 1: grey koala sitting, brownish yellow banana, dark brown violin, wooden hourglass, dark red chili pepper
+Row 2: green glass bottle, woodpecker, brown hen, pineapple, sand brown camel figurine
+Row 3: green cactus, spotted fawn lying, grey stone rhinoceros, grey top hat, green grasshopper
+Row 4: rusty toy truck, wooden tennis racket, white bone, beige paper airplane, clay flowerpot
+Row 5: croissant, old brass trumpet, tobacco pipe, strawberry, brown chestnut
+
+The koala and the woodpecker are shown without the tree, the cactus without a
+pot, the flowerpot empty.
+The objects stand alone: nothing of the scene around them. No text, no
+letters, no numbers, no labels. Exactly 25 objects, each once. Before you
+finish, count them: 5 rows of 5, in this order.

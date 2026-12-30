@@ -8,8 +8,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/game_ui.dart';
+import '../../journey/application/journey_providers.dart';
 import '../../level/application/level_providers.dart';
 import '../../progress/application/progress_providers.dart';
+import '../../settings/application/settings_providers.dart';
 
 /// Decodes pictures ahead of time, so screens appear whole. Tests replace
 /// it: pictures never finish decoding there.
@@ -23,7 +25,7 @@ final imagePreloaderProvider =
     );
 
 /// Width of the title on the system start screen (launch_background.xml).
-const double launchTitleWidth = 164;
+const double launchTitleWidth = 160;
 
 /// The loading screen's own pictures, ready before it starts its show.
 const List<String> splashArt = [GameArt.background, GameArt.logo];
@@ -38,6 +40,8 @@ const List<String> menuArt = [
   GameArt.settings,
   GameArt.gift,
   GameArt.hint,
+  GameArt.map,
+  GameArt.check,
   'assets/images/ui/button_green.webp',
   'assets/images/ui/button_blue.webp',
   'assets/images/ui/button_orange.webp',
@@ -47,13 +51,13 @@ const List<String> menuArt = [
 const List<String> splashTips = [
   'İki parmağınla sahneyi yakınlaştırabilirsin.',
   'Takıldığında büyüteç sana bir ipucu gösterir.',
-  'Art arda hızlı bul, kombo puanın katlansın!',
+  'Art arda hızlı bul, kombo yakala!',
   'Her gün uğra, günlük ödülünü kap.',
   'Her 5. bölüm Zorlu, her 10. bölüm Usta!',
   'Altının mı bitti? Mağazada reklam izle, altın kazan.',
 ];
 
-/// The loading screen: the title swings in over the village, a golden bar
+/// The loading screen: the title swings in over the old city, a golden bar
 /// fills as the save, the levels and the pictures are made ready, then the
 /// home screen takes over.
 ///
@@ -148,6 +152,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       () => ref.read(levelProgressProvider.future),
       () => ref.read(levelCatalogProvider.future),
       () => preload(context, menuArt),
+      _loadMap,
     ];
     try {
       // The show starts once its own pictures can be seen.
@@ -166,6 +171,30 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       if (mounted) context.go(AppRoutes.home);
     } catch (error) {
       if (mounted) setState(() => _error = error);
+    }
+  }
+
+  /// The home screen's map, held until that screen has taken it over. The
+  /// game opens without it, should it not load.
+  Future<void> _loadMap() async {
+    try {
+      final journey = await ref.read(journeyProvider.future);
+      final map = journey.places.map((place) => place.map).nonNulls.first;
+      if (!mounted) return;
+      // The very first visit opens on the country.
+      final settings = ref.read(settingsStreamProvider).value;
+      final first = settings != null && !settings.journeyWelcomed
+          ? journey.map
+          : null;
+      await Future.wait([
+        for (final map in [?first, map])
+          () {
+            ref.listenManual(mapArtProvider(map), (_, _) {});
+            return ref.read(mapArtProvider(map).future);
+          }(),
+      ]);
+    } on Object {
+      // Shown without the map.
     }
   }
 
@@ -201,7 +230,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
         fit: StackFit.expand,
         children: [
           // The title as the system start screen shows it, while the
-          // village gets ready; it gives way as the village fades in.
+          // city gets ready; it gives way as the city fades in.
           if (error == null)
             FadeTransition(
               opacity: ReverseAnimation(scene),
@@ -216,7 +245,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
               ),
             ),
           FadeTransition(
-            // The village fades in from the brown of the system start screen.
+            // The city fades in from the brown of the system start screen.
             opacity: error != null ? const AlwaysStoppedAnimation(1) : scene,
             child: MenuBackground(
               dim: 0.15,
@@ -234,7 +263,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                         ? ErrorMessage(error: error, onRetry: _retry)
                         : Column(
                             children: [
-                              const Spacer(flex: 2),
+                              // In the arch, above the minarets.
+                              const Spacer(),
                               RepaintBoundary(
                                 child: AnimatedBuilder(
                                   animation: _idle,
@@ -255,10 +285,16 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                                       ),
                                       child: Image.asset(
                                         GameArt.logo,
+                                        // Wide screens: room for the bar.
+                                        height: math.min(
+                                          MediaQuery.sizeOf(context).height *
+                                              0.36,
+                                          420,
+                                        ),
                                         filterQuality: FilterQuality.medium,
-                                        semanticLabel: 'Gizli Dünya',
+                                        semanticLabel: 'Kayıp Eser',
                                         errorBuilder: (_, _, _) => Text(
-                                          'Gizli Dünya',
+                                          'Kayıp Eser',
                                           style: gameLettering(40),
                                         ),
                                       ),
@@ -266,7 +302,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                                   ),
                                 ),
                               ),
-                              const Spacer(flex: 2),
+                              const Spacer(flex: 3),
                               FadeTransition(
                                 opacity: fade,
                                 child: Padding(
@@ -289,8 +325,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                                   ),
                                 ),
                               ),
-                              // Above the magnifier and key drawn at the bottom.
-                              const Spacer(flex: 2),
+                              // Above the journal and magnifier on the ledge.
+                              const Spacer(flex: 3),
                             ],
                           ),
                   ),

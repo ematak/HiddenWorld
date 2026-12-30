@@ -329,9 +329,9 @@ class HintMarker extends CircleComponent {
   }
 }
 
-/// Points (and the combo) of a find, rising from the object and fading.
-class ScorePopup extends PositionComponent {
-  ScorePopup({
+/// The combo of a find and the time it won, rising from the object and fading.
+class ComboPopup extends PositionComponent {
+  ComboPopup({
     required Vector2 center,
     required this.lines,
     required this.unit,

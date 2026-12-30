@@ -88,8 +88,8 @@ void main() {
       }
       expect(puzzle.hint(random), isNull);
       expect(puzzle.stars, 3);
-      expect(PictureSudoku.prizeFor(3).gold, 120);
-      expect(PictureSudoku.prizeFor(1).gold, 60);
+      expect(PictureSudoku.prizeFor(3).gold, 180);
+      expect(PictureSudoku.prizeFor(1).gold, 90);
     });
   });
 
@@ -120,9 +120,9 @@ void main() {
     });
 
     test('pays more for more right answers', () {
-      expect(MissingObject.prizeFor(0).gold, 30);
-      expect(MissingObject.prizeFor(2).gold, 50);
-      expect(MissingObject.prizeFor(MissingObject.best).gold, 100);
+      expect(MissingObject.prizeFor(0).gold, 45);
+      expect(MissingObject.prizeFor(2).gold, 75);
+      expect(MissingObject.prizeFor(MissingObject.best).gold, 150);
       expect(MissingObject.starsFor(1), 1);
       expect(MissingObject.starsFor(3), 2);
       expect(MissingObject.starsFor(6), 3);
@@ -172,10 +172,10 @@ void main() {
     });
 
     test('pays more for fewer taps', () {
-      expect(TreasureHunt.prizeFor(found: true, taps: 1).gold, 120);
-      expect(TreasureHunt.prizeFor(found: true, taps: 2).gold, 110);
-      expect(TreasureHunt.prizeFor(found: true, taps: 10).gold, 40);
-      expect(TreasureHunt.prizeFor(found: false, taps: 10).gold, 10);
+      expect(TreasureHunt.prizeFor(found: true, taps: 1).gold, 180);
+      expect(TreasureHunt.prizeFor(found: true, taps: 2).gold, 165);
+      expect(TreasureHunt.prizeFor(found: true, taps: 10).gold, 60);
+      expect(TreasureHunt.prizeFor(found: false, taps: 10).gold, 15);
       expect(TreasureHunt.starsFor(found: true, taps: 3), 3);
       expect(TreasureHunt.starsFor(found: true, taps: 6), 2);
       expect(TreasureHunt.starsFor(found: false, taps: 10), 1);
@@ -256,9 +256,9 @@ void main() {
     });
 
     test('pays less for each mistake', () {
-      expect(ShadowMatch.prizeFor(0).gold, 100);
-      expect(ShadowMatch.prizeFor(1).gold, 80);
-      expect(ShadowMatch.prizeFor(2).gold, 60);
+      expect(ShadowMatch.prizeFor(0).gold, 150);
+      expect(ShadowMatch.prizeFor(1).gold, 120);
+      expect(ShadowMatch.prizeFor(2).gold, 90);
     });
   });
 }

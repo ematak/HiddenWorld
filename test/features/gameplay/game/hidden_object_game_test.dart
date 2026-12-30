@@ -184,6 +184,39 @@ void main() {
     expect(game.zoom, closeTo(chosen, 1e-4));
   });
 
+  testWithGame('zoomed in, one call brings the whole scene back', createGame, (
+    game,
+  ) async {
+    run(game, 0.1);
+    expect(game.zoomedIn.value, isFalse);
+
+    game
+      ..zoomBy(2, Vector2(200, 200))
+      ..panBy(Vector2(-30, -20));
+    run(game, 0.1);
+    expect(game.zoomedIn.value, isTrue);
+
+    game.showWholeScene();
+    run(game, 1);
+    expect(game.zoomedIn.value, isFalse);
+    expect(game.zoom, closeTo(minZoom, 1e-4));
+    expect(game.cameraCenter, Vector2(50, 25));
+  });
+
+  testWithGame('a hint or the tour does not count as zoomed in', createGame, (
+    game,
+  ) async {
+    game.showHint(level.objects.first);
+    run(game, 1);
+    expect(game.zoom, greaterThan(minZoom));
+    expect(game.zoomedIn.value, isFalse);
+    game
+      ..endHint()
+      ..toggleTour();
+    run(game, 2);
+    expect(game.zoomedIn.value, isFalse);
+  });
+
   testWithGame('the tour looks round the scene and comes back', createGame, (
     game,
   ) async {
@@ -384,25 +417,24 @@ void main() {
     );
 
     testWithGame(
-      'a find in a combo shows its points and the combo',
+      'a find in a combo shows the combo and the time won',
       createLayeredGame,
       (game) async {
         recorder.outcome = ObjectFound(
           cup,
           completesLevel: false,
           combo: 3,
-          points: 300,
           timeBonus: const Duration(seconds: 2),
         );
 
         game.tapAt(screenCenter);
         await game.ready();
 
-        final popup = game.world.children.whereType<ScorePopup>().single;
-        expect(popup.lines, ['Kombo x3', '+300', '+2 sn']);
+        final popup = game.world.children.whereType<ComboPopup>().single;
+        expect(popup.lines, ['Kombo x3', '+2 sn']);
         game.update(2);
         game.update(0);
-        expect(game.world.children.whereType<ScorePopup>(), isEmpty);
+        expect(game.world.children.whereType<ComboPopup>(), isEmpty);
       },
     );
 

@@ -11,25 +11,26 @@ import '../../../core/providers/clock_provider.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/game_ui.dart';
 import '../../audio/application/game_feedback.dart';
+import '../../audio/domain/sound.dart';
+import '../../audio/presentation/play_music.dart';
 import '../../economy/domain/gifts.dart';
 import '../../economy/domain/ledger_reason.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level.dart';
 import '../../level/domain/level_difficulty.dart';
-import '../../level/domain/play_style.dart';
 import '../../level/presentation/difficulty_badge.dart';
 import '../../monetization/application/monetization_providers.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../progress/domain/level_progress.dart';
-import '../../treasure_road/application/treasure_road_providers.dart';
-import '../../treasure_road/presentation/chest_opening.dart';
+import '../../treasures/application/treasure_providers.dart';
 import '../application/game_session_notifier.dart';
 import '../application/scene_image_provider.dart';
 import '../domain/game_session.dart';
 import '../domain/scene_hit_tester.dart';
 import '../game/hidden_object_game.dart';
-import 'widgets/flashlight.dart';
+import 'level_flow.dart';
 import 'widgets/flying_object.dart';
+import 'widgets/golden_butterfly.dart';
 import 'widgets/hint_buying.dart';
 import 'widgets/hint_nudge.dart';
 import 'widgets/hint_spotlight.dart';
@@ -40,6 +41,7 @@ import 'widgets/object_tray.dart';
 import 'widgets/out_of_lives_overlay.dart';
 import 'widgets/play_state_overlays.dart';
 import 'widgets/scene_view.dart';
+import 'widgets/search_ring.dart';
 
 /// Loads a level and its scene image, then shows the game.
 class GameplayScreen extends ConsumerWidget {
@@ -51,26 +53,31 @@ class GameplayScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final level = ref.watch(levelProvider(levelId));
 
-    return Scaffold(
-      body: AsyncValueView<Level>(
-        value: level,
-        onRetry: () => ref.invalidate(levelProvider(levelId)),
-        data: (level) {
-          final asset = level.scene.asset;
-          return AsyncValueView<ui.Image>(
-            value: ref.watch(sceneImageProvider(asset)),
-            onRetry: () => ref.invalidate(sceneImageProvider(asset)),
-            data: (image) => AsyncValueView<Map<String, ui.Image>>(
-              value: ref.watch(objectSpritesProvider(level)),
-              onRetry: () => ref.invalidate(objectSpritesProvider(level)),
-              data: (sprites) => GameplayView(
-                level: level,
-                sceneImage: image,
-                objectSprites: sprites,
+    // From the first moment, also while the pictures load: otherwise the
+    // music of the map came in between two levels.
+    return PlayMusic(
+      music: Music.search,
+      child: Scaffold(
+        body: AsyncValueView<Level>(
+          value: level,
+          onRetry: () => ref.invalidate(levelProvider(levelId)),
+          data: (level) {
+            final asset = level.scene.asset;
+            return AsyncValueView<ui.Image>(
+              value: ref.watch(sceneImageProvider(asset)),
+              onRetry: () => ref.invalidate(sceneImageProvider(asset)),
+              data: (image) => AsyncValueView<Map<String, ui.Image>>(
+                value: ref.watch(objectSpritesProvider(level)),
+                onRetry: () => ref.invalidate(objectSpritesProvider(level)),
+                data: (sprites) => GameplayView(
+                  level: level,
+                  sceneImage: image,
+                  objectSprites: sprites,
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
@@ -83,7 +90,7 @@ class SpecialPlay {
   const SpecialPlay({
     required this.route,
     required this.finish,
-    this.exitLabel = 'Ana Menü',
+    this.exitLabel = 'Haritaya Dön',
   });
 
   /// Where playing again starts.
@@ -119,7 +126,10 @@ class GameplayView extends ConsumerStatefulWidget {
   ConsumerState<GameplayView> createState() => _GameplayViewState();
 }
 
-class _GameplayViewState extends ConsumerState<GameplayView> {
+class _GameplayViewState extends ConsumerState<GameplayView> with LevelFlow {
+  @override
+  bool get isSpecial => widget.special != null;
+
   Level get _setup => widget.level;
   late final HiddenObjectGame _game = _createGame();
   late final AppLifecycleListener _lifecycle;
@@ -144,19 +154,66 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   /// A second of play went by: the hint offer may come or go. Only time
   /// spent searching counts, not windows, the tour or a shown hint.
   void _nudgeTick() {
+    if (_searching() && _nudge.tick() && mounted) setState(() {});
+  }
+
+  bool _searching() {
     final session = ref.read(gameSessionProvider(_setup));
-    final searching =
-        !session.isOver &&
+    return !session.isOver &&
         !session.isPaused &&
         !_introducing &&
         !_buyingHint &&
         _spotlight == null &&
         !_game.touring.value;
-    if (searching && _nudge.tick() && mounted) setState(() {});
   }
 
-  /// The finished level is being left (maybe after an ad).
-  bool _leaving = false;
+  /// The golden butterfly comes by: in the searches of the journey, until it
+  /// was caught there once.
+  bool _butterfly = false;
+
+  Gift get _butterflyGift => Gift(
+    reason: LedgerReason.goldenButterfly,
+    referenceId: widget.level.id,
+    gold: GoldenButterflyRules.gold,
+  );
+
+  Future<void> _inviteButterfly() async {
+    final save = ref.read(progressRepositoryProvider);
+    final treasures = await ref.read(treasuresProvider.future);
+    if (treasures.of(widget.level.id) == null) return;
+    final caught = await save.watchGiftClaimed(_butterflyGift).first;
+    if (mounted && !caught) setState(() => _butterfly = true);
+  }
+
+  void _catchButterfly() {
+    ref.read(gameFeedbackProvider).found();
+    unawaited(
+      ref
+          .read(progressRepositoryProvider)
+          .claimGift(_butterflyGift, at: ref.read(clockProvider)()),
+    );
+  }
+
+  /// Where the objects still to find are, in parts of the scene.
+  Iterable<Rect> _hiddenAreas() {
+    final session = ref.read(gameSessionProvider(_setup));
+    return [
+      for (final object in session.targets)
+        if (!session.isFound(object))
+          object.hitArea
+              .skip(1)
+              .fold(
+                Rect.fromLTWH(
+                  object.hitArea.first.x,
+                  object.hitArea.first.y,
+                  0,
+                  0,
+                ),
+                (area, p) =>
+                    area.expandToInclude(Rect.fromLTWH(p.x, p.y, 0, 0)),
+              ),
+    ];
+  }
 
   /// Found objects flying to the list, in launch order.
   final List<({String id, ui.Image image, Rect from})> _flights = [];
@@ -178,44 +235,84 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     for (final object in widget.level.objects) object.id: GlobalKey(),
   };
 
-  /// How hard this level is, from its place in the game.
-  LevelDifficulty get _difficulty =>
-      ref.read(levelCatalogProvider).value?.difficultyOf(widget.level.id) ??
-      LevelDifficulty.normal;
+  /// The card telling about the place, or how a Zorlu or Usta level is
+  /// played, is up; the game waits. These two are told by their shorter
+  /// time, as the catalog may not be loaded yet.
+  late bool _introducing = _story != null || _hurried;
 
-  /// How this level asks for its objects; a special play is plain.
-  late final PlayStyle _style = widget.special != null
-      ? PlayStyle.normal
-      : ref.read(levelCatalogProvider).value?.styleOf(widget.level.id) ??
-            PlayStyle.normal;
+  bool get _hurried =>
+      (widget.level.searchSeconds ?? LevelDifficulty.normal.searchSeconds) <
+      LevelDifficulty.normal.searchSeconds;
 
-  /// A Zorlu or Usta level of the game that races the clock.
-  late final bool _clocked =
-      widget.special == null && widget.level.timeLimitSeconds != null;
+  /// What the level tells about its place; a special play has its own card.
+  LevelStory? get _story => widget.special == null ? widget.level.story : null;
 
-  /// The card saying how a styled or clocked level is played is up; the
-  /// game waits.
-  late bool _introducing = _style != PlayStyle.normal || _clocked;
+  Widget _buildIntro() {
+    if (_story case final story?) {
+      return StoryIntroOverlay(
+        title: widget.level.title,
+        intro: story.intro,
+        era: story.era,
+        builder: story.builder,
+        banner: watchFinaleBanner(widget.level),
+        rule: _hurried
+            ? SearchIntroOverlay.ruleFor(widget.level.searchSeconds!)
+            : null,
+        onStart: _startPlay,
+      );
+    }
+    return SearchIntroOverlay(
+      difficulty: difficultyOf(widget.level),
+      seconds: widget.level.searchSeconds!,
+      onStart: _startPlay,
+    );
+  }
 
-  void _startStyled() {
+  /// Time left to find something before a life goes, for [SearchRing].
+  late final ValueNotifier<Duration> _searchLeft = ValueNotifier(
+    Duration(seconds: widget.level.searchSeconds ?? 0),
+  );
+
+  void _startPlay() {
     setState(() => _introducing = false);
     _notifier.resume();
   }
 
-  /// Checks the clock of a timed play, and redraws its seconds.
+  /// Checks the clocks of a timed play, and redraws their seconds.
   Timer? _clock;
 
   /// Seconds last shown on the clock.
   int? _secondsShown;
 
   void _tick() {
-    final session = ref.read(gameSessionProvider(_setup));
-    if (session.isOver) return;
+    if (ref.read(gameSessionProvider(_setup)).isOver) return;
     _notifier.expire();
-    final left = session.timeLeftAt(ref.read(clockProvider)());
+    final session = ref.read(gameSessionProvider(_setup));
+    final now = ref.read(clockProvider)();
+    if (session.searchLeftAt(now) case final left?) {
+      _searchLeft.value = left;
+      _warnOfSearchEnd((left.inMilliseconds / 1000).ceil());
+    }
+    final left = session.timeLeftAt(now);
     final seconds = left == null ? null : (left.inMilliseconds / 1000).ceil();
     if (seconds != _secondsShown && mounted) {
       setState(() => _secondsShown = seconds);
+    }
+  }
+
+  int? _searchSecondsLeft;
+
+  /// Heard and felt once as the ring turns red, then at each of the last
+  /// three seconds; a find or a lost life starts it all again.
+  void _warnOfSearchEnd(int seconds) {
+    final before = _searchSecondsLeft;
+    _searchSecondsLeft = seconds;
+    if (before == null || seconds >= before || seconds == 0) return;
+    final feedback = ref.read(gameFeedbackProvider);
+    if (seconds <= 3) {
+      feedback.lastSeconds();
+    } else if (seconds <= SearchRing.warnFrom && before > SearchRing.warnFrom) {
+      feedback.hurry();
     }
   }
 
@@ -317,12 +414,13 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
       });
     }
     if (widget.special == null) {
+      unawaited(_inviteButterfly());
       _nudgeTimer = Timer.periodic(
         const Duration(seconds: 1),
         (_) => _nudgeTick(),
       );
     }
-    if (_setup.timeLimitSeconds != null) {
+    if (_setup.timeLimitSeconds != null || _setup.searchSeconds != null) {
       _clock = Timer.periodic(
         const Duration(milliseconds: 250),
         (_) => _tick(),
@@ -333,65 +431,13 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
   @override
   void dispose() {
     _stillTimer?.cancel();
-    _chestTimer?.cancel();
     _clock?.cancel();
     _nudgeTimer?.cancel();
+    _searchLeft.dispose();
     _sceneStill?.dispose();
     _lifecycle.dispose();
     _trayScroll.dispose();
     super.dispose();
-  }
-
-  /// Goes to the level after this one; null after the last level.
-  VoidCallback? _nextLevelAction() {
-    if (widget.special != null) return null;
-    final next = ref
-        .watch(levelCatalogProvider)
-        .value
-        ?.levelAfter(widget.level.id);
-    if (next == null) return null;
-    return () =>
-        _leaveFinished(() => context.go(AppRoutes.level(next.level.id)));
-  }
-
-  /// The step along the treasure road this level's finish takes.
-  Future<void>? _roadStep;
-
-  /// The chest this finish reached, opened and collected; once.
-  Future<void>? _chest;
-
-  /// Opens that chest once the result has been seen.
-  Timer? _chestTimer;
-
-  /// How long the result window plays (stars, gold) before a chest the
-  /// finish reached opens over it.
-  static const Duration _chestDelay = Duration(milliseconds: 3200);
-
-  Future<void> _openReachedChest() => _chest ??= _showReachedChest();
-
-  Future<void> _showReachedChest() async {
-    await _roadStep;
-    final ready =
-        (await ref.read(treasureRoadRepositoryProvider).watch().first).ready;
-    if (ready.isEmpty || !mounted) return;
-    await showChestOpening(context, chest: ready.first, autoOpen: true);
-  }
-
-  /// Leaves a finished level, after a full-screen ad when one is due, and
-  /// after the chest the finish reached, if the player leaves before it
-  /// opened.
-  Future<void> _leaveFinished(VoidCallback go) async {
-    if (_leaving) return;
-    _leaving = true;
-    if (widget.special == null) await _openReachedChest();
-    final policy = ref.read(interstitialPolicyProvider);
-    final now = ref.read(clockProvider)();
-    if (!ref.read(adsRemovedProvider) && policy.shouldShow(now)) {
-      if (await ref.read(adServiceProvider).showInterstitial()) {
-        policy.recordShown(ref.read(clockProvider)());
-      }
-    }
-    if (mounted) go();
   }
 
   /// Plays the level again from the start: a fresh screen and a fresh
@@ -407,10 +453,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
 
   /// Out of lives and not going on: back to the last chest on the road.
   void _giveUp() {
-    if (widget.special != null) return;
-    if (ref.read(gameSessionProvider(_setup)).isOutOfLives) {
-      unawaited(ref.read(treasureRoadRepositoryProvider).fall());
-    }
+    if (ref.read(gameSessionProvider(_setup)).isOutOfLives) fallBack();
   }
 
   /// A life was already won back with an ad in this play: once is enough.
@@ -423,38 +466,6 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     if (!mounted) return false;
     setState(() => _revived = true);
     _notifier.extraLife();
-    return true;
-  }
-
-  /// More time was already won with an ad in this play: once is enough.
-  bool _extended = false;
-
-  /// Shows a rewarded ad; once watched, the clock gets
-  /// [GameSessionNotifier.extraTime] more. Completes with whether it did.
-  Future<bool> _extraTime() async {
-    if (!await ref.read(adServiceProvider).showRewarded()) return false;
-    if (!mounted) return false;
-    setState(() => _extended = true);
-    _notifier.addExtraTime();
-    return true;
-  }
-
-  /// Shows a rewarded ad; once watched, pays [gold] again for this play.
-  Future<bool> _doubleGold(int gold) async {
-    if (!await ref.read(adServiceProvider).showRewarded()) return false;
-    final completedAt = ref.read(gameSessionProvider(_setup)).completedAt;
-    await ref
-        .read(progressRepositoryProvider)
-        .claimGift(
-          Gift(
-            reason: LedgerReason.adReward,
-            referenceId:
-                'double:${widget.level.id}@'
-                '${completedAt?.toIso8601String()}',
-            gold: gold,
-          ),
-          at: ref.read(clockProvider)(),
-        );
     return true;
   }
 
@@ -542,6 +553,10 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     } else if (!held && wasHeld && !next.isComplete) {
       _game.resumeEngine();
     }
+    // A life went because nothing was found in time.
+    if (next.lapses > (previous?.lapses ?? 0)) {
+      ref.read(gameFeedbackProvider).missed();
+    }
     if (next.isTimeUp && !(previous?.isTimeUp ?? false)) {
       ref.read(gameFeedbackProvider).timeUp();
     }
@@ -558,31 +573,14 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
       });
       return;
     }
-    final completedAt = next.completedAt!;
-    final number = ref
-        .read(levelCatalogProvider)
-        .value
-        ?.numberOf(widget.level.id);
-    if (number != null) {
-      ref.read(interstitialPolicyProvider).recordFinished(number);
-    }
-    // One step along the treasure road; a chest it reaches opens once the
-    // result has been seen.
-    _roadStep = ref.read(treasureRoadRepositoryProvider).advance();
-    _chestTimer = Timer(_chestDelay, () {
-      if (mounted && !_leaving) unawaited(_openReachedChest());
-    });
+    final reward = finishLevel(
+      widget.level,
+      misses: next.misses,
+      elapsed: next.elapsed!,
+      completedAt: next.completedAt!,
+    );
     setState(() {
-      _reward = ref
-          .read(progressRepositoryProvider)
-          .recordCompletion(
-            level: widget.level,
-            misses: next.misses,
-            score: next.score,
-            elapsed: next.elapsed!,
-            completedAt: completedAt,
-            difficulty: _difficulty,
-          );
+      _reward = reward;
     });
   }
 
@@ -608,28 +606,30 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
     ref.listen(gameSessionProvider(_setup), _onSessionChanged);
     final playing = !session.isOver && !session.isPaused;
 
-    return SafeArea(
-      child: Stack(
-        key: _stackKey,
-        fit: StackFit.expand,
-        children: [
-          _buildPlayArea(context, session, playing),
-          for (final flight in _flights)
-            FlyingObject(
-              key: ObjectKey(flight),
-              image: flight.image,
-              from: flight.from,
-              to: () => _landingFor(flight.id),
-              onLanded: () => _landed(flight),
-            ),
-        ],
+    return PlayMusic(
+      music: Music.search,
+      child: SafeArea(
+        child: Stack(
+          key: _stackKey,
+          fit: StackFit.expand,
+          children: [
+            _buildPlayArea(context, session, playing),
+            for (final flight in _flights)
+              FlyingObject(
+                key: ObjectKey(flight),
+                image: flight.image,
+                from: flight.from,
+                to: () => _landingFor(flight.id),
+                onLanded: () => _landed(flight),
+              ),
+          ],
+        ),
       ),
     );
   }
 
   /// The bar over the scene: the pause button and how many are found on
-  /// the left, the lives and the level's difficulty in the middle, the
-  /// score on the right.
+  /// the left, the lives and the level's difficulty on the right.
   Widget _buildTopBar(
     GameSession session,
     LevelDifficulty difficulty,
@@ -642,7 +642,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
         height: _topBar,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
-          // Three parts that share the width; on a narrow screen each
+          // Two parts that share the width; on a narrow screen each
           // shrinks within its share instead of running into the next.
           child: Row(
             spacing: 8,
@@ -665,15 +665,18 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                 ),
               ),
               Expanded(
-                flex: 4,
+                flex: 5,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     spacing: 8,
                     children: [
                       if (session.livesLeft case final left?)
                         LivesHearts(left: left, total: session.lives!),
+                      if (session.searchLimit case final limit?)
+                        SearchRing(left: _searchLeft, limit: limit),
                       if (session.timeLimit != null)
                         _ClockPill(
                           seconds:
@@ -683,14 +686,6 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                         DifficultyBadge(difficulty: difficulty),
                     ],
                   ),
-                ),
-              ),
-              Expanded(
-                flex: 2,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerRight,
-                  child: ScorePill(score: session.score),
                 ),
               ),
             ],
@@ -717,36 +712,48 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Flashlight(
-              on: _style == PlayStyle.flashlight && playing,
-              child: KeyedSubtree(
-                key: _sceneKey,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    // Kept in the tree, only no longer painted, once the
-                    // still takes its place.
-                    Offstage(
-                      offstage: _sceneStill != null,
-                      child: RepaintBoundary(
-                        key: _sceneBoundaryKey,
-                        child: SceneView(
-                          key: ObjectKey(_game),
-                          game: _game,
-                          acceptTaps: playing,
-                        ),
+            KeyedSubtree(
+              key: _sceneKey,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  // Kept in the tree, only no longer painted, once the
+                  // still takes its place.
+                  Offstage(
+                    offstage: _sceneStill != null,
+                    child: RepaintBoundary(
+                      key: _sceneBoundaryKey,
+                      child: SceneView(
+                        key: ObjectKey(_game),
+                        game: _game,
+                        acceptTaps: playing,
                       ),
                     ),
-                    if (_sceneStill case final still?)
-                      RawImage(
-                        image: still,
-                        fit: BoxFit.fill,
-                        filterQuality: FilterQuality.low,
-                      ),
-                  ],
-                ),
+                  ),
+                  if (_sceneStill case final still?)
+                    RawImage(
+                      image: still,
+                      fit: BoxFit.fill,
+                      filterQuality: FilterQuality.low,
+                    ),
+                ],
               ),
             ),
+            if (_butterfly && !session.isOver)
+              GoldenButterfly(
+                searching: _searching,
+                hidden: _hiddenAreas,
+                toScreen: (spot) {
+                  final scene = widget.level.scene;
+                  return _game.screenOf((
+                    x: spot.dx * scene.width,
+                    y: spot.dy * scene.height,
+                  ));
+                },
+                size: () => (widget.level.scene.width * 0.09 * _game.zoom)
+                    .clamp(38, 76),
+                onCaught: _catchButterfly,
+              ),
             if (_spotlight case final spot? when playing)
               HintSpotlight(
                 key: spot.key,
@@ -767,23 +774,24 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
             ],
             if (session.isComplete)
               LevelCompleteOverlay(
-                score: session.score,
                 bestCombo: session.bestCombo,
                 misses: session.misses,
                 elapsed: session.elapsed!,
                 reward: _reward,
-                onExit: () => _leaveFinished(() => context.pop()),
-                onNext: _nextLevelAction(),
-                onDoubleGold: _doubleGold,
-                exitLabel: widget.special?.exitLabel ?? 'Ana Menü',
+                story: _story,
+                nextStop: watchNextStop(widget.level),
+                find: treasureFind,
+                onExit: () => leaveFinished(() => context.pop()),
+                onNext: watchNextLevel(widget.level),
+                onDoubleGold: (gold) =>
+                    doubleGold(widget.level, gold, session.completedAt),
+                exitLabel: widget.special?.exitLabel ?? 'Haritaya Dön',
               )
             else if (session.isTimeUp)
               TimeUpOverlay(
                 onRetry: _retry,
                 onExit: () => context.pop(),
-                onExtraTime: _clocked && !_extended ? _extraTime : null,
-                extraSeconds: GameSessionNotifier.extraTime.inSeconds,
-                exitLabel: widget.special?.exitLabel ?? 'Ana Menü',
+                exitLabel: widget.special?.exitLabel ?? 'Haritaya Dön',
               )
             else if (session.isOutOfLives)
               OutOfLivesOverlay(
@@ -793,18 +801,10 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
                   context.pop();
                 },
                 onExtraLife: _revived ? null : _extraLife,
-                roadAtStake: widget.special != null
-                    ? 0
-                    : ref.watch(roadStateProvider).value?.atStake ?? 0,
+                roadAtStake: watchRoadAtStake(),
               )
             else if (_introducing)
-              _style != PlayStyle.normal
-                  ? StyleIntroOverlay(style: _style, onStart: _startStyled)
-                  : ClockIntroOverlay(
-                      difficulty: _difficulty,
-                      seconds: widget.level.timeLimitSeconds!,
-                      onStart: _startStyled,
-                    )
+              _buildIntro()
             // Paused for the hint window: the window shows, not the pause card.
             else if (session.isPaused && !_buyingHint)
               PauseOverlay(onResume: _resume, onExit: () => context.pop()),
@@ -813,7 +813,7 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
       ),
     );
     // The panel under the scene, apart from it, the list the whole width.
-    // The small tour button and the hint stand centred on its rim: their
+    // The small view buttons and the hint stand centred on its rim: their
     // upper half in the gap over the panel, the lower half in room left
     // over the list. They hide neither the scene nor the list.
     final panel = TrayPanel(
@@ -843,7 +843,8 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
           ],
         ),
         // The buttons' middles on the rim's middle: the hint in the
-        // middle, under the scene, the tour at the side.
+        // middle, under the scene, the tour at one side; at the other, only
+        // while the player has zoomed in, the way back to the whole scene.
         if (!stopped)
           Positioned(
             left: 0,
@@ -867,6 +868,19 @@ class _GameplayViewState extends ConsumerState<GameplayView> {
             right: 0,
             bottom: _panelHeight + _hintSize / 2 + 14,
             child: Center(child: HintNudgeBubble(onTap: _buyHint)),
+          ),
+        if (!stopped)
+          Positioned(
+            left: 12,
+            bottom: _panelHeight - _tourSize / 2 - 1.5,
+            child: ValueListenableBuilder(
+              valueListenable: _game.zoomedIn,
+              builder: (context, zoomedIn, _) => WholeSceneButton(
+                visible: zoomedIn,
+                size: _tourSize,
+                onPressed: playing ? _game.showWholeScene : null,
+              ),
+            ),
           ),
         if (!stopped)
           Positioned(
@@ -970,8 +984,8 @@ class _WoodStrip extends StatelessWidget {
   }
 }
 
-/// Height of the bar over the scene: the count, the difficulty and the
-/// score.
+/// Height of the bar over the scene: the count, the lives and the
+/// difficulty.
 const double _topBar = 46;
 
 /// Size of the round buttons in the bar over the scene.

@@ -85,7 +85,9 @@ void main() {
   group('ads between levels', () {
     InterstitialPolicy onePlayed() => InterstitialPolicy()..recordFinished(4);
 
-    testWidgets('the second level past the free ones shows one', (tester) async {
+    testWidgets('the second level past the free ones shows one', (
+      tester,
+    ) async {
       final ads = FakeAdService();
       await pumpGameplay(
         tester,
@@ -98,8 +100,8 @@ void main() {
       await finish(tester);
       expect(ads.interstitialsShown, 0);
 
-      await tester.ensureVisible(find.text('Ana Menü'));
-      await tester.tap(find.text('Ana Menü'));
+      await tester.ensureVisible(find.text('Haritaya Dön'));
+      await tester.tap(find.text('Haritaya Dön'));
       await pumpFrames(tester);
 
       expect(ads.interstitialsShown, 1);
@@ -116,8 +118,8 @@ void main() {
         catalog: asLevel(1),
       );
       await finish(tester);
-      await tester.ensureVisible(find.text('Ana Menü'));
-      await tester.tap(find.text('Ana Menü'));
+      await tester.ensureVisible(find.text('Haritaya Dön'));
+      await tester.tap(find.text('Haritaya Dön'));
       await pumpFrames(tester);
 
       expect(ads.interstitialsShown, 0);
@@ -136,8 +138,8 @@ void main() {
         settings: FakeSettingsRepository({SettingKeys.adsRemoved: 'true'}),
       );
       await finish(tester);
-      await tester.ensureVisible(find.text('Ana Menü'));
-      await tester.tap(find.text('Ana Menü'));
+      await tester.ensureVisible(find.text('Haritaya Dön'));
+      await tester.tap(find.text('Haritaya Dön'));
       await pumpFrames(tester);
 
       expect(ads.interstitialsShown, 0);

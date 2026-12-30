@@ -6,11 +6,18 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
+import '../../../app/router/main_shell.dart';
 import '../../../core/providers/clock_provider.dart';
 import '../../../core/widgets/event_button.dart';
 import '../../../core/widgets/game_ui.dart';
 import '../../daily_cards/presentation/daily_cards_screen.dart';
 import '../../economy/domain/gifts.dart';
+import '../../gameplay/presentation/widgets/game_overlay_card.dart';
+import '../../journey/application/journey_providers.dart';
+import '../../journey/domain/journey.dart';
+import '../../journey/presentation/city_map.dart';
+import '../../journey/presentation/country_map.dart';
+import '../../journey/presentation/map_plate.dart';
 import '../../level/application/level_providers.dart';
 import '../../level/domain/level_catalog.dart';
 import '../../level/domain/level_difficulty.dart';
@@ -18,15 +25,18 @@ import '../../level/presentation/difficulty_badge.dart';
 import '../../mini_games/presentation/mini_games_screen.dart';
 import '../../notifications/presentation/reminder_prompt.dart';
 import '../../progress/application/progress_providers.dart';
+import '../../settings/application/settings_providers.dart';
+import '../../settings/domain/app_settings.dart';
 import '../../treasure_road/presentation/treasure_road_button.dart';
+import '../../treasures/application/treasure_providers.dart';
 import '../../update/app_update.dart';
 
 /// A test build can open one level again: built with
-/// `--dart-define=REPLAY_LEVEL=s01_r2`, "Haydi Başlayalım!" opens that level, whatever
+/// `--dart-define=REPLAY_LEVEL=s01_r2`, "Oyna" opens that level, whatever
 /// has been played. Empty, and so without effect, in a normal build.
 const _replayLevel = String.fromEnvironment('REPLAY_LEVEL');
 
-/// The level "Haydi Başlayalım!" opens: the first not finished, or in a test build the
+/// The level "Oyna" opens: the first not finished, or in a test build the
 /// replay level.
 ({int number, LevelEntry level})? _nextToPlay(
   LevelCatalog catalog,
@@ -42,6 +52,8 @@ const _replayLevel = String.fromEnvironment('REPLAY_LEVEL');
   return next ?? catalog.nextToPlay(finished);
 }
 
+/// The game's front page: the city the player is in, as a living map, with
+/// the way on at the foot. The game goes on from where it was left.
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -52,25 +64,183 @@ class HomeScreen extends ConsumerStatefulWidget {
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends ConsumerState<HomeScreen> {
+class _HomeScreenState extends ConsumerState<HomeScreen>
+    with SingleTickerProviderStateMixin {
+  /// How long the map celebrates a finished level before anything is asked.
+  static const Duration _celebration = Duration(seconds: 5);
+
   bool _remindersChecked = false;
+  Timer? _reminders;
+
+  /// The opening card is up, or it is not known yet whether it has to be.
+  bool _held = true;
+
+  /// The country's map is up instead of the city's.
+  late bool _country =
+      ref.read(settingsStreamProvider).value?.journeyWelcomed == false;
+
+  /// The city being gone down to on the country's map.
+  JourneyPlace? _entering;
+
+  /// The city picked there; null for the one the game goes on in.
+  JourneyPlace? _city;
+
+  /// Clouds that close over one map and open over the other.
+  late final AnimationController _clouds = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 420),
+  );
+  bool _changing = false;
+
+  /// Changes to the map of [city], or to the country's when null.
+  Future<void> _goTo(JourneyPlace? city) async {
+    if (_changing || (city == null && _country)) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      setState(() {
+        _country = city == null;
+        _city = city ?? _city;
+      });
+      return;
+    }
+    _changing = true;
+    if (city != null) {
+      setState(() => _entering = city);
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+      if (!mounted) return;
+    }
+    await _clouds.forward();
+    if (!mounted) return;
+    setState(() {
+      _country = city == null;
+      _city = city ?? _city;
+      _entering = null;
+    });
+    await _artOf(city);
+    if (!mounted) return;
+    _changing = false;
+    await _clouds.reverse();
+  }
+
+  /// Until the map to be shown is ready to draw, behind the clouds.
+  Future<void> _artOf(JourneyPlace? city) async {
+    final map = city == null ? ref.read(journeyProvider).value?.map : city.map;
+    if (map == null) return;
+    // Kept until the map itself is there to hold it.
+    final hold = ref.listenManual(mapArtProvider(map), (_, _) {});
+    try {
+      await ref.read(mapArtProvider(map).future);
+      await WidgetsBinding.instance.endOfFrame;
+    } on Object {
+      // The game goes on without the picture.
+    } finally {
+      if (mounted) hold.close();
+    }
+  }
+
+  /// What lies over the map, which keeps the sign of the next place clear
+  /// of it.
+  final GlobalKey _header = GlobalKey();
+  final GlobalKey _events = GlobalKey();
+  final GlobalKey _ways = GlobalKey();
+  final GlobalKey _onward = GlobalKey();
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_open()));
+  }
+
+  @override
+  void dispose() {
+    _reminders?.cancel();
+    _clouds.dispose();
+    super.dispose();
+  }
+
+  Future<void> _open() async {
+    if (!mounted) return;
+    await _welcome();
+    if (!mounted) return;
+    setState(() => _held = false);
     // Paid once per player; later visits find it already claimed.
-    unawaited(_claim(const Gift.welcome(), 'Hoş geldin!'));
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(offerUpdateOnce(context, ref));
-    });
+    await _claim(const Gift.welcome(), 'Hoş geldin!');
+    if (mounted) await offerUpdateOnce(context, ref);
+  }
+
+  /// Once per player: what the journey is about, over the country; from
+  /// there it goes down to the first city.
+  Future<void> _welcome() async {
+    final AppSettings settings;
+    try {
+      settings = await ref.read(settingsStreamProvider.future);
+    } on Object {
+      return;
+    }
+    if (settings.journeyWelcomed || !mounted) return;
+    setState(() => _country = true);
+    await showDialog<void>(
+      context: context,
+      barrierColor: Colors.transparent,
+      barrierDismissible: false,
+      useSafeArea: false,
+      builder: (context) => Material(
+        type: MaterialType.transparency,
+        child: GameOverlayCard(
+          title: settings.returning
+              ? 'Yeni macera başladı!'
+              : 'Zaman Yolculuğu',
+          primaryLabel: 'Yola Çık',
+          onPrimary: () => Navigator.of(context).pop(),
+          children: [
+            Text(
+              settings.returning
+                  ? 'Gizli Dünya artık Kayıp Eser! Yeni adıyla oyun gerçek '
+                        'tarihi yerlerde geçiyor: yeni bir harita, '
+                        'yepyeni bölümler ve nesneler seni bekliyor.\n\n'
+                        'Altınların, ipuçların ve satın aldıkların seninle. '
+                        'Harita ise en baştan açılıyor!'
+                  : 'Eski bir harita buldun. Bu toprakların yüzyıllardır '
+                        'sakladığı hikâyeler sisin altında bekliyor.\n\n'
+                        'Yolu aşağıdan yukarı izle, gizli nesneleri bul, '
+                        'sisi dağıt!',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
+      ),
+    );
+    await ref
+        .read(settingsRepositoryProvider)
+        .setFlag(SettingKeys.journeyWelcomed, enabled: true);
+    if (!mounted) return;
+    final city = ref.read(journeyProvider).value?.home;
+    if (city != null) await _goTo(city);
   }
 
   /// After the first finished level, once: may the game send reminders?
+  /// Not before the map has shown what the level opened.
   void _checkReminders(bool anyFinished) {
     if (_remindersChecked || !anyFinished) return;
     _remindersChecked = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(askForRemindersOnce(context, ref));
+      if (!mounted) return;
+      if (MediaQuery.disableAnimationsOf(context)) {
+        unawaited(askForRemindersOnce(context, ref));
+        return;
+      }
+      _reminders = Timer(_celebration, () {
+        if (!mounted) return;
+        final inFront =
+            (ModalRoute.of(context)?.isCurrent ?? true) &&
+            TickerMode.valuesOf(context).enabled;
+        if (inFront) {
+          unawaited(askForRemindersOnce(context, ref));
+        } else {
+          // Already playing again: the next time home.
+          _remindersChecked = false;
+        }
+      });
     });
   }
 
@@ -82,142 +252,406 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(content: Text('$message +${gift.gold} altın kazandın.')),
+        SnackBar(
+          content: Text('$message +${gift.gold} altın kazandın.'),
+          behavior: SnackBarBehavior.floating,
+          margin: overTheWayOn,
+        ),
       );
   }
 
   @override
   Widget build(BuildContext context) {
+    // Kept awake for [_welcome], which waits for the save to be read.
+    ref.listen(settingsStreamProvider, (_, _) {});
     // The splash screen has already loaded the catalog.
     final catalog = ref.watch(levelCatalogProvider).value;
-    // Levels are played in order, each once: "Haydi Başlayalım!" opens the first one not
-    // yet finished. Null while the saved progress loads.
+    // Levels are played in order, each once: the button opens the first one
+    // not yet finished. Null while the saved progress loads.
     final progress = ref.watch(levelProgressProvider).value;
     final next = progress == null || catalog == null
         ? null
         : _nextToPlay(catalog, progress.keys.toSet());
-    final accent = next == null
-        ? null
-        : DifficultyBadge.colorOf(LevelDifficulty.forNumber(next.number));
     final allDone =
         progress != null &&
         next == null &&
         (catalog?.worlds.isNotEmpty ?? false);
-    final dailyClaimed = ref.watch(dailyGiftClaimedProvider).value ?? true;
     _checkReminders(progress?.isNotEmpty ?? false);
+
+    final journey = ref.watch(journeyProvider).value;
+    final city = _city ?? journey?.homeFor(next?.level.id);
+    final country = _country && journey?.map != null;
+
+    return PopScope(
+      // Back from the country's map leads to the city.
+      canPop: !country,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && city != null && _entering == null) {
+          unawaited(_goTo(city));
+        }
+      },
+      child: Scaffold(
+        backgroundColor: const Color(0xFF9DB4BC),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (country && progress != null)
+              CountryMapView(
+                journey: journey!,
+                finished: progress.keys.toSet(),
+                entering: _entering,
+                onCity: (city) => unawaited(_goTo(city)),
+              )
+            else if (city != null && progress != null)
+              CityMapView(
+                key: ValueKey(city.title),
+                city: city,
+                progress: progress,
+                nextLevel: next?.level.id,
+                held: _held,
+                covers: [_header, _events, _ways, _onward],
+              ),
+            IgnorePointer(
+              child: FadeTransition(opacity: _clouds, child: const _Clouds()),
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (country)
+                  _Header(
+                    title: journey!.title,
+                    line:
+                        '${journey.places.where((place) => place.map != null).length}'
+                        ' / ${journey.places.length} şehir açık',
+                  )
+                else
+                  _Header(
+                    key: _header,
+                    title: city?.title,
+                    line: city == null
+                        ? ''
+                        : '${city.doneCount(progress?.keys.toSet() ?? const {})}'
+                              ' / ${city.landmarks.length} yer',
+                  ),
+                Expanded(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Off the map of the country: the cities lie there.
+                      if (!country) _Events(key: _events),
+                      const Spacer(),
+                      if (!country)
+                        Column(
+                          key: _ways,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (journey?.map != null)
+                              _CountryButton(
+                                title: journey!.title,
+                                onPressed: () => unawaited(_goTo(null)),
+                              ),
+                            const _MuseumButton(),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+                Center(
+                  child: _NextButton(
+                    key: _onward,
+                    next: next,
+                    place: journey
+                        ?.homeFor(next?.level.id)
+                        ?.landmarkOf(next?.level.id)
+                        ?.title,
+                    allDone: allDone,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The player's counters and the city's name, over the sky of the map.
+class _Header extends ConsumerWidget {
+  const _Header({super.key, required this.title, required this.line});
+
+  final String? title;
+  final String line;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Stack(
+      children: [
+        // Dark behind the words, fading into the map; it lets drags by.
+        const Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xE62A1A10),
+                    Color(0xB32A1A10),
+                    Color(0x002A1A10),
+                  ],
+                  stops: [0, 0.6, 1],
+                ),
+              ),
+            ),
+          ),
+        ),
+        SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 18),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  spacing: 8,
+                  children: [
+                    StatChip(
+                      icon: GameArt.star,
+                      value: ref.watch(totalStarsProvider),
+                      label: 'Yıldız',
+                    ),
+                    // The gold opens the store.
+                    StatChip(
+                      icon: GameArt.coin,
+                      value: ref.watch(goldBalanceProvider).value ?? 0,
+                      label: 'Altın',
+                      onTap: () => context.go(AppRoutes.store),
+                    ),
+                  ],
+                ),
+                if (title case final title?)
+                  IgnorePointer(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          textBaseline: TextBaseline.alphabetic,
+                          spacing: 10,
+                          children: [
+                            Text(title, style: gameLettering(28)),
+                            Text(
+                              line,
+                              style: gameLettering(16, color: GameArt.gold),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The way out to the country's map.
+class _CountryButton extends StatelessWidget {
+  const _CountryButton({required this.title, required this.onPressed});
+
+  final String title;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(right: 8),
+    child: EventButton(
+      label: 'Şehirler',
+      caption: title,
+      onPressed: onPressed,
+      picture: ClipOval(
+        child: Image.asset(
+          'assets/images/maps/turkiye.jpg',
+          cacheWidth: 360,
+          fit: BoxFit.cover,
+          alignment: const Alignment(0, 0.06),
+          excludeFromSemantics: true,
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
+      ),
+    ),
+  );
+}
+
+/// The way to the museum, with how many of its treasures are whole.
+class _MuseumButton extends ConsumerWidget {
+  const _MuseumButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final treasures = ref.watch(treasuresProvider).value;
+    if (treasures == null) return const SizedBox.shrink();
+    final finished =
+        ref.watch(levelProgressProvider).value?.keys.toSet() ??
+        const <String>{};
+    final whole = treasures.completeAmong(finished).length;
+    return Padding(
+      padding: const EdgeInsets.only(top: 6, right: 8),
+      child: EventButton(
+        label: 'Müze',
+        caption: 'Müze $whole/${treasures.all.length}',
+        onPressed: () => context.go(AppRoutes.museum),
+        picture: Image.asset(
+          treasures.medallion.picture,
+          cacheWidth: 180,
+          excludeFromSemantics: true,
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
+      ),
+    );
+  }
+}
+
+/// What is seen while going down through the clouds.
+class _Clouds extends StatelessWidget {
+  const _Clouds();
+
+  @override
+  Widget build(BuildContext context) => const DecoratedBox(
+    decoration: BoxDecoration(
+      gradient: RadialGradient(
+        radius: 1.1,
+        colors: [Color(0xFFFFFFFF), Color(0xFFE3EAEE), Color(0xFFC9D6DD)],
+      ),
+    ),
+  );
+}
+
+/// The events, down the left side over the map.
+class _Events extends ConsumerWidget {
+  const _Events({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 8, bottom: 8),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxHeight: 232),
+        child: FittedBox(
+          alignment: Alignment.topLeft,
+          fit: BoxFit.scaleDown,
+          child: Column(
+            spacing: 10,
+            children: [
+              const TreasureRoadButton(),
+              _DailyGiftButton(
+                claimed: ref.watch(dailyGiftClaimedProvider).value ?? true,
+              ),
+              const MiniGamesButton(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The way on: one button at the foot of the map, with the level it opens on
+/// a small tag. Small, to leave the city in sight.
+class _NextButton extends StatelessWidget {
+  const _NextButton({
+    super.key,
+    required this.next,
+    required this.place,
+    required this.allDone,
+  });
+
+  final ({int number, LevelEntry level})? next;
+
+  /// Where the level is played.
+  final String? place;
+  final bool allDone;
+
+  @override
+  Widget build(BuildContext context) {
+    final next = this.next;
     final difficulty = next == null
         ? null
         : LevelDifficulty.forNumber(next.number);
-
-    return Scaffold(
-      body: MenuBackground(
-        child: Column(
-          children: [
-            Expanded(
-              child: SafeArea(
-                bottom: false,
+    // A harder next level colours the button.
+    final harder =
+        difficulty != null && DifficultyBadge.colorOf(difficulty) != null;
+    return Padding(
+      // Clear of the lit tile that stands over the bar.
+      padding: const EdgeInsets.only(bottom: MainTabBar.rise + 6),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (allDone || next != null)
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0xD93A2416),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 3,
+                ),
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        spacing: 8,
-                        children: [
-                          // The most points of any level: the bolt of the
-                          // score in play.
-                          StatChip(
-                            icon: GameArt.bolt,
-                            value: ref.watch(bestScoreProvider),
-                            label: 'Rekor',
+                    if (place case final place?)
+                      Text(place, style: gameLettering(15)),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 7,
+                      children: [
+                        if (next == null)
+                          Text(
+                            'Yeni yerler yakında',
+                            style: gameLettering(14, color: GameArt.gold),
+                          )
+                        else ...[
+                          Text(
+                            'Bölüm ${next.number}',
+                            style: gameLettering(14, color: GameArt.gold),
                           ),
-                          StatChip(
-                            icon: GameArt.star,
-                            value: ref.watch(totalStarsProvider),
-                            label: 'Yıldız',
-                          ),
-                          // The gold opens the store.
-                          StatChip(
-                            icon: GameArt.coin,
-                            value: ref.watch(goldBalanceProvider).value ?? 0,
-                            label: 'Altın',
-                            onTap: () => context.go(AppRoutes.store),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Expanded(flex: 5, child: _FloatingLogo()),
-                    // The events, down the left side over the picture.
-                    Expanded(
-                      flex: 6,
-                      child: Align(
-                        alignment: Alignment.topLeft,
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 12),
-                          child: FittedBox(
-                            alignment: Alignment.topLeft,
-                            fit: BoxFit.scaleDown,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: 12,
-                              children: [
-                                const TreasureRoadButton(),
-                                _DailyGiftButton(claimed: dailyClaimed),
-                                const MiniGamesButton(),
-                              ],
+                          if (harder)
+                            GameIcon(
+                              difficulty == LevelDifficulty.hard
+                                  ? GameArt.flame
+                                  : GameArt.bolt,
+                              size: 16,
                             ),
-                          ),
-                        ),
-                      ),
+                          Text(next.level.kind.label, style: gameLettering(14)),
+                        ],
+                      ],
                     ),
-                    _Breathing(
-                      active: next != null,
-                      child: ArtButton(
-                        key: HomeScreen.playKey,
-                        label: next == null
-                            ? 'Haydi Başlayalım!'
-                            : 'Bölüm ${next.number}',
-                        height: 76,
-                        minWidth: 260,
-                        // A harder next level colours the button.
-                        color: accent == null
-                            ? ArtButtonColor.green
-                            : ArtButtonColor.orange,
-                        onPressed: next == null
-                            ? null
-                            : () => context.go(AppRoutes.level(next.level.id)),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    if (next != null)
-                      _Line(
-                        child: ArtCounter(
-                          icon: difficulty == LevelDifficulty.hard
-                              ? GameArt.flame
-                              : difficulty == LevelDifficulty.challenging
-                              ? GameArt.bolt
-                              : GameArt.star,
-                          height: 44,
-                          child: Text(next.level.title),
-                        ),
-                      )
-                    else if (allDone)
-                      _Line(
-                        child: ArtCounter(
-                          icon: GameArt.star,
-                          height: 44,
-                          child: const Text(
-                            'Tüm bölümleri bitirdin. Yenileri yakında!',
-                          ),
-                        ),
-                      ),
-                    const SizedBox(height: 18),
                   ],
                 ),
               ),
             ),
-          ],
-        ),
+          const SizedBox(height: 3),
+          ArtButton(
+            key: HomeScreen.playKey,
+            label: allDone ? 'Oyunlar' : 'Oyna',
+            height: 52,
+            minWidth: 150,
+            color: harder ? ArtButtonColor.orange : ArtButtonColor.green,
+            onPressed: allDone
+                ? () => context.go(AppRoutes.games)
+                : next == null
+                ? null
+                : () => context.go(AppRoutes.level(next.level.id)),
+          ),
+        ],
       ),
     );
   }
@@ -273,147 +707,6 @@ class _DailyGiftButtonState extends ConsumerState<_DailyGiftButton> {
       waiting: !widget.claimed,
       onPressed: () => showDailyCards(context),
       picture: const FittedBox(child: GameIcon(GameArt.gift, size: 60)),
-    );
-  }
-}
-
-/// Keeps a line of the menu clear of the screen's edges.
-class _Line extends StatelessWidget {
-  const _Line({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 24),
-    child: child,
-  );
-}
-
-/// The title, drifting gently up and down.
-class _FloatingLogo extends StatefulWidget {
-  const _FloatingLogo();
-
-  @override
-  State<_FloatingLogo> createState() => _FloatingLogoState();
-}
-
-class _FloatingLogoState extends State<_FloatingLogo>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _drift = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 3),
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // Still for players who turned animations down.
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _drift
-        ..stop()
-        ..value = 0.5;
-    } else if (!_drift.isAnimating) {
-      _drift.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _drift.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 8),
-      // Its own layer: the drift then moves the logo without painting the
-      // rest of the screen again on every frame.
-      child: RepaintBoundary(
-        child: AnimatedBuilder(
-          animation: _drift,
-          builder: (context, child) => Transform.translate(
-            offset: Offset(0, Curves.easeInOut.transform(_drift.value) * 8 - 4),
-            child: child,
-          ),
-          child: Semantics(
-            header: true,
-            label: 'Gizli Dünya',
-            child: Image.asset(
-              GameArt.logo,
-              fit: BoxFit.contain,
-              filterQuality: FilterQuality.medium,
-              excludeFromSemantics: true,
-              errorBuilder: (_, _, _) =>
-                  Center(child: Text('Gizli Dünya', style: gameLettering(40))),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Grows and shrinks a little, again and again, to draw the eye.
-class _Breathing extends StatefulWidget {
-  const _Breathing({required this.active, required this.child});
-
-  final bool active;
-  final Widget child;
-
-  @override
-  State<_Breathing> createState() => _BreathingState();
-}
-
-class _BreathingState extends State<_Breathing>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1400),
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _update();
-  }
-
-  @override
-  void didUpdateWidget(_Breathing old) {
-    super.didUpdateWidget(old);
-    _update();
-  }
-
-  /// Breathes while active, unless the player turned animations down.
-  void _update() {
-    final moving = widget.active && !MediaQuery.disableAnimationsOf(context);
-    if (moving && !_pulse.isAnimating) {
-      _pulse.repeat(reverse: true);
-    } else if (!moving) {
-      _pulse
-        ..stop()
-        ..value = 0;
-    }
-  }
-
-  @override
-  void dispose() {
-    _pulse.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // Its own layer, so breathing repaints only itself.
-    return RepaintBoundary(
-      child: ScaleTransition(
-        scale: Tween(
-          begin: 1.0,
-          end: 1.05,
-        ).animate(CurvedAnimation(parent: _pulse, curve: Curves.easeInOut)),
-        child: widget.child,
-      ),
     );
   }
 }

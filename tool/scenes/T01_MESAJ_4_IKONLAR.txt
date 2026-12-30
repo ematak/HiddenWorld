@@ -1,0 +1,28 @@
+T01 ICONS
+
+Draw a new image: an icon sheet, not a scene. The 25 hidden objects of the
+last picture (T01 FULL), each one alone, looking exactly as in that
+picture: the same colors, the same material, the same shape, open or closed
+as there. But each one is whole, with nothing covering it, in full even
+light, like a product photo.
+
+Tall vertical 3:4, highest resolution. The background is one flat pure
+magenta (#FF00FF) everywhere: no gradient, no floor, no shadows, no
+frames. A grid of 5 columns and 5 rows, every object in the middle of its
+own cell, about the same size in every cell, with wide magenta gaps, so
+that none touches another or the edge. In this order, left to right:
+
+Row 1: sesame simit, clay teapot, leather satchel, straw hat, copper coffee pot
+Row 2: evil eye charm, grey striped cat, brown owl, black umbrella, green bronze jug
+Row 3: iron horseshoe, old brown book, hedgehog, rolled map, wooden spinning top
+Row 4: pomegranate, reed flute, peacock feather, brass lantern, white dove
+Row 5: white chess knight, old bronze coin, tulip brooch, speckled bird egg, iron key
+
+Notes: the straw hat is a whole hat with its brim. The umbrella is closed
+and black. The book is closed, without a title. The owl has no branch, the
+map no canvas, the feather no plant. The cat sleeps curled up. The brooch
+is plain silver. The coin shows a worn pattern, no letters. The key is dark
+iron.
+
+No text, no numbers, no labels. Exactly 25 objects, each once. Before you
+finish, count them: 5 rows of 5, in this order.

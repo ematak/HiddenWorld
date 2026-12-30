@@ -45,6 +45,16 @@ class LevelValidator {
     if (story != null) {
       if (story.intro.trim().isEmpty) issues.add('story.intro is empty');
       if (story.outro.trim().isEmpty) issues.add('story.outro is empty');
+      final optional = {
+        'outroTitle': story.outroTitle,
+        'era': story.era,
+        'builder': story.builder,
+        'teaser': story.teaser,
+        'more': story.more,
+      };
+      for (final MapEntry(:key, :value) in optional.entries) {
+        if (value?.trim().isEmpty ?? false) issues.add('story.$key is empty');
+      }
     }
 
     final effects = level.effects;
@@ -122,6 +132,10 @@ class LevelValidator {
         }
         if (level.asset.trim().isEmpty) {
           issues.add('level "${level.id}" has no asset');
+        }
+        if ((level.kind == LevelKind.differences) !=
+            (level.differences != null)) {
+          issues.add('level "${level.id}" has the wrong pictures');
         }
       }
     }

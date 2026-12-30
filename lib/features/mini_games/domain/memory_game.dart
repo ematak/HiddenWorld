@@ -66,9 +66,9 @@ class MemoryGame {
   /// The reward for a finish with [stars].
   static Prize prizeFor(int stars) => Prize(
     gold: switch (stars) {
-      3 => 100,
-      2 => 75,
-      _ => 50,
+      3 => 150,
+      2 => 110,
+      _ => 75,
     },
   );
 }

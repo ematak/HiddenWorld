@@ -1,0 +1,8 @@
+Edit the attached photo to make the second picture of a "spot the difference" game. Keep the same camera, framing, tall 9:16 size, light and every other detail and object exactly as they are, pixel for pixel. Make only these 4 changes. Each must be plain to see on a phone once the two pictures are compared, never a tiny detail or a faint change of shade, and each must look like a real part of the photo, with the same light and shadows. The changes lie far from each other; change nothing else near them:
+
+1. The green parrot sitting at the upper left is bright red, the same bird in the same pose.
+2. The red crab at the edge of the water at the right is gone.
+3. The small clay oil lamp on the stone slab in the lower middle is gone; the bare stone stays.
+4. The white swan at the left in the water is black, the same bird in the same pose.
+
+No writing, no people, no border. Output one single full picture, not a comparison, in the highest resolution, sharp everywhere.

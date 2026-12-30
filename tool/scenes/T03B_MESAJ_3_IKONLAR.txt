@@ -1,0 +1,27 @@
+T03B ICONS
+
+Draw a new image: an icon sheet, not a scene. The 25 hidden objects of the
+ATTACHED picture (T03B FULL, the final one), each one alone, looking exactly
+as in that picture: the same colors, the same material, the same shape and
+the same side turned to the viewer. But each one is whole, with nothing
+covering it, in full even light, like a product photo.
+
+Tall vertical 3:4, highest resolution. The background is one flat pure
+magenta (#FF00FF) everywhere: no gradient, no floor, no shadows, no
+frames. A grid of 5 columns and 5 rows, every object in the middle of its
+own cell, about the same size in every cell, with wide magenta gaps, so
+that none touches another or the edge. In this order, left to right:
+
+Row 1: brown monkey sitting, wooden birdhouse, robin, beige snake, dull red striped necktie
+Row 2: small white polar bear figurine, wooden harp, beige sneaker, sleeping brown dog, old wooden radio
+Row 3: red accordion, old toy steam locomotive, white lamb lying, matryoshka doll, brown ferret
+Row 4: slice of swiss roll cake with a spiral, yellow chick, toy xylophone, beige glove, hamburger
+Row 5: pencil, tin soldier, dull red rose blossom, dull red lobster, dark purple eggplant
+
+The snake lies in a loose coil without any rope. The matryoshka stands upright:
+the typical round Russian nesting doll with headscarf and painted flowers,
+dull red and dark blue. The tin soldier, the lobster and the ferret are
+complete, from head to foot. The radio has no letters or numbers on it.
+The objects stand alone: nothing of the scene around them. No text, no
+letters, no numbers, no labels. Exactly 25 objects, each once. Before you
+finish, count them: 5 rows of 5, in this order.

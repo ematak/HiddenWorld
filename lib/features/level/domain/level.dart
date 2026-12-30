@@ -26,7 +26,11 @@ abstract class Level with _$Level {
     /// Time limit of the timed mode; derived from the object count if absent.
     int? timeLimitSeconds,
 
-    /// Story text for the story mode; levels without one play it as classic.
+    /// Seconds to find something in, from the start or the last find,
+    /// before a life is lost; null for no such limit.
+    int? searchSeconds,
+
+    /// What the level tells about its place; null for a level without.
     LevelStory? story,
 
     /// Living touches drawn over the scene: flickering lights and drifting
@@ -136,11 +140,29 @@ abstract class SceneGlow with _$SceneGlow {
       _$SceneGlowFromJson(json);
 }
 
-/// Story mode text, shown before the search starts and after it ends.
+/// What a level tells about its place: [intro] before the search starts,
+/// [outro], a thing worth knowing headed [outroTitle], after it ends.
 @freezed
 abstract class LevelStory with _$LevelStory {
-  const factory LevelStory({required String intro, required String outro}) =
-      _LevelStory;
+  const factory LevelStory({
+    required String intro,
+    required String outro,
+    String? outroTitle,
+
+    /// When the place was made, e.g. "MS 390" or "6. yüzyıl".
+    String? era,
+
+    /// Who made it, e.g. "Yaptıran: İmparator II. Wilhelm".
+    String? builder,
+
+    /// A question that makes the player curious, shown with [era] at the
+    /// end of the level before this one. It does not give the place away.
+    String? teaser,
+
+    /// A little-known thing about the place, for those who tap it on the map
+    /// once it is finished.
+    String? more,
+  }) = _LevelStory;
 
   factory LevelStory.fromJson(Map<String, dynamic> json) =>
       _$LevelStoryFromJson(json);

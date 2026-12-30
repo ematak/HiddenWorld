@@ -1,0 +1,336 @@
+{
+  "title": "Türkiye",
+  "coming": "İstanbul'un sırlarını çözdün! Yolculuk sürüyor: sırada Efes'in mermer caddeleri ve Kapadokya'nın yeraltı şehirleri var, yakında kapılarını açıyorlar.",
+  "map": {
+    "picture": "assets/images/maps/turkiye.jpg",
+    "depth": "assets/images/maps/turkiye_depth.png",
+    "width": 1000,
+    "height": 1778
+  },
+  "places": [
+    {
+      "title": "İstanbul",
+      "sign": {
+        "marker": [257, 680],
+        "middle": [257, 745],
+        "road": [
+          [250, 822]
+        ]
+      },
+      "map": {
+        "picture": "assets/images/maps/istanbul.jpg",
+        "depth": "assets/images/maps/istanbul_depth.png",
+        "width": 1000,
+        "height": 1778
+      },
+      "landmarks": [
+        {
+          "title": "Arasta Çarşısı",
+          "era": "17. yüzyıl",
+          "marker": [700, 1345],
+          "middle": [715, 1455],
+          "road": [
+            [890, 1546],
+            [814, 1499],
+            [732, 1458],
+            [663, 1422],
+            [597, 1386]
+          ],
+          "pictures": [
+            "t04a",
+            "t04b",
+            "t04c",
+            "t04d"
+          ],
+          "levels": [
+            "t04a",
+            "t04b_puzzle",
+            "t04c",
+            "t04b_tiles",
+            "t04d",
+            "t04a_differences"
+          ]
+        },
+        {
+          "title": "Sultanahmet Camii",
+          "era": "1616",
+          "marker": [800, 1010],
+          "middle": [800, 1140],
+          "road": [
+            [645, 1345],
+            [692, 1306],
+            [702, 1277]
+          ],
+          "pictures": [
+            "t05a",
+            "t05b",
+            "t05c"
+          ],
+          "levels": [
+            "t05b",
+            "t05a_puzzle",
+            "t05a",
+            "t05a_tiles",
+            "t05c",
+            "t05b_differences"
+          ]
+        },
+        {
+          "title": "Dikilitaş",
+          "era": "MS 390",
+          "marker": [500, 1438],
+          "below": true,
+          "middle": [500, 1300],
+          "road": [
+            [656, 1252],
+            [600, 1258],
+            [580, 1295],
+            [567, 1345],
+            [545, 1406],
+            [494, 1424]
+          ],
+          "pictures": [
+            "t01a",
+            "t01c",
+            "t01e"
+          ],
+          "levels": [
+            "t01a",
+            "t01a_puzzle",
+            "t01c",
+            "t01a_tiles",
+            "t01e",
+            "t01a_differences"
+          ]
+        },
+        {
+          "title": "İbrahim Paşa Sarayı",
+          "era": "16. yüzyıl",
+          "marker": [232, 1150],
+          "middle": [235, 1250],
+          "road": [
+            [430, 1392],
+            [375, 1348]
+          ],
+          "pictures": [
+            "t03a",
+            "t03b",
+            "t03c"
+          ],
+          "levels": [
+            "t03b",
+            "t03a_puzzle",
+            "t03a",
+            "t03a_tiles",
+            "t03c",
+            "t03b_differences"
+          ]
+        },
+        {
+          "title": "Alman Çeşmesi",
+          "era": "1901",
+          "marker": [497, 1030],
+          "middle": [497, 1105],
+          "road": [
+            [384, 1310],
+            [408, 1274],
+            [445, 1236],
+            [428, 1186]
+          ],
+          "pictures": [
+            "t01b",
+            "t01d",
+            "t01f"
+          ],
+          "levels": [
+            "t01b",
+            "t01b_puzzle",
+            "t01d",
+            "t01b_tiles",
+            "t01f",
+            "t01b_differences"
+          ]
+        },
+        {
+          "title": "Ayasofya",
+          "era": "537",
+          "marker": [647, 870],
+          "middle": [647, 985],
+          "road": [
+            [491, 1195],
+            [572, 1168],
+            [606, 1120],
+            [599, 1085]
+          ],
+          "pictures": [
+            "t06a",
+            "t06b",
+            "t06c"
+          ],
+          "levels": [
+            "t06b",
+            "t06a_puzzle",
+            "t06a",
+            "t06a_tiles",
+            "t06c",
+            "t06b_differences"
+          ]
+        },
+        {
+          "title": "Yerebatan Sarnıcı",
+          "era": "6. yüzyıl",
+          "marker": [262, 950],
+          "middle": [255, 1015],
+          "road": [
+            [553, 1056],
+            [512, 1016],
+            [480, 1000],
+            [448, 1015]
+          ],
+          "pictures": [
+            "t02a",
+            "t02b",
+            "t02c"
+          ],
+          "levels": [
+            "t02a",
+            "t02a_puzzle",
+            "t02b",
+            "t02a_tiles",
+            "t02c",
+            "t02a_differences"
+          ]
+        },
+        {
+          "title": "Harem",
+          "era": "16. yüzyıl",
+          "marker": [240, 515],
+          "middle": [285, 575],
+          "road": [
+            [414, 968],
+            [359, 949],
+            [290, 925],
+            [250, 897],
+            [276, 864],
+            [331, 838],
+            [369, 811],
+            [381, 765],
+            [412, 738],
+            [448, 718],
+            [462, 692]
+          ],
+          "pictures": [
+            "t07a",
+            "t07b",
+            "t07c"
+          ],
+          "levels": [
+            "t07a",
+            "t07a_puzzle",
+            "t07b",
+            "t07a_tiles",
+            "t07c",
+            "t07a_differences"
+          ]
+        },
+        {
+          "title": "Topkapı Hazinesi",
+          "era": "15. yüzyıl",
+          "marker": [585, 552],
+          "middle": [585, 610],
+          "road": [
+            [512, 697],
+            [565, 692]
+          ],
+          "pictures": [
+            "t08a",
+            "t08b",
+            "t08c"
+          ],
+          "levels": [
+            "t08a",
+            "t08a_puzzle",
+            "t08b",
+            "t08a_tiles",
+            "t08c",
+            "t08a_differences"
+          ]
+        },
+        {
+          "title": "Saray Mutfakları",
+          "era": "16. yüzyıl",
+          "marker": [700, 652],
+          "middle": [695, 730],
+          "road": [
+            [640, 672]
+          ],
+          "pictures": [
+            "t09a",
+            "t09b",
+            "t09c"
+          ],
+          "levels": [
+            "t09a",
+            "t09a_puzzle",
+            "t09b",
+            "t09a_tiles",
+            "t09c",
+            "t09a_differences"
+          ]
+        },
+        {
+          "title": "Bağdat Köşkü",
+          "era": "17. yüzyıl",
+          "marker": [745, 340],
+          "middle": [745, 440],
+          "road": [
+            [712, 640],
+            [747, 600],
+            [720, 560],
+            [663, 532]
+          ],
+          "pictures": [
+            "t10a",
+            "t10b",
+            "t10c"
+          ],
+          "levels": [
+            "t10a",
+            "t10a_puzzle",
+            "t10b",
+            "t10a_tiles",
+            "t10c",
+            "t10a_differences"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Efes",
+      "sign": {
+        "marker": [175, 1040],
+        "below": true,
+        "middle": [185, 975],
+        "road": [
+          [195, 832],
+          [178, 880],
+          [205, 930]
+        ]
+      }
+    },
+    {
+      "title": "Kapadokya",
+      "sign": {
+        "marker": [605, 1008],
+        "below": true,
+        "middle": [605, 945],
+        "road": [
+          [330, 960],
+          [400, 1005],
+          [480, 1022],
+          [560, 990]
+        ]
+      }
+    }
+  ]
+}

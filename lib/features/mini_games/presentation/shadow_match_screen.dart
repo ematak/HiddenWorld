@@ -111,7 +111,7 @@ class _ShadowMatchScreenState extends ConsumerState<ShadowMatchScreen> {
       paid: paid,
       unpaidText: won ? null : 'Bitirince altın kazanırsın.',
       onAgain: () {
-        final pool = ref.read(objectPicturesProvider).value;
+        final pool = ref.read(todayPicturesProvider).value;
         if (pool != null) _start(pool);
       },
     );
@@ -119,7 +119,7 @@ class _ShadowMatchScreenState extends ConsumerState<ShadowMatchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final pool = ref.watch(objectPicturesProvider).value;
+    final pool = ref.watch(todayPicturesProvider).value;
     if (_game == null && pool != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _game == null) _start(pool);

@@ -1,0 +1,20 @@
+Edit the attached map. Keep everything as it is: the shape of the land, the
+seas, the mountains, the roads, the light, the camera and the framing.
+Change only these four things:
+
+1. Istanbul, upper left: replace the two small mosques with one large group,
+   about as wide as the marble library at the Aegean coast is now, times one
+   and a half. It shows the old city: a big red-walled domed building with
+   four slim towers, a grey domed building with slim towers behind it, and in
+   front of them a tall single stone obelisk, clearly visible. It stands on
+   the European side of the strait and may cover some of the land and sea
+   around it.
+2. The marble library, left: the same building, one and a half times larger,
+   on the same spot.
+3. The fairy chimneys and the two balloons, middle: the same, one and a half
+   times larger, on the same spot.
+4. Remove the thin dark line along the edge of the land in the south east
+   and north west. The land there fades softly into the pale land beside it.
+
+Do not add: any text, letters, numbers, names, labels, border lines, pins,
+markers, flags, icons, compass rose, people, other buildings.

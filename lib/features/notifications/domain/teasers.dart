@@ -2,7 +2,7 @@
 /// so nothing is put in anyone's mouth.
 library;
 
-const String teaserTitle = '🔍 Gizli Dünya';
+const String teaserTitle = '🔍 Kayıp Eser';
 
 const String giftTitle = '🎁 Günlük hediyen hazır!';
 
@@ -33,7 +33,7 @@ const List<String> teasers = [
   'Dikkat, zekânın en sessiz hâlidir. Biraz sessizlik, biraz oyun?',
   'Bulmak için önce bakmayı bilmek gerekir. Gözlerini sahneye çevir.',
   'Bir bulmaca, günün yorgunluğuna en iyi ilaçtır.',
-  'Rekorun seni bekliyor. Bugün onu geçebilir misin?',
+  'Yarım kalan yolculuğun seni bekliyor. Bugün bir yer daha keşfet!',
   'Göz görür, akıl bulur. İkisini birden çalıştırma vakti.',
   'Her bulduğun nesne, zihnine küçük bir alkış. Alkışlar seni bekliyor!',
   'Karmaşanın içinde düzeni görmek bir yetenektir. Yeteneğini konuştur.',

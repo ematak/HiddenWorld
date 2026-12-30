@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
 import '../../features/economy/domain/currency.dart';
+import '../../features/settings/domain/app_settings.dart';
 import 'app_database.steps.dart';
 import 'tables.dart';
 
@@ -23,7 +24,7 @@ class AppDatabase extends _$AppDatabase {
       AppDatabase(driftDatabase(name: 'hidden_world'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -34,20 +35,26 @@ class AppDatabase extends _$AppDatabase {
       // v3: each level's points.
       from2To3: (m, schema) =>
           m.addColumn(schema.levelProgress, schema.levelProgress.bestScore),
+      // v4: the drawn scenes made way for the historical places. Their
+      // records go; gold, hints and everything else stay, and the game
+      // tells the player once ([SettingKeys.returning]).
+      from3To4: (m, schema) async {
+        final removed = await customUpdate(
+          "DELETE FROM level_progress WHERE world_id <> 'history'",
+          updateKind: UpdateKind.delete,
+        );
+        if (removed == 0) return;
+        await customStatement(
+          'INSERT OR REPLACE INTO app_settings (key, value) '
+          "VALUES ('${SettingKeys.returning}', 'true')",
+        );
+      },
     ),
   );
 
   /// All saved level records, updated live.
   Stream<List<LevelProgressRow>> watchLevelProgress() =>
       select(levelProgressTable).watch();
-
-  /// The most points any level has scored; null when none has.
-  Future<int?> bestScoreEver() {
-    final best = levelProgressTable.bestScore.max();
-    return (selectOnly(
-      levelProgressTable,
-    )..addColumns([best])).map((row) => row.read(best)).getSingle();
-  }
 
   Future<LevelProgressRow?> levelProgressById(String levelId) => (select(
     levelProgressTable,

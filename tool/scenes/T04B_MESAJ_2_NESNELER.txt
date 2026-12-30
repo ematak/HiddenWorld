@@ -1,0 +1,69 @@
+T04B FULL
+
+Edit the T04B EMPTY picture you just drew (the last, richer one), never a new
+drawing: the tile walls, the vault, the workbench, the shelves, the camera, the light and
+everything else stay exactly as they are, pixel for pixel. Hide these 25
+objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the
+same color and the same brightness as what is right around it. Tiles, straw, cloth, paper, wood or brick
+cover about a third of EVERY object. No object stands free on top of
+something, none lies open on the bare floor. A player who looks at the whole
+picture sees only the workshop and its tiles; only when searching place by place does the player
+find the objects.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5
+(right). Each object is in its own place:
+1. sloth - row 1, place 3, first wooden beam: hanging from it by its arms beside the rope, grey brown like the wood, face visible
+2. straw broom - row 1, place 5, bundle of dried reeds on the first beam at the right: stuck in the bundle, the same ochre, its wide brush and handle visible
+3. string of sausages - row 2, place 3, rope hanging from the second beam: hanging in the rope, dull brick red like the bricks behind it
+4. hummingbird - row 2, place 1, tile wall at the left, among the painted blossoms: a real bird sitting on the edge of a cracked tile, dull blue and turquoise, long thin beak
+5. penguin figurine - row 3, place 2, small niche in the left tile wall: standing in it, dull dark blue and stone white
+6. ribbon bow - row 2, place 5, tile wall at the right, near the turquoise border: a real cloth bow hanging on the wall, dull cobalt blue like the painted flowers
+7. skateboard - row 3, place 2, left wooden door leaf of the arch: leaning upright against it, the same brown wood, its small wheels visible
+8. stack of pancakes - row 3, place 4, middle shelf at the right, stacks of beige plates: one more stack, in place of the crumpled white film there, soft golden brown edges
+9. pizza - row 3, place 5, painted plates standing on the shelf at the right: standing among them like one more round plate, dull red, green and cream, one slice missing
+10. hatchet - row 3, place 3, stack of split firewood left of the kiln: stuck in the stack, wooden handle and dull iron blade
+11. basketball - row 4, place 4, loose bricks and wood in front of the kiln: lying between them, dull brick brown with dark lines
+12. old camera - row 4, place 4, lower shelf at the right, plain tiles: standing between the stacks, brown leather and dull brass, round lens
+13. small chessboard - row 3, place 1, painted tiles leaning on the workbench: leaning among them like one more tile, dull blue and white squares
+14. cupcake - row 4, place 1, heaps of pigment on the workbench: standing among them, its cream a dull blue like the pigment, brown paper cup
+15. cauliflower - row 3, place 2, far end of the workbench: in place of the white bag there, cream white, a few pale green leaves
+16. bar of chocolate - row 4, place 1, stack of clay tiles under the workbench: lying in the stack, clay brown, its squares visible, one corner broken off
+17. hamster - row 4, place 2, straw hanging out under the workbench: sitting in the straw, ochre and white, eyes and paws visible
+18. toy whale - row 4, place 2, small crate with broken tiles: lying among the shards, dull blue and white, tail fin and eye visible
+19. seal pup - row 4, place 3, crumpled linen sheet on the floor: lying in a deep fold, beige white like the cloth, dark eyes and nose
+20. ice cream cone - row 4, place 4, straw in the large crate at the right: stuck in the straw, ochre waffle, cream white ice, half behind a tile
+21. kangaroo - row 5, place 5, crumpled brown paper at the right front: a small figurine standing behind it, paper brown, ears, face and front paws visible
+22. armadillo - row 5, place 1, crumpled brown paper at the left front: lying half under it, the same brown, its banded shell and snout visible
+23. eyeglasses - row 5, place 2, broken tiles in the front, left of the middle: lying across the shards, round, with a thick dull turquoise frame
+24. zebra figurine - row 5, place 3, clay earth and shards in the middle of the front: standing in it, cream white with dull dark blue stripes, half behind a shard
+25. puzzle piece - row 5, place 2, front edge at the left: one thick piece as large as a shard lying among the shards, dull turquoise, its knobs clearly visible
+
+SIZE
+Every object about 1/13 of the picture's width; the long ones (broom, sausages, skateboard, hatchet) about
+1/9 long. Those high up or far back keep these sizes too, so they can be
+seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by
+  side; at least 1/8 of the picture's width between any two. Nothing else
+  in the picture is of the same kind.
+- Not invisible: about two thirds of each object can be seen, and its shape
+  can be recognized when one looks right at it. Its own details (eyes,
+  edges, patterns) are sharp and few, never smeared. No object is at the
+  same time small, flat and of the color of its ground.
+- No object in a black shadow: each one gets enough light to be seen on a
+  small phone in daylight.
+- No bright or pure colors on any object, no glow, no outline, no spotlight,
+  no clear space around an object.
+- They lie in the scene's light, with real shadows. Everything looks real,
+  also toys and figurines.
+- No people, no animals except those in the list, no writing, no letters,
+  no numbers.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp
+everywhere. Before you finish, look at the picture as a whole: any object
+that catches the eye at once is wrong; dull its color or let more of what
+lies around cover it. Then go through the 25 lines and count each object:
+exactly one, and none is missing.

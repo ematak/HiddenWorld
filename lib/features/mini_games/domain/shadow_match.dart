@@ -122,5 +122,5 @@ class ShadowMatch {
   int get stars => math.max(1, 3 - mistakes);
 
   static Prize prizeFor(int mistakes) =>
-      Prize(gold: math.max(60, 100 - 20 * mistakes));
+      Prize(gold: math.max(90, 150 - 30 * mistakes));
 }

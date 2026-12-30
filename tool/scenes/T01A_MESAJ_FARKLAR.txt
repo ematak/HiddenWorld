@@ -1,0 +1,10 @@
+Edit the attached photo to make the second picture of a "spot the difference" game. Keep the same camera, framing, tall 9:16 size, light and every other detail and object exactly as they are, pixel for pixel. Make only these 6 changes. Each must be plain to see on a phone once the two pictures are compared, never a tiny detail or a faint change of shade, and each must look like a real part of the photo, with the same light and shadows. The changes lie far from each other; change nothing else near them:
+
+1. The grey tabby cat lying at the lower left is orange, the same cat in the same pose.
+2. The round simit bread ring on the marble step in the middle is gone.
+3. The copper coffee pot in the wall niche at the left is gone; the niche is empty.
+4. The hedgehog on the ivy covered wall at the right is gone; the ivy stays.
+5. The closed black umbrella hanging on the iron fence at the left is bright red.
+6. The old iron lantern in the wall niche at the right is gone; the niche is empty.
+
+No writing, no people, no border. Output one single full picture, not a comparison, in the highest resolution, sharp everywhere.

@@ -1,0 +1,45 @@
+T04D FULL
+
+Edit the T04D EMPTY picture you just drew (the last, richer one), never a new drawing: the carved ceiling, the posts, the windows, the tile panel, the racks, the camera, the light and everything else stay exactly as they are, pixel for pixel. Hide these 25 objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the same color and the same brightness as what is right around it. Cloth, clay, paper, straw, tiles or wood cover about a third of EVERY object. No object stands free on top of something, none lies open on the bare floor. A player who looks at the whole picture sees only the wooden hall and the potters' work; only when searching place by place does the player find the objects.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5 (right). Each object is in its own place:
+1. chameleon with a curled tail - row 2, place 5, carved wooden bracket under the ceiling beam at the right: climbing on it, wood brown
+2. small toy windmill of pale wood with four sails - row 2, place 5, top board of the rack at the right edge: between the clay bowls, cream
+3. pelican - row 3, place 5, rack, left part: sitting behind the clay bowls, cream and pale grey
+4. painter's palette of pale wood with a thumb hole - row 3, place 5, rack, right part: standing among the leaning plates
+5. bee - row 3, place 3, wooden frame of the blue tile panel: sitting on it, dull ochre and brown
+6. pincushion with pins, round and stuffed - row 3, place 3, sofa: between two striped covers, dull green
+7. small Black Sea fiddle (kemence) with its bow, long and narrow, brown wood - row 3, place 2, left end of the sofa: leaning at the wooden post
+8. bottle gourd, dry - row 3, place 1, bench with the potter's wheel: behind the clay pot, pale brown
+9. bunch of dried lavender - row 3, place 4, jar with brushes on the low table: standing among the brushes, grey violet
+10. tomato - row 4, place 4, bowls of red pigment on the low table: between them, dull dusty red
+11. big wooden coat button with four holes - row 4, place 2, front end of the bench: leaning at a clay lump, pale brown
+12. small wooden doll's cradle - row 4, place 2, under the bench: between the stacked boards, brown
+13. mole - row 4, place 2, small sack beside the bench: looking out of it, grey brown
+14. baby's rattle of wood - row 4, place 4, rolled cloth under the low table: sticking out of a roll, cream
+15. peach - row 4, place 4, big open crate: half in the straw, dull yellow and rose
+16. branch with white cotton bolls - row 4, place 5, sacks of white clay powder at the right edge: sticking out behind them
+17. melon with a net pattern - row 4, place 5, front white sack: lying behind its rolled edge, cream beige
+18. cabbage - row 4, place 1, folded olive cloths at the left: between two folds, dull grey green
+19. otter - row 4, place 2, rolled straw mats: looking out between two rolls, brown
+20. natural sponge - row 5, place 1, clay blocks: between two blocks, pale yellow brown
+21. pair of old slippers of beige leather - row 5, place 1, left part of the front linen: in a fold
+22. pearl necklace - row 5, place 3, middle of the front linen: lying in loops in a deep fold, cream white
+23. red radish with a few wilted leaves - row 5, place 4, shards on the floor: between a white and a red painted shard, dull red
+24. dried sunflower head - row 5, place 4, straw and dry leaves in the front: lying in them, brown and ochre
+25. wooden yo-yo with its string - row 5, place 5, crumpled linen at the right: in a fold, beige brown
+
+SIZE
+Every object about 1/13 of the picture's width; the long ones about 1/9 long. Those high up or far back keep these sizes too, so they can be seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by side; at least 1/8 of the picture's width between any two. Nothing else in the picture is of the same kind.
+- Not invisible: about two thirds of each object can be seen, and its shape can be recognized when one looks right at it. Its own details are sharp and few, never smeared. No object is at the same time small, flat and of the color of its ground.
+- No object in a black shadow: each one gets enough light to be seen on a small phone in daylight.
+- No bright or pure colors on any object, no glow, no outline, no spotlight, no clear space around an object.
+- They lie in the scene's light, with real shadows. Everything looks real.
+- No people, no animals except those in the list, no writing, no letters, no numbers.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp everywhere. Before you finish, look at the picture as a whole: any object that catches the eye at once is wrong; dull its color or let more of what lies around cover it. Then go through the 25 lines and count each object: exactly one, and none is missing.

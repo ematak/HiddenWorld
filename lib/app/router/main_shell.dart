@@ -64,7 +64,7 @@ class MainTabBar extends StatelessWidget {
 
   static const _items = [
     (icon: GameArt.coin, label: 'Mağaza'),
-    (icon: GameArt.home, label: 'Ana Sayfa'),
+    (icon: GameArt.map, label: 'Harita'),
     (icon: GameArt.settings, label: 'Ayarlar'),
   ];
 

@@ -1,50 +1,72 @@
-# Gizli Dünya – App Store metinleri (iOS sürüm sayfası)
+# Kayıp Eser – App Store metinleri (iOS sürüm sayfası)
 
 App Store Connect → Uygulama → iOS Uygulaması → sürüm sayfası. Dil: Türkçe.
+2.0.0 sürümüyle birlikte girilecek.
+
+## Ad (≤30) – Uygulama Bilgileri sayfasında
+
+Kayıp Eser: Tarihi Nesne Avı
+
+## Alt başlık (Subtitle, ≤30)
+
+Eşya bulma ve bulmaca oyunu
 
 ## Tanıtım Metni (Promotional Text, ≤170)
 
-Yeni: Günün Bulmacası, seri ödülleri ve 7 mini oyun! Masalsı sahnelerde gizli nesneleri bul, altın topla, her gün yeni bir bulmacayla serini büyüt.
+Yepyeni bir oyun: 11 tarihi yer, 66 bölüm! Ayasofya'da, Yerebatan'da, Topkapı Sarayı'nda gizli nesneleri bul; yapboz, fark bulma ve mahjong ile İstanbul'u keşfet.
 
 ## Açıklama (Description, ≤4000)
 
-Büyütecini al, Gizli Dünya'nın sokaklarına dal!
+Eski bir harita buldun. Üstündeki sis, İstanbul'un en ünlü yerlerini saklıyor. Büyütecini al, sisi dağıt!
 
-Her bölüm, sulu boya tarzında masalsı bir sahne: mahalle bakkalı, şekerci dükkânı, batık gemi, karlı dağ evi, gün batımında çarşı, büyükannenin mutfağı ve daha fazlası. Listedeki nesneleri sahnenin içinde bul, yakınlaştır, kaydır, dikkatle bak; her şey bir yerlerde saklı.
+Kayıp Eser, gerçek tarihi yerlerde geçen bir nesne bulma oyunu. Dikilitaş'ın dibinde, Ayasofya'nın içinde, Yerebatan Sarnıcı'nın sularında, Topkapı Sarayı'nın odalarında gizlenmiş nesneleri ara. Her bölümde o yerin hikâyesinden kısa ve ilginç bir bilgi öğren.
 
-• 11 büyüleyici sahne, 44 bölüm
-• İki parmakla yakınlaştır, en küçük ayrıntıyı bile yakala
-• Takıldın mı? Büyüteç ipucu sana yolu gösterir
-• Hızlı buldukça kombo yap, puanını katla
-• Her 5. bölüm Zorlu, her 10. bölüm Usta: daha fazla nesne, daha çok altın
-• Hazine Yolu'nda bölüm bitirdikçe ağaca tırman, sandıkları aç
+11 TARİHİ YER, 66 BÖLÜM
+Arasta Çarşısı, Sultanahmet Camii, Dikilitaş, İbrahim Paşa Sarayı, Alman Çeşmesi, Ayasofya, Yerebatan Sarnıcı ve Topkapı Sarayı'nın harem, hazine, mutfak ve köşkleri.
 
-HER GÜN YENİ BİR BULMACA
-Günün Bulmacası'nda her gün başka bir sahne seni bekliyor: 8 nesneyi 1 dakikada bul. Üst üste oyna, serini büyüt, 7. günün büyük ödülünü kap.
+ÇALINAN ESERLERİ BİRLEŞTİR
+"Gölge" adlı gizemli bir hırsız her yerden bir eser çalıp parçalara ayırdı. Biten her bölüm sana bir parça ve bir ipucu verir. Parçaları birleştir, müzeni kur, kayıp madalyonun sırrını çöz. Eserler ve bu hikâye oyun için hayal edildi; öğrendiğin tarih bilgileri gerçektir.
 
-7 MİNİ OYUN
-• Hafıza Kartları: kartları çevir, eşleri bul
-• Kelime Tahmini: nesnenin adını harflerden kur
-• Resimli Sudoku: resimlerle 4x4 sudoku
-• Kayıp Nesne: hangi nesne kayboldu?
-• Hazine Avı: sıcak mı soğuk mu? Hazineyi bul
-• Gölge Eşleştirme: her resmi kendi gölgesine koy
-• Günün Bulmacası: zamana karşı arama
+HER SAHNEDE 25 FARKLI NESNE
+Nesneler ışığa ve gölgeye karışır; kimi hemen göze çarpar, kimi gerçekten dikkat ister. Yakınlaştır, kaydır, iyi bak.
 
-Rahatlatıcı müzik ve sıcak, sulu boya tarzı görsellerle kendi hızında oyna. Gizli nesne oyunlarını sevenler için!
+DÖRT ÇEŞİT OYUN
+• Nesne Bul: listedeki eşyaları sahnede yakala
+• Farkı Bul: iki resim arasındaki 10 farkı gör
+• Yapboz: tarihi bir manzarayı 20 parçadan kur
+• Tarihi Mahjong: üst üste dizili eski eşyaları eşleştir
 
-Yeni sahneler yolda.
+HER GÜN BAŞKA OYUNLAR
+Günün Bulmacası her gün tür değiştirir. Yanında her gün değişen 3 küçük oyun var: hafıza kartları, kelime tahmini, resimli sudoku, hazine avı ve daha fazlası. Üst üste oyna, serini büyüt.
+
+TAKILDIN MI?
+Büyüteç ipucu sana yolu gösterir. Biten bölümleri istediğin zaman yeniden oyna.
+
+İnternetsiz de oynanır. Yeni yerler yolda: sırada Efes ve Kapadokya var.
+
+## Bu sürümdeki yenilikler (What's New)
+
+Gizli Dünya artık Kayıp Eser!
+• Oyun gerçek tarihi yerlere taşındı: 11 yer, 66 yepyeni bölüm
+• Her yerin çalınmış bir eseri var: parçaları topla, müzeni kur
+• Yeni oyunlar: Farkı Bul, Yapboz, Tarihi Mahjong
+• Üç boyutlu gibi görünen yeni İstanbul haritası
+• Her bölümde kısa tarih bilgileri
+• Her gün değişen günlük oyunlar
+Altınların ve satın aldıkların seninle; harita en baştan açılıyor.
 
 ## Anahtar Kelimeler (Keywords, ≤100, virgülle, boşluksuz)
 
-gizli nesne,bul,bulmaca,saklı,nesne bulma,dedektif,sahne,ipucu,sudoku,hafıza,kelime,rahatlatıcı
+gizli,saklı,istanbul,tarih,yapboz,mahjong,fark bulma,ayasofya,topkapı,dedektif,hazine,sudoku,müze
+
+(Ad ve alt başlıktaki kelimeler burada tekrar edilmez, Apple onları zaten arar.)
 
 ## Diğer alanlar
 
 - **Destek URL'si (Support URL):** https://github.com/ematak/HiddenWorld/blob/main/docs/gizlilik-politikasi.md
   (iletişim adresi bu sayfada var; ayrı bir destek sayfası açılınca değiştir)
 - **Pazarlama URL'si:** boş bırak
-- **Sürüm:** seçilen yapıyla aynı (ör. 1.0.2)
+- **Sürüm:** seçilen yapıyla aynı (2.0.0)
 - **Telif hakkı (Copyright):** 2026 AFA Soft
 - **Yapı (Build):** TestFlight'taki son yapı
 - **Game Center:** kapalı
@@ -52,4 +74,4 @@ gizli nesne,bul,bulmaca,saklı,nesne bulma,dedektif,sahne,ipucu,sudoku,hafıza,k
 
 ## Uygulama İnceleme Notları (App Review → Notes)
 
-Gizli Dünya is a hidden object game; no account or sign-in is needed. Tap "Bölüm 1" on the home screen to play the first level: find the objects shown at the bottom of the screen in the picture. The games corner (magnifier button on the left of the home screen) holds the daily puzzle and the mini games. The app shows AdMob ads and offers in-app purchases (gold packs and Remove Ads) in "Mağaza" (Store). The interface is in Turkish.
+Kayıp Eser (formerly "Gizli Dünya", same app and same developer) is a hidden object game; no account or sign-in is needed. The new name goes with a full rework: the game now takes place in real historical sites of Istanbul. On the first launch a map opens; tap the first place on the map and then the play button to start level 1: find the objects shown at the bottom of the screen in the picture. Other levels are a jigsaw, a tile matching game and spot-the-difference. The games button on the map screen holds the daily puzzle and three small daily games. The app shows AdMob ads and offers in-app purchases (gold packs and Remove Ads) in "Mağaza" (Store). The interface is in Turkish.

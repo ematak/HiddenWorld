@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
+import '../../../core/providers/clock_provider.dart';
 import '../../../core/widgets/event_button.dart';
 import '../../../core/widgets/game_ui.dart';
+import '../../level/domain/level_catalog.dart';
 import '../application/mini_games_providers.dart';
 import '../domain/memory_game.dart';
 import '../domain/mini_games.dart';
@@ -15,36 +17,134 @@ import '../domain/treasure_hunt.dart';
 import '../domain/word_game.dart';
 import 'mini_game_ui.dart';
 
-/// Pictures of the games, from the game's own objects.
-const String _magnifier = 'assets/images/objects/s01_magnifier.webp';
-const String _dice = 'assets/images/objects/s01_dice.webp';
-const String _postcard = 'assets/images/objects/s03_postcard.webp';
-const String _abacus = 'assets/images/objects/s10_abacus.webp';
-const String _binoculars = 'assets/images/objects/s03_binoculars.webp';
-const String _goldBag = 'assets/images/objects/s08_gold_bag.webp';
-const String _mask = 'assets/images/objects/s04_mask.webp';
+const String _objects = 'assets/images/objects';
+const String _binoculars = '$_objects/t02b_binoculars.webp';
 
-/// The games corner: the daily puzzle with its streak, and the small games
-/// that pay a few times a day.
+/// How a game is shown on its card. The pictures are the game's own objects.
+typedef _Face = ({String picture, String text});
+
+_Face _faceOf(LevelKind kind) => switch (kind) {
+  LevelKind.search => (
+    picture: _binoculars,
+    text:
+        'Nesne Bul: $dailyPuzzleObjects nesneyi '
+        '${dailyPuzzleSeconds ~/ 60} dakikada bul.',
+  ),
+  LevelKind.puzzle => (
+    picture: '$_objects/t04b_puzzle_piece.webp',
+    text: 'Yapboz: dağılan resmi yeniden birleştir.',
+  ),
+  LevelKind.differences => (
+    picture: '$_objects/t04b_eyeglasses.webp',
+    text: 'Farkı Bul: iki resim arasındaki 10 farkı bul.',
+  ),
+  LevelKind.tiles => (
+    picture: '$_objects/t01b_domino.webp',
+    text: 'Tarihi Mahjong: taşları eşleştir, masayı boşalt.',
+  ),
+};
+
+/// Where a small game is played, how it looks, and the least and the most it
+/// pays.
+typedef _GameInfo = ({
+  String route,
+  String picture,
+  String text,
+  Prize least,
+  Prize most,
+});
+
+_GameInfo _infoOf(MiniGame game) => switch (game) {
+  MiniGame.memory => (
+    route: AppRoutes.memoryGame,
+    picture: '$_objects/t02a_white_die.webp',
+    text: 'Kartları çevir, eşleri bul.',
+    least: MemoryGame.prizeFor(1),
+    most: MemoryGame.prizeFor(3),
+  ),
+  MiniGame.words => (
+    route: AppRoutes.wordGame,
+    picture: '$_objects/t01b_envelope.webp',
+    text: 'Nesnenin adını harflerden kur.',
+    least: WordPuzzle.prizeFor(0),
+    most: WordPuzzle.prizeFor(WordPuzzle.perRound),
+  ),
+  MiniGame.sudoku => (
+    route: AppRoutes.sudoku,
+    picture: '$_objects/t01a_chess_knight.webp',
+    text: 'Resimlerle 4×4 sudoku.',
+    least: PictureSudoku.prizeFor(1),
+    most: PictureSudoku.prizeFor(3),
+  ),
+  MiniGame.missing => (
+    route: AppRoutes.missingObject,
+    picture: '$_objects/t01a_straw_hat.webp',
+    text: 'Hangi nesne kayboldu?',
+    least: MissingObject.prizeFor(0),
+    most: MissingObject.prizeFor(MissingObject.best),
+  ),
+  MiniGame.treasure => (
+    route: AppRoutes.treasureHunt,
+    picture: '$_objects/t01b_gold_ring.webp',
+    text: 'Sıcak mı soğuk mu? Hazineyi bul.',
+    least: TreasureHunt.prizeFor(found: true, taps: TreasureHunt.tapsAllowed),
+    most: TreasureHunt.prizeFor(found: true, taps: 1),
+  ),
+  MiniGame.shadows => (
+    route: AppRoutes.shadowMatch,
+    picture: '$_objects/t02a_theater_mask.webp',
+    text: 'Her resmi kendi gölgesine koy.',
+    least: ShadowMatch.prizeFor(5),
+    most: ShadowMatch.prizeFor(0),
+  ),
+  MiniGame.puzzle => (
+    route: AppRoutes.miniPuzzle,
+    picture: '$_objects/t04b_puzzle_piece.webp',
+    text: '12 parçalık kısa bir yapboz.',
+    least: miniPuzzlePrize(1),
+    most: miniPuzzlePrize(3),
+  ),
+  MiniGame.tiles => (
+    route: AppRoutes.miniTiles,
+    picture: '$_objects/t01b_domino.webp',
+    text: 'Az taşlı, çabuk biten mahjong.',
+    least: miniTilesPrize(1),
+    most: miniTilesPrize(3),
+  ),
+  MiniGame.dailyPuzzle => (
+    route: AppRoutes.dailyPuzzle,
+    picture: _binoculars,
+    text: '',
+    least: dailyPuzzlePrize,
+    most: dailyPuzzlePrize,
+  ),
+};
+
+/// The games corner: the daily puzzle with its streak, the small games of
+/// today, and what comes tomorrow.
 class MiniGamesScreen extends ConsumerWidget {
   const MiniGamesScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final status = ref.watch(miniGamesStatusProvider).value;
+    final day = dayNumber(ref.read(clockProvider)());
+    final today = ref.watch(dayProgramProvider(day)).value;
+    final tomorrow = ref.watch(dayProgramProvider(day + 1)).value;
+    final place = ref.watch(dayPlaceProvider(day)).value;
 
-    /// Goes to [game] at [route], once its next play may start: the 2nd
-    /// and 3rd of the day are opened with an ad.
-    Future<void> open(MiniGame game, String route) async {
+    /// Goes to [game], once its next play may start: the 2nd and 3rd of the
+    /// day are opened with an ad.
+    Future<void> open(MiniGame game) async {
       final play = (status?.playedOf(game) ?? 0) + 1;
       if (!await unlockPlay(context, ref, game, play)) return;
-      if (context.mounted) context.go(route);
+      if (context.mounted) context.go(_infoOf(game).route);
     }
 
     return MiniGamePage(
       title: 'Oyunlar',
-      subtitle: 'Her gün oyna, serini büyüt, ödülleri topla!',
-      child: status == null
+      subtitle: 'Her gün başka oyunlar: oyna, serini büyüt!',
+      child: status == null || today == null
           ? const SizedBox.shrink()
           // Few enough to build all at once.
           : SingleChildScrollView(
@@ -55,120 +155,90 @@ class MiniGamesScreen extends ConsumerWidget {
                   _StreakBanner(status: status),
                   const SizedBox(height: 14),
                   _GameCard(
-                    picture: _magnifier,
+                    picture: _faceOf(today.puzzle).picture,
                     title: MiniGame.dailyPuzzle.title,
-                    text:
-                        'Her gün yeni bir sahne: $dailyPuzzleObjects nesneyi '
-                        '${dailyPuzzleSeconds ~/ 60} dakikada bul.',
+                    text: _faceOf(today.puzzle).text,
                     prize: dailyPuzzlePrize.text,
                     done: status.dailyDone,
                     doneText: 'Bugün bitti ✓',
                     onTap: () => context.go(AppRoutes.dailyPuzzle),
                   ),
-                  const SizedBox(height: 12),
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: 12,
-                      children: [
-                        Expanded(
-                          child: _SmallCard(
-                            picture: _dice,
-                            title: MiniGame.memory.title,
-                            text: 'Kartları çevir, eşleri bul.',
-                            prize:
-                                '${MemoryGame.prizeFor(1).gold}–${MemoryGame.prizeFor(3).gold} altın',
-                            left: status.paidLeft(MiniGame.memory),
-                            of: MiniGame.memory.paidPlaysPerDay,
-                            onTap: () => open(MiniGame.memory, AppRoutes.memoryGame),
-                          ),
-                        ),
-                        Expanded(
-                          child: _SmallCard(
-                            picture: _postcard,
-                            title: MiniGame.words.title,
-                            text: 'Nesnenin adını harflerden kur.',
-                            prize:
-                                '${WordPuzzle.prizeFor(0).gold}–${WordPuzzle.prizeFor(WordPuzzle.perRound).gold} altın',
-                            left: status.paidLeft(MiniGame.words),
-                            of: MiniGame.words.paidPlaysPerDay,
-                            onTap: () => open(MiniGame.words, AppRoutes.wordGame),
-                          ),
-                        ),
-                      ],
+                  const SizedBox(height: 16),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      place == null
+                          ? 'Bugünün Oyunları'
+                          : 'Bugünün Yeri: ${place.title}',
+                      style: gameLettering(20, color: GameArt.gold),
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: 12,
-                      children: [
-                        Expanded(
-                          child: _SmallCard(
-                            picture: _abacus,
-                            title: MiniGame.sudoku.title,
-                            text: 'Resimlerle 4×4 sudoku.',
-                            prize:
-                                '${PictureSudoku.prizeFor(1).gold}–${PictureSudoku.prizeFor(3).gold} altın',
-                            left: status.paidLeft(MiniGame.sudoku),
-                            of: MiniGame.sudoku.paidPlaysPerDay,
-                            onTap: () => open(MiniGame.sudoku, AppRoutes.sudoku),
-                          ),
-                        ),
-                        Expanded(
-                          child: _SmallCard(
-                            picture: _binoculars,
-                            title: MiniGame.missing.title,
-                            text: 'Hangi nesne kayboldu?',
-                            prize:
-                                '${MissingObject.prizeFor(0).gold}–${MissingObject.prizeFor(MissingObject.best).gold} altın',
-                            left: status.paidLeft(MiniGame.missing),
-                            of: MiniGame.missing.paidPlaysPerDay,
-                            onTap: () => open(MiniGame.missing, AppRoutes.missingObject),
-                          ),
-                        ),
-                      ],
+                  for (final game in today.games) ...[
+                    const SizedBox(height: 10),
+                    _smallCard(status, game, () => open(game)),
+                  ],
+                  if (tomorrow != null) ...[
+                    const SizedBox(height: 16),
+                    _Tomorrow(
+                      puzzle: tomorrow.puzzle.label,
+                      games: [for (final game in tomorrow.games) game.title],
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: 12,
-                      children: [
-                        Expanded(
-                          child: _SmallCard(
-                            picture: _goldBag,
-                            title: MiniGame.treasure.title,
-                            text: 'Sıcak mı soğuk mu? Hazineyi bul.',
-                            prize:
-                                '${TreasureHunt.prizeFor(found: true, taps: TreasureHunt.tapsAllowed).gold}–${TreasureHunt.prizeFor(found: true, taps: 1).gold} altın',
-                            left: status.paidLeft(MiniGame.treasure),
-                            of: MiniGame.treasure.paidPlaysPerDay,
-                            onTap: () => open(MiniGame.treasure, AppRoutes.treasureHunt),
-                          ),
-                        ),
-                        Expanded(
-                          child: _SmallCard(
-                            picture: _mask,
-                            title: MiniGame.shadows.title,
-                            text: 'Her resmi kendi gölgesine koy.',
-                            prize:
-                                '${ShadowMatch.prizeFor(5).gold}–${ShadowMatch.prizeFor(0).gold} altın',
-                            left: status.paidLeft(MiniGame.shadows),
-                            of: MiniGame.shadows.paidPlaysPerDay,
-                            onTap: () => open(MiniGame.shadows, AppRoutes.shadowMatch),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  ],
                 ],
               ),
             ),
     );
   }
+
+  Widget _smallCard(MiniGamesStatus status, MiniGame game, VoidCallback open) {
+    final info = _infoOf(game);
+    final left = status.paidLeft(game);
+    return _GameCard(
+      picture: info.picture,
+      title: game.title,
+      text: info.text,
+      prize:
+          '${info.least.gold}–${info.most.gold} altın'
+          '  ·  $left hak',
+      done: left == 0,
+      doneText: 'Bugünkü ödüller alındı ✓',
+      onTap: open,
+    );
+  }
+}
+
+/// What the next day brings.
+class _Tomorrow extends StatelessWidget {
+  const _Tomorrow({required this.puzzle, required this.games});
+
+  final String puzzle;
+  final List<String> games;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+    decoration: BoxDecoration(
+      color: const Color(0xCC2B1A0E),
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: const Color(0xFFE0B84E), width: 2),
+    ),
+    child: Column(
+      spacing: 4,
+      children: [
+        Text('Yarın', style: gameLettering(18, color: GameArt.gold)),
+        Text(
+          'Günün Bulmacası: $puzzle\n${games.join('  ·  ')}',
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 15,
+            height: 1.35,
+            fontWeight: FontWeight.w600,
+            color: Color(0xFFFFF1D0),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// The days in a row and the rewards of this week of the streak.
@@ -436,113 +506,10 @@ class MiniGamesButton extends ConsumerWidget {
       picture: Padding(
         padding: const EdgeInsets.all(4),
         child: Image.asset(
-          _magnifier,
+          _binoculars,
           fit: BoxFit.contain,
           excludeFromSemantics: true,
           errorBuilder: (_, _, _) => const SizedBox.shrink(),
-        ),
-      ),
-    );
-  }
-}
-
-/// A small game of the corner: picture, name, a line, and today's state.
-class _SmallCard extends StatelessWidget {
-  const _SmallCard({
-    required this.picture,
-    required this.title,
-    required this.text,
-    required this.prize,
-    required this.left,
-    required this.of,
-    required this.onTap,
-  });
-
-  final String picture;
-  final String title;
-  final String text;
-  final String prize;
-  final int left;
-  final int of;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final done = left == 0;
-    return Semantics(
-      button: true,
-      label: title,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(10, 10, 10, 12),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0xFFFFF8E6), Color(0xFFEBD8B0)],
-            ),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFF8A5A14), width: 3),
-            boxShadow: const [
-              BoxShadow(color: Color(0x88000000), offset: Offset(0, 4)),
-            ],
-          ),
-          child: Column(
-            spacing: 4,
-            children: [
-              Container(
-                width: 64,
-                height: 64,
-                padding: const EdgeInsets.all(7),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFE9A8),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFFE0B84E), width: 3),
-                ),
-                child: Image.asset(
-                  picture,
-                  fit: BoxFit.contain,
-                  excludeFromSemantics: true,
-                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                ),
-              ),
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w900,
-                  color: GameArt.ink,
-                ),
-              ),
-              Text(
-                text,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 13, color: GameArt.ink),
-              ),
-              const Spacer(),
-              Text(
-                done ? 'Bugünkü ödüller alındı ✓' : prize,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                  color: done
-                      ? const Color(0xFF2E7D32)
-                      : const Color(0xFF8A5A14),
-                ),
-              ),
-              if (!done)
-                Text(
-                  'Bugün $left/$of ödüllü',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF6D4C2E),
-                  ),
-                ),
-            ],
-          ),
         ),
       ),
     );

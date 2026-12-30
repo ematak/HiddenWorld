@@ -87,7 +87,7 @@ class TreasureHunt {
 
   /// Gold for a find in [taps] taps, a little for no find.
   static Prize prizeFor({required bool found, required int taps}) =>
-      Prize(gold: found ? math.max(40, 120 - (taps - 1) * 10) : 10);
+      Prize(gold: found ? math.max(60, 180 - (taps - 1) * 15) : 15);
 
   static int starsFor({required bool found, required int taps}) => !found
       ? 1

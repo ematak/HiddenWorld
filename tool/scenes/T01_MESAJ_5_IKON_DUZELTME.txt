@@ -1,0 +1,9 @@
+Edit the icon sheet you just drew, never a new drawing. Change only these
+three icons, in their own cells and at the same size:
+1. old bronze coin (row 5, second): no letters at all. Remove the ring of
+   letters and leave plain worn bronze around the head.
+2. pomegranate (row 4, first): dull brown-red like old brick, as in the
+   scene, not bright red.
+3. iron horseshoe (row 3, first): rusty brown iron, as in the scene.
+Every other icon, the grid, the gaps and the flat magenta (#FF00FF)
+background stay exactly as they are.

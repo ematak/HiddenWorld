@@ -163,7 +163,7 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> {
       text: '${_round.length} kelimeden $_right tanesini buldun.',
       paid: paid,
       onAgain: () {
-        final pictures = ref.read(objectPicturesProvider).value;
+        final pictures = ref.read(todayPicturesProvider).value;
         if (pictures != null) _start(pictures);
       },
     );
@@ -171,7 +171,7 @@ class _WordGameScreenState extends ConsumerState<WordGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final pictures = ref.watch(objectPicturesProvider);
+    final pictures = ref.watch(todayPicturesProvider);
     if (_puzzle == null && pictures.value != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _puzzle == null) _start(pictures.value!);

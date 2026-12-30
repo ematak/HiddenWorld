@@ -1,4 +1,4 @@
-# Gizli Dünya – Yayın rehberi (Google Play)
+# Kayıp Eser – Yayın rehberi (Google Play)
 
 Bu belge, oyunu Play Store'a çıkarmak için yapılacakları sırayla anlatır.
 Kodla ilgili kısımlar hazır; aşağıdaki adımların çoğu senin hesaplarında
@@ -80,7 +80,7 @@ boşluksuz bir yola taşımak ya da oraya bir bağlantı (junction) açıp
 
 ## 5. Play Console
 
-1. Uygulama oluştur: ad **Gizli Dünya**, varsayılan dil Türkçe, Oyun,
+1. Uygulama oluştur: ad **Kayıp Eser: Tarihi Nesne Avı**, varsayılan dil Türkçe, Oyun,
    Ücretsiz.
 2. **Uygulama içi ürünler** (Para kazanma → Ürünler):
 
@@ -104,7 +104,7 @@ boşluksuz bir yola taşımak ya da oraya bir bağlantı (junction) açıp
    yok; uygulama içi satın alma var.
 7. **Veri güvenliği** formu: aşağıdaki bölüme göre doldur.
 8. **Mağaza girişi**: metinler `docs/magaza-metinleri.md`, ekran
-   görüntüleri `docs/store/` klasöründe. İkon: `tool/icon/icon_512.png`
+   görüntüleri `docs/store/play` klasöründe. İkon: `docs/store/icon_512.png`
    (512×512).
 9. Önce **Kapalı test** kanalına yükle, kendini ve birkaç arkadaşını test
    kullanıcısı olarak ekle. Yeni geliştirici hesaplarında üretime
@@ -123,7 +123,26 @@ Veriyi toplayan, oyuna eklenmiş Google hizmetleridir:
 - Veriler satılmaz. Hesap yok, bu yüzden "veri silme isteği" kısmında
   oyunu kaldırmanın yerel veriyi sildiği yazılabilir.
 
-## 7. Yayın öncesi kontrol listesi
+## 7. 2.0.0: ad değişikliği (Gizli Dünya → Kayıp Eser)
+
+Hepsi 2.0.0 yayına çıkarken, aynı gün yapılır:
+
+1. **Play Console** → Mağaza girişi: ad, kısa ve tam açıklama
+   (`docs/magaza-metinleri.md`), simge (`tool/icon/icon_512.png`), özellik
+   grafiği ve ekran görüntüleri (`docs/store/`). Yapay zeka etiketlerini
+   yeniden işaretle.
+2. **App Store Connect** → yeni sürüm 2.0.0 aç; ad, alt başlık, metinler
+   (`docs/app-store-metinleri.md`) ve ekran görüntüleri. Ad ancak yeni bir
+   sürümle değişir.
+3. **Gizlilik politikası**: Google Sites sayfasının başlığını ve metnini
+   `docs/gizlilik-politikasi.md` ile değiştir. Adresi aynı kalabilir.
+4. **AdMob** → iki uygulamanın görünen adını Kayıp Eser yap (reklam
+   kimlikleri değişmez).
+5. Paket adı (`com.afasoft.hiddenworld`), imza anahtarı ve satın alma ürünleri
+   **değişmez**; değişirse oyuncular güncellemeyi alamaz.
+6. Yayın paketi `OPEN_ALL` ve `TEST_ADS` olmadan derlenir.
+
+## 8. Yayın öncesi kontrol listesi
 
 - [ ] `android/key.properties` ve `.jks` hazır, yedeklendi
 - [ ] Gerçek AdMob kimlikleri yerinde, AdMob'da GDPR mesajı yayında

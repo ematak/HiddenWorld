@@ -2,20 +2,15 @@
 /// the climb is the same for everyone: every fifth level is a step up, and
 /// every tenth a bigger one.
 enum LevelDifficulty {
-  normal('Normal', minObjects: 15, goldMultiplier: 1),
-  challenging(
-    'Zorlu',
-    minObjects: 21,
-    goldMultiplier: 1.5,
-    secondsPerObject: 12,
-  ),
-  hard('Usta', minObjects: 25, goldMultiplier: 2, secondsPerObject: 10);
+  normal('Normal', minObjects: 15, goldMultiplier: 1, searchSeconds: 45),
+  challenging('Zorlu', minObjects: 21, goldMultiplier: 1.5, searchSeconds: 30),
+  hard('Usta', minObjects: 25, goldMultiplier: 2, searchSeconds: 25);
 
   const LevelDifficulty(
     this.label, {
     required this.minObjects,
     required this.goldMultiplier,
-    this.secondsPerObject,
+    required this.searchSeconds,
   });
 
   /// Name shown to the player.
@@ -27,16 +22,9 @@ enum LevelDifficulty {
   /// The level's gold reward is multiplied by this.
   final double goldMultiplier;
 
-  /// Clock time a level of this difficulty gives for each object to find;
-  /// null when it is played without a clock.
-  final int? secondsPerObject;
-
-  /// Seconds on the clock for a level with [objects] to find; null when
-  /// this difficulty has no clock.
-  int? timeLimitFor(int objects) {
-    final each = secondsPerObject;
-    return each == null ? null : each * objects;
-  }
+  /// Seconds the player has to find something, from the start or the last
+  /// find, before a life is lost.
+  final int searchSeconds;
 
   /// The difficulty of the level played [number]th (from 1) in the game.
   static LevelDifficulty forNumber(int number) {

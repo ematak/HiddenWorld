@@ -176,19 +176,47 @@ class TourButton extends StatelessWidget {
   }
 }
 
-/// The play's points.
-class ScorePill extends StatelessWidget {
-  const ScorePill({super.key, required this.score});
+/// Goes back to the whole scene after zooming in: a small round button on
+/// the other side of the [HintButton]. It grows in when there is something
+/// to go back from, and is no button at all while there is not.
+class WholeSceneButton extends StatelessWidget {
+  const WholeSceneButton({
+    super.key,
+    required this.visible,
+    required this.onPressed,
+    this.size = TourButton.defaultSize,
+  });
 
-  final int score;
+  final bool visible;
+  final VoidCallback? onPressed;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    return HudPill(
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 4,
-        children: [const GameIcon(GameArt.bolt, size: 22), Text('$score')],
+    return IgnorePointer(
+      ignoring: !visible,
+      child: ExcludeSemantics(
+        excluding: !visible,
+        child: AnimatedScale(
+          scale: visible ? 1 : 0,
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 180),
+          curve: Curves.easeOut,
+          child: ArtIconButton(
+            icon: GameArt.hint,
+            picture: const FittedBox(
+              child: Icon(
+                Icons.zoom_in_map_rounded,
+                color: Color(0xFFFFE3A0),
+                shadows: [Shadow(color: Color(0xFF3A2414), blurRadius: 3)],
+              ),
+            ),
+            tooltip: 'Tüm sahneyi göster',
+            size: size,
+            onPressed: onPressed,
+          ),
+        ),
       ),
     );
   }

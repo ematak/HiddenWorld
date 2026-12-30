@@ -60,7 +60,6 @@ void main() {
     'level complete': () => LevelCompleteOverlay(
       misses: 1,
       elapsed: const Duration(minutes: 1, seconds: 10),
-      score: 7200,
       bestCombo: 16,
       reward: Future.value(
         const LevelReward(
@@ -68,7 +67,6 @@ void main() {
           gold: 50,
           isFirstClear: true,
           isNewBest: true,
-          score: 7200,
         ),
       ),
       onExit: () {},

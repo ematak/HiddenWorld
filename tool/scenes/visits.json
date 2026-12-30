@@ -1,0 +1,365 @@
+{
+  "about": "The levels of Sultanahmet and the Topkapı Palace in play order, place by place, up the road of the map. Every place has six levels (user's rule): a search, a puzzle, a search, tiles, a search, differences. The three searches are three pictures; the puzzle has a picture of its own ('picture', in assets/images/plays/; 't04b' uses its scene, which is not searched), and the first picture comes back only in the last level, as far away as the place allows. 'of' is the place's picture (levels_drawn.json); a search needs nothing else. Every other visit tells something new. 'tiles' is what is on the tiles, 32 things no other level has: 'relics' (drawn for it) or ids of objects. A level whose pictures are not there yet is left out. 'spare' holds visits written but not played now.",
+  "levels": [
+    { "of": "t04a", "kind": "search" },
+    {
+      "of": "t04b", "kind": "puzzle",
+      "intro": "Çarşının çini dükkânındasın. Raflar karışmış: parçaları yerine koy, dükkân toparlansın.",
+      "outro": "İznik çinisinin hamurunda kilden çok kuvars var: oranı yüzde 85'e kadar çıkıyor. Kuvars, yarı değerli bir taştır.",
+      "teaser": "İznik çinisi sıradan çamurdan yapılmazdı. Hamurunda ne var?",
+      "more": "Desen önce fırça ile çizilir, sonra üstü cam gibi bir sırla kaplanıp fırınlanır. Renkler bu yüzden solmaz."
+    },
+    { "of": "t04c", "kind": "search" },
+    {
+      "of": "t04b", "kind": "tiles",
+      "tiles": "relics",
+      "intro": "Çini ustası tezgâhını topladı, yerine eski eserleri dizdi. Eşlerini bul, tezgâh boşalsın.",
+      "outro": "Çarşının üstünde yükselen caminin altı minaresi var. Minarelerin balkonlarına şerefe denir: altısında toplam 16 şerefe bulunur.",
+      "teaser": "Çarşıdan başını kaldırınca altı minare görürsün. Üstlerinde toplam kaç balkon var?",
+      "more": "Avlunun köşelerindeki iki minare ötekilerden kısadır: onlarda ikişer, diğer dördünde üçer şerefe vardır."
+    },
+    { "of": "t04d", "kind": "search" },
+    {
+      "of": "t04a", "kind": "differences",
+      "intro": "Aynı sokak, iki ayrı an. Tezgâhlara, damlara ve asmaya iyi bak: bir şeyler yer değiştirmiş, bir şeyler kaybolmuş.",
+      "outro": "Çarşının yanında bulunan saray mozaiğinin tamamında 75-80 milyon küçük taş kullanıldığı hesaplanıyor.",
+      "teaser": "Bu çarşının altından milyonlarca küçük taştan yapılmış bir resim çıktı. Kaç milyon?",
+      "more": "Mozaikte avcılar, yabani hayvanlar, oyun oynayan çocuklar ve masal yaratıkları var."
+    },
+
+    { "of": "t05b", "kind": "search" },
+    {
+      "of": "t05a", "kind": "puzzle", "picture": "t05_puzzle",
+      "intro": "Gün batıyor, altı minare havuzun üstünde yükseliyor. Resim parça parça: kubbeleri yerine sen oturt.",
+      "outro": "Caminin yapımı 1609'da başladı. Anlatılana göre temel kazılırken Sultan Ahmed de işçilerle birlikte çalışmış, eteğinde toprak taşımış.",
+      "teaser": "Bu caminin temelini kazan işçilerin arasında çok şaşırtıcı biri vardı. Kim?",
+      "more": "Koca cami yaklaşık yedi yılda bitti. Ahmed, inşaat başladığında 19 yaşındaydı."
+    },
+    { "of": "t05a", "kind": "search" },
+    {
+      "of": "t05a", "kind": "tiles",
+      "tiles": [
+        "sparrow", "walking_cane", "clay_jar", "wooden_bucket", "brass_tap", "loofah", "skullcap", "wooden_clogs",
+        "copper_basin", "bath_towel", "soap_bar", "money_pouch", "incense_burner", "ankle_boot", "leather_slipper", "glass_jug",
+        "rosewater_sprinkler", "dates", "wooden_mallet", "pulley", "ladder", "iron_chain", "iznik_vase", "tulip",
+        "wood_plane", "wheelbarrow", "trowel", "anvil", "pincers", "carnation", "stained_glass", "hyacinth"
+      ],
+      "intro": "Avluda biraz soluklan. Avludaki ve camideki eşyalar taşların üstüne dizilmiş: eşlerini bul, ortalık toparlansın.",
+      "outro": "Eskiden camilerde kandillerin arasına devekuşu yumurtası asılırdı. Örümcekleri uzak tuttuğuna, ağ yapmalarını önlediğine inanılırdı.",
+      "teaser": "Eskiden camilerin kandilleri arasına kocaman yumurtalar asılırdı. Neden?",
+      "more": "Kandiller zeytinyağıyla yanardı. Yüzlerce küçük cam kap, bugün elektrikle aydınlanan demir halkalara asılıydı."
+    },
+    { "of": "t05c", "kind": "search" },
+    {
+      "of": "t05b", "kind": "differences",
+      "intro": "Çarşıdan çıktın, altı minareli camiye girdin. İçeriden iki resim: çiniler gözünü almasın, taşların ve sandıkların üstünde bir şeyler değişmiş.",
+      "outro": "İçerisi 200'den fazla pencereyle aydınlanır. İlk renkli camların bir kısmı Venedik'ten hediye gelmişti.",
+      "teaser": "Bu caminin renkli camları çok uzaktan, denizci bir şehirden gelmişti. Hangi şehirden?",
+      "more": "Eski camların çoğu zamanla kırıldı ya da yıprandı; bugün gördüklerinin çoğu sonradan yapıldı."
+    },
+
+    { "of": "t01a", "kind": "search" },
+    {
+      "of": "t01a", "kind": "puzzle", "picture": "t01a_puzzle",
+      "intro": "Sonbahar sabahı, meydan bomboş. Parçaları yerine koy; Dikilitaş'ın arkasında, uzakta duran burgulu tunç sütunu da ara.",
+      "outro": "Yılanlı Sütun'un başları 1600'lerin sonuna kadar yerindeydi. Biri sonradan bulundu; bugün İstanbul Arkeoloji Müzeleri'nde duruyor.",
+      "teaser": "Dikilitaş'ın arkasındaki burgulu sütunun tepesinde bir zamanlar üç yılan başı vardı. Şimdi neredeler?",
+      "more": "Sütunun tepesindeki altın kazan ise çok daha önce, sütun daha Delfi'deyken eritilip gitti."
+    },
+    { "of": "t01c", "kind": "search" },
+    {
+      "of": "t01a", "kind": "tiles",
+      "tiles": [
+        "saddle", "stirrup", "iron_helmet", "round_shield", "wagon_wheel", "cymbals", "old_coin", "bracelet",
+        "straw_hat", "bronze_jug", "grey_cat", "old_book", "rolled_map", "reed_flute", "lantern", "dove",
+        "chess_knight", "tulip_brooch", "speckled_egg", "iron_key", "bird_cage", "balance_scale", "barrel", "goose",
+        "leather_belt", "coffee_pot", "pocket_watch", "paper_kite", "leather_football", "hourglass", "green_bottle", "bronze_bell"
+      ],
+      "intro": "Bir zamanlar burada araba yarışları yapılırdı. Seyircilerin geride bıraktıkları taşların üstünde: eşlerini bul.",
+      "outro": "Gördüğün, taşın yalnızca üst kısmı. İlk hâlinin 30 metreden uzun olduğu düşünülüyor; bugünkü taş 20 metreye yakın.",
+      "teaser": "Bu dev taşın bir parçası eksik. Aslında ne kadar uzundu?",
+      "more": "Taş, mermer kaidesine doğrudan değmez: köşelerindeki dört tunç takozun üstünde durur."
+    },
+    { "of": "t01e", "kind": "search" },
+    {
+      "of": "t01a", "kind": "differences",
+      "intro": "Meydandan iki resim, iki an. Dev taş yerinde duruyor ama çevresinde bir şeyler değişmiş: hangileri?",
+      "outro": "Taşın yüzlerindeki hiyeroglifler, Firavun III. Thutmose'un Fırat kıyısında kazandığı zaferi kutlar.",
+      "teaser": "Dev taşın üstü baştan aşağı işaretlerle dolu. Ne anlatıyorlar?",
+      "more": "Kaidenin bir yüzünde taşın dikilişi, bir yüzünde araba yarışı oyulmuş. İmparator Theodosius da sahnenin içinde."
+    },
+
+    { "of": "t03b", "kind": "search" },
+    {
+      "of": "t03a", "kind": "puzzle", "picture": "t03_puzzle",
+      "intro": "Yıl 1530: sarayın önünde büyük bir şenlik hazırlanıyor. İpek çadırlar, fenerler, meyveler… Parçaları yerine koy, şenlik başlasın.",
+      "outro": "Halk İbrahim Paşa'ya önce \"Makbul\", yani sevilen dedi. 1536'da padişahın emriyle öldürülünce adı \"Maktul\", yani öldürülen oldu.",
+      "teaser": "Tek harf değişti, bir sadrazamın lakabı tersine döndü. Ne oldu?",
+      "more": "İbrahim Paşa on üç yıl sadrazamlık yaptı. Kanuni ile dostlukları, Kanuni daha şehzadeyken başlamıştı."
+    },
+    { "of": "t03a", "kind": "search" },
+    {
+      "of": "t03a", "kind": "tiles",
+      "tiles": [
+        "violin", "camel", "top_hat", "trumpet", "tobacco_pipe", "tennis_racket", "toy_truck", "woodpecker",
+        "brown_hen", "fawn", "grasshopper", "cactus", "flowerpot", "chestnut", "banana", "pineapple",
+        "strawberry", "chili_pepper", "stone_rhino", "koala", "paper_airplane", "harp", "accordion", "matryoshka",
+        "toy_locomotive", "old_radio", "xylophone", "tin_soldier", "red_rose", "birdhouse", "robin", "lobster"
+      ],
+      "intro": "Sarayın kapıları açık. İçeride çalgılar, oyuncaklar ve daha neler var: taşların üstündekileri eşleştir.",
+      "outro": "Bu saray bugün Türk ve İslam Eserleri Müzesi. Müze 1983'te buraya taşındı.",
+      "teaser": "Bir sadrazamın evi bugün herkese açık. İçinde ne saklanıyor?",
+      "more": "Müze ilk kez 1914'te, Süleymaniye Külliyesi'nin yoksullara yemek dağıtılan imaretinde açıldı."
+    },
+    { "of": "t03c", "kind": "search" },
+    {
+      "of": "t03b", "kind": "differences",
+      "intro": "Halı salonundan iki resim. Desenler gözünü almasın: halıların arasında bir şeyler değişmiş.",
+      "outro": "Gezgin Marco Polo Anadolu'dan 1200'lerde geçti. Burada dokunan halıları, dünyanın en güzelleri diye anlattı.",
+      "teaser": "Ünlü bir gezgin, dünyanın en güzel halılarını Anadolu'da gördüğünü yazdı. Kimdi?",
+      "more": "Eski halılardaki kırmızı çoğunlukla kökboyadan gelir: bitkinin toprak altındaki kökünden elde edilir."
+    },
+
+    { "of": "t01b", "kind": "search" },
+    {
+      "of": "t01b", "kind": "puzzle", "picture": "t01b_puzzle",
+      "intro": "Bahar gelmiş, çeşmenin çevresinde ağaçlar çiçek açmış. Parçaları karışmış: yerine koy, kubbenin altındaki sütunları say.",
+      "outro": "Kubbenin içindeki altın mozaiklerde iki hükümdarın işareti yan yana duruyor: II. Abdülhamid'in tuğrası ve II. Wilhelm'in W harfi.",
+      "teaser": "Bir çeşmenin tavanında iki hükümdar yan yana imza attı. Kimler?",
+      "more": "Çeşmenin planını, İmparator Wilhelm'in kendi çizdiği bir taslaktan yola çıkan mimar Max Spitta hazırladı."
+    },
+    { "of": "t01d", "kind": "search" },
+    {
+      "of": "t01b", "kind": "tiles",
+      "tiles": [
+        "bird_nest", "grapes", "stone_lion", "porcelain_cup", "felt_hat", "ivory_fan", "rabbit", "mandolin",
+        "bird_whistle", "teddy_bear", "envelope", "watering_can", "squirrel", "lizard", "tortoise", "seashell",
+        "padlock", "candle", "butterfly", "gold_ring", "acorn", "simit", "clay_teapot", "leather_satchel",
+        "evil_eye", "owl", "umbrella", "horseshoe", "hedgehog", "spinning_top", "pomegranate", "peacock_feather"
+      ],
+      "intro": "Çeşmenin serinliğinde biraz dur. Meydandan gelip geçenler ardında bir sürü şey bırakmış: eşlerini bul.",
+      "outro": "II. Wilhelm İstanbul'a üç kez geldi: 1889, 1898 ve 1917'de. Bu çeşme ikinci ziyaretinin hatırası.",
+      "teaser": "Bir imparator bu şehri o kadar sevdi ki tekrar tekrar geldi. Kaç kez?",
+      "more": "Çeşme Almanya'da yapıldı, parçalara ayrılıp gemiyle getirildi ve burada yeniden kuruldu."
+    },
+    { "of": "t01f", "kind": "search" },
+    {
+      "of": "t01b", "kind": "differences",
+      "intro": "Çeşmeden iki resim, iki an. Kubbenin altına, sarmaşığa ve basamaklara iyi bak: bir şeyler değişmiş.",
+      "outro": "Çeşmenin üstünde, Osmanlıca yazılmış sekiz beyitlik bir şiir var. Hattat İzzet Efendi'nin eliyle taşa geçti.",
+      "teaser": "Bu çeşmenin üstünde sadece süsler yok, bir de şiir var. Kaç beyit?",
+      "more": "Bir beyit iki dizedir: yani suyunu içen, on altı dizelik bir şiirin altında dururdu."
+    },
+
+    { "of": "t06b", "kind": "search" },
+    {
+      "of": "t06a", "kind": "puzzle", "picture": "t06_puzzle",
+      "intro": "Güneş Boğaz'ın üstünden doğuyor, Ayasofya pembeye boyanmış. Parçalarını topla, onu bir de sen kur.",
+      "outro": "Bu dev yapı yalnızca beş yılda bitti ve 537'de açıldı. Onu tasarlayan Anthemios ile İsidoros, matematik ve geometri bilginiydi.",
+      "teaser": "Ayasofya'yı tasarlayan iki kişinin asıl uğraşı mimarlık değildi. Neydi?",
+      "more": "Ayasofya bu yerdeki üçüncü yapıdır: önceki ikisi ayaklanmalarda yandı."
+    },
+    { "of": "t06a", "kind": "search" },
+    {
+      "of": "t06a", "kind": "tiles",
+      "tiles": [
+        "olive_branch", "lemon", "flour_sieve", "honey_jar", "copper_cauldron", "skimmer", "sherbet_glass", "pide_bread",
+        "fire_tongs", "salt_pot", "stone_mortar", "turkish_delight", "folded_kilim", "fig", "wheat_ear", "wooden_ladle",
+        "almond", "tin_lunchbox", "baklava", "dried_apricot", "sky_globe", "door_knocker", "green_sash", "turban",
+        "brazier", "candlestick", "quill", "sundial", "ribbon_scroll", "tabby_kitten", "bellows", "kaftan"
+      ],
+      "intro": "Bahçedeki mermerlerin yanına oturdun. Taşların üstünde aşevinin yemekleri ve kütüphanenin eşyaları var: eşlerini bul.",
+      "outro": "Ayasofya neredeyse bin yıl boyunca dünyanın en büyük katedraliydi. 1453'te cami oldu.",
+      "teaser": "Ayasofya bir dünya rekorunu neredeyse bin yıl elinde tuttu. Hangi rekoru?",
+      "more": "Yapıyı ayakta tutan dış desteklerin bir kısmını 16. yüzyılda Mimar Sinan ekledi."
+    },
+    { "of": "t06c", "kind": "search" },
+    {
+      "of": "t06b", "kind": "differences",
+      "intro": "Ayasofya'nın kapısından girdin. İçeriden iki resim, iki an. Halıların, kitapların ve kerevetin çevresinde bir şeyler değişmiş.",
+      "outro": "İlk kubbe 558'de, depremlerin ardından çöktü. Yerine daha yüksek olanı yapıldı; bugünkü kubbe onun onarılmış hâlidir.",
+      "teaser": "Gördüğün kubbe Ayasofya'nın ilk kubbesi değil. İlkine ne oldu?",
+      "more": "Kubbenin genişliği 31 metre, tepesi yerden 55 metre yüksekte."
+    },
+
+    { "of": "t02a", "kind": "search" },
+    {
+      "of": "t02a", "kind": "puzzle", "picture": "t02_puzzle",
+      "intro": "Sarnıcın en ünlü sütunu karşında: üstü göz ve gözyaşı dolu. Parçalarını yerine koy.",
+      "outro": "Göz ve gözyaşı desenli sütuna \"Ağlayan Sütun\" denir. Üstünden sızan su, onu gerçekten ağlıyormuş gibi gösterir.",
+      "teaser": "Yerin altında bir sütun yüzyıllardır ağlıyor. Neden?",
+      "more": "Sarnıç 2017'de onarıma alındı, depreme karşı güçlendirildi ve 2022'de yeniden açıldı."
+    },
+    { "of": "t02b", "kind": "search" },
+    {
+      "of": "t02a", "kind": "tiles",
+      "tiles": [
+        "green_parrot", "theater_mask", "red_fox", "green_frog", "carp", "rag_doll", "leather_sandal", "marble_hand",
+        "white_swan", "starfish", "green_pear", "clay_oil_lamp", "slingshot", "bread_loaf", "brown_bat", "stone_seahorse",
+        "iron_scissors", "wool_sock", "red_crab", "brass_goblet", "toy_sailboat", "snail", "white_die", "brown_mushroom",
+        "white_stork", "dragonfly", "ship_wheel", "stone_crocodile", "pumpkin", "tambourine", "garlic_braid", "watermelon"
+      ],
+      "intro": "Sütunlar sıra sıra uzanıyor. Suyun yıllar boyunca getirdikleri taşların üstünde seni bekliyor: eşlerini bul.",
+      "outro": "Tam 336 sütun var: 12 sıra, her sırada 28 sütun. Hepsi, üstündeki şehre su saklayan dev salonun tavanını taşıyor.",
+      "teaser": "Bir şehrin altında, sıra sıra dizilmiş yüzlerce sütun var. Tam kaç tane?",
+      "more": "Yerebatan'a \"Bazilika Sarnıcı\" da denir. Adı, bir zamanlar burada duran büyük bazilikadan gelir."
+    },
+    { "of": "t02c", "kind": "search" },
+    {
+      "of": "t02a", "kind": "differences",
+      "intro": "Loş ışıkta sudan sıra sıra sütunlar yükseliyor. İki resim, iki an. Suyun ve taşların arasında neler değişmiş?",
+      "outro": "Eski çağda Medusa'nın yüzü korkutmak için değil, korumak için de yapılırdı: kötülüğü uzaklaştırsın diye yapılara ve kalkanlara konurdu.",
+      "teaser": "İnsanlar korkunç bir yüzü kapılarına, kalkanlarına neden koyardı?",
+      "more": "Efsanede Medusa üç kız kardeşin tek ölümlü olanıydı. Onu, yüzüne bakmadan yaklaşan Perseus yendi."
+    },
+    { "of": "t07a", "kind": "search" },
+    {
+      "of": "t07a", "kind": "puzzle", "picture": "t07_puzzle",
+      "intro": "Bu küçük odanın her duvarı meyve ve çiçek resimleriyle dolu. Parçaları yerine koy, oda yeniden tamamlansın.",
+      "outro": "Buraya Yemiş Odası denir. III. Ahmed için 1705'te yapılan bu odanın duvarlarında meyve kâseleri ve çiçekli vazolar var.",
+      "teaser": "Sarayda duvarları meyvelerle kaplı bir oda var. Bu odanın adı ne?",
+      "more": "III. Ahmed lale sevgisiyle tanınır. Onun yıllarına sonradan \"Lale Devri\" adı verildi."
+    },
+    { "of": "t07b", "kind": "search" },
+    {
+      "of": "t07a", "kind": "tiles",
+      "tiles": [
+        "cockatoo", "weather_vane", "pheasant", "hammock", "embroidery_hoop", "bath_wrap", "tape_measure", "safety_pin",
+        "powder_compact", "fez", "tambur", "glass_marble", "roly_poly", "toy_block", "stuffed_elephant", "cello",
+        "saxophone", "gong", "maraca", "metronome", "gramophone", "feather_mask", "orchid", "gecko",
+        "chess_king", "glass_slipper", "toucan", "lemur", "turtle", "paper_lantern", "white_lily", "steamboat"
+      ],
+      "intro": "Haremin sandıklarından çıkan eşyalar üst üste yığılmış. Açıkta kalanlardan başla ve eşlerini bul.",
+      "outro": "Harem tek bir bina değil, küçük bir mahalle gibiydi: yüzlerce oda, avlular, hamamlar, mutfak, hatta bir hastane vardı.",
+      "teaser": "Haremin kapısından giren, tek bir ev mi bulurdu?",
+      "more": "Bu odalar bir seferde yapılmadı. Her padişah bir şey ekledi; bu yüzden koridorlar bir labirente benzer."
+    },
+    { "of": "t07c", "kind": "search" },
+    {
+      "of": "t07a", "kind": "differences",
+      "intro": "Valide Taşlığı'na geri döndün. İki resim aynı avludan ama aynı anda değil: değişenleri bul.",
+      "outro": "Fatih zamanında padişahın ailesi başka bir sarayda, Eski Saray'da otururdu. Aile, Kanuni'nin eşi Hürrem Sultan'dan sonra yavaş yavaş buraya taşındı.",
+      "teaser": "Padişahın ailesi bu sarayda baştan beri oturmuyordu. Önceleri neredeydi?",
+      "more": "Eski Saray, bugün Beyazıt'ta İstanbul Üniversitesi'nin bulunduğu yerdeydi."
+    },
+    { "of": "t08a", "kind": "search" },
+    {
+      "of": "t08a", "kind": "puzzle", "picture": "t08_puzzle",
+      "intro": "Sarayın en önemli kapısı parçalara ayrılmış. Saçağını, sütunlarını ve kubbesini yerine koy.",
+      "outro": "Bu kapının adı Bâbüssaâde, yani Mutluluk Kapısı. Bayramlarda padişahın altın tahtı tam bu kapının önüne kurulurdu.",
+      "teaser": "Bayram sabahı padişahın tahtı sarayın içinden çıkarılıp bir kapının önüne konurdu. Hangi kapının?",
+      "more": "Yeni padişahın tahta çıkış töreni de bu kapının önünde yapılırdı. Kapının ardına izinsiz geçmek yasaktı."
+    },
+    { "of": "t08b", "kind": "search" },
+    {
+      "of": "t08a", "kind": "tiles",
+      "tiles": [
+        "vulture", "scimitar", "breastplate", "flintlock", "mace", "arrow", "kettledrum", "sceptre",
+        "ruby", "amethyst", "scorpion", "gauntlet", "money_box", "gold_medallion", "diamond", "emerald",
+        "genie_lamp", "golden_apple", "wall_clock", "narghile", "goblet_with_lid", "dragon", "tiara", "crystal_ball",
+        "scales", "hot_air_balloon", "lighthouse", "shark", "sailor_hat", "parachute", "seaplane", "puffin"
+      ],
+      "intro": "Hazinenin parçaları üst üste dizildi. Üstü ve bir yanı boş olanları eşleştir.",
+      "outro": "Hazinenin en ünlü taşı 86 karatlık Kaşıkçı Elması'dır. Söylentiye göre onu bulan kişi taşı bir kaşıkçıya üç kaşığa vermiş.",
+      "teaser": "Dünyanın en ünlü elmaslarından birinin adı neden \"Kaşıkçı\"?",
+      "more": "Kaşıkçı Elması'nın çevresinde iki sıra halinde 49 küçük elmas daha parlar."
+    },
+    { "of": "t08c", "kind": "search" },
+    {
+      "of": "t08a", "kind": "differences",
+      "intro": "Fatih Köşkü'nün önüne geri geldin. İki resmin arasında on fark var. Hepsini görebilir misin?",
+      "outro": "Saray 3 Nisan 1924'te müze oldu. Yüzyıllarca pek az kişinin görebildiği hazineyi artık herkes görebiliyor.",
+      "teaser": "Bu hazineyi eskiden pek az kişi görebilirdi. Kapılar herkese ne zaman açıldı?",
+      "more": "Topkapı Sarayı, Cumhuriyet'in ilk müzesidir. Kararı Mustafa Kemal Atatürk'ün isteğiyle hükümet aldı."
+    },
+    { "of": "t09a", "kind": "search" },
+    {
+      "of": "t09a", "kind": "puzzle", "picture": "t09_puzzle",
+      "intro": "Gün batıyor, sarayın bacaları göğe uzanıyor. Parçaları yerine koyup bu görüntüyü tamamla.",
+      "outro": "Bu mutfaklarda her gün binlerce kişiye yemek pişerdi. Kutlama günlerinde sayı daha da artardı.",
+      "teaser": "Bu bacalar İstanbul'un her yanından görülür. Altlarında her gün kaç kişilik yemek pişerdi?",
+      "more": "Bacalar yüksek yapıldı: hem dumanı uzağa atsın hem de ocaklar iyi yansın diye."
+    },
+    { "of": "t09b", "kind": "search" },
+    {
+      "of": "t09a", "kind": "tiles",
+      "tiles": [
+        "black_kite", "donkey", "beet", "broccoli", "zucchini", "okra", "ginger", "cleaver",
+        "milk_can", "chef_hat", "egg_basket", "guinea_fowl", "millstone", "pepper_string", "oven_mitt", "grater",
+        "whisk", "skewer", "butter_block", "fried_egg", "boerek", "honey_dipper", "marten", "egg_cup",
+        "candy_mould", "panda", "bonsai", "rice_hat", "lucky_cat", "dragonfruit", "rickshaw", "firecracker"
+      ],
+      "intro": "Mutfağın ve kilerin eşyaları birbirine karışmış. Eşleri bul, tezgâhı boşalt.",
+      "outro": "Yazın şerbetleri soğutmak için kar ve buz Uludağ'dan getirilirdi. Erimesin diye keçelere sarılırdı.",
+      "teaser": "Buzdolabı yokken padişah yaz günü buz gibi şerbet içerdi. Buz nereden gelirdi?",
+      "more": "Şerbetler gülden, demirhindiden, vişneden ve menekşeden yapılırdı."
+    },
+    { "of": "t09c", "kind": "search" },
+    {
+      "of": "t09a", "kind": "differences",
+      "intro": "Mutfak sokağına geri döndün. İki resimden birinde bir şeyler yer değiştirmiş, bir şeyler kaybolmuş.",
+      "outro": "Ramazanın on beşinde saray mutfağından yeniçerilere tepsi tepsi baklava verilirdi. Bu yürüyüşün adı Baklava Alayı'ydı.",
+      "teaser": "Yılda bir gün askerler sarayın mutfağına silahla değil, tepsi taşımaya gelirdi. Ne almaya?",
+      "more": "Her on askere bir tepsi baklava düşerdi. Boş tepsiler ertesi gün geri getirilirdi."
+    },
+    { "of": "t10a", "kind": "search" },
+    {
+      "of": "t10a", "kind": "puzzle", "picture": "t10_puzzle",
+      "intro": "Haliç'in üstünde altın renkli küçük bir çardak parlıyor. Parçalarını yerine koy.",
+      "outro": "Buraya İftariye Kameriyesi denir. Sultan İbrahim 1640'ta yaptırdı; padişah Ramazanda burada, manzaraya karşı orucunu açardı.",
+      "teaser": "Sarayın terasındaki bu altın çardak, yılın yalnızca bir ayında asıl işini görürdü. Hangi ayda?",
+      "more": "Çardağın damı bronzdandır ve altınla kaplanmıştır. Bu yüzden güneş batarken ışıldar."
+    },
+    { "of": "t10b", "kind": "search" },
+    {
+      "of": "t10a", "kind": "tiles",
+      "tiles": [
+        "ibis", "yak", "tent", "iguana", "cobra", "flying_carpet", "zinc_bucket", "lion_cub",
+        "kiwi_bird", "target", "bumblebee", "cotton_candy", "puppet_horse", "typewriter", "orrery", "ukulele",
+        "clarinet", "picture_frame", "bedside_lamp", "nightcap", "ammonite", "dried_rose", "domino_box", "gorilla",
+        "skunk", "mammoth", "stag_beetle", "scarecrow", "garden_gnome", "raincoat", "bicycle", "grapefruit"
+      ],
+      "intro": "Terastaki sandıklar açılmış, içindekiler üst üste yığılmış. Eşleri bul, sandıkları boşalt.",
+      "outro": "Aynı terasta ikinci bir köşk daha var: Revan Köşkü. IV. Murad onu Revan'ı almasının anısına, Bağdat Köşkü'nden birkaç yıl önce yaptırdı.",
+      "teaser": "Bağdat Köşkü'nün aynı padişahtan bir kardeşi var. O hangi şehrin adını taşıyor?",
+      "more": "Revan, bugün Ermenistan'ın başkenti olan Erivan'dır."
+    },
+    { "of": "t10c", "kind": "search" },
+    {
+      "of": "t10a", "kind": "differences",
+      "intro": "Mermer terasa son kez bak. İki resim, iki an: aralarındaki on farkı bul.",
+      "outro": "Evliya Çelebi'nin anlattığına göre Hezarfen Ahmed Çelebi, IV. Murad zamanında kanat takıp Galata Kulesi'nden Üsküdar'a uçmuş.",
+      "teaser": "Bu terastan görünen bir kuleden, bir adamın kanat takıp uçtuğu anlatılır. Kim?",
+      "more": "Evliya Çelebi'ye göre padişah bu uçuşu sahildeki bir köşkten izlemiş. Olayı ondan başka anlatan yok."
+    }
+  ],
+  "spare": [
+    {
+      "of": "t01c", "kind": "puzzle",
+      "intro": "Üç yılan birbirine dolanıp göğe yükseliyor. Resim parçalanmış: sütunun burgularını sırasıyla yerine koy.",
+      "outro": "Yılanların başları 1600'lerin sonuna kadar yerindeydi. Biri sonradan bulundu; bugün İstanbul Arkeoloji Müzeleri'nde duruyor.",
+      "teaser": "Bu sütunun tepesinde bir zamanlar üç yılan başı vardı. Şimdi neredeler?",
+      "more": "Sütunun tepesindeki altın kazan ise çok daha önce, sütun daha Delfi'deyken eritilip gitti."
+    },
+    {
+      "of": "t03b", "kind": "puzzle",
+      "intro": "Halı salonunda desenler birbirine karışmış. Parçaları, bir dokumacı sabrıyla yerine yerleştir.",
+      "outro": "Anadolu halısında her ilmek iki ipe birden bağlanır. Buna Türk düğümü ya da Gördes düğümü denir; halıyı çok sağlam yapar.",
+      "teaser": "Bazı halılar yedi yüzyıldır dağılmadan duruyor. Sır, tek bir düğümde mi?",
+      "more": "Salonda, camilerin tabanını boydan boya kaplamak için dokunmuş dev halılar var."
+    },
+    {
+      "of": "t02b", "kind": "tiles",
+      "tiles": [
+        "marionette", "stone_elephant", "wicker_basket", "black_raven", "clothes_iron", "ballet_shoe", "grey_octopus", "boxing_glove",
+        "rusty_anchor", "stone_hippo", "artichoke", "binoculars", "toy_dinosaur", "wooden_clog", "wool_ball", "coat_hanger",
+        "harmonica", "green_caterpillar", "red_apple", "carrot", "goldfish", "pretzel", "grey_mouse", "rooster",
+        "samovar", "rocking_horse", "orange", "compass", "crown", "chameleon", "toy_windmill", "sunflower"
+      ],
+      "intro": "Medusa'nın yanı başındasın. Taş yüzler susuyor, ama taşların üstündekiler eşini arıyor.",
+      "outro": "Medusa başları süs değil: iki sütunun kaidesi. Sütunlar kısa kaldığı için altlarına konmuş olabilirler.",
+      "teaser": "Medusa'nın başı bir sütunun altında ne arıyor?",
+      "more": "Sarnıcı yapanlar yeni taş yontmak yerine eski yapılardan topladıklarını kullandı. Bu yüzden sütunların hepsi aynı değil."
+    }
+  ]
+}

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:hidden_world/features/economy/domain/currency.dart';
 import 'package:hidden_world/features/economy/domain/gifts.dart';
@@ -83,7 +82,7 @@ class FakeProgressRepository implements ProgressRepository {
   Future<LevelReward> recordCompletion({
     required Level level,
     required int misses,
-    int score = 0,
+    int? stars,
     required Duration elapsed,
     required DateTime completedAt,
     LevelDifficulty difficulty = LevelDifficulty.normal,
@@ -91,19 +90,14 @@ class FakeProgressRepository implements ProgressRepository {
     Duration? timeLimit,
   }) async {
     final previous = progress[level.id];
-    final scores = [for (final p in progress.values) ?p.bestScore];
-    final reward = _rules
-        .rewardFor(
-          misses: misses,
-          previous: previous,
-          difficulty: difficulty,
-          timeLeft: timeLeft,
-          timeLimit: timeLimit,
-        )
-        .withScore(
-          score,
-          previousRecord: scores.isEmpty ? null : scores.reduce(math.max),
-        );
+    final reward = _rules.rewardFor(
+      misses: misses,
+      stars: stars,
+      previous: previous,
+      difficulty: difficulty,
+      timeLeft: timeLeft,
+      timeLimit: timeLimit,
+    );
     progress[level.id] = LevelProgress(
       levelId: level.id,
       bestStars: previous == null || reward.stars > previous.bestStars
@@ -111,7 +105,6 @@ class FakeProgressRepository implements ProgressRepository {
           : previous.bestStars,
       completions: (previous?.completions ?? 0) + 1,
       bestTime: elapsed,
-      bestScore: math.max(score, previous?.bestScore ?? 0),
     );
     gold += reward.gold;
     recorded.add(reward);
@@ -141,6 +134,10 @@ class FakeProgressRepository implements ProgressRepository {
     if (!gifts.add('${gift.reason}/${gift.referenceId}')) return false;
     gold += gift.gold;
     hints += gift.hints;
+    // A real save takes a moment; the watchers are listening by then.
+    for (var i = 0; i < 10; i++) {
+      await null;
+    }
     _changes.add(null);
     return true;
   }

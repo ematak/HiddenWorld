@@ -8,6 +8,8 @@ class AppSettings {
     this.adsRemoved = false,
     this.reminders = true,
     this.remindersAsked = false,
+    this.journeyWelcomed = false,
+    this.returning = false,
   });
 
   /// Reads the stored key/value pairs.
@@ -25,6 +27,11 @@ class AppSettings {
       adsRemoved: read(SettingKeys.adsRemoved, defaults.adsRemoved),
       reminders: read(SettingKeys.reminders, defaults.reminders),
       remindersAsked: read(SettingKeys.remindersAsked, defaults.remindersAsked),
+      journeyWelcomed: read(
+        SettingKeys.journeyWelcomed,
+        defaults.journeyWelcomed,
+      ),
+      returning: read(SettingKeys.returning, defaults.returning),
     );
   }
 
@@ -42,6 +49,12 @@ class AppSettings {
   /// The game has asked once whether it may send reminders.
   final bool remindersAsked;
 
+  /// The card that opens the journey over the map has been read.
+  final bool journeyWelcomed;
+
+  /// Played the game before its levels moved to the historical places.
+  final bool returning;
+
   @override
   bool operator ==(Object other) =>
       other is AppSettings &&
@@ -50,7 +63,9 @@ class AppSettings {
       other.haptics == haptics &&
       other.adsRemoved == adsRemoved &&
       other.reminders == reminders &&
-      other.remindersAsked == remindersAsked;
+      other.remindersAsked == remindersAsked &&
+      other.journeyWelcomed == journeyWelcomed &&
+      other.returning == returning;
 
   @override
   int get hashCode => Object.hash(
@@ -60,6 +75,8 @@ class AppSettings {
     adsRemoved,
     reminders,
     remindersAsked,
+    journeyWelcomed,
+    returning,
   );
 }
 
@@ -71,4 +88,6 @@ abstract final class SettingKeys {
   static const String adsRemoved = 'ads_removed';
   static const String reminders = 'reminders';
   static const String remindersAsked = 'reminders_asked';
+  static const String journeyWelcomed = 'journey_opened';
+  static const String returning = 'returning_player';
 }

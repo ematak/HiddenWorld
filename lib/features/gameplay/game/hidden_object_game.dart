@@ -188,12 +188,7 @@ class HiddenObjectGame extends FlameGame {
     // Keep feedback a constant size on screen whatever the zoom.
     final screenUnit = 1 / zoom;
     switch (outcome) {
-      case ObjectFound(
-        :final object,
-        :final combo,
-        :final points,
-        :final timeBonus,
-      ):
+      case ObjectFound(:final object, :final combo, :final timeBonus):
         _removeHints(object.id);
         final polygon = _scenePolygon(object);
         final center = _centroid(polygon);
@@ -205,16 +200,13 @@ class HiddenObjectGame extends FlameGame {
           if (layer == null) FoundMarker(polygon, strokeWidth: 3 * screenUnit),
           FoundBurst(center: center, radius: 28 * screenUnit),
           SparkleBurst(center: center, unit: screenUnit),
-          ScorePopup(
-            center: center,
-            unit: screenUnit,
-            bounds: camera.visibleWorldRect,
-            lines: [
-              if (combo > 1) 'Kombo x$combo',
-              '+$points',
-              if (bonus > 0) '+$bonus sn',
-            ],
-          ),
+          if (combo > 1)
+            ComboPopup(
+              center: center,
+              unit: screenUnit,
+              bounds: camera.visibleWorldRect,
+              lines: ['Kombo x$combo', if (bonus > 0) '+$bonus sn'],
+            ),
         ]);
         if (layer != null) _collect(object.id, layer);
       case Miss():
@@ -277,6 +269,10 @@ class HiddenObjectGame extends FlameGame {
   /// True while the camera tours the scene by itself.
   final ValueNotifier<bool> touring = ValueNotifier(false);
 
+  /// True while the player has the scene closer than whole. False during
+  /// the camera's own moves: a hint and the tour go back by themselves.
+  final ValueNotifier<bool> zoomedIn = ValueNotifier(false);
+
   /// Camera moves still to make, the current one first.
   final List<_CameraLeg> _legs = [];
 
@@ -300,6 +296,13 @@ class HiddenObjectGame extends FlameGame {
   @override
   void update(double dt) {
     super.update(dt);
+    final limits = _limits;
+    // A hair over: a pinch rarely ends on exactly the smallest zoom.
+    zoomedIn.value =
+        limits != null &&
+        _legs.isEmpty &&
+        _beforeHint == null &&
+        zoom > limits.minZoom * 1.02;
     if (_legs.isEmpty) return;
     final leg = _legs.first;
     leg.from ??= _view;
@@ -431,6 +434,19 @@ class HiddenObjectGame extends FlameGame {
     _legs
       ..clear()
       ..add(_CameraLeg(to: start, seconds: returnSeconds));
+  }
+
+  /// Glides back out until the whole scene shows, as at the start.
+  void showWholeScene() {
+    final limits = _limits;
+    if (limits == null) return;
+    _takeOver();
+    _legs.add(
+      _CameraLeg(
+        to: (position: _sceneSize / 2, zoom: limits.minZoom),
+        seconds: returnSeconds,
+      ),
+    );
   }
 
   /// Where the scene point [point] is now on screen, in the game widget's

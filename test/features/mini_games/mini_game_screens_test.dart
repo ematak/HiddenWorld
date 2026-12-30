@@ -7,7 +7,9 @@ import 'package:hidden_world/features/audio/application/game_feedback.dart';
 import 'package:hidden_world/features/gameplay/application/scene_image_provider.dart';
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/domain/level.dart';
+import 'package:hidden_world/features/level/domain/level_catalog.dart';
 import 'package:hidden_world/features/mini_games/application/mini_games_providers.dart';
+import 'package:hidden_world/features/mini_games/domain/daily_program.dart';
 import 'package:hidden_world/features/mini_games/domain/memory_game.dart';
 import 'package:hidden_world/features/mini_games/domain/mini_games.dart';
 import 'package:hidden_world/features/mini_games/domain/missing_object.dart';
@@ -66,6 +68,15 @@ List<String> get _manyPool => [
   for (var i = 0; i < _manyIcons; i++) 'pic_$i.png',
 ];
 
+/// A day whose daily puzzle is a search.
+DateTime _searchDay() {
+  var day = DateTime(2026, 12, 15, 10);
+  while (DailyProgram.of(dayNumber(day)).puzzle != LevelKind.search) {
+    day = DateTime(day.year, day.month, day.day + 1, 10);
+  }
+  return day;
+}
+
 Future<FakeProgressRepository> _pump(
   WidgetTester tester,
   Widget screen, {
@@ -100,7 +111,7 @@ Future<FakeProgressRepository> _pump(
 }
 
 void main() {
-  testWidgets('memory cards: a game played well pays 100 gold once', (
+  testWidgets('memory cards: a game played well pays 150 gold once', (
     tester,
   ) async {
     const seed = 7;
@@ -131,8 +142,8 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
     expect(find.text('Hepsini eşleştirdin!'), findsOneWidget);
-    expect(find.text('+100'), findsOneWidget);
-    expect(wallet.gold, 100);
+    expect(find.text('+150'), findsOneWidget);
+    expect(wallet.gold, 150);
   });
 
   testWidgets('word game: a right word counts, a wrong one is cleared', (
@@ -175,13 +186,13 @@ void main() {
     }
     await tester.pumpAndSettle();
     expect(find.text('Hepsini bildin!'), findsOneWidget);
-    expect(wallet.gold, 80);
+    expect(wallet.gold, 120);
   });
 
   testWidgets('daily puzzle: the first finish pays and starts the streak', (
     tester,
   ) async {
-    final clock = ManualClock(DateTime(2026, 12, 15, 10));
+    final clock = ManualClock(_searchDay());
     final wallet = await _pump(
       tester,
       const DailyPuzzleScreen(),
@@ -189,7 +200,7 @@ void main() {
       clock: clock.call,
     );
     // The clock of the daily puzzle.
-    expect(find.text('1:00'), findsOneWidget);
+    expect(find.text('2:00'), findsOneWidget);
     await tapScene(tester, onCup.x, onCup.y);
     await tapScene(tester, onKey.x, onKey.y);
     await pumpFrames(tester, 20);
@@ -200,7 +211,7 @@ void main() {
   });
 
   testWidgets('daily puzzle: the clock runs out', (tester) async {
-    final clock = ManualClock(DateTime(2026, 12, 15, 10));
+    final clock = ManualClock(_searchDay());
     final wallet = await _pump(
       tester,
       const DailyPuzzleScreen(),
@@ -213,7 +224,7 @@ void main() {
     expect(wallet.gold, 0);
   });
 
-  testWidgets('picture sudoku: a grid solved without mistakes pays 120', (
+  testWidgets('picture sudoku: a grid solved without mistakes pays 180', (
     tester,
   ) async {
     const seed = 5;
@@ -268,7 +279,7 @@ void main() {
     expect(wallet.gold, 0);
   });
 
-  testWidgets('missing object: two right then a wrong answer pays 50', (
+  testWidgets('missing object: two right then a wrong answer pays 75', (
     tester,
   ) async {
     const seed = 11;
@@ -305,7 +316,7 @@ void main() {
     expect(wallet.gold, MissingObject.prizeFor(2).gold);
   });
 
-  testWidgets('treasure hunt: found on the second tap pays 110', (
+  testWidgets('treasure hunt: found on the second tap pays 165', (
     tester,
   ) async {
     const seed = 2;
@@ -335,7 +346,7 @@ void main() {
     expect(wallet.gold, TreasureHunt.prizeFor(found: true, taps: 2).gold);
   });
 
-  testWidgets('shadow match: three rounds with one mistake pay 80', (
+  testWidgets('shadow match: three rounds with one mistake pay 120', (
     tester,
   ) async {
     final wallet = await _pump(

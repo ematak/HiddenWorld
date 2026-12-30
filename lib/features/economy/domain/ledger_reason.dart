@@ -25,4 +25,10 @@ abstract final class LedgerReason {
 
   /// The reward for another day in a row of the daily puzzle.
   static const String streak = 'streak';
+
+  /// The prize for a treasure put together, once for each.
+  static const String treasure = 'treasure';
+
+  /// The golden butterfly caught in a search, once per level.
+  static const String goldenButterfly = 'golden_butterfly';
 }

@@ -1,0 +1,69 @@
+T04A FULL
+
+Edit the T04A EMPTY picture you just drew (the last, richer one), never a new
+drawing: the mosque, the shops, the awnings, the vine, the camera, the light and
+everything else stay exactly as they are, pixel for pixel. Hide these 25
+objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the
+same color and the same brightness as what is right around it. Leaves, straw, cloth, wood or stone
+cover about a third of EVERY object. No object stands free on top of
+something, none lies open on the bare floor. A player who looks at the whole
+picture sees only the mosque and the bazaar street; only when searching place by place does the player
+find the objects.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5
+(right). Each object is in its own place:
+1. raccoon - row 1, place 5, tiled roof at the right edge: looking down over the edge between the tiles, brown grey, eye mask and paws visible
+2. white stork - row 2, place 1, roof edge of the left shops: standing between the tufts of grass in front of the grey stones of the mosque, grey white, long beak visible
+3. old paper kite - row 2, place 4, wooden trellis of the vine: diamond shaped, caught between beams and leaves, faded green and brown like the vine leaves, its short tail hanging down
+4. cucumber - row 3, place 4, lowest hanging vine leaves: hanging among them like a fruit of the vine, dull green, half behind a leaf
+5. dragonfly - row 3, place 2, first beige awning at the left: large, sitting on a fold of the cloth, dull ochre body, four clear wings
+6. wooden giraffe - row 3, place 5, thick trunk of the vine at the right: a carved figure standing against the trunk, brown like the bark, head and long neck visible
+7. wedge of cheese - row 3, place 1, upper shelf in the first shop at the left: lying between the folded ochre cloths, the same dull yellow, its holes visible
+8. tambourine - row 4, place 1, stack of flat wicker trays in the first shop: leaning in the stack, light wood and beige skin, small metal discs in its rim
+9. braid of garlic - row 3, place 2, coil of rope hanging beside the first shop: hanging in the rope, beige white bulbs
+10. pumpkin - row 4, place 3, wicker basket among the stalls at the middle left: lying in the basket like one more bundle, dull brown orange, ribs and stem visible
+11. brown goat - row 4, place 4, old door leaning against the right shops: looking out from behind it, only head, horns and front legs, brown like the wood
+12. ship's steering wheel - row 3, place 5, dark wooden shop front at the right: hanging on the wood, the same dark brown, its spokes and handles visible
+13. beaver - row 4, place 4, brushwood at the right: sitting in the twigs, dark brown, front teeth and flat tail visible
+14. baseball bat - row 4, place 4, firewood with the rope at the right: lying between the logs, the same light wood, its thin handle sticking out
+15. meerkat - row 4, place 5, back sack with the green herbs: standing upright behind it, sand brown like the sackcloth, face and paws visible
+16. slice of watermelon - row 4, place 2, rolls of cloth on the cart: stuck between the red and the green roll, the same dull red and green, dark seeds
+17. brown duck - row 4, place 1, top crate of the tall pile at the left: sitting in the straw, speckled brown, head and beak visible
+18. gingerbread man - row 5, place 1, lower crates of the tall pile at the left: stuck between two boards, brown like the wood, eyes and white buttons visible
+19. rolling pin - row 4, place 2, broken crate lying at the left: lying between its boards, the same grey brown wood, both handles visible
+20. corn cob - row 5, place 1, loose straw in front of the crates: lying in the straw, ochre yellow, dry husk leaves
+21. stone crocodile - row 4, place 3, gutter in the middle of the street: a small grey stone figure lying along the gutter like one of its edge stones, back and snout visible, moss on it
+22. pocket watch - row 5, place 4, front sack with the dry leaves: half sunk in the leaves, dull brass, white dial with two hands and no numbers
+23. ladybug - row 5, place 3, spilled dried red flowers on the ground: large, sitting among them, dull dark red with black dots
+24. old telephone - row 5, place 2, front kilim, left half: with a dial and a receiver, dull red like the kilim, sunk in a deep fold
+25. pine cone - row 5, place 4, dry leaves in front of the sacks: lying among them, the same brown, its scales sharp
+
+SIZE
+Every object about 1/13 of the picture's width; the long ones (kite, giraffe, garlic, bat, rolling pin, crocodile) about
+1/9 long. Those high up or far back keep these sizes too, so they can be
+seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by
+  side; at least 1/8 of the picture's width between any two. Nothing else
+  in the picture is of the same kind.
+- Not invisible: about two thirds of each object can be seen, and its shape
+  can be recognized when one looks right at it. Its own details (eyes,
+  edges, patterns) are sharp and few, never smeared. No object is at the
+  same time small, flat and of the color of its ground.
+- No object in a black shadow: each one gets enough light to be seen on a
+  small phone in daylight.
+- No bright or pure colors on any object, no glow, no outline, no spotlight,
+  no clear space around an object.
+- They lie in the scene's light, with real shadows. Everything looks real,
+  also toys and figurines.
+- No people, no animals except those in the list, no writing, no letters,
+  no numbers.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp
+everywhere. Before you finish, look at the picture as a whole: any object
+that catches the eye at once is wrong; dull its color or let more of what
+lies around cover it. Then go through the 25 lines and count each object:
+exactly one, and none is missing.

@@ -1,0 +1,13 @@
+T05B ICONS
+
+Draw a new image: an icon sheet, not a scene. The 25 hidden objects of the last picture (T05B FULL), each one alone, looking exactly as in that picture: the same colors, the same material, the same shape and the same side turned to the viewer. But each one is whole, with nothing covering it, in full even light, like a product photo.
+
+Tall vertical 3:4, highest resolution. The background is one flat pure magenta (#FF00FF) everywhere, also seen through gaps in the objects: no gradient, no floor, no shadows, no frames, no pink light on the objects. A grid of 5 columns and 5 rows, every object in the middle of its own cell, about the same size in every cell, with wide magenta gaps, so that none touches another or the edge. In this order, left to right:
+
+Row 1: golden brown roof finial of stacked balls with a point, wooden pulley with a wheel and a short rope, short wooden ladder, brass plumb bob on a string, rusty iron chain with thick links
+Row 2: wooden carpenter's square, blue and white vase with red flowers, dull red tulip with its stem and leaf, blue and white bowl, wood plane
+Row 3: rope end with one large round knot, old wooden wheelbarrow, iron stone chisel, iron hammer with a wooden handle, mason's trowel with a wooden handle
+Row 4: wooden mallet, small iron anvil, pair of iron pincers, large hand forged nail, brown box inlaid with mother-of-pearl stars
+Row 5: rasp with a wooden handle, open pair of brass compasses, dull red carnation with its stem, green glass drop with a lead rim, grey blue hyacinth
+
+Every object is one single connected piece. The vase and the bowl are empty. The objects stand alone: nothing of the scene around them. No text, no letters, no numbers, no labels. Exactly 25 objects, each once. Before you finish, count them: 5 rows of 5, in this order.

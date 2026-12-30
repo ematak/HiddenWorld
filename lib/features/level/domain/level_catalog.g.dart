@@ -46,6 +46,32 @@ Map<String, dynamic> _$WorldEntryToJson(_WorldEntry instance) =>
       'levels': instance.levels.map((e) => e.toJson()).toList(),
     };
 
+_DifferencePictures _$DifferencePicturesFromJson(Map<String, dynamic> json) =>
+    $checkedCreate('_DifferencePictures', json, ($checkedConvert) {
+      final val = _DifferencePictures(
+        picture: $checkedConvert('picture', (v) => v as String),
+        changed: $checkedConvert('changed', (v) => v as String),
+        areas: $checkedConvert(
+          'areas',
+          (v) => (v as List<dynamic>)
+              .map(
+                (e) => (e as List<dynamic>)
+                    .map((e) => (e as num).toDouble())
+                    .toList(),
+              )
+              .toList(),
+        ),
+      );
+      return val;
+    });
+
+Map<String, dynamic> _$DifferencePicturesToJson(_DifferencePictures instance) =>
+    <String, dynamic>{
+      'picture': instance.picture,
+      'changed': instance.changed,
+      'areas': instance.areas,
+    };
+
 _LevelEntry _$LevelEntryFromJson(Map<String, dynamic> json) =>
     $checkedCreate('_LevelEntry', json, ($checkedConvert) {
       final val = _LevelEntry(
@@ -57,6 +83,28 @@ _LevelEntry _$LevelEntryFromJson(Map<String, dynamic> json) =>
           (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
         ),
         mirror: $checkedConvert('mirror', (v) => v as bool? ?? false),
+        kind: $checkedConvert(
+          'kind',
+          (v) => $enumDecodeNullable(_$LevelKindEnumMap, v) ?? LevelKind.search,
+        ),
+        story: $checkedConvert(
+          'story',
+          (v) =>
+              v == null ? null : LevelStory.fromJson(v as Map<String, dynamic>),
+        ),
+        picture: $checkedConvert('picture', (v) => v as String?),
+        differences: $checkedConvert(
+          'differences',
+          (v) => v == null
+              ? null
+              : DifferencePictures.fromJson(v as Map<String, dynamic>),
+        ),
+        tiles: $checkedConvert(
+          'tiles',
+          (v) => (v as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(k, e as String),
+          ),
+        ),
       );
       return val;
     });
@@ -68,4 +116,16 @@ Map<String, dynamic> _$LevelEntryToJson(_LevelEntry instance) =>
       'asset': instance.asset,
       'find': instance.find,
       'mirror': instance.mirror,
+      'kind': _$LevelKindEnumMap[instance.kind]!,
+      'story': instance.story?.toJson(),
+      'picture': instance.picture,
+      'differences': instance.differences?.toJson(),
+      'tiles': instance.tiles,
     };
+
+const _$LevelKindEnumMap = {
+  LevelKind.search: 'search',
+  LevelKind.differences: 'differences',
+  LevelKind.puzzle: 'puzzle',
+  LevelKind.tiles: 'tiles',
+};

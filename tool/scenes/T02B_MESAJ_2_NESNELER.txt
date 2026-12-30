@@ -1,0 +1,69 @@
+T02B FULL
+
+Edit the T02B EMPTY picture you just drew (the last, richer one), never a new
+drawing: the building, the camera, the light, the water and every stone and
+leaf stay exactly as they are, pixel for pixel. Hide these 25 objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the
+same color and the same brightness as what is right around it, and stones,
+leaves, moss, canvas or roots cover a part of it. No object lies open on top
+of a clean surface. A player who looks at the whole picture sees only
+the two
+Medusa heads and no object at all; only when searching place by place does
+the player find them.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5
+(right). Each object is in its own place:
+1. wooden marionette - row 1, place 3, bundle of hanging roots in the upper middle: a brown puppet hanging on its thin strings among the roots
+2. porcelain elephant - row 2, place 4, capital of the right column: cream white, small, standing among the carved stone leaves
+3. wicker basket - row 2, place 1, stone bracket on the left wall: standing on it, the same sand brown
+4. old leather football - row 2, place 5, stone bracket on the right wall: brown, resting on it against the bricks
+5. black raven - row 3, place 1, wall niche at the left: sitting in it, dark, its shape clear against the lighter back of the niche
+6. old iron clothes iron - row 3, place 3, wall niche in the middle: standing in it, dark rusty iron, with its handle visible
+7. white ballet shoe - row 4, place 1, fallen marble at the left: one single cream shoe between the carved marble pieces
+8. grey octopus - row 3, place 4, hair of the Medusa head at the right: small, clinging to the outer curls, its arms like more stone curls, not touching the face
+9. leather boxing glove - row 3, place 5, sacks at the right: one single brown glove lying between the sacks
+10. rusty anchor - row 4, place 4, water right of the middle: small, on the bottom, brown like the stones, seen through the water
+11. stone hippo - row 4, place 4, big yellow brown stone in the water at the front: a small hippo of the same stone standing beside it, half in the water
+12. green artichoke - row 4, place 5, mossy stones at the right edge of the water: in the moss, the same green
+13. olive binoculars - row 5, place 2, folded canvas: grey green like the canvas, half inside its folds
+14. green toy dinosaur - row 5, place 5, moss between the big stones at the right front: moss green, half behind the moss
+15. wooden clog - row 5, place 2, gap between the front stones below the canvas: one single brown shoe, stuck in the gap
+16. ball of brown wool - row 1, place 4, hanging roots at the top right of the middle: caught in the roots, the same brown
+17. wooden coat hanger - row 2, place 3, iron bar behind the front column: hanging on it, dark brown
+18. red harmonica - row 2, place 3, left wall to the right of the front column: stuck in a gap like one more brick, dull brick red, its row of holes visible
+19. green caterpillar - row 2, place 1, fern in the crack of the left wall: big and fat, the same green, crawling on the stone beside the fern
+20. red apple - row 3, place 5, small hole in the right wall: lying in it, dull brick red
+21. carrot - row 3, place 3, heap of earth with broken pots at the back: half in the earth, the orange brown of the clay pieces
+22. goldfish - row 4, place 3, water between the clay shards: one single fish, clay orange like the shards
+23. walnut - row 4, place 1, sieve box: among the gravel, brown, half covered
+24. pretzel - row 5, place 3, loops of the rope: rope brown, its loops look like one more loop of the rope
+25. grey mouse - row 5, place 5, gravel at the right front below the dinosaur: sitting among the grey stones
+
+Nothing lies on the two faces: eyes, noses and mouths stay free.
+
+SIZE
+Numbers 1-15 about 1/12 of the picture's width, 16-22 about 1/15, 23-25
+about 1/18. Those high up or far back keep these sizes too, so they can be
+seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by
+  side; at least 1/8 of the picture's width between any two. Nothing else
+  in the picture is of the same kind.
+- Not invisible: about two thirds of each object can be seen, and its shape
+  can be recognized when one looks right at it. No object is at the same
+  time small, flat and of the color of its ground.
+- No object in a black shadow: each one gets enough light to be seen on a
+  small phone in daylight.
+- No bright or pure colors on any object, no glow, no outline, no spotlight,
+  no clear space around an object.
+- They lie in the scene's light, with real shadows, wet where the place is
+  wet. Everything looks real, also toys and figurines.
+- No people, no animals except those in the list, no writing, no numbers.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp
+everywhere. Before you finish, look at the picture as a whole: any object
+that catches the eye at once is wrong; dull its color or let more of what
+lies around cover it. Then go through the 25 lines and count each object:
+exactly one, and none is missing.

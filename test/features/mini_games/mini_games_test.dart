@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hidden_world/features/mini_games/domain/daily_program.dart';
 import 'package:hidden_world/features/mini_games/domain/memory_game.dart';
 import 'package:hidden_world/features/mini_games/domain/mini_games.dart';
 import 'package:hidden_world/features/mini_games/domain/word_game.dart';
@@ -71,10 +72,11 @@ void main() {
 
     test('the status tells what is left today', () async {
       final wallet = FakeProgressRepository();
-      await payPlay(wallet, MiniGame.words, today, gold: 30);
+      final game = DailyProgram.of(dayNumber(today)).games.first;
+      await payPlay(wallet, game, today, gold: 30);
       await payPlay(wallet, MiniGame.dailyPuzzle, today, gold: 150);
       final status = await MiniGamesStatus.load(wallet, today);
-      expect(status.paidLeft(MiniGame.words), 2);
+      expect(status.paidLeft(game), 2);
       expect(status.dailyDone, isTrue);
       expect(status.streak, 1);
       expect(status.anythingLeft, isTrue);
@@ -104,8 +106,8 @@ void main() {
     });
 
     test('stars and gold drop with more moves', () {
-      expect(MemoryGame.prizeFor(3).gold, 100);
-      expect(MemoryGame.prizeFor(1).gold, 50);
+      expect(MemoryGame.prizeFor(3).gold, 150);
+      expect(MemoryGame.prizeFor(1).gold, 75);
     });
   });
 

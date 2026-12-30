@@ -5,6 +5,7 @@ import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/foundation.dart';
 
 import '../domain/sound.dart';
+import 'music_switch.dart';
 
 /// Plays sounds and music. Game code goes through `GameFeedback`, which
 /// applies the player's settings; widget tests use a silent fake.
@@ -16,6 +17,10 @@ abstract interface class AudioPlayer {
 
   /// Starts the looping music, or stops it.
   Future<void> setMusicPlaying(bool playing);
+
+  /// Which music it is; the one before goes on where it stopped when it
+  /// comes back.
+  Future<void> setMusic(Music music);
 
   /// Holds the music while the app is in the background, without changing
   /// whether it should play.
@@ -47,26 +52,19 @@ class FlameAudioPlayer implements AudioPlayer {
   final Map<Sound, Future<List<ap.AudioPlayer>>> _effects = {};
   final Map<Sound, int> _nextEffect = {};
 
-  /// One long-lived music player. Its source is set once; afterwards music
-  /// is paused and resumed, never reloaded (reloading the same file stalls
-  /// on some Android devices).
-  final ap.AudioPlayer _music = ap.AudioPlayer()
-    ..audioCache = FlameAudio.audioCache
-    // Its position is never shown; asking for it every frame costs a
-    // platform call per frame for as long as the music plays.
-    ..positionUpdater = null;
-  bool _musicLoaded = false;
+  /// One long-lived player for each music, made when it is first needed.
+  /// Its source is set once; afterwards music is paused and resumed, never
+  /// reloaded (reloading the same file stalls on some Android devices).
+  final MusicSwitch _music = MusicSwitch(_newMusicTrack);
+  Music _current = Music.map;
   bool _wantMusic = false;
   bool _inBackground = false;
-
-  /// Serializes music commands so quick toggles apply in order.
-  Future<void> _musicQueue = Future.value();
 
   @override
   Future<void> preload() => _guard('preload', () async {
     await FlameAudio.audioCache.loadAll([
       for (final sound in Sound.values) sound.file,
-      musicFile,
+      Music.map.file,
     ]);
     await Future.wait([for (final sound in Sound.values) _playersFor(sound)]);
   });
@@ -117,27 +115,31 @@ class FlameAudioPlayer implements AudioPlayer {
   }
 
   @override
+  Future<void> setMusic(Music music) {
+    _current = music;
+    return _applyMusic();
+  }
+
+  @override
   Future<void> setInBackground(bool inBackground) {
     _inBackground = inBackground;
     return _applyMusic();
   }
 
-  Future<void> _applyMusic() => _musicQueue = _musicQueue.then(
-    (_) => _guard('music', () async {
-      final shouldPlay = _wantMusic && !_inBackground;
-      if (!shouldPlay) {
-        if (_music.state == ap.PlayerState.playing) await _music.pause();
-        return;
-      }
-      if (!_musicLoaded) {
-        await _music.setReleaseMode(ap.ReleaseMode.loop);
-        await _music.setVolume(_musicVolume);
-        await _music.setSource(ap.AssetSource(musicFile));
-        _musicLoaded = true;
-      }
-      if (_music.state != ap.PlayerState.playing) await _music.resume();
-    }),
-  );
+  Future<void> _applyMusic() =>
+      _music.want(_wantMusic && !_inBackground ? _current : null);
+
+  static Future<MusicTrack> _newMusicTrack(Music music) async {
+    final player = ap.AudioPlayer()
+      ..audioCache = FlameAudio.audioCache
+      // Its position is never shown; asking for it every frame costs a
+      // platform call per frame for as long as the music plays.
+      ..positionUpdater = null;
+    await player.setReleaseMode(ap.ReleaseMode.loop);
+    await player.setVolume(_musicVolume);
+    await player.setSource(ap.AssetSource(music.file));
+    return _PlayerTrack(player);
+  }
 
   static Future<void> _guard(String what, Future<void> Function() action) {
     return action()
@@ -147,4 +149,16 @@ class FlameAudioPlayer implements AudioPlayer {
           onError: (Object error) => debugPrint('Audio $what failed: $error'),
         );
   }
+}
+
+class _PlayerTrack implements MusicTrack {
+  const _PlayerTrack(this._player);
+
+  final ap.AudioPlayer _player;
+
+  @override
+  Future<void> resume() => _player.resume();
+
+  @override
+  Future<void> pause() => _player.pause();
 }

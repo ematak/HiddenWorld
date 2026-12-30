@@ -1,0 +1,45 @@
+T05B FULL
+
+Edit the T05B EMPTY picture you just drew (the last, richer one), never a new drawing: the domes, the pillars, the tiles, the gallery, the scaffold, the camera, the light and everything else stay exactly as they are, pixel for pixel. Hide these 25 objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the same color and the same brightness as what is right around it. Straw, wood shavings, cloth, wood, tiles or stone cover about a third of EVERY object. No object stands free on top of something, none lies open on the bare floor. A player who looks at the whole picture sees only the great room of the mosque; only when searching place by place does the player find the objects.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5 (right). Each object is in its own place:
+1. curved roof finial of gilded copper, a plain stack of three balls with a point, no crescent - row 2, place 5, scaffold: standing on the highest plank against the pillar, dull gold brown
+2. wooden pulley with a wheel - row 3, place 4, upper bar of the scaffold: hanging on a short rope, brown like the poles
+3. wooden ladder, short - row 3, place 5, right side of the scaffold: standing between the poles, the same wood
+4. plumb bob on a string - row 3, place 3, beam of the scaffold at its left end: hanging down, a dull brass cone
+5. heavy iron chain - row 3, place 5, old boards leaning at the right pillar: hanging over a board, rusty brown
+6. carpenter's square of dark wood - row 3, place 2, wall under the left arcade: leaning against a column, grey brown
+7. blue and white vase - row 3, place 1, foot of the tiled wall: standing in front of the flower tiles, the same white, cobalt blue and red flowers
+8. red tulip - row 4, place 1, stacks of flower tiles: a real flower stuck between two tiles, dull coral red like the painted ones
+9. blue and white bowl - row 4, place 2, tiles on the straw: lying tilted among them, the same pattern
+10. wood plane - row 4, place 2, wooden trestle: lying between the rolls of cloth, the same brown wood
+11. rope with a large knot - row 4, place 3, cloths over the trestle: hanging in a loop, beige brown; it is the only knotted one
+12. wheelbarrow of old wood - row 4, place 3, middle distance behind the trestle: standing among straw and stones, grey brown, wheel and handles visible
+13. stone chisel - row 4, place 4, long beams lying at the right: stuck between two beams, dark grey iron
+14. iron hammer - row 4, place 5, marble blocks: lying in the gap between two blocks, pale dusty handle
+15. mason's trowel - row 4, place 4, heap of marble chips: stuck in the stone dust, dull grey blade, wooden handle
+16. wooden mallet - row 4, place 5, foot of the leaning boards: standing on its head, the same wood
+17. iron anvil, small - row 4, place 5, behind the front marble block: dusted white like the stone, its horn visible
+18. pair of pincers - row 5, place 1, crate at the left edge: hanging over the edge of the crate, rusty brown
+19. hand forged nail, large - row 5, place 2, wood shavings beside the second crate: lying in them, dark brown, broad head
+20. small box inlaid with mother-of-pearl - row 5, place 2, straw in the second crate: half sunk in it, brown with pale small stars
+21. rasp with a wooden handle - row 5, place 1, straw on the floor at the left edge: lying in it, dull grey brown
+22. pair of compasses of brass - row 5, place 3, front carpet: lying open in a fold, dull gold like its pattern
+23. red carnation - row 5, place 2, front carpet: lying on its woven flowers, the same dull red
+24. piece of green window glass shaped like a drop - row 5, place 4, shards at the right: standing in the wood shavings, larger than the others, with a lead rim
+25. blue hyacinth - row 5, place 5, coil of rope at the right edge: lying in the coil, dull blue
+
+SIZE
+Every object about 1/13 of the picture's width; the long ones about 1/9 long. Those high up or far back keep these sizes too, so they can be seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by side; at least 1/8 of the picture's width between any two. Nothing else in the picture is of the same kind.
+- Not invisible: about two thirds of each object can be seen, and its shape can be recognized when one looks right at it. Its own details are sharp and few, never smeared. No object is at the same time small, flat and of the color of its ground.
+- No object in a black shadow: each one gets enough light to be seen on a small phone in daylight.
+- No bright or pure colors on any object, no glow, no outline, no spotlight, no clear space around an object.
+- They lie in the scene's light, with real shadows. Everything looks real.
+- No people, no animals except one in the list, no writing, no letters, no numbers, no religious symbols on the objects.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp everywhere. Before you finish, look at the picture as a whole: any object that catches the eye at once is wrong; dull its color or let more of what lies around cover it. Then go through the 25 lines and count each object: exactly one, and none is missing.

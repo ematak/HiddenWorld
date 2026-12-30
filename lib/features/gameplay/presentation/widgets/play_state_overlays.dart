@@ -2,8 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/game_ui.dart';
 import '../../../level/domain/level_difficulty.dart';
-import '../../../level/domain/play_style.dart';
-import '../../../monetization/presentation/rewarded_ad_button.dart';
+
 import 'game_overlay_card.dart';
 
 /// Covers the scene while the game is paused, so nobody can search with
@@ -18,7 +17,7 @@ class PauseOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     return GameOverlayCard(
       title: 'Çay Molası',
-      secondaryLabel: 'Ana Menü',
+      secondaryLabel: 'Haritaya Dön',
       onSecondary: onExit,
       primaryLabel: 'Devam Et',
       onPrimary: onResume,
@@ -29,67 +28,38 @@ class PauseOverlay extends StatelessWidget {
   }
 }
 
-/// Covers the scene once the clock of a timed play has run out. With
-/// [onExtraTime], it first offers more time for watching an ad; that
-/// completes with whether the time was given.
+/// Covers the scene once the clock of a timed play has run out.
 class TimeUpOverlay extends StatelessWidget {
   const TimeUpOverlay({
     super.key,
     required this.onRetry,
     required this.onExit,
-    this.onExtraTime,
-    this.extraSeconds = 60,
-    this.exitLabel = 'Ana Menü',
+    this.exitLabel = 'Haritaya Dön',
   });
 
   final VoidCallback onRetry;
   final VoidCallback onExit;
-  final Future<bool> Function()? onExtraTime;
-  final int extraSeconds;
   final String exitLabel;
 
   @override
   Widget build(BuildContext context) {
-    final extraTime = onExtraTime;
     return GameOverlayCard(
       title: 'Süre Doldu',
       secondaryLabel: exitLabel,
       onSecondary: onExit,
       primaryLabel: 'Tekrar Dene',
       onPrimary: onRetry,
-      extra: extraTime == null
-          ? null
-          : RewardedAdButton(
-              label: 'Reklam İzle: +$extraSeconds sn',
-              color: ArtButtonColor.green,
-              height: 50,
-              minWidth: 240,
-              adBadge: true,
-              onWatch: () async {
-                if (await extraTime() || !context.mounted) return;
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(
-                    const SnackBar(content: Text(adUnavailableMessage)),
-                  );
-              },
-            ),
-      children: [
-        OverlayParagraph(
-          extraTime == null
-              ? 'Bu sefer yetişemedin. Bir daha dene, bu kez olur!'
-              : 'Az kaldı! Kısa bir reklam izle, $extraSeconds saniye '
-                    'daha kazan ve kaldığın yerden devam et.',
-        ),
+      children: const [
+        OverlayParagraph('Bu sefer yetişemedin. Bir daha dene, bu kez olur!'),
       ],
     );
   }
 }
 
-/// Covers the scene at the start of a Zorlu or Usta level that races the
-/// clock, saying how long there is; the clock waits for it.
-class ClockIntroOverlay extends StatelessWidget {
-  const ClockIntroOverlay({
+/// Covers the scene at the start of a Zorlu or Usta level, saying how long
+/// the player has to find something; the time waits for it.
+class SearchIntroOverlay extends StatelessWidget {
+  const SearchIntroOverlay({
     super.key,
     required this.difficulty,
     required this.seconds,
@@ -100,9 +70,10 @@ class ClockIntroOverlay extends StatelessWidget {
   final int seconds;
   final VoidCallback onStart;
 
-  /// [seconds] as the clock shows it, such as 4:12.
-  static String clockText(int seconds) =>
-      '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+  /// How the time to find something works.
+  static String ruleFor(int seconds) =>
+      '$seconds saniye boyunca hiçbir şey bulamazsan bir canın gider. '
+      'Her bulduğunda süre baştan başlar.';
 
   @override
   Widget build(BuildContext context) {
@@ -110,35 +81,65 @@ class ClockIntroOverlay extends StatelessWidget {
       title: '${difficulty.label} Bölüm',
       primaryLabel: 'Başla',
       onPrimary: onStart,
-      children: [
-        OverlayParagraph(
-          'Süren ${clockText(seconds)}. Hızlı ol: art arda buldukça süre '
-          'kazanırsın, yanlış dokunuş süreni kısaltır.',
-        ),
-      ],
+      children: [OverlayParagraph(ruleFor(seconds))],
     );
   }
 }
 
-/// Covers the scene at the start of a level with a [PlayStyle] of its own,
-/// saying how this one is played; the clock waits for it.
-class StyleIntroOverlay extends StatelessWidget {
-  const StyleIntroOverlay({
+/// Covers the scene at the start of a level that tells about its place;
+/// [rule] adds how a harder or styled level is played. The clock waits.
+class StoryIntroOverlay extends StatelessWidget {
+  const StoryIntroOverlay({
     super.key,
-    required this.style,
+    required this.title,
+    required this.intro,
+    this.era,
+    this.builder,
+    this.rule,
+    this.banner,
     required this.onStart,
   });
 
-  final PlayStyle style;
+  /// Over everything else, for a level that is something special.
+  final Widget? banner;
+
+  final String title;
+  final String intro;
+
+  /// When the place was made, and by whom.
+  final String? era;
+  final String? builder;
+  final String? rule;
   final VoidCallback onStart;
 
   @override
   Widget build(BuildContext context) {
     return GameOverlayCard(
-      title: '${style.label} Bölümü',
+      title: title,
       primaryLabel: 'Başla',
       onPrimary: onStart,
-      children: [OverlayParagraph(style.intro)],
+      children: [
+        ?banner,
+        if (era case final era?)
+          Text(
+            era,
+            textAlign: TextAlign.center,
+            style: gameLettering(24, color: GameArt.gold),
+          ),
+        if (builder case final builder?)
+          Text(
+            builder,
+            textAlign: TextAlign.center,
+            // The panel's own dark ink, not the theme's light one.
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+        if (era != null || builder != null) const SizedBox(height: 10),
+        OverlayParagraph(intro),
+        if (rule case final rule?) ...[
+          const SizedBox(height: 12),
+          Text(rule, textAlign: TextAlign.center),
+        ],
+      ],
     );
   }
 }

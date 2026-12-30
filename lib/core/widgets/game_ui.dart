@@ -34,6 +34,7 @@ abstract final class GameArt {
   static const String gift = '$_dir/icon_gift.webp';
   static const String check = '$_dir/icon_check.webp';
   static const String home = '$_dir/icon_home.webp';
+  static const String map = 'assets/images/objects/t01a_rolled_map.webp';
   static const String replay = '$_dir/icon_replay.webp';
 
   /// Dark brown of text written on parchment.
@@ -69,6 +70,8 @@ TextStyle embossedLettering(
   // A thinner edge than before: the lettering stays light, not heavy.
   final r = size * 0.06;
   return TextStyle(
+    // Some places set this style alone, with no family to take over.
+    fontFamily: 'Nunito',
     fontSize: size,
     fontWeight: FontWeight.w700,
     fontVariations: const [FontVariation('wght', 850)],
@@ -531,7 +534,7 @@ class ArtPanel extends StatelessWidget {
   }
 }
 
-/// The drawn town behind the menus.
+/// The old city behind the menus.
 class MenuBackground extends StatelessWidget {
   const MenuBackground({super.key, required this.child, this.dim = 0});
 

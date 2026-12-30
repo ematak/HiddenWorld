@@ -1,0 +1,42 @@
+T03A FULL, correction
+
+Very good. Edit the last picture (T03A FULL), never a new drawing. Change
+only the things in this list; every other object, stone, leaf and shadow
+stays exactly as it is, pixel for pixel.
+
+Two objects are missing. Add them:
+1. pineapple: in the brown dry hydrangeas in front of the dark arch, right of
+   the cactus. It stands among the flowers, brown, two thirds visible, its
+   pattern and its crown of leaves clear. 1/12 of the picture's width.
+2. chestnut: near the front edge at the right, beside the empty prickly
+   husks. One single round nut, dark glossy brown with a pale spot, between
+   two leaves. 1/19 of the picture's width.
+
+These catch the eye at once, because they lie open. Keep each in its place,
+but cover about a third of it and dull its color:
+3. camel figurine: smaller by a quarter and a little further right, away
+   from the hen; dull grey brown like the wall, legs behind stones and
+   grass.
+4. stone rhinoceros: not on top of the broken capital but on the ground
+   behind its left side, half hidden by it, the same dirty marble grey.
+5. croissant: smaller, dry leaf brown without shine, sunk into the heap of
+   leaves, two leaves on top of it.
+6. flowerpot: smaller by a third, pushed in between the leaning tiles, dusty
+   old clay, leaves in front of it.
+7. toy car: a plain old tin car of no real make, boxy, rusty tile brown,
+   half behind the brick, wheels in the hollow of a tile.
+8. tennis racket: pushed under the upper plank, so that only its strings and
+   half of its frame can be seen, grey weathered wood.
+9. strawberry: dull dark red, under the green plants at the foot of the
+   bricks, half covered by a leaf.
+10. tobacco pipe: standing upright in the crack between two paving stones,
+   dull grey brown, dry leaves around it.
+11. banana: a little to the right, deep among the yellow leaves and not in
+   front of the wall, two leaves across it, dull brownish yellow.
+
+Each object is there exactly once and none of the others disappears. At
+least 1/8 of the picture's width lies between any two of them. All of them
+stay sharp and can be recognized when one looks right at them. No glow, no
+outline, no clear space around an object, no writing. Same palace, same
+camera, same light, tall vertical 9:16, highest resolution, realistic like a
+photograph.

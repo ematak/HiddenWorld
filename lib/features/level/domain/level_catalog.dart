@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'level.dart';
 import 'level_difficulty.dart';
-import 'play_style.dart';
 
 part 'level_catalog.freezed.dart';
 part 'level_catalog.g.dart';
@@ -59,6 +59,15 @@ abstract class LevelCatalog with _$LevelCatalog {
     return index == -1 ? null : index + 1;
   }
 
+  /// Place of [levelId] among the levels of its own kind, from 0.
+  int turnOf(String levelId) {
+    final kind = levelById(levelId)?.kind;
+    return [
+      for (final (world: _, :level) in _all)
+        if (level.kind == kind) level.id,
+    ].indexOf(levelId);
+  }
+
   /// How hard [levelId] is, from its place in the game.
   LevelDifficulty difficultyOf(String levelId) {
     final number = numberOf(levelId);
@@ -67,18 +76,22 @@ abstract class LevelCatalog with _$LevelCatalog {
         : LevelDifficulty.forNumber(number);
   }
 
-  /// How [levelId] asks for its objects, from its place in the game.
-  PlayStyle styleOf(String levelId) {
-    final number = numberOf(levelId);
-    return number == null ? PlayStyle.normal : PlayStyle.forNumber(number);
-  }
+  /// The first levels, played without a time to find something in, so a
+  /// new player can settle in.
+  static const int calmLevels = 2;
 
-  /// Seconds on the clock for [levelId] with [objects] to find: Zorlu and
-  /// Usta levels race the clock, unless the level already has a style of
-  /// its own (one challenge at a time). Null when it has no clock.
-  int? timeLimitOf(String levelId, int objects) {
-    if (styleOf(levelId) != PlayStyle.normal) return null;
-    return difficultyOf(levelId).timeLimitFor(objects);
+  /// Seconds [levelId] gives to find something before a life is lost.
+  /// Null for the first [calmLevels].
+  int? searchSecondsOf(String levelId) {
+    final number = numberOf(levelId);
+    if (number == null || number <= calmLevels) return null;
+    return switch (levelById(levelId)!.kind) {
+      LevelKind.search => difficultyOf(levelId).searchSeconds,
+      // Small differences on two pictures: never less than this.
+      LevelKind.differences => LevelDifficulty.normal.searchSeconds,
+      // These want thought, not haste.
+      LevelKind.puzzle || LevelKind.tiles => null,
+    };
   }
 
   LevelEntry? levelById(String levelId) {
@@ -103,6 +116,33 @@ abstract class WorldEntry with _$WorldEntry {
       _$WorldEntryFromJson(json);
 }
 
+/// What is done in a level.
+enum LevelKind {
+  search('Nesne Bul'),
+  differences('Farkı Bul'),
+  puzzle('Yapboz'),
+  tiles('Tarihi Mahjong');
+
+  const LevelKind(this.label);
+
+  final String label;
+}
+
+/// The two pictures of a "Farkı Bul" level: the place with everything in it,
+/// and the same but for [areas], each left, top, right and bottom in parts of
+/// the scene.
+@freezed
+abstract class DifferencePictures with _$DifferencePictures {
+  const factory DifferencePictures({
+    required String picture,
+    required String changed,
+    required List<List<double>> areas,
+  }) = _DifferencePictures;
+
+  factory DifferencePictures.fromJson(Map<String, dynamic> json) =>
+      _$DifferencePicturesFromJson(json);
+}
+
 @freezed
 abstract class LevelEntry with _$LevelEntry {
   const factory LevelEntry({
@@ -120,6 +160,24 @@ abstract class LevelEntry with _$LevelEntry {
     /// Plays the scene flipped left to right, so a scene that comes back
     /// has every object in a new place.
     @Default(false) bool mirror,
+
+    @Default(LevelKind.search) LevelKind kind,
+
+    /// What this visit tells about the place; null for the story in the
+    /// level's file. With one, the file belongs to another level, of the
+    /// same place.
+    LevelStory? story,
+
+    /// A picture of its own, shown instead of the scene's: a puzzle does not
+    /// show again what was searched. Null for the scene's.
+    String? picture,
+
+    /// Set for [LevelKind.differences].
+    DifferencePictures? differences,
+
+    /// Set for [LevelKind.tiles]: what is on the tiles, by asset path, with
+    /// their names. Every such level has its own.
+    Map<String, String>? tiles,
   }) = _LevelEntry;
 
   factory LevelEntry.fromJson(Map<String, dynamic> json) =>

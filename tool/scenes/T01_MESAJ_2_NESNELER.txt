@@ -1,0 +1,63 @@
+T01 FULL
+
+Edit the T01 EMPTY picture you just drew, never a new drawing: the place,
+the camera, the light and every stone and leaf stay as they are. Hide these
+25 NEW objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. In the last picture every
+object stood in the open on bare stone and was seen at once. This time each
+object has nearly the same color and the same brightness as what is right
+around it, and leaves, grass, chips of stone or shade cover a part of it.
+A player who looks at the whole picture sees only the monument and the old
+stones, and no object at all. Only when searching place by place does the
+player find them.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5
+(right). Each object is in its own place:
+1. sesame simit - row 4, place 2, left corner of the plinth: among dry orange-brown leaves, a third covered by them
+2. clay teapot - row 3, place 5, middle step of the stair: among the clay pots, the same clay color, a third behind a pot
+3. leather satchel - row 4, place 5, foot of the stair: behind the wooden box, half covered by ivy
+4. straw hat - row 2, place 1, top of the left wall: sunk into the ivy and dry leaves, half covered
+5. copper coffee pot - row 3, place 1, niche in the left wall: deep in the shade, dull old copper, behind clay shards
+6. evil eye charm - row 2, place 2, ivy on the left wall: small, in the shade between the leaves, a third covered
+7. grey striped cat - row 5, place 2: curled up asleep on the ground in the shade of the grey column drum, its stripes like the veins of the stone
+8. brown owl - row 1, place 1, plane tree at the left edge: asleep on a branch against the brown leaves, the color of bark
+9. black umbrella - row 1, place 2, railing on the left wall: closed, thin, upright between the black bars, parallel to them
+10. green bronze jug - row 1, place 3: small, in the dark gap between the green bronze cubes, the same green
+11. iron horseshoe - row 1, place 4, railing on the right wall: hanging on the dark bars, the same dark iron
+12. old brown book - row 2, place 5, upper step of the stair: closed, lying flat, dusty, half under leaves, no title
+13. hedgehog - row 2, place 4, top of the right wall: among tufts of dry grass of the same brown
+14. rolled map - row 5, place 4, low stack of marble blocks: beige, half inside the folds of the beige canvas, nothing written on it
+15. wooden spinning top - row 5, place 3, cracked paving: lying on its side in a crack, among dry leaves, no string
+16. pomegranate - row 4, place 4, right corner of the plinth: dull brick red, among the pieces of red brick, in shade
+17. reed flute - row 5, place 5, fallen cornice: lying exactly along the line of the carving, mostly under ivy
+18. peacock feather - row 3, place 2, jutting stone of the left wall: lying flat in the green ivy, its eye half behind a leaf
+19. brass lantern - row 3, place 4, hole in the right wall: deep inside, in dark shade, dull old brass
+20. white dove - row 2, place 3, top edge of the marble base: sitting quietly close against the white marble, head tucked in
+21. white chess knight - row 3, place 3, ledge between the marble blocks: of the same worn marble, standing below the carved figures like one of them
+22. old bronze coin - row 4, place 3, front step of the plinth: dull brown, half under a brown leaf
+23. tulip brooch - row 5, place 1, broken capital: plain dull silver without color, wedged between the carved stone leaves
+24. speckled bird egg - row 4, place 1, foot of the left wall: among grey pebbles of almost the same size and color
+25. iron key - row 1, place 5, lamp post: hanging flat against the black iron scrollwork, the same black
+
+SIZE
+Numbers 1-15 about 1/12 of the picture's width, 16-21 about 1/15, 22-25
+about 1/24. The cat is not bigger than 1/9.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by
+  side; at least 1/8 of the picture's width between any two. Nothing else
+  in the picture is of the same kind.
+- Not invisible: at least half of each object can be seen, and its shape
+  can be recognized when one looks right at it.
+- No bright or pure colors on any object: no bright red, no bright blue, no
+  shining gold, no white in the sun except on white marble. No glow, no
+  outline, no spotlight, no clear space around an object.
+- They lie in the scene's light, with real shadows, partly in shade.
+- No people, no other animals, no writing except the hieroglyphs.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp
+everywhere. Before you finish, look at the picture as a whole: any object
+that catches the eye at once is wrong; dull its color, put it in shade or
+let more leaves cover it. Then go through the 25 lines and count each
+object: exactly one.

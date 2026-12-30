@@ -105,9 +105,10 @@ def save(path, rgba, file_format="PNG"):
     image.pixels = rgba[::-1].ravel()
     image.filepath_raw = path
     image.file_format = file_format
-    if file_format == "JPEG":
-        bpy.context.scene.render.image_settings.quality = 92
-    image.save()
+    if file_format == "PNG":
+        image.save()
+    else:
+        image.save(quality=WEBP_QUALITY if file_format == "WEBP" else 92)
     bpy.data.images.remove(image)
 
 
@@ -117,8 +118,9 @@ UPSCALER = os.path.join(os.environ.get("LOCALAPPDATA", ""), "HiddenWorldTools", 
 UPSCALE_MODEL = "realesr-animevideov3"
 
 
-# WebP quality of a sharpened picture: keeps it small in the app.
-WEBP_QUALITY = 88
+# WebP quality of the scenes and their sprites: small in the app, with no
+# loss to be seen (40 dB).
+WEBP_QUALITY = 90
 
 # WebP quality of the icons in the list of objects to find.
 ICON_WEBP_QUALITY = 90
@@ -273,6 +275,22 @@ def compose(icon, body_box, fit, longest, ambient):
     return sprite, x0, y0, alpha > 0.5
 
 
+def without_key(icon, reach=5):
+    """The icon without the sheet's magenta: along its edges and in what is
+    thinner than that, such as a net or hair, the background shines through
+    even where it looks solid. That share is taken out of the colour, and out
+    of the alpha. Things that are pink or purple themselves keep it: only what
+    goes beyond their inside is taken."""
+    rgb, alpha = icon[..., :3], icon[..., 3]
+    key = np.clip(np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1], 0, 0.95)
+    solid = alpha > 0.9
+    inside = solid & ~grow(np.pad(~solid, reach, constant_values=True), reach)[reach:-reach, reach:-reach]
+    own = float(np.median(key[inside])) if inside.sum() > 0.15 * solid.sum() else 0.0
+    share = np.where(inside, 0, np.clip(key - own, 0, 0.95))[..., None]
+    clean = np.clip((rgb - share * SHEET_KEY) / (1 - share), 0, 1)
+    return np.concatenate([clean, alpha[..., None] * (1 - share)], axis=2)
+
+
 def save_scaled(path, rgba, width, height):
     h, w = rgba.shape[:2]
     image = bpy.data.images.new("icon", w, h, alpha=True)
@@ -417,6 +435,8 @@ def claim_edges(level, labels, joined):
         touching = [
             k for k in set(np.unique(labels[y0:y1, x0:x1][ring])) - {0}
             if k > 0 and not level["objects"][k - 1].get("keep")
+            # "only_box": what its box leaves out is redrawn scenery, not a bit of it.
+            and not level["objects"][k - 1].get("only_box")
         ]
         if not touching:
             continue
@@ -771,6 +791,22 @@ def read_icon_sheet(path, count, level_id, reach=6):
     return icons
 
 
+def clean_icon(icon, glass):
+    """Two kinds of object the magenta sheet spoils. Glass lets the sheet
+    through: its pink goes. A purple flower is half taken for the sheet, and
+    comes out pale and grey: it gets its colour and body back."""
+    rgb, a = icon[..., :3], icon[..., 3]
+    low = np.minimum(rgb[..., 0], rgb[..., 2])
+    if glass:
+        pink = low > rgb[..., 1]
+        rgb[..., 0] = np.where(pink, np.minimum(rgb[..., 0], rgb[..., 1] + (rgb[..., 0] - low)), rgb[..., 0])
+        rgb[..., 2] = np.where(pink, np.minimum(rgb[..., 2], rgb[..., 1]), rgb[..., 2])
+    else:
+        soft = (a > 0.05) & (a < 0.98) & (np.abs(rgb[..., 0] - rgb[..., 2]) < 0.3) & (low > 0.35)
+        rgb[..., 1] = np.where(soft, low * 0.55, rgb[..., 1])
+        a[soft] = np.minimum(1, a[soft] * 2.2)
+
+
 def largest_blob_from(mask, seen, x, y):
     """Marks and returns (ys, xs) of the piece of mask that holds (x, y)."""
     h, w = mask.shape
@@ -793,16 +829,33 @@ def hex_colour(colour):
 
 
 def import_level(world, number, level):
+    # The files go by number: a level put in before others would write over
+    # theirs, so new levels belong at the end of the list.
+    there = os.path.join(ROOT, "assets", "levels", world["id"], f"level_{number:02d}.json")
+    if os.path.exists(there):
+        with open(there, encoding="utf-8") as file:
+            owner = json.load(file)["id"]
+        if owner != level["id"]:
+            raise SystemExit(f"{there} belongs to {owner}: put {level['id']} at the end of the list")
     folder = os.path.join(SOURCE, level["id"])
     full = load(os.path.join(folder, "full.jpg"))
     h, w = full.shape[:2]
     # An image editor may hand back the edited picture at another size with
     # the same framing; it is scaled to match.
     empty = load(os.path.join(folder, "empty.jpg"), (w, h))
+    # An object the last picture lost comes from an earlier one, from the
+    # same spot: "from_picture" [file, x0, y0, x1, y1].
+    for name, px0, py0, px1, py1 in level.get("from_picture", []):
+        other = load(os.path.join(folder, name), (w, h))
+        full[py0:py1, px0:px1] = other[py0:py1, px0:px1]
 
     diff = box_blur(np.abs(full - empty).max(axis=2), BLUR)
     # A pair whose empty picture shifted a little everywhere needs a higher
     # bar, set per level.
+    # "ignore": areas where the full picture shows something nobody searches
+    # for; the game keeps the empty scene there.
+    for ix0, iy0, ix1, iy1 in level.get("ignore", []):
+        diff[iy0:iy1, ix0:ix1] = 0
     changed = diff > level.get("threshold", DIFF_THRESHOLD)
     # Colour is lifted after the two pictures are compared.
     strength = level.get("vivid", VIVID)
@@ -854,11 +907,18 @@ def import_level(world, number, level):
             sheet_icons = [icon for place, icon in enumerate(sheet_icons, start=1) if place not in unused]
         if sheet_icons:
             sheet_icons = dict(zip(on_sheet, sheet_icons))
+            for k, obj in enumerate(level["objects"], start=1):
+                if k in sheet_icons and (obj.get("icon_purple") or obj.get("icon_glass")):
+                    clean_icon(sheet_icons[k], bool(obj.get("icon_glass")))
     background = empty.copy()
     # Whatever else the generator took away, and no object claimed, goes
     # back: it is part of the scene, not something to find, and must not
     # go missing from it.
     left_out = joined & (labels == 0)
+    # "keep_empty": the empty picture is the approved scene, and what no
+    # object claims is a mistake of the full one; nothing goes back.
+    if level.get("keep_empty"):
+        left_out = np.zeros_like(left_out)
     # A second copy of a searched object (a redrawing that kept the object
     # where it was and also hid it somewhere new) is not scenery: the pieces
     # at the level's "erase" points stay as the empty picture drew them.
@@ -931,6 +991,14 @@ def import_level(world, number, level):
         # pixels, so no ring or straight seam of the full picture shows
         # around it in the scene.
         core = drop_specks(fill_holes(mask & (diff[y0:y1, x0:x1] > obj.get("threshold", SPRITE_THRESHOLD))))
+        # A camouflaged object hardly differs from what is behind it in
+        # places, which would leave holes and gaps in it: "close" joins its
+        # parts over that many px.
+        if level.get("close"):
+            reach = level["close"]
+            room = np.pad(core, reach)
+            core = fill_holes(shrink(grow(room, reach), reach))[reach:-reach, reach:-reach]
+            mask |= core
         body = grow(core, SPRITE_MARGIN) & mask
         alpha = np.clip(box_blur(body.astype(np.float32), SPRITE_FEATHER) * 1.25, 0, 1)
         rgba = np.concatenate([full[y0:y1, x0:x1], alpha[..., None]], axis=2)
@@ -965,19 +1033,19 @@ def import_level(world, number, level):
                 sys.exit(f"{level['id']}: {obj['id']} does not fit in the scene")
 
         slug = f"{level['id']}_{obj['id']}"
-        sprite_path = f"assets/images/sprites/{slug}.{'webp' if level.get('sharpen') else 'png'}"
+        sprite_path = f"assets/images/sprites/{slug}.webp"
         icon_path = f"assets/images/objects/{slug}.webp"
         if level.get("sharpen"):
             drawn = os.path.join(ROOT, f"assets/images/sprites/{slug}.png")
             save(drawn, rgba)
             sharpen(drawn, level["sharpen"], os.path.join(ROOT, sprite_path))
         else:
-            save(os.path.join(ROOT, sprite_path), rgba)
+            save(os.path.join(ROOT, sprite_path), rgba, "WEBP")
         sw, sh = x1 - x0, y1 - y0
         # "scene_icon" cuts the icon from the scene even when the level uses
         # a sheet.
         if sheet_icons and not obj.get("scene_icon"):
-            icon = sheet_icons[k].copy()
+            icon = without_key(sheet_icons[k])
             icon[..., :3] = vivid(icon[..., :3], strength)
         else:
             # The object as it shows in the scene, without the glow or
@@ -1056,7 +1124,7 @@ def import_level(world, number, level):
         obj["hitArea"] = [{"x": round(x / w, 4), "y": round(y / h, 4)} for x, y in polygon]
 
     save(os.path.join(ROOT, "build", "scene_preview", f"{level['id']}_cuts.jpg"), check, "JPEG")
-    scene_path = f"assets/images/scenes/{world['id']}/level_{number:02d}.jpg"
+    scene_path = f"assets/images/scenes/{world['id']}/level_{number:02d}.webp"
     # A seam: part of the full picture put back right against a searched
     # object's region, where the two pictures differ, shows a thing cut
     # off along a straight line.
@@ -1068,11 +1136,12 @@ def import_level(world, number, level):
         if edge.sum() >= SEAM_PIXELS:
             ys, xs = np.nonzero(edge)
             print(f"  seam {obj['id']}: {int(edge.sum())} px at {int(xs.mean())},{int(ys.mean())}")
-    save(os.path.join(ROOT, scene_path), background, "JPEG")
     if level.get("sharpen"):
-        webp = scene_path.replace(".jpg", ".webp")
-        sharpen(os.path.join(ROOT, scene_path), level["sharpen"], os.path.join(ROOT, webp))
-        scene_path = webp
+        drawn = os.path.join(ROOT, scene_path.replace(".webp", ".jpg"))
+        save(drawn, background, "JPEG")
+        sharpen(drawn, level["sharpen"], os.path.join(ROOT, scene_path))
+    else:
+        save(os.path.join(ROOT, scene_path), background, "WEBP")
 
     level_json = {
         "schemaVersion": 1,
@@ -1080,7 +1149,7 @@ def import_level(world, number, level):
         "worldId": world["id"],
         "title": level["title"],
         "scene": {"asset": scene_path, "width": w, "height": h},
-        **({"story": {"intro": level["intro"], "outro": level["outro"]}} if "intro" in level else {}),
+        **({"story": {k: level[k] for k in ("intro", "outro", "outroTitle", "era", "builder", "teaser", "more") if k in level}} if "intro" in level else {}),
         "effects": {
             "motes": level.get("motes", 0),
             "glows": [
@@ -1114,4 +1183,5 @@ def main():
                 import_level(world, number, level)
 
 
-main()
+if __name__ == "__main__":
+    main()

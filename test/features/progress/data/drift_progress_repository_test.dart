@@ -52,7 +52,6 @@ void main() {
         bestStars: 2,
         completions: 1,
         bestTime: const Duration(seconds: 75),
-        bestScore: 0,
       ),
     });
     expect(await repository.watchBalance(Currency.gold).first, reward.gold);
@@ -249,6 +248,7 @@ class _FourStarRules extends RewardRules {
   @override
   LevelReward rewardFor({
     required int misses,
+    int? stars,
     LevelProgress? previous,
     LevelDifficulty difficulty = LevelDifficulty.normal,
     Duration? timeLeft,

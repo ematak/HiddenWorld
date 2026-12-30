@@ -1,0 +1,8 @@
+Edit the attached photo to make the second picture of a "spot the difference" game. Keep the same camera, framing, tall 9:16 size, light and every other detail and object exactly as they are, pixel for pixel. Make only these 4 changes. Each must be plain to see on a phone once the two pictures are compared, never a tiny detail or a faint change of shade, and each must look like a real part of the photo, with the same light and shadows. The changes lie far from each other; change nothing else near them:
+
+1. The penguin standing in the wall niche at the left is gone; the niche is empty.
+2. The white seal pup lying on the cloth on the floor is gone; the cloth and the tiles stay.
+3. The bar of chocolate on top of the pile of bricks under the long table is gone; the bricks stay.
+4. The zebra standing among the broken tiles in front is gone; only broken tiles are there.
+
+No writing, no people, no border. Output one single full picture, not a comparison, in the highest resolution, sharp everywhere.

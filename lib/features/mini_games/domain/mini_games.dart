@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../../economy/domain/gifts.dart';
 import '../../economy/domain/ledger_reason.dart';
 import '../../progress/data/progress_repository.dart';
+import 'daily_program.dart';
 
 /// The games of the games corner, each with a daily number of paid plays.
 enum MiniGame {
@@ -12,7 +13,9 @@ enum MiniGame {
   sudoku('sudoku', 'Resimli Sudoku', 3),
   missing('missing', 'Kayıp Nesne', 3),
   treasure('treasure', 'Hazine Avı', 3),
-  shadows('shadows', 'Gölge Eşleştirme', 3);
+  shadows('shadows', 'Gölge Eşleştirme', 3),
+  puzzle('puzzle', 'Mini Yapboz', 3),
+  tiles('tiles', 'Mini Mahjong', 3);
 
   const MiniGame(this.key, this.title, this.paidPlaysPerDay);
 
@@ -88,9 +91,34 @@ abstract final class Streak {
 /// Gold for the daily puzzle, the first finish of the day.
 const Prize dailyPuzzlePrize = Prize(gold: 150);
 
+/// Gold for a play of the small puzzle, by its [stars].
+Prize miniPuzzlePrize(int stars) => Prize(
+  gold: switch (stars) {
+    3 => 150,
+    2 => 110,
+    _ => 75,
+  },
+);
+
+/// Gold for a play of the small mahjong, by its [stars].
+Prize miniTilesPrize(int stars) => Prize(
+  gold: switch (stars) {
+    3 => 180,
+    2 => 135,
+    _ => 90,
+  },
+);
+
 /// Today in the games corner: paid plays left and the streak.
 class MiniGamesStatus {
-  const MiniGamesStatus({required this.played, required this.streak});
+  const MiniGamesStatus({
+    required this.played,
+    required this.streak,
+    required this.games,
+  });
+
+  /// The small games offered today.
+  final List<MiniGame> games;
 
   /// Paid plays already taken today, by game.
   final Map<MiniGame, int> played;
@@ -107,15 +135,17 @@ class MiniGamesStatus {
   bool get dailyDone => playedOf(MiniGame.dailyPuzzle) > 0;
 
   /// Some game still pays today: the home button shows a dot.
-  bool get anythingLeft => MiniGame.values.any((game) => paidLeft(game) > 0);
+  bool get anythingLeft =>
+      !dailyDone || games.any((game) => paidLeft(game) > 0);
 
   static Future<MiniGamesStatus> load(
     ProgressRepository wallet,
     DateTime now,
   ) async {
     Future<bool> taken(Gift gift) => wallet.watchGiftClaimed(gift).first;
+    final games = DailyProgram.of(dayNumber(now)).games;
     final played = <MiniGame, int>{};
-    for (final game in MiniGame.values) {
+    for (final game in [MiniGame.dailyPuzzle, ...games]) {
       var count = 0;
       while (count < game.paidPlaysPerDay &&
           await taken(game.gift(now, count + 1))) {
@@ -123,7 +153,11 @@ class MiniGamesStatus {
       }
       played[game] = count;
     }
-    return MiniGamesStatus(played: played, streak: await streakAt(wallet, now));
+    return MiniGamesStatus(
+      played: played,
+      streak: await streakAt(wallet, now),
+      games: games,
+    );
   }
 
   /// Days in a row up to the day of [now] with the daily puzzle done. A

@@ -22,6 +22,8 @@ void main() {
       decay: 0.9,
     ),
     'time_up.wav': _chime([784, 659.3, 523.3, 392], noteLength: 0.16),
+    'hurry.wav': _soft(_chime([587.3, 440], noteLength: 0.16, decay: 0.5)),
+    'tick.wav': _tick(),
     'music.wav': _ambientLoop(),
   };
   for (final MapEntry(key: name, value: samples) in files.entries) {
@@ -50,6 +52,23 @@ List<double> _chime(
           (math.sin(2 * math.pi * f * t) +
               0.3 * math.sin(2 * math.pi * 2 * f * t));
     }
+  }
+  return samples;
+}
+
+/// The same sound at half its loudness, for a gentle warning.
+List<double> _soft(List<double> samples) => [for (final s in samples) s * 0.5];
+
+/// A quiet wooden tick for the last seconds.
+List<double> _tick() {
+  final samples = List<double>.filled((0.07 * sampleRate).round(), 0);
+  for (var i = 0; i < samples.length; i++) {
+    final t = i / sampleRate;
+    samples[i] =
+        0.25 *
+        math.exp(-t * 70) *
+        math.sin(2 * math.pi * 760 * t) *
+        math.min(1, t * 800);
   }
   return samples;
 }

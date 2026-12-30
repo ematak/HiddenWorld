@@ -6,8 +6,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/game_ui.dart';
 import '../../../../core/widgets/star_rating.dart';
+import '../../../level/domain/level.dart';
 import '../../../monetization/presentation/rewarded_ad_button.dart';
 import '../../../progress/domain/level_progress.dart';
+import '../../../treasures/domain/treasure.dart';
+import '../../../treasures/presentation/treasure_find_cards.dart';
+
+/// A glimpse of the next level: when its place was made, a question about
+/// it, and its scene picture, shown blurred.
+typedef NextStop = ({String? era, String teaser, String scene});
 
 /// Shown over the scene when every object has been found: a little
 /// celebration (turning light, falling confetti, stars that pop in one by
@@ -20,20 +27,30 @@ class LevelCompleteOverlay extends StatefulWidget {
     super.key,
     required this.misses,
     required this.elapsed,
-    this.score = 0,
     this.bestCombo = 0,
     required this.reward,
     required this.onExit,
     this.onNext,
     this.onDoubleGold,
-    this.exitLabel = 'Ana Menü',
+    this.exitLabel = 'Haritaya Dön',
+    this.story,
+    this.nextStop,
+    this.find,
   });
+
+  /// The piece of a treasure the level gave, shown on a page of its own.
+  final TreasureFind? find;
+
+  /// The next place, for a level that has one to be curious about.
+  final NextStop? nextStop;
+
+  /// The thing worth knowing about the level's place, if it has one.
+  final LevelStory? story;
 
   final int misses;
   final Duration elapsed;
 
-  /// Points of the play, and its longest combo.
-  final int score;
+  /// The longest combo of the play.
   final int bestCombo;
 
   /// The save in progress; its result fills in the stars and gold.
@@ -89,6 +106,29 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
   bool _still = false;
   LevelReward? _reward;
   Object? _error;
+
+  /// The page that is up.
+  _Page _page = _Page.result;
+
+  /// The pages this level's end has, in order: each has something to be
+  /// looked at or read by itself.
+  List<_Page> get _pages => [
+    _Page.result,
+    if (widget.find case final find?) ...[
+      _Page.piece,
+      if (find.completesMedallion) _Page.medallion,
+    ],
+    if (widget.story != null || widget.nextStop != null) _Page.telling,
+  ];
+
+  String get _title => switch (_page) {
+    _Page.result => 'Harikasın!',
+    _Page.piece =>
+      widget.find!.completesTreasure ? 'Eser Tamam!' : 'Yeni Parça!',
+    _Page.medallion => 'Kayıp Eser!',
+    _Page.telling =>
+      widget.story != null ? 'Biliyor muydun?' : 'Sıradaki Durak',
+  };
 
   /// The ad for double gold has paid out.
   bool _doubled = false;
@@ -182,6 +222,11 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
   Widget build(BuildContext context) {
     final onNext = widget.onNext;
     final reward = _reward;
+    final pages = _pages;
+    final following = pages.indexOf(_page) + 1;
+    final tellsMore = following < pages.length;
+    // The player does not leave without having seen the new piece.
+    final mayLeave = widget.find == null || _page != _Page.result;
     final canDouble =
         widget.onDoubleGold != null && reward != null && reward.gold > 0;
     final backdrop = _part(_intro, 0, 0.3);
@@ -234,58 +279,70 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        _Result(
-                          reward: _reward,
-                          error: _error,
-                          progress: _result,
-                        ),
-                        if (canDouble) ...[
-                          const SizedBox(height: 10),
+                        if (_page == _Page.piece)
+                          TreasurePieceCard(find: widget.find!)
+                        else if (_page == _Page.medallion)
+                          MedallionCard(find: widget.find!)
+                        else if (_page == _Page.telling) ...[
+                          if (widget.story case final story?)
+                            _FactCard(story: story),
+                          if (widget.nextStop case final stop?) ...[
+                            const SizedBox(height: 14),
+                            _NextStopCard(stop: stop),
+                          ],
+                        ] else ...[
+                          _Result(
+                            reward: _reward,
+                            error: _error,
+                            progress: _result,
+                          ),
+                          if (canDouble) ...[
+                            const SizedBox(height: 10),
+                            FadeTransition(
+                              opacity: details,
+                              child: _doubled
+                                  ? Text(
+                                      'Altının ikiye katlandı: '
+                                      '+${reward.gold} altın',
+                                      textAlign: TextAlign.center,
+                                      style: gameLettering(
+                                        20,
+                                        color: GameArt.gold,
+                                      ),
+                                    )
+                                  : Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const Text(
+                                          'Kısa bir reklam izlersen '
+                                          'altının ikiye katlanır.',
+                                          textAlign: TextAlign.center,
+                                        ),
+                                        const SizedBox(height: 6),
+                                        RewardedAdButton(
+                                          label:
+                                              'Reklam İzle: '
+                                              '+${reward.gold} Altın',
+                                          icon: GameArt.coin,
+                                          height: 48,
+                                          minWidth: 220,
+                                          onWatch: () =>
+                                              _doubleGold(reward.gold),
+                                        ),
+                                      ],
+                                    ),
+                            ),
+                          ],
+                          const SizedBox(height: 12),
                           FadeTransition(
                             opacity: details,
-                            child: _doubled
-                                ? Text(
-                                    'Altının ikiye katlandı: '
-                                    '+${reward.gold} altın',
-                                    textAlign: TextAlign.center,
-                                    style: gameLettering(
-                                      20,
-                                      color: GameArt.gold,
-                                    ),
-                                  )
-                                : Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Text(
-                                        'Kısa bir reklam izlersen '
-                                        'altının ikiye katlanır.',
-                                        textAlign: TextAlign.center,
-                                      ),
-                                      const SizedBox(height: 6),
-                                      RewardedAdButton(
-                                        label:
-                                            'Reklam İzle: '
-                                            '+${reward.gold} Altın',
-                                        icon: GameArt.coin,
-                                        height: 48,
-                                        minWidth: 220,
-                                        onWatch: () => _doubleGold(reward.gold),
-                                      ),
-                                    ],
-                                  ),
+                            child: _Details(
+                              bestCombo: widget.bestCombo,
+                              elapsed: widget.elapsed,
+                              misses: widget.misses,
+                            ),
                           ),
                         ],
-                        const SizedBox(height: 12),
-                        FadeTransition(
-                          opacity: details,
-                          child: _Details(
-                            score: widget.score,
-                            record: _reward?.record,
-                            bestCombo: widget.bestCombo,
-                            elapsed: widget.elapsed,
-                            misses: widget.misses,
-                          ),
-                        ),
                         const SizedBox(height: 20),
                         ScaleTransition(
                           scale: buttons,
@@ -294,20 +351,26 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
                             spacing: 12,
                             runSpacing: 10,
                             children: [
-                              if (onNext != null)
+                              if (mayLeave && (onNext != null || tellsMore))
                                 ArtButton(
                                   label: widget.exitLabel,
-                                  icon: GameArt.home,
+                                  icon: GameArt.map,
                                   onPressed: widget.onExit,
                                   color: ArtButtonColor.blue,
                                   height: 52,
                                   minWidth: 150,
                                 ),
                               ArtButton(
-                                label: onNext == null
+                                label: tellsMore
+                                    ? 'Devam'
+                                    : onNext == null
                                     ? widget.exitLabel
                                     : 'Sonraki Bölüm',
-                                onPressed: onNext ?? widget.onExit,
+                                onPressed: tellsMore
+                                    ? () => setState(
+                                        () => _page = pages[following],
+                                      )
+                                    : onNext ?? widget.onExit,
                                 height: 52,
                                 minWidth: 170,
                               ),
@@ -321,7 +384,7 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
               ),
               ScaleTransition(
                 scale: ribbon,
-                child: const ArtRibbon('Harikasın!', width: 320),
+                child: ArtRibbon(_title, width: 320),
               ),
             ],
           ),
@@ -340,6 +403,118 @@ class _LevelCompleteOverlayState extends State<LevelCompleteOverlay>
           ),
         ),
       ],
+    );
+  }
+}
+
+enum _Page { result, piece, medallion, telling }
+
+/// "Biliyor muydun?": the thing worth knowing about the level's place.
+class _FactCard extends StatelessWidget {
+  const _FactCard({required this.story});
+
+  final LevelStory story;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: const Color(0x66FFF3C4),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFB98A3A), width: 1.5),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+        child: Column(
+          children: [
+            if (story.outroTitle case final title?)
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              ),
+            const SizedBox(height: 4),
+            Text(
+              story.outro,
+              textAlign: TextAlign.center,
+              style: text.bodyMedium,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Sıradaki durak": a blurred glimpse of the next place, its time and a
+/// question about it. The name is kept for the next level's own card.
+class _NextStopCard extends StatelessWidget {
+  const _NextStopCard({required this.stop});
+
+  final NextStop stop;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final era = stop.era;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: const Color(0xFF3A2416),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFB98A3A), width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+            child: SizedBox(
+              height: 130,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ImageFiltered(
+                    imageFilter: ui.ImageFilter.blur(
+                      sigmaX: 5,
+                      sigmaY: 5,
+                      tileMode: TileMode.clamp,
+                    ),
+                    // Blurred anyway: a small decode is all it needs.
+                    child: Image.asset(
+                      stop.scene,
+                      fit: BoxFit.cover,
+                      cacheWidth: 160,
+                      excludeFromSemantics: true,
+                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                    ),
+                  ),
+                  const ColoredBox(color: Color(0x40000000)),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('Sıradaki durak', style: gameLettering(18)),
+                      if (era != null)
+                        Text(
+                          era,
+                          style: gameLettering(32, color: GameArt.gold),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+            child: Text(
+              stop.teaser,
+              textAlign: TextAlign.center,
+              style: text.bodyMedium?.copyWith(color: const Color(0xFFFFF3DC)),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -381,10 +556,6 @@ class _Result extends StatelessWidget {
       parent: progress,
       curve: const Interval(0.55, 0.95, curve: Curves.easeOut),
     );
-    final record = CurvedAnimation(
-      parent: progress,
-      curve: const Interval(0.85, 1, curve: Curves.elasticOut),
-    );
     return Column(
       children: [
         StarRating(stars: reward.stars, size: 64, reveal: stars),
@@ -411,19 +582,6 @@ class _Result extends StatelessWidget {
             ],
           ),
         ),
-        // Beating the best points of every level before; the very first
-        // level has nothing to beat.
-        if (reward.isNewRecord && reward.previousRecord != null)
-          ScaleTransition(
-            scale: record,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(
-                'Yeni rekor!',
-                style: gameLettering(20, color: const Color(0xFFFF8A3D)),
-              ),
-            ),
-          ),
       ],
     );
   }
@@ -431,17 +589,11 @@ class _Result extends StatelessWidget {
 
 class _Details extends StatelessWidget {
   const _Details({
-    required this.score,
-    required this.record,
     required this.bestCombo,
     required this.elapsed,
     required this.misses,
   });
 
-  final int score;
-
-  /// The most points of any level so far; null until the save is done.
-  final int? record;
   final int bestCombo;
   final Duration elapsed;
   final int misses;
@@ -451,16 +603,10 @@ class _Details extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Column(
       children: [
-        Text(
-          [
-            'Puan: $score',
-            if (record case final record?) 'Rekor: $record',
-          ].join('  ·  '),
-          style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: 4),
-        Text('En uzun kombo: x$bestCombo', style: text.bodySmall),
-        const SizedBox(height: 2),
+        if (bestCombo > 1) ...[
+          Text('En uzun kombo: x$bestCombo', style: text.bodySmall),
+          const SizedBox(height: 2),
+        ],
         Text(
           'Süre: ${formatDuration(elapsed)}  ·  Hatalı dokunuş: $misses',
           style: text.bodySmall,

@@ -55,7 +55,7 @@ abstract final class MissingObject {
   static const int best = 8;
 
   /// The reward for [right] answers in a row.
-  static Prize prizeFor(int right) => Prize(gold: 30 + 10 * math.min(right, 7));
+  static Prize prizeFor(int right) => Prize(gold: 45 + 15 * math.min(right, 7));
 
   static int starsFor(int right) => right >= 6
       ? 3

@@ -55,16 +55,18 @@ class RewardRules {
   }
 
   /// The reward for finishing a level, given the level's [previous] record
-  /// (null on a first clear). Harder levels pay more gold. See [starsFor]
-  /// for the other arguments.
+  /// (null on a first clear). Harder levels pay more gold. [stars] is given
+  /// by plays that count them their own way; see [starsFor] for the other
+  /// arguments.
   LevelReward rewardFor({
     required int misses,
+    int? stars,
     LevelProgress? previous,
     LevelDifficulty difficulty = LevelDifficulty.normal,
     Duration? timeLeft,
     Duration? timeLimit,
   }) {
-    final stars = starsFor(
+    stars ??= starsFor(
       misses: misses,
       timeLeft: timeLeft,
       timeLimit: timeLimit,

@@ -2,20 +2,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../features/gameplay/presentation/gameplay_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/mini_games/domain/mini_games.dart';
 import '../../features/mini_games/presentation/daily_puzzle_screen.dart';
 import '../../features/mini_games/presentation/memory_game_screen.dart';
 import '../../features/mini_games/presentation/mini_games_screen.dart';
+import '../../features/mini_games/presentation/mini_play_screen.dart';
 import '../../features/mini_games/presentation/missing_object_screen.dart';
 import '../../features/mini_games/presentation/shadow_match_screen.dart';
 import '../../features/mini_games/presentation/sudoku_screen.dart';
 import '../../features/mini_games/presentation/treasure_hunt_screen.dart';
 import '../../features/mini_games/presentation/word_game_screen.dart';
 import '../../features/monetization/presentation/store_screen.dart';
+import '../../features/plays/presentation/level_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/treasure_road/presentation/treasure_road_screen.dart';
+import '../../features/treasures/presentation/museum_screen.dart';
 import 'app_routes.dart';
 import 'main_shell.dart';
 
@@ -52,6 +55,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     path: 'road',
                     parentNavigatorKey: root,
                     builder: (_, _) => const TreasureRoadScreen(),
+                  ),
+                  GoRoute(
+                    path: 'museum',
+                    parentNavigatorKey: root,
+                    builder: (_, _) => const MuseumScreen(),
                   ),
                   GoRoute(
                     path: 'games',
@@ -93,14 +101,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         parentNavigatorKey: root,
                         builder: (_, _) => const ShadowMatchScreen(),
                       ),
+                      GoRoute(
+                        path: 'puzzle',
+                        parentNavigatorKey: root,
+                        builder: (_, _) =>
+                            const MiniPlayScreen(game: MiniGame.puzzle),
+                      ),
+                      GoRoute(
+                        path: 'tiles',
+                        parentNavigatorKey: root,
+                        builder: (_, _) =>
+                            const MiniPlayScreen(game: MiniGame.tiles),
+                      ),
                     ],
                   ),
                   GoRoute(
                     path: 'play/:levelId',
                     parentNavigatorKey: root,
-                    builder: (_, state) => GameplayScreen(
-                      levelId: state.pathParameters['levelId']!,
-                    ),
+                    builder: (_, state) {
+                      final id = state.pathParameters['levelId']!;
+                      // One level leads to the next: each a fresh screen.
+                      return LevelScreen(key: ValueKey(id), levelId: id);
+                    },
                   ),
                 ],
               ),
@@ -141,7 +163,7 @@ class _RouteNotFoundScreen extends StatelessWidget {
             const SizedBox(height: 16),
             FilledButton(
               onPressed: () => context.go(AppRoutes.home),
-              child: const Text('Ana Menü'),
+              child: const Text('Haritaya Dön'),
             ),
           ],
         ),

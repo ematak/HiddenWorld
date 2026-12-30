@@ -1,0 +1,62 @@
+T01B FULL
+
+Edit the T01B EMPTY picture you just drew, never a new drawing: the
+building, the camera, the light and every leaf and stone stay exactly as
+they are, pixel for pixel. Hide these 25 objects in it.
+
+THE MOST IMPORTANT RULE: they are CAMOUFLAGED. Each object has nearly the
+same color and the same brightness as what is right around it, and leaves,
+ivy, canvas, chips or shade cover a part of it. No object lies open on top
+of a clean surface. A player who looks at the whole picture sees only the
+pavilion and no object at all; only when searching place by place does the
+player find them.
+
+Rows go from 1 (highest) to 5 (front edge), places from 1 (left) to 5
+(right). Each object is in its own place:
+1. bird's nest - row 1, place 1, capital of the left column: brown twigs, half behind the carved stone leaves
+2. green grapes - row 2, place 1, ivy on the front left column: one bunch hanging among the ivy, the same green, a third covered
+3. stone lion figurine - row 2, place 2, left parapet: of the same white marble, small, in the shade of a column
+4. white porcelain cup - row 2, place 4, right parapet: plain white against white marble, half behind ivy
+5. green felt hat - row 2, place 5, ivy on the front right column: caught in the ivy, the same dark green, half covered
+6. ivory folding fan - row 3, place 1, marble bench at the left: half open, leaning against the marble, leaves in front of it
+7. white rabbit - row 3, place 5, under the marble bench at the right: sitting still in the shade, the grey-white of the marble
+8. wooden mandolin - row 4, place 1, foot of the left column: brown, lying half under the drift of brown leaves
+9. brown leather shoe - row 4, place 2, left step of the platform: one single shoe, half filled and covered with dry leaves
+10. wooden spoon - row 4, place 4, right step: standing in the box among the wooden brush handles, the only spoon
+11. clay bird whistle - row 4, place 5, foot of the right column: shaped like a small bird, between the clay pots, the same clay color
+12. teddy bear - row 5, place 1, wooden crate: beige like the canvas, sunk into its folds up to the chest
+13. white envelope - row 5, place 4, stack of marble slabs: closed, without writing, stuck between two slabs, half of it visible
+14. green watering can - row 5, place 5, right front corner: dull green metal, in shade behind ivy, a third covered
+15. grey squirrel - row 1, place 5, capital of the right column: sitting against the grey-white carved stone
+16. small bronze bell - row 1, place 3, under the middle arch: hanging close under the stone, in shade, dark bronze
+17. green lizard - row 1, place 4, green mosaic band beside the right arch: flat on the wall along the band, the same green
+18. bronze tortoise - row 2, place 3, bronze cover of the tank: sitting on its lower rim, the same green patina
+19. white seashell - row 3, place 2, left side of the tank: on the molding, among the carved marble ornaments
+20. brass padlock - row 3, place 3, front of the tank: hanging on the brass tap, the same brass
+21. white candle - row 3, place 4, right corner of the tank: unlit, standing against the marble molding like a small column
+22. golden butterfly - row 1, place 2, gold mosaic beside the left arch: wings open and flat, the same gold
+23. domino - row 4, place 3, front of the platform: one white piece with black dots, lying among the loose white mosaic tiles
+24. gold ring - row 5, place 2, tray of loose tiles: half under the gold mosaic tiles
+25. acorn - row 5, place 3, mosaic floor: under the edge of a dry brown leaf
+
+SIZE
+Numbers 1-15 about 1/12 of the picture's width, 16-21 about 1/15, 22-25
+about 1/24. Those high up or far back keep these sizes too, so they can be
+seen on a phone.
+
+RULES
+- All 25 are there, each EXACTLY ONCE, one per place, never two side by
+  side; at least 1/8 of the picture's width between any two. Nothing else
+  in the picture is of the same kind.
+- Not invisible: about half to two thirds of each object can be seen, and
+  its shape can be recognized when one looks right at it.
+- No bright or pure colors on any object, no glow, no outline, no spotlight,
+  no clear space around an object.
+- They lie in the scene's light, with real shadows, partly in shade.
+- No people, no other animals, no writing.
+
+Tall vertical 9:16, highest resolution, realistic like a photograph, sharp
+everywhere. Before you finish, look at the picture as a whole: any object
+that catches the eye at once is wrong; dull its color, put it in shade or
+let more leaves, ivy or canvas cover it. Then go through the 25 lines and
+count each object: exactly one, and none is missing.
