@@ -66,6 +66,7 @@ Level mirroredLevel(Level level) {
 class AssetLevelRepository implements LevelRepository {
   AssetLevelRepository({
     required this._bundle,
+    this._cities = const [],
     this.catalogAsset = defaultCatalogAsset,
     this._validator = const LevelValidator(),
   });
@@ -73,6 +74,9 @@ class AssetLevelRepository implements LevelRepository {
   static const String defaultCatalogAsset = 'assets/levels/catalog.json';
 
   final AssetBundle _bundle;
+
+  /// The levels of the downloaded cities.
+  final List<WorldEntry> _cities;
   final LevelValidator _validator;
   final String catalogAsset;
 
@@ -88,11 +92,26 @@ class AssetLevelRepository implements LevelRepository {
     try {
       final catalog = await _decode(catalogAsset, LevelCatalog.fromJson);
       _throwIfInvalid(catalogAsset, _validator.validateCatalog(catalog));
-      return catalog;
+      return _withCities(catalog);
     } catch (_) {
       _catalog = null;
       rethrow;
     }
+  }
+
+  /// A city that does not fit is left out: the game goes on without it.
+  LevelCatalog _withCities(LevelCatalog game) {
+    var catalog = game;
+    for (final city in _cities) {
+      final longer = LevelCatalog(worlds: [...catalog.worlds, city]);
+      final issues = _validator.validateCatalog(longer);
+      if (issues.isEmpty) {
+        catalog = longer;
+      } else {
+        debugPrint('City "${city.id}" left out: $issues');
+      }
+    }
+    return catalog;
   }
 
   @override

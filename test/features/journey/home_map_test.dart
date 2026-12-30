@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hidden_world/features/city_packs/application/city_pack_providers.dart';
+import 'package:hidden_world/features/city_packs/domain/pack_offer.dart';
 import 'package:hidden_world/features/economy/domain/ledger_reason.dart';
 import 'package:hidden_world/features/home/presentation/home_screen.dart';
 import 'package:hidden_world/features/journey/application/journey_providers.dart';
@@ -52,6 +54,42 @@ class _Levels implements LevelRepository {
   );
 }
 
+/// The next city as it stands, without a phone or the internet.
+class _Cities extends CityPacksNotifier {
+  _Cities(this.step, {this.ask = false});
+
+  final PackStep step;
+  bool ask;
+  int downloads = 0;
+
+  @override
+  CityPacks build() => CityPacks(
+    installed: const [],
+    step: step,
+    received: 1024 * 1024,
+    offer: PackOffer(
+      id: 'efes',
+      title: 'Efes',
+      version: 1,
+      url: Uri.parse('https://a.b/c'),
+      bytes: 4 * 1024 * 1024,
+      sha256: '',
+    ),
+  );
+
+  @override
+  bool get shouldAsk => ask;
+
+  @override
+  Future<void> setAsked() async => ask = false;
+
+  @override
+  Future<void> download() async {
+    downloads++;
+    state = state.to(PackStep.downloading);
+  }
+}
+
 void main() {
   Landmark landmark(String title, List<String> levels) => Landmark(
     title: title,
@@ -74,16 +112,50 @@ void main() {
     expect(of(['a', 'c']), LandmarkState.visited);
   });
 
+  test('a city after the one being played is locked', () {
+    const map = CityMap(picture: 'p', depth: 'd');
+    final journey = Journey([
+      JourneyPlace(
+        title: 'X',
+        map: map,
+        landmarks: [
+          landmark('A', ['a']),
+        ],
+      ),
+      JourneyPlace(
+        title: 'Y',
+        map: map,
+        landmarks: [
+          landmark('B', ['b']),
+        ],
+      ),
+      const JourneyPlace(title: 'Z'),
+    ]);
+    expect(journey.statesFor({}), [
+      LandmarkState.next,
+      LandmarkState.locked,
+      LandmarkState.coming,
+    ]);
+    expect(journey.statesFor({'a'}), [
+      LandmarkState.done,
+      LandmarkState.next,
+      LandmarkState.coming,
+    ]);
+  });
+
   Future<FakeProgressRepository> pump(
     WidgetTester tester, {
     bool still = true,
     bool welcomed = true,
     FakeSettingsRepository? settings,
     List<Landmark>? landmarks,
+    _Cities? cities,
+    List<String> finished = const ['a'],
   }) async {
     final progress = FakeProgressRepository(
       progress: {
-        'a': LevelProgress(levelId: 'a', bestStars: 2, completions: 1),
+        for (final id in finished)
+          id: LevelProgress(levelId: id, bestStars: 2, completions: 1),
       },
     )..gifts.add('${LedgerReason.welcomeBonus}/welcome');
     tester.platformDispatcher.accessibilityFeaturesTestValue =
@@ -96,6 +168,8 @@ void main() {
       ProviderScope(
         overrides: [
           levelRepositoryProvider.overrideWithValue(_Levels()),
+          freeNetworkProvider.overrideWithValue(() async => false),
+          if (cities != null) cityPacksProvider.overrideWith(() => cities),
           progressRepositoryProvider.overrideWithValue(progress),
           treasureRoadRepositoryProvider.overrideWithValue(
             FakeTreasureRoadRepository(),
@@ -185,6 +259,46 @@ void main() {
     expect(find.text('Yıl B'), findsNothing);
     expect(find.text('Yıl C'), findsOneWidget);
     expect(find.text('C'), findsNothing);
+  });
+
+  testWidgets('near the end the next city is offered once', (tester) async {
+    final cities = _Cities(PackStep.offered, ask: true);
+    await pump(tester, cities: cities);
+    expect(find.text('Yeni şehir: Efes'), findsOneWidget);
+    expect(find.textContaining('4 MB'), findsOneWidget);
+    expect(find.textContaining('mobil veri'), findsOneWidget);
+    await tester.tap(find.text('Sonra'));
+    await tester.pumpAndSettle();
+    expect(find.text('Yeni şehir: Efes'), findsNothing);
+    expect(cities.downloads, 0);
+  });
+
+  testWidgets('after the last level the next city can be downloaded', (
+    tester,
+  ) async {
+    final cities = _Cities(PackStep.offered);
+    await pump(tester, cities: cities, finished: ['a', 'b', 'c']);
+    expect(find.text('Efes: İndir · 4 MB'), findsOneWidget);
+    await tester.tap(find.text('Şehri İndir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('İndir'));
+    await tester.pumpAndSettle();
+    expect(cities.downloads, 1);
+    expect(find.text('Efes: İniyor %25'), findsOneWidget);
+    expect(find.text('Oyunlar'), findsOneWidget);
+  });
+
+  testWidgets('the country shows how far the next city is', (tester) async {
+    final cities = _Cities(PackStep.failed);
+    await pump(tester, cities: cities);
+    await tester.tap(find.text('Ülke'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Devam et · %25'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('kaldığı yerden'), findsOneWidget);
+    await tester.tap(find.text('Yeniden Dene'));
+    await tester.pumpAndSettle();
+    expect(find.text('İniyor %25'), findsOneWidget);
   });
 
   testWidgets('a done place tells its story again', (tester) async {

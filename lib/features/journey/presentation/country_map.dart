@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/game_ui.dart';
+import '../../city_packs/application/city_pack_providers.dart';
+import '../../city_packs/presentation/ask_for_city.dart';
 import '../application/journey_providers.dart';
 import '../domain/journey.dart';
 import 'map_plate.dart';
@@ -31,10 +35,17 @@ class CountryMapView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final art = ref.watch(mapArtProvider(journey.map!)).value;
     if (art == null) return const SizedBox.shrink();
+    // The next city can be downloaded, or is on its way.
+    final packs = ref.watch(cityPacksProvider);
+    bool offered(JourneyPlace city) =>
+        city.map == null &&
+        packs.step != PackStep.none &&
+        packs.offer?.title == city.title;
+    final states = journey.statesFor(finished);
     final cities = [
-      for (final city in journey.places)
+      for (final (i, city) in journey.places.indexed)
         if (city.sign case final sign?)
-          (city: city, sign: sign, state: city.stateFor(finished)),
+          (city: city, sign: sign, state: states[i]),
     ];
     return ReliefMap(
       art: art,
@@ -57,19 +68,30 @@ class CountryMapView extends ConsumerWidget {
             child: MapPlate(
               state: state,
               title: city.title,
-              label: state == LandmarkState.coming
+              label: offered(city)
+                  ? '${city.title}, ${cityLine(packs)}'
+                  : state == LandmarkState.coming
                   ? '${city.title}, yakında'
                   : '${city.title} haritasını aç',
               detail: Text(
-                state == LandmarkState.coming
+                offered(city)
+                    ? cityLine(packs)
+                    : state == LandmarkState.coming
                     ? 'Yakında'
                     : '${city.doneCount(finished)} / '
                           '${city.landmarks.length} yer',
                 style: gameLettering(12, color: GameArt.gold),
               ),
-              onTap: () => state == LandmarkState.coming
-                  ? sayOnMap(context, '${city.title} yakında açılacak.')
-                  : onCity(city),
+              onTap: () {
+                if (state != LandmarkState.coming) return onCity(city);
+                if (!offered(city)) {
+                  return sayOnMap(context, '${city.title} yakında açılacak.');
+                }
+                if (packs.step case PackStep.downloading || PackStep.ready) {
+                  return sayOnMap(context, '${city.title}: ${cityLine(packs)}');
+                }
+                unawaited(askForCity(context, ref));
+              },
             ),
           ),
       ],

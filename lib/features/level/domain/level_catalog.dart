@@ -53,6 +53,10 @@ abstract class LevelCatalog with _$LevelCatalog {
     return null;
   }
 
+  /// How many levels are not in [completed].
+  int leftAfter(Set<String> completed) =>
+      _all.where((entry) => !completed.contains(entry.level.id)).length;
+
   /// Place of [levelId] in the whole game, from 1; null if unknown.
   int? numberOf(String levelId) {
     final index = _all.indexWhere((entry) => entry.level.id == levelId);

@@ -4,8 +4,12 @@
          a reminder a few minutes late is fine. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- The list of cities to download, and the cities. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Kayıp Eser"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:label="${appLabel}"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

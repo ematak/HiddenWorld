@@ -49,6 +49,13 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         manifestPlaceholders["admobAppId"] = admobAppId
+        manifestPlaceholders["appLabel"] = "Kayıp Eser"
+        // A trial build is an app of its own, beside the one from the store:
+        // built with `--android-project-arg=trialApp=true`.
+        if (project.hasProperty("trialApp")) {
+            applicationIdSuffix = ".deneme"
+            manifestPlaceholders["appLabel"] = "Kayıp Eser Deneme"
+        }
     }
 
     signingConfigs {

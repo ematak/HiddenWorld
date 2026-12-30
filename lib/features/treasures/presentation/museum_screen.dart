@@ -29,7 +29,7 @@ class MuseumScreen extends ConsumerWidget {
         data: (treasures) => Column(
           children: [
             _Header(
-              complete: treasures.completeAmong(finished).length,
+              complete: treasures.countComplete(finished),
               count: treasures.all.length,
             ),
             Expanded(
@@ -93,61 +93,67 @@ class _Hall extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final slices = treasures.completeAmong(finished);
-    final whole = slices.length == treasures.all.length;
     return CustomScrollView(
       slivers: [
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
-            child: Column(
-              children: [
-                BrokenPicture(
-                  picture: treasures.medallion.picture,
-                  count: treasures.all.length,
-                  found: slices,
-                  size: 170,
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  treasures.medallion.title,
-                  style: gameLettering(22, color: GameArt.gold),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  whole
-                      ? treasures.medallion.ending
-                      : 'Her eserin arkasında madalyonun bir dilimi saklı.',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white, fontSize: 15),
-                ),
-              ],
-            ),
-          ),
-        ),
+        for (final story in treasures.stories) ..._story(context, story),
         SliverPadding(
-          padding: EdgeInsets.fromLTRB(
-            14,
-            0,
-            14,
-            20 + MediaQuery.paddingOf(context).bottom,
-          ),
-          sliver: SliverGrid.builder(
-            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 220,
-              mainAxisExtent: 232,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-            ),
-            itemCount: treasures.all.length,
-            itemBuilder: (context, i) => _Frame(
-              treasure: treasures.all[i],
-              pieces: treasures.all[i].piecesAmong(finished),
-            ),
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.paddingOf(context).bottom,
           ),
         ),
       ],
     );
+  }
+
+  List<Widget> _story(BuildContext context, TreasureStory story) {
+    final slices = story.completeAmong(finished);
+    final whole = slices.length == story.all.length;
+    return [
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+          child: Column(
+            children: [
+              BrokenPicture(
+                picture: story.medallion.picture,
+                count: story.all.length,
+                found: slices,
+                size: 170,
+              ),
+              const SizedBox(height: 10),
+              Text(
+                story.medallion.title,
+                style: gameLettering(22, color: GameArt.gold),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                whole
+                    ? story.medallion.ending
+                    : 'Her eserin arkasında madalyonun bir dilimi saklı.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 15),
+              ),
+            ],
+          ),
+        ),
+      ),
+      SliverPadding(
+        padding: const EdgeInsets.fromLTRB(14, 0, 14, 20),
+        sliver: SliverGrid.builder(
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 220,
+            mainAxisExtent: 232,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+          ),
+          itemCount: story.all.length,
+          itemBuilder: (context, i) => _Frame(
+            treasure: story.all[i],
+            pieces: story.all[i].piecesAmong(finished),
+          ),
+        ),
+      ),
+    ];
   }
 }
 

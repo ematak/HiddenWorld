@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
 import '../../../core/providers/clock_provider.dart';
+import '../../city_packs/application/city_pack_providers.dart';
 import '../../economy/domain/gifts.dart';
 import '../../economy/domain/ledger_reason.dart';
 import '../../journey/application/journey_providers.dart';
@@ -238,6 +239,16 @@ mixin LevelFlow<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     final journey = ref.watch(journeyProvider).value;
     final map = journey?.homeFor(level.id)?.map;
     if (journey?.coming == null || map == null) return null;
+    final packs = ref.watch(cityPacksProvider);
+    if (packs.step != PackStep.none) {
+      return (
+        era: packs.offer!.title,
+        teaser: packs.step == PackStep.ready
+            ? 'Yeni şehir hazır! Haritaya dön, yolculuk sürüyor.'
+            : 'Yeni bir şehir seni bekliyor! Haritadan indir, yolculuk sürsün.',
+        scene: map.picture,
+      );
+    }
     return (era: 'Yakında', teaser: journey!.coming!, scene: map.picture);
   }
 }

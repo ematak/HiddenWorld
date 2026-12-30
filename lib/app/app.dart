@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/audio/presentation/audio_host.dart';
+import '../features/city_packs/application/city_pack_providers.dart';
 import '../features/monetization/application/monetization_providers.dart';
 import '../features/notifications/presentation/reminder_host.dart';
 import 'design_scale.dart';
@@ -17,14 +18,18 @@ class HiddenWorldApp extends ConsumerWidget {
     // Delivers store purchases from the start, also ones paid while the
     // game was closed.
     ref.watch(purchaseFulfillmentProvider);
-    return MaterialApp.router(
-      title: 'Kayıp Eser',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark(),
-      routerConfig: ref.watch(appRouterProvider),
-      // Scaled to the screen around everything, dialogs included.
-      builder: (context, child) => DesignScale(
-        child: ReminderHost(child: AudioHost(child: child!)),
+    // Every picture is looked for in the downloaded cities too.
+    return DefaultAssetBundle(
+      bundle: ref.watch(contentBundleProvider),
+      child: MaterialApp.router(
+        title: 'Kayıp Eser',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.dark(),
+        routerConfig: ref.watch(appRouterProvider),
+        // Scaled to the screen around everything, dialogs included.
+        builder: (context, child) => DesignScale(
+          child: ReminderHost(child: AudioHost(child: child!)),
+        ),
       ),
     );
   }

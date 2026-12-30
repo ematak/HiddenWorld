@@ -172,7 +172,10 @@ void main() {
     await shot(tester, 'treasure_whole');
     await tester.tap(find.text('Devam'));
     await settle(tester);
-    expect(find.text(treasures.medallion.ending), findsOneWidget);
+    expect(
+      find.text(treasures.stories.single.medallion.ending),
+      findsOneWidget,
+    );
     await shot(tester, 'medallion');
   });
 

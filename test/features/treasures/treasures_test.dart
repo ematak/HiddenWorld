@@ -14,10 +14,9 @@ Map<String, dynamic> _json(String path) =>
 
 void main() {
   final journey = Journey.fromJson(_json('assets/levels/journey.json'));
-  final treasures = Treasures.fromJson(
+  final treasures = Treasures.fromJson([
     _json('assets/levels/treasures.json'),
-    journey,
-  );
+  ], journey);
 
   test('every place has a treasure with a piece and a clue per level', () {
     expect(treasures.all, hasLength(journey.home!.landmarks.length));
@@ -29,7 +28,10 @@ void main() {
       expect(treasure.clues, hasLength(treasure.levels.length));
       expect(File(treasure.picture).existsSync(), isTrue);
     }
-    expect(File(treasures.medallion.picture).existsSync(), isTrue);
+    expect(
+      File(treasures.stories.single.medallion.picture).existsSync(),
+      isTrue,
+    );
     expect(File(GoldenButterfly.picture).existsSync(), isTrue);
   });
 

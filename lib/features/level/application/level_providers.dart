@@ -1,14 +1,17 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/retry_policies.dart';
+import '../../city_packs/application/city_pack_providers.dart';
 import '../data/level_repository.dart';
 import '../domain/level.dart';
 import '../domain/level_catalog.dart';
 
 /// Override this in tests to supply fake content.
 final levelRepositoryProvider = Provider<LevelRepository>(
-  (ref) => AssetLevelRepository(bundle: rootBundle),
+  (ref) => AssetLevelRepository(
+    bundle: ref.watch(contentBundleProvider),
+    cities: [for (final city in ref.watch(cityContentsProvider)) city.world],
+  ),
 );
 
 /// The world/level index; loaded once at startup by the splash screen.
