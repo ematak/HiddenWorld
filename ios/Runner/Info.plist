@@ -64,7 +64,7 @@
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 	</array>
-	<!-- Asked by the consent form before ads may use the device id. -->
+	<!-- Shown by AppDelegate before ads may use the device id. -->
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Sana daha uygun reklamlar gösterebilmek için izin istiyoruz. İzin vermesen de oyunu oynayabilirsin.</string>
 	<!-- Lets ad networks credit installs without tracking (Google first). -->
