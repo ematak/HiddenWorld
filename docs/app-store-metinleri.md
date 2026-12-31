@@ -42,18 +42,17 @@ Günün Bulmacası her gün tür değiştirir. Yanında her gün değişen 3 kü
 TAKILDIN MI?
 Büyüteç ipucu sana yolu gösterir. Biten bölümleri istediğin zaman yeniden oyna.
 
-İnternetsiz de oynanır. Yeni yerler yolda: sırada Efes ve Kapadokya var.
+İnternetsiz de oynanır. İstanbul'dan sonra yol Efes'e uzanır: 5 yer, 30 bölüm daha. Sırada Kapadokya var.
 
 ## Bu sürümdeki yenilikler (What's New)
 
-Gizli Dünya artık Kayıp Eser!
-• Oyun gerçek tarihi yerlere taşındı: 11 yer, 66 yepyeni bölüm
-• Her yerin çalınmış bir eseri var: parçaları topla, müzeni kur
-• Yeni oyunlar: Farkı Bul, Yapboz, Tarihi Mahjong
-• Üç boyutlu gibi görünen yeni İstanbul haritası
-• Her bölümde kısa tarih bilgileri
-• Her gün değişen günlük oyunlar
-Altınların ve satın aldıkların seninle; harita en baştan açılıyor.
+Kayıp Eser'in izi Efes'e uzanıyor!
+• Yeni şehir Efes: 5 yer, 30 yeni bölüm, bulunacak 5 yeni eser
+• Efes, İstanbul'un sonuna yaklaşınca oyunun içinden iner; inince internetsiz oynanır
+• Aynı nesne artık iki ayrı bölümde aranmıyor
+• Oyun yaklaşık beşte bir küçüldü
+• Küçük düzeltmeler
+İlerlemen, altınların ve satın aldıkların seninle.
 
 ## Anahtar Kelimeler (Keywords, ≤100, virgülle, boşluksuz)
 
@@ -66,7 +65,7 @@ gizli,saklı,istanbul,tarih,yapboz,mahjong,fark bulma,ayasofya,topkapı,dedektif
 - **Destek URL'si (Support URL):** https://github.com/ematak/HiddenWorld/blob/main/docs/gizlilik-politikasi.md
   (iletişim adresi bu sayfada var; ayrı bir destek sayfası açılınca değiştir)
 - **Pazarlama URL'si:** boş bırak
-- **Sürüm:** seçilen yapıyla aynı (2.0.0)
+- **Sürüm:** seçilen yapıyla aynı (2.1.0)
 - **Telif hakkı (Copyright):** 2026 AFA Soft
 - **Yapı (Build):** TestFlight'taki son yapı
 - **Game Center:** kapalı

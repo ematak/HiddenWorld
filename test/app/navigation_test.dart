@@ -484,8 +484,8 @@ void main() {
     await tester.pumpAndSettle();
     // The page's title; the bar under it names the store too.
     expect(find.widgetWithText(ArtRibbon, 'Mağaza'), findsOneWidget);
-    // No store in tests: it says so instead of showing empty shelves.
-    expect(find.text('Satın alma şu an kullanılamıyor'), findsOneWidget);
+    // No store in tests: on Android it shows no empty shelves.
+    expect(find.text('Satın alma şu an kullanılamıyor'), findsNothing);
 
     await _back(tester);
     expect(_play, findsOneWidget);

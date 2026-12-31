@@ -75,6 +75,11 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
   Widget build(BuildContext context) {
     final offers = ref.watch(storeOffersProvider);
     final adsRemoved = ref.watch(adsRemovedProvider);
+    // Google Play sells nothing until its merchant account and products are
+    // set up: there only what can be bought is shown, not a broken shop.
+    final sells =
+        Theme.of(context).platform != TargetPlatform.android ||
+        (offers.value?.isNotEmpty ?? false);
 
     return Scaffold(
       body: MenuBackground(
@@ -116,51 +121,58 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                                 Gift.adGoldPerDay,
                             onWatch: _watchAd,
                           ),
-                          const SizedBox(height: 12),
-                          ArtPanel(
-                            padding: const EdgeInsets.fromLTRB(30, 36, 30, 36),
-                            child: offers.when(
-                              loading: () => const Padding(
-                                padding: EdgeInsets.all(24),
-                                child: Center(
-                                  child: CircularProgressIndicator(),
-                                ),
+                          if (sells) const SizedBox(height: 12),
+                          if (sells)
+                            ArtPanel(
+                              padding: const EdgeInsets.fromLTRB(
+                                30,
+                                36,
+                                30,
+                                36,
                               ),
-                              error: (_, _) => const _Unavailable(),
-                              data: (offers) => offers.isEmpty
-                                  ? const _Unavailable()
-                                  : Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        for (final offer in offers)
-                                          _OfferRow(
-                                            offer: offer,
-                                            owned:
-                                                offer.product ==
-                                                    StoreProduct.removeAds &&
-                                                adsRemoved,
-                                            onBuy: () => _buy(offer.product),
-                                          ),
-                                      ],
-                                    ),
+                              child: offers.when(
+                                loading: () => const Padding(
+                                  padding: EdgeInsets.all(24),
+                                  child: Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                ),
+                                error: (_, _) => const _Unavailable(),
+                                data: (offers) => offers.isEmpty
+                                    ? const _Unavailable()
+                                    : Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          for (final offer in offers)
+                                            _OfferRow(
+                                              offer: offer,
+                                              owned:
+                                                  offer.product ==
+                                                      StoreProduct.removeAds &&
+                                                  adsRemoved,
+                                              onBuy: () => _buy(offer.product),
+                                            ),
+                                        ],
+                                      ),
+                              ),
                             ),
-                          ),
                         ],
                       ),
                     ),
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
-                child: ArtButton(
-                  label: 'Satın alımları geri yükle',
-                  color: ArtButtonColor.blue,
-                  height: 50,
-                  minWidth: 260,
-                  onPressed: _restore,
+              if (sells)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+                  child: ArtButton(
+                    label: 'Satın alımları geri yükle',
+                    color: ArtButtonColor.blue,
+                    height: 50,
+                    minWidth: 260,
+                    onPressed: _restore,
+                  ),
                 ),
-              ),
             ],
           ),
         ),

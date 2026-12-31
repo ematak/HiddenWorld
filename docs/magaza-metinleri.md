@@ -52,7 +52,7 @@ Büyüteç ipucu sana yolu gösterir. Biten bölümleri istediğin zaman yeniden
 
 ★ İNTERNETSİZ DE OYNANIR
 
-Yeni yerler yolda: sırada Efes ve Kapadokya var.
+İstanbul'dan sonra yol Efes'e uzanır: 5 yer, 30 bölüm daha. Sırada Kapadokya var.
 
 Tarihi, bulmacayı ve gizli nesne oyunlarını sevenler için!
 
@@ -86,20 +86,19 @@ jigsaws and a mahjong of old things
 
 The game and its stories are in Turkish.
 
-More places are on the way: Ephesus and Cappadocia are next.
+After Istanbul the trail leads to Ephesus: 5 more places, 30 more levels. Cappadocia is next.
 
 ---
 
-## Yenilikler (2.0.0, ≤500)
+## Yenilikler (2.1.0, ≤500)
 
-Gizli Dünya artık Kayıp Eser!
-• Oyun gerçek tarihi yerlere taşındı: 11 yer, 66 yepyeni bölüm
-• Her yerin çalınmış bir eseri var: parçaları topla, müzeni kur
-• Yeni oyunlar: Farkı Bul, Yapboz, Tarihi Mahjong
-• Üç boyutlu gibi görünen yeni İstanbul haritası
-• Her bölümde kısa tarih bilgileri
-• Her gün değişen günlük oyunlar
-Altınların ve satın aldıkların seninle; harita en baştan açılıyor.
+Kayıp Eser'in izi Efes'e uzanıyor!
+• Yeni şehir Efes: 5 yer, 30 yeni bölüm, bulunacak 5 yeni eser
+• Efes, İstanbul'un sonuna yaklaşınca oyunun içinden iner; inince internetsiz oynanır
+• Aynı nesne artık iki ayrı bölümde aranmıyor
+• Oyun yaklaşık beşte bir küçüldü
+• Küçük düzeltmeler
+İlerlemen ve altınların seninle.
 
 ---
 
