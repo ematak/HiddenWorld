@@ -3555,6 +3555,1188 @@
               "only_box": true
             }
           ]
+        },
+        {
+          "id": "e04a",
+          "title": "Yamaç Evler",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "intro": "Gölge haklıymış: burada duvarlar konuşur. Havuzun, sütunların ve saksıların arasına iyi bak.",
+          "outroTitle": "Yamaç Evler",
+          "outro": "Bu evlerin odalarında pencere yoktu! Işık, ortadaki bu açık avludan gelirdi.",
+          "close": 14,
+          "era": "MS 1-2. yüzyıl",
+          "builder": "Kentin zengin aileleri",
+          "teaser": "Zengin Efesliler penceresiz odaları nasıl aydınlatırdı?",
+          "more": "Bütün evlerde akan su vardı. Birçoğunun ayrıca kendi kuyusu ya da sarnıcı vardı.",
+          "keep_empty": true,
+          "objects": [
+            {
+              "id": "fountain_bowl",
+              "name": "Fıskiyeli havuz",
+              "at": [
+                310,
+                1625
+              ],
+              "box": [
+                262,
+                1572,
+                358,
+                1678
+              ],
+              "only_box": true
+            },
+            {
+              "id": "aloe_vera",
+              "name": "Aloe vera",
+              "at": [
+                1119,
+                1526
+              ],
+              "box": [
+                1082,
+                1478,
+                1156,
+                1574
+              ],
+              "only_box": true
+            },
+            {
+              "id": "cockatiel",
+              "name": "Sultan papağanı",
+              "at": [
+                1318,
+                653
+              ],
+              "box": [
+                1286,
+                610,
+                1350,
+                696
+              ],
+              "only_box": true
+            },
+            {
+              "id": "pansy",
+              "name": "Hercai menekşe",
+              "at": [
+                155,
+                2515
+              ],
+              "box": [
+                118,
+                2472,
+                192,
+                2558
+              ],
+              "only_box": true
+            },
+            {
+              "id": "marble_table",
+              "name": "Mermer masa",
+              "at": [
+                964,
+                1479
+              ],
+              "box": [
+                906,
+                1424,
+                1022,
+                1534
+              ],
+              "only_box": true
+            },
+            {
+              "id": "van_cat",
+              "name": "Van kedisi",
+              "at": [
+                171,
+                2013
+              ],
+              "box": [
+                94,
+                1940,
+                248,
+                2086
+              ],
+              "only_box": true
+            },
+            {
+              "id": "hydrangea",
+              "name": "Ortanca",
+              "at": [
+                73,
+                1826
+              ],
+              "box": [
+                26,
+                1782,
+                120,
+                1870
+              ],
+              "only_box": true
+            },
+            {
+              "id": "mint_pot",
+              "name": "Nane saksısı",
+              "at": [
+                1458,
+                1790
+              ],
+              "box": [
+                1422,
+                1734,
+                1494,
+                1846
+              ],
+              "only_box": true
+            },
+            {
+              "id": "koi_fish",
+              "name": "Koi balığı",
+              "at": [
+                690,
+                1674
+              ],
+              "box": [
+                650,
+                1642,
+                730,
+                1706
+              ],
+              "only_box": true
+            },
+            {
+              "id": "rose_arch",
+              "name": "Gül kemeri",
+              "at": [
+                539,
+                1385
+              ],
+              "box": [
+                448,
+                1254,
+                630,
+                1516
+              ],
+              "only_box": true
+            },
+            {
+              "id": "cat_bowl",
+              "name": "Kedi maması kabı",
+              "at": [
+                1119,
+                2040
+              ],
+              "box": [
+                1066,
+                2000,
+                1172,
+                2080
+              ],
+              "only_box": true
+            },
+            {
+              "id": "tricycle",
+              "name": "Üç tekerlekli bisiklet",
+              "at": [
+                407,
+                1532
+              ],
+              "box": [
+                354,
+                1480,
+                460,
+                1584
+              ],
+              "only_box": true
+            },
+            {
+              "id": "well_bucket",
+              "name": "Sarnıç kovası",
+              "at": [
+                1028,
+                1799
+              ],
+              "box": [
+                944,
+                1682,
+                1112,
+                1916
+              ],
+              "only_box": true
+            },
+            {
+              "id": "laurel_branch",
+              "name": "Defne dalı",
+              "at": [
+                1083,
+                1907
+              ],
+              "box": [
+                1006,
+                1856,
+                1160,
+                1958
+              ],
+              "only_box": true
+            },
+            {
+              "id": "lion_spout",
+              "name": "Mermer çeşme aslanı",
+              "at": [
+                968,
+                1316
+              ],
+              "box": [
+                936,
+                1282,
+                1000,
+                1350
+              ],
+              "only_box": true
+            },
+            {
+              "id": "dandelion",
+              "name": "Karahindiba",
+              "at": [
+                1445,
+                2363
+              ],
+              "box": [
+                1408,
+                2318,
+                1482,
+                2408
+              ],
+              "only_box": true
+            },
+            {
+              "id": "lemonade_jug",
+              "name": "Limonata sürahisi",
+              "at": [
+                1405,
+                1876
+              ],
+              "box": [
+                1352,
+                1828,
+                1458,
+                1924
+              ],
+              "only_box": true
+            },
+            {
+              "id": "garden_hose",
+              "name": "Bahçe hortumu",
+              "at": [
+                313,
+                1879
+              ],
+              "box": [
+                256,
+                1828,
+                370,
+                1930
+              ],
+              "only_box": true
+            },
+            {
+              "id": "hibiscus",
+              "name": "Hibiskus",
+              "at": [
+                447,
+                929
+              ],
+              "box": [
+                418,
+                898,
+                476,
+                960
+              ],
+              "only_box": true
+            },
+            {
+              "id": "snapdragon",
+              "name": "Aslanağzı",
+              "at": [
+                489,
+                1800
+              ],
+              "box": [
+                440,
+                1730,
+                538,
+                1870
+              ],
+              "only_box": true
+            },
+            {
+              "id": "door_bell",
+              "name": "Kapı zili",
+              "at": [
+                859,
+                847
+              ],
+              "box": [
+                834,
+                812,
+                884,
+                882
+              ],
+              "only_box": true
+            },
+            {
+              "id": "camellia",
+              "name": "Kamelya",
+              "at": [
+                1252,
+                2273
+              ],
+              "box": [
+                1212,
+                2226,
+                1292,
+                2320
+              ],
+              "only_box": true
+            },
+            {
+              "id": "stone_frog",
+              "name": "Taş kurbağa",
+              "at": [
+                583,
+                1703
+              ],
+              "box": [
+                540,
+                1666,
+                626,
+                1740
+              ],
+              "only_box": true
+            },
+            {
+              "id": "water_strider",
+              "name": "Su örümceği",
+              "at": [
+                887,
+                1663
+              ],
+              "box": [
+                832,
+                1622,
+                942,
+                1704
+              ],
+              "only_box": true
+            },
+            {
+              "id": "anemone",
+              "name": "Anemon",
+              "at": [
+                455,
+                2544
+              ],
+              "box": [
+                410,
+                2500,
+                500,
+                2588
+              ],
+              "only_box": true
+            }
+          ]
+        },
+        {
+          "id": "e04b",
+          "title": "Resimli Yemek Salonu",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "intro": "Sofra kurulmuş, konuklar birazdan gelir. Örtünün kıvrımlarına ve yastıkların arasına iyi bak.",
+          "outroTitle": "Resimli Yemek Salonu",
+          "outro": "Evler alttan ısıtılırdı! Döşemenin altında sıcak hava dolaşırdı; hamamlarda kullanılan yöntemin aynısı.",
+          "close": 14,
+          "era": "MS 2. yüzyıl",
+          "builder": "Gaius Flavius Furius Aptus'un ailesi",
+          "teaser": "Efes'in zengin evleri kışın nasıl ısınırdı?",
+          "more": "Evlerden birinin yemek salonu 178 metrekareydi. Bugünkü birçok evden daha büyük!",
+          "keep_empty": true,
+          "objects": [
+            {
+              "id": "dining_couch",
+              "name": "Yemek kanepesi",
+              "at": [
+                1063,
+                1633
+              ],
+              "box": [
+                1010,
+                1562,
+                1116,
+                1704
+              ],
+              "only_box": true
+            },
+            {
+              "id": "drumstick",
+              "name": "Tavuk budu",
+              "at": [
+                1301,
+                1638
+              ],
+              "box": [
+                1248,
+                1600,
+                1354,
+                1676
+              ],
+              "only_box": true
+            },
+            {
+              "id": "sesame_ring",
+              "name": "Halka çörek",
+              "at": [
+                398,
+                2394
+              ],
+              "box": [
+                326,
+                2310,
+                470,
+                2478
+              ],
+              "only_box": true
+            },
+            {
+              "id": "fruit_stand",
+              "name": "Meyve ayaklığı",
+              "at": [
+                945,
+                1634
+              ],
+              "box": [
+                890,
+                1578,
+                1000,
+                1690
+              ],
+              "only_box": true
+            },
+            {
+              "id": "cake_slice",
+              "name": "Pasta dilimi",
+              "at": [
+                685,
+                2141
+              ],
+              "box": [
+                638,
+                2096,
+                732,
+                2186
+              ],
+              "only_box": true
+            },
+            {
+              "id": "napkin_ring",
+              "name": "Peçete halkası",
+              "at": [
+                1197,
+                1739
+              ],
+              "box": [
+                1158,
+                1708,
+                1236,
+                1770
+              ],
+              "only_box": true
+            },
+            {
+              "id": "kunefe",
+              "name": "Künefe",
+              "at": [
+                1433,
+                1678
+              ],
+              "box": [
+                1356,
+                1650,
+                1510,
+                1706
+              ],
+              "only_box": true
+            },
+            {
+              "id": "glass_plate",
+              "name": "Cam tabak",
+              "at": [
+                197,
+                1612
+              ],
+              "box": [
+                160,
+                1568,
+                234,
+                1656
+              ],
+              "only_box": true
+            },
+            {
+              "id": "lattice_pie",
+              "name": "Turta",
+              "at": [
+                273,
+                1757
+              ],
+              "box": [
+                210,
+                1722,
+                336,
+                1792
+              ],
+              "only_box": true
+            },
+            {
+              "id": "asparagus",
+              "name": "Kuşkonmaz",
+              "at": [
+                438,
+                2008
+              ],
+              "box": [
+                336,
+                1952,
+                540,
+                2064
+              ],
+              "only_box": true
+            },
+            {
+              "id": "peony",
+              "name": "Şakayık",
+              "at": [
+                1461,
+                1893
+              ],
+              "box": [
+                1420,
+                1856,
+                1502,
+                1930
+              ],
+              "only_box": true
+            },
+            {
+              "id": "balalaika",
+              "name": "Balalayka",
+              "at": [
+                369,
+                1551
+              ],
+              "box": [
+                332,
+                1468,
+                406,
+                1634
+              ],
+              "only_box": true
+            },
+            {
+              "id": "lychee",
+              "name": "Liçi",
+              "at": [
+                182,
+                1811
+              ],
+              "box": [
+                142,
+                1774,
+                222,
+                1848
+              ],
+              "only_box": true
+            },
+            {
+              "id": "spa_cup",
+              "name": "Kaplıca bardağı",
+              "at": [
+                103,
+                484
+              ],
+              "box": [
+                58,
+                436,
+                148,
+                532
+              ],
+              "only_box": true
+            },
+            {
+              "id": "paper_straw",
+              "name": "Pipet",
+              "at": [
+                1060,
+                2551
+              ],
+              "box": [
+                962,
+                2488,
+                1158,
+                2614
+              ],
+              "only_box": true
+            },
+            {
+              "id": "nectarine",
+              "name": "Nektarin",
+              "at": [
+                886,
+                2279
+              ],
+              "box": [
+                844,
+                2248,
+                928,
+                2310
+              ],
+              "only_box": true
+            },
+            {
+              "id": "medlar",
+              "name": "Muşmula",
+              "at": [
+                408,
+                1897
+              ],
+              "box": [
+                378,
+                1864,
+                438,
+                1930
+              ],
+              "only_box": true
+            },
+            {
+              "id": "salt_bowl",
+              "name": "Tuz kâsesi",
+              "at": [
+                693,
+                2393
+              ],
+              "box": [
+                638,
+                2320,
+                748,
+                2466
+              ],
+              "only_box": true
+            },
+            {
+              "id": "toothpicks",
+              "name": "Kürdanlık",
+              "at": [
+                1314,
+                1822
+              ],
+              "box": [
+                1270,
+                1774,
+                1358,
+                1870
+              ],
+              "only_box": true
+            },
+            {
+              "id": "caramel_custard",
+              "name": "Krem karamel",
+              "at": [
+                375,
+                1678
+              ],
+              "box": [
+                332,
+                1650,
+                418,
+                1706
+              ],
+              "only_box": true
+            },
+            {
+              "id": "loquats",
+              "name": "Yenidünya",
+              "at": [
+                507,
+                1237
+              ],
+              "box": [
+                458,
+                1204,
+                556,
+                1270
+              ],
+              "only_box": true
+            },
+            {
+              "id": "mosaic_fish",
+              "name": "Mozaik balık",
+              "at": [
+                903,
+                1967
+              ],
+              "box": [
+                798,
+                1924,
+                1008,
+                2010
+              ],
+              "only_box": true
+            },
+            {
+              "id": "macaron",
+              "name": "Makaron",
+              "at": [
+                316,
+                2201
+              ],
+              "box": [
+                282,
+                2168,
+                350,
+                2234
+              ],
+              "only_box": true
+            },
+            {
+              "id": "basil",
+              "name": "Fesleğen",
+              "at": [
+                507,
+                1785
+              ],
+              "box": [
+                462,
+                1752,
+                552,
+                1818
+              ],
+              "only_box": true
+            },
+            {
+              "id": "lollipop",
+              "name": "Lolipop",
+              "at": [
+                51,
+                1955
+              ],
+              "box": [
+                0,
+                1920,
+                102,
+                1990
+              ],
+              "only_box": true
+            }
+          ]
+        },
+        {
+          "id": "e04c",
+          "title": "Ocaklı Mutfak",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "intro": "Fırın sıcak, un tezgâha saçılmış. Rafların, sepetlerin ve otların arasına iyi bak.",
+          "outroTitle": "Ocaklı Mutfak",
+          "outro": "Bu evlerin duvarlarında yaklaşık 30 fiyat listesi bulundu. Birine göre soğan 3 as, hamama giriş 12 as tutuyordu.",
+          "close": 14,
+          "era": "MS 1-3. yüzyıl",
+          "builder": "Evin aşçıları",
+          "teaser": "Efesliler alışveriş listesini nereye yazardı?",
+          "more": "As, Roma'nın küçük bakır parasıydı. Listelerde kimyona benzer bir baharat da var: yarım as.",
+          "keep_empty": true,
+          "objects": [
+            {
+              "id": "potato_masher",
+              "name": "Patates ezeceği",
+              "at": [
+                155,
+                699
+              ],
+              "box": [
+                118,
+                578,
+                192,
+                820
+              ],
+              "only_box": true
+            },
+            {
+              "id": "oven_door",
+              "name": "Taş fırın kapağı",
+              "at": [
+                733,
+                1589
+              ],
+              "box": [
+                668,
+                1510,
+                798,
+                1668
+              ],
+              "only_box": true
+            },
+            {
+              "id": "rolling_pin",
+              "name": "Oklava",
+              "at": [
+                650,
+                2274
+              ],
+              "box": [
+                502,
+                2188,
+                798,
+                2360
+              ],
+              "only_box": true
+            },
+            {
+              "id": "baguette",
+              "name": "Baget",
+              "at": [
+                1344,
+                1769
+              ],
+              "box": [
+                1288,
+                1708,
+                1400,
+                1830
+              ],
+              "only_box": true
+            },
+            {
+              "id": "turnip",
+              "name": "Şalgam",
+              "at": [
+                1419,
+                1915
+              ],
+              "box": [
+                1366,
+                1854,
+                1472,
+                1976
+              ],
+              "only_box": true
+            },
+            {
+              "id": "fennel",
+              "name": "Rezene",
+              "at": [
+                135,
+                1567
+              ],
+              "box": [
+                28,
+                1504,
+                242,
+                1630
+              ],
+              "only_box": true
+            },
+            {
+              "id": "olive_oil",
+              "name": "Zeytinyağı şişesi",
+              "at": [
+                1317,
+                1025
+              ],
+              "box": [
+                1282,
+                958,
+                1352,
+                1092
+              ],
+              "only_box": true
+            },
+            {
+              "id": "frying_pan",
+              "name": "Tava",
+              "at": [
+                251,
+                1206
+              ],
+              "box": [
+                214,
+                1122,
+                288,
+                1290
+              ],
+              "only_box": true
+            },
+            {
+              "id": "sausages",
+              "name": "Sosis dizisi",
+              "at": [
+                1106,
+                568
+              ],
+              "box": [
+                1068,
+                478,
+                1144,
+                658
+              ],
+              "only_box": true
+            },
+            {
+              "id": "popcorn",
+              "name": "Patlamış mısır",
+              "at": [
+                1083,
+                1536
+              ],
+              "box": [
+                1044,
+                1476,
+                1122,
+                1596
+              ],
+              "only_box": true
+            },
+            {
+              "id": "cake_mould",
+              "name": "Kek kalıbı",
+              "at": [
+                1275,
+                1341
+              ],
+              "box": [
+                1236,
+                1302,
+                1314,
+                1380
+              ],
+              "only_box": true
+            },
+            {
+              "id": "coffee_mug",
+              "name": "Kahve kupası",
+              "at": [
+                1377,
+                809
+              ],
+              "box": [
+                1332,
+                768,
+                1422,
+                850
+              ],
+              "only_box": true
+            },
+            {
+              "id": "grill_grate",
+              "name": "Izgara",
+              "at": [
+                283,
+                1837
+              ],
+              "box": [
+                208,
+                1786,
+                358,
+                1888
+              ],
+              "only_box": true
+            },
+            {
+              "id": "sandwich",
+              "name": "Sandviç",
+              "at": [
+                1193,
+                2256
+              ],
+              "box": [
+                1104,
+                2182,
+                1282,
+                2330
+              ],
+              "only_box": true
+            },
+            {
+              "id": "spoon_pot",
+              "name": "Kaşıklık",
+              "at": [
+                339,
+                1398
+              ],
+              "box": [
+                288,
+                1338,
+                390,
+                1458
+              ],
+              "only_box": true
+            },
+            {
+              "id": "green_beans",
+              "name": "Fasulye",
+              "at": [
+                558,
+                2106
+              ],
+              "box": [
+                484,
+                2058,
+                632,
+                2154
+              ],
+              "only_box": true
+            },
+            {
+              "id": "spring_onions",
+              "name": "Taze soğan",
+              "at": [
+                1143,
+                1626
+              ],
+              "box": [
+                1078,
+                1584,
+                1208,
+                1668
+              ],
+              "only_box": true
+            },
+            {
+              "id": "spinach",
+              "name": "Ispanak",
+              "at": [
+                441,
+                1038
+              ],
+              "box": [
+                400,
+                972,
+                482,
+                1104
+              ],
+              "only_box": true
+            },
+            {
+              "id": "pasta_nest",
+              "name": "Makarna",
+              "at": [
+                885,
+                2288
+              ],
+              "box": [
+                816,
+                2226,
+                954,
+                2350
+              ],
+              "only_box": true
+            },
+            {
+              "id": "ice_tray",
+              "name": "Buz kalıbı",
+              "at": [
+                1413,
+                1470
+              ],
+              "box": [
+                1338,
+                1440,
+                1488,
+                1500
+              ],
+              "only_box": true
+            },
+            {
+              "id": "match_box",
+              "name": "Kibrit kutusu",
+              "at": [
+                408,
+                1814
+              ],
+              "box": [
+                364,
+                1774,
+                452,
+                1854
+              ],
+              "only_box": true
+            },
+            {
+              "id": "lentil_jar",
+              "name": "Mercimek kavanozu",
+              "at": [
+                1438,
+                1335
+              ],
+              "box": [
+                1398,
+                1284,
+                1478,
+                1386
+              ],
+              "only_box": true
+            },
+            {
+              "id": "gerbil",
+              "name": "Çöl faresi",
+              "at": [
+                597,
+                1719
+              ],
+              "box": [
+                522,
+                1674,
+                672,
+                1764
+              ],
+              "only_box": true
+            },
+            {
+              "id": "parsley",
+              "name": "Maydanoz",
+              "at": [
+                192,
+                2406
+              ],
+              "box": [
+                120,
+                2348,
+                264,
+                2464
+              ],
+              "only_box": true
+            },
+            {
+              "id": "thyme",
+              "name": "Kekik",
+              "at": [
+                1187,
+                2088
+              ],
+              "box": [
+                1070,
+                2022,
+                1304,
+                2154
+              ],
+              "only_box": true
+            }
+          ]
         }
       ]
     }

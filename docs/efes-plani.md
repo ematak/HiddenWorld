@@ -1,6 +1,6 @@
 # Efes planı: 5 yer, 30 bölüm
 
-Durum: 31 Aralık 2026. 1. ve 2. yer bitti ve beğenildi; 3. yer (Celsus Kütüphanesi) hazır: 6 bölüm, deneme paketi 5, kullanıcı telefonda bakacak.
+Durum: 31 Aralık 2026. 1-4. yerler bitti ve beğenildi. Sırada 5. yer (Artemis Tapınağı).
 
 Efes Roma dönemindeki sağlam hâliyle çizilir, yıkıntı olarak değil. İnsan yoktur. Yazı, dinî sembol, domuz ve gerçek marka çizilmez; Artemis'in tapınma heykeli de gösterilmez. Şehir indirilen paketle gelir (`docs/sehir-paketleri.md`).
 
@@ -155,3 +155,17 @@ Kaynaklar: [Celsus Kütüphanesi](https://www.worldhistory.org/Celsus_Library/),
 
 - Yüklenen resmi düzenleyen Gemini ayrıntıyı bulanıklaştırıyor. Düzeltme, sohbetteki resmin kendi "Düzenle" düğmesiyle yapılmalı.
 - Her düzeltmeden sonra 25 nesne yeniden sayılmalı: istenmeden silinen nesne oluyor.
+- Gemini bir düzeltmede komşu nesneyi de silebiliyor (rezene, yenidünya, su yürüyeni): her düzeltmeden sonra 25 nesne yeniden sayılır.
+- Fark resmi: asıl dolu resim taban alınır, Gemini'nin değiştirdiği resimden yalnız on fark bölgesi taşınır (part2.py). Böylece listede olmayan fark kalmaz.
+- Fark olarak suyun altındaki soluk nesne ya da kepenk aralığı seçilmez, oyunun ölçüsüne göre küçük kalır.
+
+## 4. yer için doğrulanan bilgiler (31 Aralık 2026)
+
+- Evler çoğunlukla MS 1-2. yüzyıldan; 2. Yamaç Ev'de üç terasa yayılmış altı konut var. Odalar penceresizdi, ışık iç avludan gelirdi.
+- Bütün evlerde akan su, avluda çeşme vardı; yerden ısıtma hamamlardaki gibiydi.
+- 6. konutun mermer salonu 178 m²; duvarlarından 120.000 parça bulundu, yaklaşık %90'ı duruyor. Ev, Gaius Flavius Furius Aptus ailesinindi.
+- Duvarlarda kazınmış gladyatör ve hayvan çizimleri, şiirler ve yaklaşık 30 fiyat listesi var: soğan 3 as, hamam girişi 12 as.
+- MS 262 depremi ve yangını evlerin sonunu getirdi. Depremde duvara takılmayı bekleyen mermer levhalar bulundu.
+- Yazılmadı: evlerin 7. yüzyıla kadar kullanılması (kaynaklar uyuşmuyor), çatının yapım yılı.
+- Kaynaklar: https://turkisharchaeonews.net/object/terrace-houses-ephesus ve https://world-archaeology.com/features/ephesus-4
+- Yeniden doğrulandı: birçok evde kuyu ya da sarnıç; mermer salon Hadrianus'un ilk yıllarında süslendi (yaklaşık MS 119-121) ve yemek salonuydu; listede Karaman kimyonu yarım as; depremden sonra bölge onlarca yıl boş kaldı.

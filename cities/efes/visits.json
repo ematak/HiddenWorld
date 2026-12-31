@@ -213,6 +213,77 @@
       "outro": "Bu cepheyi belki cebinde taşımışsındır: 20 milyon liralık banknotun, sonra da 20 YTL'nin arkasındaydı.",
       "teaser": "Celsus Kütüphanesi bir zamanlar cüzdanlardaydı. Nasıl?",
       "more": "Depremde yıkılan cephe, 1970-1978 arasında yeniden ayağa kaldırıldı."
+    },
+    {
+      "of": "e04a",
+      "kind": "search"
+    },
+    {
+      "of": "e04a",
+      "kind": "puzzle",
+      "picture": "e04p",
+      "intro": "Mermer salon ışıl ışıl. Resim dağılmış: tavanı, sütunları ve mozaiği yerine koy.",
+      "outro": "Arkeologlar da burada yapboz yapıyor: bir salonun mermer kaplaması 120.000 parçaya ayrılmış hâlde bulundu.",
+      "teaser": "Arkeologların Efes'te gerçek bir yapbozu var. Kaç parça dersin?",
+      "more": "Parçaların yaklaşık yüzde doksanı duruyor. Salon, İmparator Hadrianus zamanında süslenmişti."
+    },
+    {
+      "of": "e04b",
+      "kind": "search"
+    },
+    {
+      "of": "e04b",
+      "kind": "tiles",
+      "tiles": [
+        "aloe_vera",
+        "cockatiel",
+        "pansy",
+        "van_cat",
+        "hydrangea",
+        "koi_fish",
+        "tricycle",
+        "well_bucket",
+        "lion_spout",
+        "lemonade_jug",
+        "garden_hose",
+        "hibiscus",
+        "door_bell",
+        "camellia",
+        "stone_frog",
+        "anemone",
+        "drumstick",
+        "sesame_ring",
+        "cake_slice",
+        "kunefe",
+        "lattice_pie",
+        "asparagus",
+        "balalaika",
+        "lychee",
+        "nectarine",
+        "caramel_custard",
+        "macaron",
+        "lollipop",
+        "baguette",
+        "turnip",
+        "cake_mould",
+        "gerbil"
+      ],
+      "intro": "Şölen bitti, sofra karıştı. Eşlerini bul, masayı topla.",
+      "outro": "Duvarlara gladyatörler, hayvanlar ve komik yüzler kazınmıştı. Karalama yapmak yeni bir şey değil!",
+      "teaser": "Yamaç Evler'in duvarlarına kimlerin resmi kazınmıştı?",
+      "more": "Aralarında şiirler ve sevgi sözleri de var."
+    },
+    {
+      "of": "e04c",
+      "kind": "search"
+    },
+    {
+      "of": "e04a",
+      "kind": "differences",
+      "intro": "Aynı avlu, iki ayrı an. Sütunlara, saksılara ve havuza iyi bak: on şey değişmiş.",
+      "outro": "MS 262'de büyük bir deprem ve yangın bu evlerin sonunu getirdi. Bölge onlarca yıl boş kaldı.",
+      "teaser": "Yamaç Evler'in görkemli günleri nasıl bitti?",
+      "more": "Deprem anında evde tadilat vardı: takılmayı bekleyen mermer levhalar duvara dayalı bulundu."
     }
   ]
 }

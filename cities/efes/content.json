@@ -332,6 +332,117 @@
           [0.058, 0.803, 0.171, 0.87]
         ]
       }
+    },
+    {
+      "id": "e04a",
+      "title": "Yamaç Evler",
+      "asset": "packs/efes/levels/efes/level_10.json"
+    },
+    {
+      "id": "e04a_puzzle",
+      "title": "Yamaç Evler",
+      "asset": "packs/efes/levels/efes/level_10.json",
+      "kind": "puzzle",
+      "story": {
+        "intro": "Mermer salon ışıl ışıl. Resim dağılmış: tavanı, sütunları ve mozaiği yerine koy.",
+        "outro": "Arkeologlar da burada yapboz yapıyor: bir salonun mermer kaplaması 120.000 parçaya ayrılmış hâlde bulundu.",
+        "outroTitle": "Yamaç Evler",
+        "era": "MS 1-2. yüzyıl",
+        "builder": "Kentin zengin aileleri",
+        "teaser": "Arkeologların Efes'te gerçek bir yapbozu var. Kaç parça dersin?",
+        "more": "Parçaların yaklaşık yüzde doksanı duruyor. Salon, İmparator Hadrianus zamanında süslenmişti."
+      },
+      "picture": "packs/efes/images/plays/e04p.webp"
+    },
+    {
+      "id": "e04b",
+      "title": "Resimli Yemek Salonu",
+      "asset": "packs/efes/levels/efes/level_11.json"
+    },
+    {
+      "id": "e04b_tiles",
+      "title": "Resimli Yemek Salonu",
+      "asset": "packs/efes/levels/efes/level_11.json",
+      "kind": "tiles",
+      "story": {
+        "intro": "Şölen bitti, sofra karıştı. Eşlerini bul, masayı topla.",
+        "outro": "Duvarlara gladyatörler, hayvanlar ve komik yüzler kazınmıştı. Karalama yapmak yeni bir şey değil!",
+        "outroTitle": "Resimli Yemek Salonu",
+        "era": "MS 2. yüzyıl",
+        "builder": "Gaius Flavius Furius Aptus'un ailesi",
+        "teaser": "Yamaç Evler'in duvarlarına kimlerin resmi kazınmıştı?",
+        "more": "Aralarında şiirler ve sevgi sözleri de var."
+      },
+      "tiles": {
+        "packs/efes/images/objects/e04a_aloe_vera.webp": "Aloe vera",
+        "packs/efes/images/objects/e04a_cockatiel.webp": "Sultan papağanı",
+        "packs/efes/images/objects/e04a_pansy.webp": "Hercai menekşe",
+        "packs/efes/images/objects/e04a_van_cat.webp": "Van kedisi",
+        "packs/efes/images/objects/e04a_hydrangea.webp": "Ortanca",
+        "packs/efes/images/objects/e04a_koi_fish.webp": "Koi balığı",
+        "packs/efes/images/objects/e04a_tricycle.webp": "Üç tekerlekli bisiklet",
+        "packs/efes/images/objects/e04a_well_bucket.webp": "Sarnıç kovası",
+        "packs/efes/images/objects/e04a_lion_spout.webp": "Mermer çeşme aslanı",
+        "packs/efes/images/objects/e04a_lemonade_jug.webp": "Limonata sürahisi",
+        "packs/efes/images/objects/e04a_garden_hose.webp": "Bahçe hortumu",
+        "packs/efes/images/objects/e04a_hibiscus.webp": "Hibiskus",
+        "packs/efes/images/objects/e04a_door_bell.webp": "Kapı zili",
+        "packs/efes/images/objects/e04a_camellia.webp": "Kamelya",
+        "packs/efes/images/objects/e04a_stone_frog.webp": "Taş kurbağa",
+        "packs/efes/images/objects/e04a_anemone.webp": "Anemon",
+        "packs/efes/images/objects/e04b_drumstick.webp": "Tavuk budu",
+        "packs/efes/images/objects/e04b_sesame_ring.webp": "Halka çörek",
+        "packs/efes/images/objects/e04b_cake_slice.webp": "Pasta dilimi",
+        "packs/efes/images/objects/e04b_kunefe.webp": "Künefe",
+        "packs/efes/images/objects/e04b_lattice_pie.webp": "Turta",
+        "packs/efes/images/objects/e04b_asparagus.webp": "Kuşkonmaz",
+        "packs/efes/images/objects/e04b_balalaika.webp": "Balalayka",
+        "packs/efes/images/objects/e04b_lychee.webp": "Liçi",
+        "packs/efes/images/objects/e04b_nectarine.webp": "Nektarin",
+        "packs/efes/images/objects/e04b_caramel_custard.webp": "Krem karamel",
+        "packs/efes/images/objects/e04b_macaron.webp": "Makaron",
+        "packs/efes/images/objects/e04b_lollipop.webp": "Lolipop",
+        "packs/efes/images/objects/e04c_baguette.webp": "Baget",
+        "packs/efes/images/objects/e04c_turnip.webp": "Şalgam",
+        "packs/efes/images/objects/e04c_cake_mould.webp": "Kek kalıbı",
+        "packs/efes/images/objects/e04c_gerbil.webp": "Çöl faresi"
+      }
+    },
+    {
+      "id": "e04c",
+      "title": "Ocaklı Mutfak",
+      "asset": "packs/efes/levels/efes/level_12.json"
+    },
+    {
+      "id": "e04a_differences",
+      "title": "Yamaç Evler",
+      "asset": "packs/efes/levels/efes/level_10.json",
+      "kind": "differences",
+      "story": {
+        "intro": "Aynı avlu, iki ayrı an. Sütunlara, saksılara ve havuza iyi bak: on şey değişmiş.",
+        "outro": "MS 262'de büyük bir deprem ve yangın bu evlerin sonunu getirdi. Bölge onlarca yıl boş kaldı.",
+        "outroTitle": "Yamaç Evler",
+        "era": "MS 1-2. yüzyıl",
+        "builder": "Kentin zengin aileleri",
+        "teaser": "Yamaç Evler'in görkemli günleri nasıl bitti?",
+        "more": "Deprem anında evde tadilat vardı: takılmayı bekleyen mermer levhalar duvara dayalı bulundu."
+      },
+      "differences": {
+        "picture": "packs/efes/images/plays/e04a_a.webp",
+        "changed": "packs/efes/images/plays/e04a_b.webp",
+        "areas": [
+          [0.307, 0.281, 0.413, 0.34],
+          [0.288, 0.458, 0.429, 0.572],
+          [0.607, 0.468, 0.659, 0.499],
+          [0.061, 0.439, 0.2, 0.587],
+          [0.348, 0.61, 0.414, 0.643],
+          [0.924, 0.635, 0.982, 0.682],
+          [0.012, 0.652, 0.084, 0.69],
+          [0.613, 0.615, 0.732, 0.671],
+          [0.894, 0.736, 1.0, 0.796],
+          [0.263, 0.916, 0.332, 0.954]
+        ]
+      }
     }
   ],
   "place": {
@@ -440,8 +551,19 @@
           [373, 856],
           [428, 821]
         ],
-        "pictures": [],
-        "levels": []
+        "pictures": [
+          "e04a",
+          "e04b",
+          "e04c"
+        ],
+        "levels": [
+          "e04a",
+          "e04a_puzzle",
+          "e04b",
+          "e04b_tiles",
+          "e04c",
+          "e04a_differences"
+        ]
       },
       {
         "title": "Artemis Tapınağı",
@@ -515,7 +637,14 @@
         "title": "Mozaik Yunus",
         "picture": "packs/efes/images/treasures/dolphin.webp",
         "about": "Küçücük taşlardan yapılmış bir yunus.",
-        "clues": []
+        "clues": [
+          "Havuzun kenarında bir avuç mavi taş buldun. Yan yana gelince bir kuyruk oluyor.",
+          "Gölge'den bir mektup: \"Babam bu evlerin mozaiklerini döşerdi. En sevdiği hayvan yunustu.\"",
+          "Yastığın altından yunusun sırtı çıktı. Gözünün yanında minik bir arı var.",
+          "Mektup sürüyor: \"Babam bu yunusu benim için yapmıştı. Evin beyi beğendi, bizden aldı.\"",
+          "Levhanın arkasında mührün dördüncü dilimi saklıymış. Arının başı göründü.",
+          "Yunus tamam, yeniden yüzüyor! Yeni mektup: \"Son durak, sütun ormanı. Altın geyik orada bekliyor.\""
+        ]
       },
       {
         "place": "Artemis Tapınağı",

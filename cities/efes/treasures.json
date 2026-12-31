@@ -52,7 +52,14 @@
       "title": "Mozaik Yunus",
       "picture": "packs/efes/images/treasures/dolphin.webp",
       "about": "Küçücük taşlardan yapılmış bir yunus.",
-      "clues": []
+      "clues": [
+        "Havuzun kenarında bir avuç mavi taş buldun. Yan yana gelince bir kuyruk oluyor.",
+        "Gölge'den bir mektup: \"Babam bu evlerin mozaiklerini döşerdi. En sevdiği hayvan yunustu.\"",
+        "Yastığın altından yunusun sırtı çıktı. Gözünün yanında minik bir arı var.",
+        "Mektup sürüyor: \"Babam bu yunusu benim için yapmıştı. Evin beyi beğendi, bizden aldı.\"",
+        "Levhanın arkasında mührün dördüncü dilimi saklıymış. Arının başı göründü.",
+        "Yunus tamam, yeniden yüzüyor! Yeni mektup: \"Son durak, sütun ormanı. Altın geyik orada bekliyor.\""
+      ]
     },
     {
       "place": "Artemis Tapınağı",
