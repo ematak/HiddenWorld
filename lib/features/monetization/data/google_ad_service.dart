@@ -6,6 +6,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../domain/ad_service.dart';
 import '../domain/ad_units.dart';
+import 'tracking_permission.dart';
 
 /// AdMob ads behind Google's consent form (UMP).
 ///
@@ -57,6 +58,8 @@ class GoogleAdService implements AdService {
 
   Future<void> _start() async {
     try {
+      // Apple's window first: nothing is asked of the ad network before it.
+      await askTrackingPermission();
       await _updateConsent();
       if (await ConsentInformation.instance.canRequestAds()) {
         await MobileAds.instance.initialize();
