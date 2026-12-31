@@ -37,8 +37,15 @@
       "place": "Celsus Kütüphanesi",
       "title": "Gizli Tomar Kutusu",
       "picture": "packs/efes/images/treasures/scroll_box.webp",
-      "about": "Tomarların saklandığı işlemeli bir kutu.",
-      "clues": []
+      "about": "Bir tomarın saklandığı, sütunlarla süslü mermer bir kutu.",
+      "clues": [
+        "Basamağın altında küçük bir mermer kapak buldun. Üstüne incecik sütunlar oyulmuş.",
+        "Gölge'den bir mektup: \"Annem burada tomarları onarırdı. Bana okumayı o öğretti.\"",
+        "Boş bir rafın arkasında kutunun bir yanı duruyor. Köşesinde minik bir arı var.",
+        "Mektup sürüyor: \"Kutu kaybolunca aramaya çıktım. Sonra aradığım her şeyi almaya başladım.\"",
+        "Kutunun gizli bölmesi açıldı: mührün üçüncü dilimi! Arının öbür kanadı belirdi.",
+        "Kutu tamam, içindeki tomar sapasağlam. Yeni mektup: \"Yamaçtaki evlere çık. Duvarları konuşur.\""
+      ]
     },
     {
       "place": "Yamaç Evler",

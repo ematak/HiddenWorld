@@ -2373,6 +2373,1188 @@
               "only_box": true
             }
           ]
+        },
+        {
+          "id": "e03a",
+          "title": "Celsus Kütüphanesi",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "intro": "Gölge haklıymış: burada fısıltı bile duyulur. Sütunların, nişlerin ve taşların arasına iyi bak.",
+          "outroTitle": "Celsus Kütüphanesi",
+          "outro": "Bu kütüphaneyi Aquila, babası Celsus'un anısına yaptırdı. Yani bu bina bir oğlun babasına armağanı.",
+          "close": 14,
+          "era": "MS 2. yüzyıl",
+          "builder": "Aquila, babası Celsus için",
+          "teaser": "Efes'in ünlü kütüphanesi kimin için yapıldı?",
+          "more": "Celsus, MS 92'de Roma'da konsül oldu. Sonra Asya eyaletini yönetti; başkenti Efes'ti.",
+          "keep_empty": true,
+          "objects": [
+            {
+              "id": "lion_head",
+              "name": "Mermer aslan başı",
+              "at": [
+                1249,
+                2085
+              ],
+              "box": [
+                1192,
+                2028,
+                1306,
+                2142
+              ],
+              "only_box": true
+            },
+            {
+              "id": "oak_leaf",
+              "name": "Meşe yaprağı",
+              "at": [
+                675,
+                1752
+              ],
+              "box": [
+                620,
+                1724,
+                730,
+                1780
+              ],
+              "only_box": true
+            },
+            {
+              "id": "eagle_owl",
+              "name": "Puhu",
+              "at": [
+                533,
+                1054
+              ],
+              "box": [
+                490,
+                1002,
+                576,
+                1106
+              ],
+              "only_box": true
+            },
+            {
+              "id": "cheetah",
+              "name": "Çita",
+              "at": [
+                1089,
+                1658
+              ],
+              "box": [
+                984,
+                1578,
+                1194,
+                1738
+              ],
+              "only_box": true
+            },
+            {
+              "id": "geranium",
+              "name": "Sardunya",
+              "at": [
+                234,
+                1936
+              ],
+              "box": [
+                172,
+                1866,
+                296,
+                2006
+              ],
+              "only_box": true
+            },
+            {
+              "id": "flute",
+              "name": "Flüt",
+              "at": [
+                981,
+                1976
+              ],
+              "box": [
+                906,
+                1930,
+                1056,
+                2022
+              ],
+              "only_box": true
+            },
+            {
+              "id": "scaffold",
+              "name": "Tahta iskele",
+              "at": [
+                1346,
+                1603
+              ],
+              "box": [
+                1278,
+                1476,
+                1414,
+                1730
+              ],
+              "only_box": true
+            },
+            {
+              "id": "sombrero",
+              "name": "Sombrero",
+              "at": [
+                1416,
+                2111
+              ],
+              "box": [
+                1308,
+                2044,
+                1524,
+                2178
+              ],
+              "only_box": true
+            },
+            {
+              "id": "marble_mermaid",
+              "name": "Mermer deniz kızı",
+              "at": [
+                212,
+                1549
+              ],
+              "box": [
+                172,
+                1474,
+                252,
+                1624
+              ],
+              "only_box": true
+            },
+            {
+              "id": "guitar",
+              "name": "Gitar",
+              "at": [
+                477,
+                1983
+              ],
+              "box": [
+                416,
+                1882,
+                538,
+                2084
+              ],
+              "only_box": true
+            },
+            {
+              "id": "fig_leaf",
+              "name": "İncir yaprağı",
+              "at": [
+                173,
+                2278
+              ],
+              "box": [
+                102,
+                2206,
+                244,
+                2350
+              ],
+              "only_box": true
+            },
+            {
+              "id": "garden_gate",
+              "name": "Çit kapısı",
+              "at": [
+                274,
+                1786
+              ],
+              "box": [
+                202,
+                1718,
+                346,
+                1854
+              ],
+              "only_box": true
+            },
+            {
+              "id": "roof_gutter",
+              "name": "Çatı oluğu",
+              "at": [
+                1192,
+                1132
+              ],
+              "box": [
+                1142,
+                1096,
+                1242,
+                1168
+              ],
+              "only_box": true
+            },
+            {
+              "id": "marble_ball",
+              "name": "Mermer küre",
+              "at": [
+                452,
+                2190
+              ],
+              "box": [
+                392,
+                2130,
+                512,
+                2250
+              ],
+              "only_box": true
+            },
+            {
+              "id": "torch_stand",
+              "name": "Bronz meşalelik",
+              "at": [
+                569,
+                1638
+              ],
+              "box": [
+                526,
+                1542,
+                612,
+                1734
+              ],
+              "only_box": true
+            },
+            {
+              "id": "great_tit",
+              "name": "Baştankara",
+              "at": [
+                167,
+                376
+              ],
+              "box": [
+                108,
+                338,
+                226,
+                414
+              ],
+              "only_box": true
+            },
+            {
+              "id": "blackberries",
+              "name": "Böğürtlen",
+              "at": [
+                1439,
+                1933
+              ],
+              "box": [
+                1384,
+                1878,
+                1494,
+                1988
+              ],
+              "only_box": true
+            },
+            {
+              "id": "door_ring",
+              "name": "Kapı halkası",
+              "at": [
+                797,
+                1609
+              ],
+              "box": [
+                770,
+                1578,
+                824,
+                1640
+              ],
+              "only_box": true
+            },
+            {
+              "id": "stone_vase",
+              "name": "Taş vazo",
+              "at": [
+                959,
+                1564
+              ],
+              "box": [
+                924,
+                1514,
+                994,
+                1614
+              ],
+              "only_box": true
+            },
+            {
+              "id": "pine_cone",
+              "name": "Kozalak",
+              "at": [
+                1290,
+                2533
+              ],
+              "box": [
+                1242,
+                2478,
+                1338,
+                2588
+              ],
+              "only_box": true
+            },
+            {
+              "id": "sand_castle",
+              "name": "Kum kalesi",
+              "at": [
+                923,
+                2175
+              ],
+              "box": [
+                852,
+                2122,
+                994,
+                2228
+              ],
+              "only_box": true
+            },
+            {
+              "id": "mosaic_piece",
+              "name": "Mozaik taşı",
+              "at": [
+                850,
+                2424
+              ],
+              "box": [
+                766,
+                2384,
+                934,
+                2464
+              ],
+              "only_box": true
+            },
+            {
+              "id": "tortoise",
+              "name": "Kara kaplumbağası",
+              "at": [
+                1333,
+                2419
+              ],
+              "box": [
+                1250,
+                2362,
+                1416,
+                2476
+              ],
+              "only_box": true
+            },
+            {
+              "id": "currants",
+              "name": "Frenk üzümü",
+              "at": [
+                62,
+                2036
+              ],
+              "box": [
+                12,
+                1980,
+                112,
+                2092
+              ],
+              "only_box": true
+            },
+            {
+              "id": "cockchafer",
+              "name": "Mayıs böceği",
+              "at": [
+                295,
+                2570
+              ],
+              "box": [
+                232,
+                2526,
+                358,
+                2614
+              ],
+              "only_box": true
+            }
+          ]
+        },
+        {
+          "id": "e03b",
+          "title": "Okuma Salonu",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "intro": "Salon sessiz, tomarlar raflarda. Okuyucular çıkmış; geride bıraktıklarını bul.",
+          "outroTitle": "Okuma Salonu",
+          "outro": "Celsus bu salonun altında, mermer bir lahitte yatıyor. Kütüphane aynı zamanda onun anıt mezarıydı!",
+          "close": 14,
+          "era": "MS 2. yüzyıl",
+          "builder": "Celsus'un mezarının üstünde",
+          "teaser": "Okuma salonunun tam altında ne saklıydı?",
+          "more": "Kent içine gömülmek, Roma dünyasında çok az kişiye tanınan bir onurdu.",
+          "keep_empty": true,
+          "objects": [
+            {
+              "id": "folding_camera",
+              "name": "Fotoğraf makinesi",
+              "at": [
+                1360,
+                1588
+              ],
+              "box": [
+                1326,
+                1552,
+                1394,
+                1624
+              ],
+              "only_box": true
+            },
+            {
+              "id": "lamp_shade",
+              "name": "Abajur",
+              "at": [
+                1342,
+                958
+              ],
+              "box": [
+                1296,
+                896,
+                1388,
+                1020
+              ],
+              "only_box": true
+            },
+            {
+              "id": "book_basket",
+              "name": "Kitap sepeti",
+              "at": [
+                509,
+                1874
+              ],
+              "box": [
+                462,
+                1822,
+                556,
+                1926
+              ],
+              "only_box": true
+            },
+            {
+              "id": "nightstand",
+              "name": "Komodin",
+              "at": [
+                177,
+                974
+              ],
+              "box": [
+                132,
+                916,
+                222,
+                1032
+              ],
+              "only_box": true
+            },
+            {
+              "id": "desk_fan",
+              "name": "Masa vantilatörü",
+              "at": [
+                318,
+                1080
+              ],
+              "box": [
+                276,
+                1032,
+                360,
+                1128
+              ],
+              "only_box": true
+            },
+            {
+              "id": "chess_queen",
+              "name": "Satranç veziri",
+              "at": [
+                1304,
+                1805
+              ],
+              "box": [
+                1274,
+                1752,
+                1334,
+                1858
+              ],
+              "only_box": true
+            },
+            {
+              "id": "siamese_cat",
+              "name": "Siyam kedisi",
+              "at": [
+                1086,
+                1831
+              ],
+              "box": [
+                1044,
+                1768,
+                1128,
+                1894
+              ],
+              "only_box": true
+            },
+            {
+              "id": "bronze_sphinx",
+              "name": "Tunç sfenks",
+              "at": [
+                878,
+                1626
+              ],
+              "box": [
+                832,
+                1590,
+                924,
+                1662
+              ],
+              "only_box": true
+            },
+            {
+              "id": "toy_robot",
+              "name": "Oyuncak robot",
+              "at": [
+                1447,
+                1938
+              ],
+              "box": [
+                1408,
+                1880,
+                1486,
+                1996
+              ],
+              "only_box": true
+            },
+            {
+              "id": "wrist_watch",
+              "name": "Kol saati",
+              "at": [
+                489,
+                2478
+              ],
+              "box": [
+                420,
+                2424,
+                558,
+                2532
+              ],
+              "only_box": true
+            },
+            {
+              "id": "chandelier",
+              "name": "Avize",
+              "at": [
+                169,
+                1348
+              ],
+              "box": [
+                112,
+                1272,
+                226,
+                1424
+              ],
+              "only_box": true
+            },
+            {
+              "id": "rocking_chair",
+              "name": "Sallanan sandalye",
+              "at": [
+                1222,
+                1674
+              ],
+              "box": [
+                1172,
+                1598,
+                1272,
+                1750
+              ],
+              "only_box": true
+            },
+            {
+              "id": "wall_lamp",
+              "name": "Duvar lambası",
+              "at": [
+                1241,
+                1469
+              ],
+              "box": [
+                1198,
+                1430,
+                1284,
+                1508
+              ],
+              "only_box": true
+            },
+            {
+              "id": "briefcase",
+              "name": "Evrak çantası",
+              "at": [
+                597,
+                1765
+              ],
+              "box": [
+                558,
+                1722,
+                636,
+                1808
+              ],
+              "only_box": true
+            },
+            {
+              "id": "floor_cushion",
+              "name": "Pufla yastık",
+              "at": [
+                245,
+                1785
+              ],
+              "box": [
+                196,
+                1730,
+                294,
+                1840
+              ],
+              "only_box": true
+            },
+            {
+              "id": "seal_ring",
+              "name": "Mühür yüzüğü",
+              "at": [
+                1006,
+                2479
+              ],
+              "box": [
+                968,
+                2444,
+                1044,
+                2514
+              ],
+              "only_box": true
+            },
+            {
+              "id": "brass_padlock",
+              "name": "Pirinç kilit",
+              "at": [
+                1340,
+                2123
+              ],
+              "box": [
+                1312,
+                2086,
+                1368,
+                2160
+              ],
+              "only_box": true
+            },
+            {
+              "id": "ruler",
+              "name": "Cetvel",
+              "at": [
+                480,
+                2155
+              ],
+              "box": [
+                396,
+                2114,
+                564,
+                2196
+              ],
+              "only_box": true
+            },
+            {
+              "id": "reading_stone",
+              "name": "Okuma taşı",
+              "at": [
+                1236,
+                2563
+              ],
+              "box": [
+                1182,
+                2514,
+                1290,
+                2612
+              ],
+              "only_box": true
+            },
+            {
+              "id": "chess_pawn",
+              "name": "Satranç piyonu",
+              "at": [
+                94,
+                2379
+              ],
+              "box": [
+                56,
+                2322,
+                132,
+                2436
+              ],
+              "only_box": true
+            },
+            {
+              "id": "alarm_clock",
+              "name": "Çalar saat",
+              "at": [
+                380,
+                1983
+              ],
+              "box": [
+                336,
+                1926,
+                424,
+                2040
+              ],
+              "only_box": true
+            },
+            {
+              "id": "book_ribbon",
+              "name": "Kitap ayracı kurdelesi",
+              "at": [
+                197,
+                2173
+              ],
+              "box": [
+                142,
+                2066,
+                252,
+                2280
+              ],
+              "only_box": true
+            },
+            {
+              "id": "drawing_pin",
+              "name": "Raptiye",
+              "at": [
+                68,
+                1952
+              ],
+              "box": [
+                42,
+                1926,
+                94,
+                1978
+              ],
+              "only_box": true
+            },
+            {
+              "id": "thin_bottle",
+              "name": "İnce boyunlu şişe",
+              "at": [
+                1179,
+                1929
+              ],
+              "box": [
+                1144,
+                1872,
+                1214,
+                1986
+              ],
+              "only_box": true
+            },
+            {
+              "id": "ginkgo_leaf",
+              "name": "Ginkgo yaprağı",
+              "at": [
+                944,
+                2594
+              ],
+              "box": [
+                890,
+                2554,
+                998,
+                2634
+              ],
+              "only_box": true
+            }
+          ]
+        },
+        {
+          "id": "e03c",
+          "title": "Tomar Atölyesi",
+          "vivid": 0,
+          "threshold": 0.08,
+          "motes": 6,
+          "use_sheet": true,
+          "intro": "Papirüsler kuruyor, deriler gerilmiş, tutkal hâlâ ılık. Tezgâhın üstüne ve altına iyi bak.",
+          "outroTitle": "Tomar Atölyesi",
+          "outro": "Bu kütüphanede yaklaşık 12.000 tomar dururdu. O çağın kitabı buydu: elle yazılmış, rulo yapılmış uzun bir şerit.",
+          "close": 14,
+          "era": "MS 2. yüzyıl",
+          "builder": "Yazıcılar ve ciltçiler",
+          "teaser": "Celsus Kütüphanesi'nde kaç tomar vardı dersin?",
+          "more": "İskenderiye ve Bergama'dan sonra eski dünyanın üçüncü büyük kütüphanesi sayılır.",
+          "keep_empty": true,
+          "objects": [
+            {
+              "id": "papyrus_bundle",
+              "name": "Papirüs demeti",
+              "at": [
+                123,
+                1332
+              ],
+              "box": [
+                52,
+                1290,
+                194,
+                1374
+              ],
+              "only_box": true
+            },
+            {
+              "id": "papyrus_plant",
+              "name": "Papirüs bitkisi",
+              "at": [
+                893,
+                1644
+              ],
+              "box": [
+                818,
+                1524,
+                968,
+                1764
+              ],
+              "only_box": true
+            },
+            {
+              "id": "fountain_pen",
+              "name": "Dolma kalem",
+              "at": [
+                391,
+                1754
+              ],
+              "box": [
+                320,
+                1726,
+                462,
+                1782
+              ],
+              "only_box": true
+            },
+            {
+              "id": "pencil_sharpener",
+              "name": "Kalemtıraş",
+              "at": [
+                276,
+                1841
+              ],
+              "box": [
+                222,
+                1760,
+                330,
+                1922
+              ],
+              "only_box": true
+            },
+            {
+              "id": "paint_roller",
+              "name": "Boya rulosu",
+              "at": [
+                581,
+                1876
+              ],
+              "box": [
+                534,
+                1788,
+                628,
+                1964
+              ],
+              "only_box": true
+            },
+            {
+              "id": "book_press",
+              "name": "Cilt mengenesi",
+              "at": [
+                181,
+                2240
+              ],
+              "box": [
+                48,
+                2112,
+                314,
+                2368
+              ],
+              "only_box": true
+            },
+            {
+              "id": "notebook",
+              "name": "Not defteri",
+              "at": [
+                976,
+                1893
+              ],
+              "box": [
+                904,
+                1848,
+                1048,
+                1938
+              ],
+              "only_box": true
+            },
+            {
+              "id": "glue_pot",
+              "name": "Tutkal kabı",
+              "at": [
+                106,
+                1620
+              ],
+              "box": [
+                54,
+                1566,
+                158,
+                1674
+              ],
+              "only_box": true
+            },
+            {
+              "id": "hide_frame",
+              "name": "Parşömen gergisi",
+              "at": [
+                1147,
+                1708
+              ],
+              "box": [
+                1064,
+                1608,
+                1230,
+                1808
+              ],
+              "only_box": true
+            },
+            {
+              "id": "wooden_stamp",
+              "name": "Tahta damga",
+              "at": [
+                538,
+                1631
+              ],
+              "box": [
+                502,
+                1578,
+                574,
+                1684
+              ],
+              "only_box": true
+            },
+            {
+              "id": "letter_box",
+              "name": "Mektup kutusu",
+              "at": [
+                1374,
+                1455
+              ],
+              "box": [
+                1316,
+                1356,
+                1432,
+                1554
+              ],
+              "only_box": true
+            },
+            {
+              "id": "canteen",
+              "name": "Suluk",
+              "at": [
+                258,
+                1424
+              ],
+              "box": [
+                210,
+                1344,
+                306,
+                1504
+              ],
+              "only_box": true
+            },
+            {
+              "id": "hanging_sheets",
+              "name": "Asılı kâğıtlar",
+              "at": [
+                491,
+                1177
+              ],
+              "box": [
+                394,
+                1120,
+                588,
+                1234
+              ],
+              "only_box": true
+            },
+            {
+              "id": "cuttlebone",
+              "name": "Mürekkep balığı kemiği",
+              "at": [
+                312,
+                2082
+              ],
+              "box": [
+                246,
+                2028,
+                378,
+                2136
+              ],
+              "only_box": true
+            },
+            {
+              "id": "goose_quills",
+              "name": "Kaz tüyü demeti",
+              "at": [
+                1332,
+                1629
+              ],
+              "box": [
+                1272,
+                1566,
+                1392,
+                1692
+              ],
+              "only_box": true
+            },
+            {
+              "id": "eraser",
+              "name": "Silgi",
+              "at": [
+                864,
+                2247
+              ],
+              "box": [
+                810,
+                2208,
+                918,
+                2286
+              ],
+              "only_box": true
+            },
+            {
+              "id": "paper_clip",
+              "name": "Ataş",
+              "at": [
+                1164,
+                2238
+              ],
+              "box": [
+                1116,
+                2190,
+                1212,
+                2286
+              ],
+              "only_box": true
+            },
+            {
+              "id": "ink_pad",
+              "name": "Istampa",
+              "at": [
+                1388,
+                1806
+              ],
+              "box": [
+                1314,
+                1746,
+                1462,
+                1866
+              ],
+              "only_box": true
+            },
+            {
+              "id": "sand_shaker",
+              "name": "Kum serpme kabı",
+              "at": [
+                1226,
+                1997
+              ],
+              "box": [
+                1172,
+                1944,
+                1280,
+                2050
+              ],
+              "only_box": true
+            },
+            {
+              "id": "bow_saw",
+              "name": "Bıçkı",
+              "at": [
+                191,
+                997
+              ],
+              "box": [
+                128,
+                872,
+                254,
+                1122
+              ],
+              "only_box": true
+            },
+            {
+              "id": "grindstone",
+              "name": "Zımpara taşı",
+              "at": [
+                696,
+                1602
+              ],
+              "box": [
+                648,
+                1544,
+                744,
+                1660
+              ],
+              "only_box": true
+            },
+            {
+              "id": "wax_crayon",
+              "name": "Pastel boya",
+              "at": [
+                1385,
+                2477
+              ],
+              "box": [
+                1338,
+                2428,
+                1432,
+                2526
+              ],
+              "only_box": true
+            },
+            {
+              "id": "stapler",
+              "name": "Tel zımba",
+              "at": [
+                596,
+                2030
+              ],
+              "box": [
+                542,
+                1982,
+                650,
+                2078
+              ],
+              "only_box": true
+            },
+            {
+              "id": "tape_roll",
+              "name": "Bant rulosu",
+              "at": [
+                1436,
+                2048
+              ],
+              "box": [
+                1374,
+                1990,
+                1498,
+                2106
+              ],
+              "only_box": true
+            },
+            {
+              "id": "copper_wire",
+              "name": "Bakır tel",
+              "at": [
+                423,
+                2422
+              ],
+              "box": [
+                360,
+                2366,
+                486,
+                2478
+              ],
+              "only_box": true
+            }
+          ]
         }
       ]
     }

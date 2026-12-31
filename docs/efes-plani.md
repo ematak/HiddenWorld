@@ -1,6 +1,6 @@
 # Efes planı: 5 yer, 30 bölüm
 
-Durum: 30 Aralık 2026, kullanıcı onayladı. 1. yer bitti ve beğenildi; 2. yer hazır (6 bölüm, deneme paketi 4), kullanıcı telefonda bakacak.
+Durum: 31 Aralık 2026. 1. ve 2. yer bitti ve beğenildi; 3. yer (Celsus Kütüphanesi) hazır: 6 bölüm, deneme paketi 5, kullanıcı telefonda bakacak.
 
 Efes Roma dönemindeki sağlam hâliyle çizilir, yıkıntı olarak değil. İnsan yoktur. Yazı, dinî sembol, domuz ve gerçek marka çizilmez; Artemis'in tapınma heykeli de gösterilmez. Şehir indirilen paketle gelir (`docs/sehir-paketleri.md`).
 
@@ -59,13 +59,13 @@ Yaklaşık 12.000 tomarlık, iki katlı ünlü cephesiyle Efes'in simgesi.
 
 ### E03A: Ünlü cephe
 - **Kolay (15):** Mermer aslan başı, Meşe yaprağı, Puhu, Çita, Sardunya, Flüt, Tahta iskele, Sombrero, Mermer deniz kızı, Gitar, İncir yaprağı, Çit kapısı, Çatı oluğu, Mermer küre, Bronz meşalelik
-- **Orta (6):** Baştankara, Böğürtlen, Kapı halkası, Taş vazo, Akantus yaprağı, Kum kalesi
+- **Orta (6):** Baştankara, Böğürtlen, Kapı halkası, Taş vazo, Kozalak, Kum kalesi
 - **Zor (4):** Mozaik taşı, Kara kaplumbağası, Frenk üzümü, Mayıs böceği
 
 ### E03B: Okuma salonu
-- **Kolay (15):** Tomar rafı, Abajur, Kitap sepeti, Komodin, Yazı masası, Satranç veziri, Siyam kedisi, Tunç sfenks, Oyuncak robot, Kol saati, Avize, Sallanan sandalye, Duvar lambası, Evrak çantası, Pufla yastık
-- **Orta (6):** Mühür yüzüğü, Kitap kilidi, Cetvel, Okuma taşı, Satranç piyonu, Deri rulo kılıfı
-- **Zor (4):** Kitap ayracı kurdelesi, Raptiye, Gözyaşı şişesi, Ginkgo yaprağı
+- **Kolay (15):** Fotoğraf makinesi, Abajur, Kitap sepeti, Komodin, Masa vantilatörü, Satranç veziri, Siyam kedisi, Tunç sfenks, Oyuncak robot, Kol saati, Avize, Sallanan sandalye, Duvar lambası, Evrak çantası, Pufla yastık
+- **Orta (6):** Mühür yüzüğü, Pirinç kilit, Cetvel, Okuma taşı, Satranç piyonu, Çalar saat
+- **Zor (4):** Kitap ayracı kurdelesi, Raptiye, İnce boyunlu şişe, Ginkgo yaprağı
 
 ### E03C: Yazı ve cilt atölyesi
 - **Kolay (15):** Papirüs demeti, Papirüs bitkisi, Dolma kalem, Kalemtıraş, Boya rulosu, Cilt mengenesi, Not defteri, Tutkal kabı, Parşömen gergisi, Tahta damga, Mektup kutusu, Suluk, Asılı kâğıtlar, Mürekkep balığı kemiği, Kaz tüyü demeti
@@ -141,3 +141,17 @@ Kaynaklar: [Celsus Kütüphanesi](https://www.worldhistory.org/Celsus_Library/),
 - İmparator Arcadius (395-408) depremlerden sonra yeniletti. Taşların altından atık su kanalları geçerdi.
 
 [Salutaris yazıtı](https://www.researchgate.net/publication/333460020_A_Roman_financier's_Version_of_Euergetism_C_Vibius_Salutaris_and_Ephesos): MS 104, tiyatroda 568 satır. Altın ve gümüş heykelcikler alayla tiyatroya taşınırdı. Heykel sayısı kaynaklarda farklıdır, yazılmaz.
+
+## 3. yer için doğrulanan bilgiler (31 Aralık 2026)
+
+- Kütüphaneyi Aquila, babası Celsus için yaptırdı; Celsus salonun altındaki mezara gömüldü.
+- Cephede göz yanılması var: ortadaki sütunlar daha uzun. Nişlerdeki dört heykelin asılları Viyana'da.
+- Tomarları nemden korumak için duvarlar çift yapıldı. Yaklaşık 12.000 tomar vardı; eski dünyanın üçüncü büyük kütüphanesi sayılır.
+- Cephe 1970-1978 arasında yeniden ayağa kaldırıldı; 20 milyon TL ve 20 YTL banknotlarının arkasındaydı.
+- Yazılmadı: 25.000 dinarlık vakıf (kaynaklar uyuşmuyor).
+- Kaynaklar: https://turkisharchaeonews.net/object/library-celsus-ephesus ve https://en.wikipedia.org/wiki/Library_of_Celsus
+
+## Çizimde öğrenilenler
+
+- Yüklenen resmi düzenleyen Gemini ayrıntıyı bulanıklaştırıyor. Düzeltme, sohbetteki resmin kendi "Düzenle" düğmesiyle yapılmalı.
+- Her düzeltmeden sonra 25 nesne yeniden sayılmalı: istenmeden silinen nesne oluyor.

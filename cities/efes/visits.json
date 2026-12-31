@@ -142,6 +142,77 @@
       "outro": "Tiyatronun çatısı hiç olmadı. MS 2. yüzyılın ortasında izleyicilere güneşten ve yağmurdan koruyan bir tente eklendi.",
       "teaser": "Tiyatroda yağmur başlayınca 24.000 kişi ne yapardı?",
       "more": "Tenteyle aynı yıllarda sahne binası da üçüncü katına kavuştu."
+    },
+    {
+      "of": "e03a",
+      "kind": "search"
+    },
+    {
+      "of": "e03a",
+      "kind": "puzzle",
+      "picture": "e03p",
+      "intro": "Akşam ışığı sütunlara vurdu. Resim dağılmış: kütüphaneyi yerine koy.",
+      "outro": "Bu cephe gözünü aldatır! Ortadaki sütunlar kenardakilerden daha uzun; bina bu yüzden olduğundan büyük görünür.",
+      "teaser": "Kütüphanenin cephesinde bir göz aldatmacası var. Hangisi?",
+      "more": "Nişlerde dört kadın heykeli dururdu: bilgelik, erdem, bilgi ve düşünce. Asılları bugün Viyana'da."
+    },
+    {
+      "of": "e03b",
+      "kind": "search"
+    },
+    {
+      "of": "e03b",
+      "kind": "tiles",
+      "tiles": [
+        "lion_head",
+        "eagle_owl",
+        "cheetah",
+        "geranium",
+        "sombrero",
+        "guitar",
+        "fig_leaf",
+        "marble_ball",
+        "great_tit",
+        "blackberries",
+        "pine_cone",
+        "sand_castle",
+        "tortoise",
+        "currants",
+        "folding_camera",
+        "lamp_shade",
+        "book_basket",
+        "desk_fan",
+        "chess_queen",
+        "siamese_cat",
+        "bronze_sphinx",
+        "toy_robot",
+        "wrist_watch",
+        "alarm_clock",
+        "seal_ring",
+        "ginkgo_leaf",
+        "pencil_sharpener",
+        "canteen",
+        "cuttlebone",
+        "sand_shaker",
+        "tape_roll",
+        "copper_wire"
+      ],
+      "intro": "Raflar boşaltılmış, her şey üst üste yığılmış. Eşlerini bul, raflara yer açılsın.",
+      "outro": "Tomarların düşmanı nemdi. Duvarlar iki kat örüldü, arada boşluk bırakıldı; raflar böylece kuru kaldı.",
+      "teaser": "Binlerce papirüsü nemden ne korurdu?",
+      "more": "Yukarıdaki raflara, salonu üç yandan saran iki katlı bir galeriden uzanılırdı."
+    },
+    {
+      "of": "e03c",
+      "kind": "search"
+    },
+    {
+      "of": "e03a",
+      "kind": "differences",
+      "intro": "Aynı cephe, iki ayrı an. Alınlıklara, pencerelere ve nişlere iyi bak: on şey değişmiş.",
+      "outro": "Bu cepheyi belki cebinde taşımışsındır: 20 milyon liralık banknotun, sonra da 20 YTL'nin arkasındaydı.",
+      "teaser": "Celsus Kütüphanesi bir zamanlar cüzdanlardaydı. Nasıl?",
+      "more": "Depremde yıkılan cephe, 1970-1978 arasında yeniden ayağa kaldırıldı."
     }
   ]
 }

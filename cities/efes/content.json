@@ -221,6 +221,117 @@
           [0.393, 0.912, 0.478, 0.951]
         ]
       }
+    },
+    {
+      "id": "e03a",
+      "title": "Celsus Kütüphanesi",
+      "asset": "packs/efes/levels/efes/level_07.json"
+    },
+    {
+      "id": "e03a_puzzle",
+      "title": "Celsus Kütüphanesi",
+      "asset": "packs/efes/levels/efes/level_07.json",
+      "kind": "puzzle",
+      "story": {
+        "intro": "Akşam ışığı sütunlara vurdu. Resim dağılmış: kütüphaneyi yerine koy.",
+        "outro": "Bu cephe gözünü aldatır! Ortadaki sütunlar kenardakilerden daha uzun; bina bu yüzden olduğundan büyük görünür.",
+        "outroTitle": "Celsus Kütüphanesi",
+        "era": "MS 2. yüzyıl",
+        "builder": "Aquila, babası Celsus için",
+        "teaser": "Kütüphanenin cephesinde bir göz aldatmacası var. Hangisi?",
+        "more": "Nişlerde dört kadın heykeli dururdu: bilgelik, erdem, bilgi ve düşünce. Asılları bugün Viyana'da."
+      },
+      "picture": "packs/efes/images/plays/e03p.webp"
+    },
+    {
+      "id": "e03b",
+      "title": "Okuma Salonu",
+      "asset": "packs/efes/levels/efes/level_08.json"
+    },
+    {
+      "id": "e03b_tiles",
+      "title": "Okuma Salonu",
+      "asset": "packs/efes/levels/efes/level_08.json",
+      "kind": "tiles",
+      "story": {
+        "intro": "Raflar boşaltılmış, her şey üst üste yığılmış. Eşlerini bul, raflara yer açılsın.",
+        "outro": "Tomarların düşmanı nemdi. Duvarlar iki kat örüldü, arada boşluk bırakıldı; raflar böylece kuru kaldı.",
+        "outroTitle": "Okuma Salonu",
+        "era": "MS 2. yüzyıl",
+        "builder": "Celsus'un mezarının üstünde",
+        "teaser": "Binlerce papirüsü nemden ne korurdu?",
+        "more": "Yukarıdaki raflara, salonu üç yandan saran iki katlı bir galeriden uzanılırdı."
+      },
+      "tiles": {
+        "packs/efes/images/objects/e03a_lion_head.webp": "Mermer aslan başı",
+        "packs/efes/images/objects/e03a_eagle_owl.webp": "Puhu",
+        "packs/efes/images/objects/e03a_cheetah.webp": "Çita",
+        "packs/efes/images/objects/e03a_geranium.webp": "Sardunya",
+        "packs/efes/images/objects/e03a_sombrero.webp": "Sombrero",
+        "packs/efes/images/objects/e03a_guitar.webp": "Gitar",
+        "packs/efes/images/objects/e03a_fig_leaf.webp": "İncir yaprağı",
+        "packs/efes/images/objects/e03a_marble_ball.webp": "Mermer küre",
+        "packs/efes/images/objects/e03a_great_tit.webp": "Baştankara",
+        "packs/efes/images/objects/e03a_blackberries.webp": "Böğürtlen",
+        "packs/efes/images/objects/e03a_pine_cone.webp": "Kozalak",
+        "packs/efes/images/objects/e03a_sand_castle.webp": "Kum kalesi",
+        "packs/efes/images/objects/e03a_tortoise.webp": "Kara kaplumbağası",
+        "packs/efes/images/objects/e03a_currants.webp": "Frenk üzümü",
+        "packs/efes/images/objects/e03b_folding_camera.webp": "Fotoğraf makinesi",
+        "packs/efes/images/objects/e03b_lamp_shade.webp": "Abajur",
+        "packs/efes/images/objects/e03b_book_basket.webp": "Kitap sepeti",
+        "packs/efes/images/objects/e03b_desk_fan.webp": "Masa vantilatörü",
+        "packs/efes/images/objects/e03b_chess_queen.webp": "Satranç veziri",
+        "packs/efes/images/objects/e03b_siamese_cat.webp": "Siyam kedisi",
+        "packs/efes/images/objects/e03b_bronze_sphinx.webp": "Tunç sfenks",
+        "packs/efes/images/objects/e03b_toy_robot.webp": "Oyuncak robot",
+        "packs/efes/images/objects/e03b_wrist_watch.webp": "Kol saati",
+        "packs/efes/images/objects/e03b_alarm_clock.webp": "Çalar saat",
+        "packs/efes/images/objects/e03b_seal_ring.webp": "Mühür yüzüğü",
+        "packs/efes/images/objects/e03b_ginkgo_leaf.webp": "Ginkgo yaprağı",
+        "packs/efes/images/objects/e03c_pencil_sharpener.webp": "Kalemtıraş",
+        "packs/efes/images/objects/e03c_canteen.webp": "Suluk",
+        "packs/efes/images/objects/e03c_cuttlebone.webp": "Mürekkep balığı kemiği",
+        "packs/efes/images/objects/e03c_sand_shaker.webp": "Kum serpme kabı",
+        "packs/efes/images/objects/e03c_tape_roll.webp": "Bant rulosu",
+        "packs/efes/images/objects/e03c_copper_wire.webp": "Bakır tel"
+      }
+    },
+    {
+      "id": "e03c",
+      "title": "Tomar Atölyesi",
+      "asset": "packs/efes/levels/efes/level_09.json"
+    },
+    {
+      "id": "e03a_differences",
+      "title": "Celsus Kütüphanesi",
+      "asset": "packs/efes/levels/efes/level_07.json",
+      "kind": "differences",
+      "story": {
+        "intro": "Aynı cephe, iki ayrı an. Alınlıklara, pencerelere ve nişlere iyi bak: on şey değişmiş.",
+        "outro": "Bu cepheyi belki cebinde taşımışsındır: 20 milyon liralık banknotun, sonra da 20 YTL'nin arkasındaydı.",
+        "outroTitle": "Celsus Kütüphanesi",
+        "era": "MS 2. yüzyıl",
+        "builder": "Aquila, babası Celsus için",
+        "teaser": "Celsus Kütüphanesi bir zamanlar cüzdanlardaydı. Nasıl?",
+        "more": "Depremde yıkılan cephe, 1970-1978 arasında yeniden ayağa kaldırıldı."
+      },
+      "differences": {
+        "picture": "packs/efes/images/plays/e03a_a.webp",
+        "changed": "packs/efes/images/plays/e03a_b.webp",
+        "areas": [
+          [0.048, 0.101, 0.161, 0.168],
+          [0.708, 0.215, 0.801, 0.26],
+          [0.592, 0.546, 0.664, 0.599],
+          [0.258, 0.684, 0.366, 0.771],
+          [0.797, 0.902, 0.886, 0.959],
+          [0.31, 0.363, 0.386, 0.412],
+          [0.212, 0.461, 0.306, 0.537],
+          [0.829, 0.535, 0.939, 0.638],
+          [0.833, 0.744, 1.0, 0.804],
+          [0.058, 0.803, 0.171, 0.87]
+        ]
+      }
     }
   ],
   "place": {
@@ -303,8 +414,19 @@
           [642, 1063],
           [594, 1021]
         ],
-        "pictures": [],
-        "levels": []
+        "pictures": [
+          "e03a",
+          "e03b",
+          "e03c"
+        ],
+        "levels": [
+          "e03a",
+          "e03a_puzzle",
+          "e03b",
+          "e03b_tiles",
+          "e03c",
+          "e03a_differences"
+        ]
       },
       {
         "title": "Yamaç Evler",
@@ -378,8 +500,15 @@
         "place": "Celsus Kütüphanesi",
         "title": "Gizli Tomar Kutusu",
         "picture": "packs/efes/images/treasures/scroll_box.webp",
-        "about": "Tomarların saklandığı işlemeli bir kutu.",
-        "clues": []
+        "about": "Bir tomarın saklandığı, sütunlarla süslü mermer bir kutu.",
+        "clues": [
+          "Basamağın altında küçük bir mermer kapak buldun. Üstüne incecik sütunlar oyulmuş.",
+          "Gölge'den bir mektup: \"Annem burada tomarları onarırdı. Bana okumayı o öğretti.\"",
+          "Boş bir rafın arkasında kutunun bir yanı duruyor. Köşesinde minik bir arı var.",
+          "Mektup sürüyor: \"Kutu kaybolunca aramaya çıktım. Sonra aradığım her şeyi almaya başladım.\"",
+          "Kutunun gizli bölmesi açıldı: mührün üçüncü dilimi! Arının öbür kanadı belirdi.",
+          "Kutu tamam, içindeki tomar sapasağlam. Yeni mektup: \"Yamaçtaki evlere çık. Duvarları konuşur.\""
+        ]
       },
       {
         "place": "Yamaç Evler",
