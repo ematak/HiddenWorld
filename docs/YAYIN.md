@@ -150,7 +150,8 @@ Hepsi 2.0.0 yayına çıkarken, aynı gün yapılır:
 
 - [ ] `android/key.properties` ve `.jks` hazır, yedeklendi
 - [ ] Gerçek AdMob kimlikleri yerinde, AdMob'da GDPR mesajı yayında
-- [ ] Play'de 4 ürün oluşturuldu
+- [ ] Play'de satıcı hesabı ve 4 ürün (31 Aralık 2026: bekliyor; ürün yokken
+      Android'de satın alma bölümü görünmez, açılınca kendiliğinden gelir)
 - [ ] Gizlilik politikası yayında, bağlantısı girildi
 - [ ] `version` sürüm kodu artırıldı
 - [ ] `flutter test` geçiyor, telefonda son bir tur oynandı

@@ -152,12 +152,28 @@ void main() {
       );
     });
 
-    testWidgets('says so when the store has nothing', (tester) async {
+    testWidgets('says so on the iPhone when the store has nothing', (
+      tester,
+    ) async {
       await pumpStore(tester, const UnavailablePurchaseService());
       await tester.pumpAndSettle();
 
       expect(find.text('Satın alma şu an kullanılamıyor'), findsOneWidget);
       expect(find.text('Satın alımları geri yükle'), findsOneWidget);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('on Android nothing for sale means no shop', (tester) async {
+      await pumpStore(
+        tester,
+        const UnavailablePurchaseService(),
+        ads: FakeAdService(),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Satın alma şu an kullanılamıyor'), findsNothing);
+      expect(find.text('Satın alımları geri yükle'), findsNothing);
+      // The gold for watched ads stays.
+      expect(find.text('İzle'), findsOneWidget);
     });
   });
 }
