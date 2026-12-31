@@ -1,21 +1,21 @@
 # E01A | Ticaret Agorası | Sütunlu avlu ve dükkânlar
-Kantar, Şarap testisi, Zeytin kâsesi, Balık sepeti, Siyah üzüm, Midilli, Sarılı halı, Mandalina, Çörek, Marul, Pişmiş toprak at, Petek bal, Asma yaprağı, Karalahana, Ekmek bıçağı
-Kumru, Keçiboynuzu, Anahtar demeti, Deri cüzdan, Kızılcık dalı, Kerevit
+Kantar, Şarap testisi, Zeytin kâsesi, Balık sepeti, Siyah üzüm, Midilli, Yoga matı, Rambutan, Çörek, Marul, Pişmiş toprak at, Petek bal, Asma yaprağı, Karalahana, Ekmek bıçağı
+Kumru, Keçiboynuzu, Anahtar demeti, Deri cüzdan, Kızılcık dalı, At nalı yengeci
 Bronz arı, Toga iğnesi, Cam boncuk, Sığırcık
 # E01B | Ticaret Agorası | Liman kapısı ve mal yığınları
 Kadırga maketi, Tahta sandalye, Katır, Plaj topu, Ton balığı, Sörf tahtası, Deri bavul, Bergamot, Şeker kamışı, Dev midye kabuğu, Çarkıfelek meyvesi, Patates, Bakır külçe, Dalgıç paleti, Megafon
-Müren, Kıskaç, Su terazisi, Nohut kesesi, Fener balığı, Morina balığı
+Müren, Telsiz, Su terazisi, Nohut kesesi, Fener balığı, Morina balığı
 Çiyan, Pirinç perçin, Mersin dalı, Dikenli deniz salyangozu
 # E01C | Ticaret Agorası | Dokumacı ve boyacı dükkânı
-Dokuma tezgâhı, Eşarp, Yastık, Battaniye, Mor kumaş topu, Boya küpü, Tunik, Kasket, Çamaşır tahtası, Kadife kese, Bornoz, Yelek, İp yumağı kutusu, Kökboya kökü, Çiçek sepeti
-Terzi kalıbı, Kemik düğme, Bebek patiği, Çizgili gömlek, Papağan tüyü, Püsküllü çanta
-Güve, Kol düğmesi, Dikiş iğnesi, Dokuma ağırlığı
+Dokuma tezgâhı, Kot pantolon, Yastık, Battaniye, Mor kumaş topu, Sprey boya, Tunik, Kasket, Çamaşır tahtası, Ütü masası, Bornoz, Yelek, İp yumağı kutusu, Kökboya kökü, Çiçek sepeti
+Terzi kalıbı, Fermuar, Bebek patiği, Çizgili gömlek, Papağan tüyü, Püsküllü çanta
+Ağustos böceği, Kol düğmesi, Dikiş iğnesi, Dokuma ağırlığı
 # E02A | Büyük Tiyatro | Seyirci sıraları ve sahne
-Kitara, Çift kaval, Mermer büst, Trampet, Kraliyet pelerini, Tüylü miğfer, Tahta basamak, Akçaağaç yaprağı, Alageyik, Yaban keçisi, Klaket, Tahta kürsü, Güneş diski, Gümüş sürahi, Timbal
-Karatavuk, Biberiye dalı, Mermer ayak, Puma, Üç ayaklı sehpa, Bongo
+Mikrofon, Çift kaval, Mermer büst, Spot lambası, Kraliyet pelerini, Tüylü miğfer, Tahta basamak, Kadife çiçeği, Alageyik, Yaban keçisi, Klaket, Tahta kürsü, Güneş diski, Gümüş sürahi, Hoparlör
+Karatavuk, Biberiye dalı, Mermer ayak, Puma, Üç ayaklı sehpa, Yönetmen koltuğu
 Ateş böceği, Kızılcık yaprağı, İspinoz, Yaban gülü
 # E02B | Büyük Tiyatro | Sahne arkası ve kostüm odası
-Göz bandı, Korsan kancası, Peruk, Kovboy şapkası, Topuklu ayakkabı, Cadı şapkası, Dev burun, Sahte sakal, Zilli bilezik, Soytarı şapkası, Korsan şapkası, Ukulele, Makyaj fırçası, Boy aynası, Kukla sahnesi
+Göz bandı, Korsan kancası, Peruk, Kovboy şapkası, Topuklu ayakkabı, Cadı şapkası, Dev burun, Sahte sakal, Zilli bilezik, Soytarı şapkası, Korsan şapkası, Sihirli değnek, Makyaj fırçası, Boy aynası, Kukla sahnesi
 Paravan, Tüylü boa, Boya sürahisi, Kimono, Tuba, Pençe eldiveni
 Allık kutusu, Sahte bıyık, Halhal, Tırnak törpüsü
 # E02C | Büyük Tiyatro | Liman Caddesi'nden tiyatroya bakış
@@ -23,38 +23,38 @@ Savaş arabası, Banjo, Sokak lambası, Mermer bank, Begonya, Palmiye yaprağı,
 Çöp kovası, Kuyu makarası, Obelisk maketi, Mermer balık, Küpe çiçeği, Yaban mersini
 Kumkuat, Karasinek, Deri bileklik, Bozuk para kutusu
 # E03A | Celsus Kütüphanesi | Ünlü cephe
-Mermer aslan başı, Meşe yaprağı, Puhu, Çita, Sardunya, Flüt, Tahta iskele, Sombrero, Mermer deniz kızı, Gitar, İncir yaprağı, Çit kapısı, Çatı oluğu, Mermer küre, Bronz meşalelik
-Baştankara, Böğürtlen, Kapı halkası, Taş vazo, Kozalak, Kum kalesi
-Mozaik taşı, Kara kaplumbağası, Frenk üzümü, Mayıs böceği
+Mermer aslan başı, Meşe yaprağı, Saka kuşu, Çita, Sardunya, Flüt, Tahta iskele, Sombrero, Mermer deniz kızı, Gitar, İncir yaprağı, Çit kapısı, Çatı oluğu, Mermer küre, Bronz meşalelik
+Baştankara, Böğürtlen, Kapı kolu, Taş vazo, Kiremit, Kum kalesi
+Mozaik taşı, Pangolin, Frenk üzümü, Mayıs böceği
 # E03B | Celsus Kütüphanesi | Okuma salonu
-Fotoğraf makinesi, Abajur, Kitap sepeti, Komodin, Masa vantilatörü, Satranç veziri, Siyam kedisi, Tunç sfenks, Oyuncak robot, Kol saati, Avize, Sallanan sandalye, Duvar lambası, Evrak çantası, Pufla yastık
-Mühür yüzüğü, Pirinç kilit, Cetvel, Okuma taşı, Satranç piyonu, Çalar saat
-Kitap ayracı kurdelesi, Raptiye, İnce boyunlu şişe, Ginkgo yaprağı
+Film makarası, Abajur, Kitap sepeti, Komodin, Masa vantilatörü, Satranç veziri, Siyam kedisi, Tunç sfenks, Oyuncak robot, Kol saati, Avize, Sallanan sandalye, Duvar lambası, Kâğıt sepeti, Pufla yastık
+Mühür yüzüğü, Çelik kasa, Cetvel, Okuma taşı, Satranç piyonu, Çalar saat
+Kaset, Raptiye, İnce boyunlu şişe, Ginkgo yaprağı
 # E03C | Celsus Kütüphanesi | Yazı ve cilt atölyesi
-Papirüs demeti, Papirüs bitkisi, Dolma kalem, Kalemtıraş, Boya rulosu, Cilt mengenesi, Not defteri, Tutkal kabı, Parşömen gergisi, Tahta damga, Mektup kutusu, Suluk, Asılı kâğıtlar, Mürekkep balığı kemiği, Kaz tüyü demeti
+Papirüs demeti, Papirüs bitkisi, Dolma kalem, Kalemtıraş, Boya rulosu, Cilt mengenesi, Not defteri, Tutkal kabı, Parşömen gergisi, Tahta damga, Mektup kutusu, Kâğıt delgeci, Asılı kâğıtlar, Mürekkep balığı kemiği, Kaz tüyü demeti
 Silgi, Ataş, Istampa, Kum serpme kabı, Bıçkı, Zımpara taşı
 Pastel boya, Tel zımba, Bant rulosu, Bakır tel
 # E04A | Yamaç Evler | Sütunlu avlu
-Fıskiyeli havuz, Aloe vera, Sultan papağanı, Hercai menekşe, Mermer masa, Van kedisi, Ortanca, Nane saksısı, Koi balığı, Gül kemeri, Kedi maması kabı, Üç tekerlekli bisiklet, Sarnıç kovası, Defne dalı, Mermer çeşme aslanı
+Fıskiyeli havuz, Aloe vera, Sultan papağanı, Gerbera, Mermer masa, Van kedisi, Ortanca, Nane saksısı, Koi balığı, Şezlong, Kedi maması kabı, Üç tekerlekli bisiklet, Barbekü, Defne dalı, Su tabancası
 Karahindiba, Limonata sürahisi, Bahçe hortumu, Hibiskus, Aslanağzı, Kapı zili
 Kamelya, Taş kurbağa, Su örümceği, Anemon
 # E04B | Yamaç Evler | Duvar resimli yemek salonu
-Yemek kanepesi, Tavuk budu, Halka çörek, Meyve ayaklığı, Pasta dilimi, Peçete halkası, Künefe, Cam tabak, Turta, Kuşkonmaz, Şakayık, Balalayka, Liçi, Kaplıca bardağı, Pipet
+Yemek kanepesi, Tavuk budu, Donut, Meyve ayaklığı, Pasta dilimi, Peçete halkası, Künefe, Cam tabak, Turta, Kuşkonmaz, Şakayık, Balalayka, Liçi, Kaplıca bardağı, Pipet
 Nektarin, Muşmula, Tuz kâsesi, Kürdanlık, Krem karamel, Yenidünya
 Mozaik balık, Makaron, Fesleğen, Lolipop
 # E04C | Yamaç Evler | Ocaklı mutfak
-Patates ezeceği, Taş fırın kapağı, Oklava, Baget, Şalgam, Rezene, Zeytinyağı şişesi, Tava, Sosis dizisi, Patlamış mısır, Kek kalıbı, Kahve kupası, Izgara, Sandviç, Kaşıklık
+Patates ezeceği, Taş fırın kapağı, Mikser, Baget, Şalgam, Rezene, Ketçap şişesi, Tost makinesi, Suşi, Patlamış mısır, Kek kalıbı, Su ısıtıcısı, Izgara, Sandviç, Kaşıklık
 Fasulye, Taze soğan, Ispanak, Makarna, Buz kalıbı, Kibrit kutusu
 Mercimek kavanozu, Çöl faresi, Maydanoz, Kekik
 # E05A | Artemis Tapınağı | Sütun ormanı ve ön basamaklar
-Karaca, Dağ keçisi, Bronz okçu yayı, Babun, Mermer kurna, Açelya, Yak, Kaşıkçı kuşu, Taş küp, Sütun kaidesi, Dağ gelinciği, Altın kupa, Kızılağaç dalı, Kütük, Kar leoparı
-Ağaç mantarı, Atmaca, Gümüş hilal, Hanımeli, Taş yumurta, Fulya
-İpek kurdele, Kızıl yaprak, Ateş çiçeği, Çakmaktaşı
+Karaca, Oklu kirpi, Yıldız çiçeği, Babun, Mermer kurna, Açelya, Yak, Kaşıkçı kuşu, Taş küp, Sütun kaidesi, Dağ gelinciği, Altın kupa, Kızılağaç dalı, Uyku tulumu, Kar leoparı
+Ağaç mantarı, Atmaca, Termos, Hanımeli, Ragbi topu, Unutmabeni
+İpek kurdele, Frizbi, Ateş çiçeği, Çakmaktaşı
 # E05B | Artemis Tapınağı | Heykeltıraş atölyesi
-Alçı at başı, Mermer kanat, Taş tokmağı, Demir kaldıraç, Mengene, Kil topağı, Alçı el, Pense, Kazma, Heykel altlığı, Çizim tahtası, Eşek semeri, Cıvata, Tahta manken, Alçı kovası
-Tornavida, Keser, Takım çantası, Kil bıçağı, Baret, Kum torbası
-Vida, Perçin çekici, Mermer burun, Somun
+Alçı at başı, Mermer kanat, Kaynak maskesi, Demir kaldıraç, Mengene, Kil topağı, Alçı kulak, Karabina, Kazma, Heykel altlığı, Çizim tahtası, Araba lastiği, Cıvata, Tahta manken, Bidon
+Tornavida, Tel fırça, Alet kutusu, Kil bıçağı, Baret, El feneri
+Vida, Bisiklet pompası, Toz maskesi, Somun
 # E05C | Artemis Tapınağı | Göletli kutsal koru
-Kuğulu sandal, Tapir, Saz kulübe, Gibon, Kapibara, Okapi, Ladin kozalağı, Köprü maketi, Piknik örtüsü, Okaliptüs dalı, Angut, Nilüfer yaprağı, Kamış demeti, Aksolotl, Vombat
+Kuğulu sandal, Koati, Saz kulübe, Gibon, Kapibara, Okapi, Olta kutusu, Köprü maketi, Kamp sandalyesi, Okaliptüs dalı, Angut, Nilüfer yaprağı, Kamış demeti, Aksolotl, Vombat
 Guguk kuşu, Mimoza, Sümüklüböcek, Kaya kristali, Petunya, Frezya
 Gergedan böceği, İribaş, Ökse otu, Söğüt yaprağı

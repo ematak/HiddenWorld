@@ -574,7 +574,7 @@ as List<LevelEntry>,
 /// @nodoc
 mixin _$DifferencePictures {
 
- String get picture; String get changed; List<List<double>> get areas;
+ String get parts; List<List<double>> get areas; List<List<int>> get cuts;
 /// Create a copy of DifferencePictures
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -588,20 +588,20 @@ $DifferencePicturesCopyWith<DifferencePictures> get copyWith => _$DifferencePict
 @override
 bool operator ==(Object other) {
   final _this = this as DifferencePictures;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DifferencePictures&&(identical(other.picture, _this.picture) || other.picture == _this.picture)&&(identical(other.changed, _this.changed) || other.changed == _this.changed)&&const DeepCollectionEquality().equals(other.areas, _this.areas));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DifferencePictures&&(identical(other.parts, _this.parts) || other.parts == _this.parts)&&const DeepCollectionEquality().equals(other.areas, _this.areas)&&const DeepCollectionEquality().equals(other.cuts, _this.cuts));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as DifferencePictures;
-  return Object.hash(runtimeType,_this.picture,_this.changed,const DeepCollectionEquality().hash(_this.areas));
+  return Object.hash(runtimeType,_this.parts,const DeepCollectionEquality().hash(_this.areas),const DeepCollectionEquality().hash(_this.cuts));
 }
 
 @override
 String toString() {
   final _this = this as DifferencePictures;
-  return 'DifferencePictures(picture: ${_this.picture}, changed: ${_this.changed}, areas: ${_this.areas})';
+  return 'DifferencePictures(parts: ${_this.parts}, areas: ${_this.areas}, cuts: ${_this.cuts})';
 }
 
 
@@ -612,7 +612,7 @@ abstract mixin class $DifferencePicturesCopyWith<$Res>  {
   factory $DifferencePicturesCopyWith(DifferencePictures value, $Res Function(DifferencePictures) _then) = _$DifferencePicturesCopyWithImpl;
 @useResult
 $Res call({
- String picture, String changed, List<List<double>> areas
+ String parts, List<List<double>> areas, List<List<int>> cuts
 });
 
 
@@ -629,12 +629,12 @@ class _$DifferencePicturesCopyWithImpl<$Res>
 
 /// Create a copy of DifferencePictures
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? picture = null,Object? changed = null,Object? areas = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? parts = null,Object? areas = null,Object? cuts = null,}) {
   return _then(DifferencePictures(
-picture: null == picture ? _self.picture : picture // ignore: cast_nullable_to_non_nullable
-as String,changed: null == changed ? _self.changed : changed // ignore: cast_nullable_to_non_nullable
+parts: null == parts ? _self.parts : parts // ignore: cast_nullable_to_non_nullable
 as String,areas: null == areas ? _self.areas : areas // ignore: cast_nullable_to_non_nullable
-as List<List<double>>,
+as List<List<double>>,cuts: null == cuts ? _self.cuts : cuts // ignore: cast_nullable_to_non_nullable
+as List<List<int>>,
   ));
 }
 
@@ -719,10 +719,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String picture,  String changed,  List<List<double>> areas)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String parts,  List<List<double>> areas,  List<List<int>> cuts)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DifferencePictures() when $default != null:
-return $default(_that.picture,_that.changed,_that.areas);case _:
+return $default(_that.parts,_that.areas,_that.cuts);case _:
   return orElse();
 
 }
@@ -740,10 +740,10 @@ return $default(_that.picture,_that.changed,_that.areas);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String picture,  String changed,  List<List<double>> areas)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String parts,  List<List<double>> areas,  List<List<int>> cuts)  $default,) {final _that = this;
 switch (_that) {
 case _DifferencePictures():
-return $default(_that.picture,_that.changed,_that.areas);case _:
+return $default(_that.parts,_that.areas,_that.cuts);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -760,10 +760,10 @@ return $default(_that.picture,_that.changed,_that.areas);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String picture,  String changed,  List<List<double>> areas)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String parts,  List<List<double>> areas,  List<List<int>> cuts)?  $default,) {final _that = this;
 switch (_that) {
 case _DifferencePictures() when $default != null:
-return $default(_that.picture,_that.changed,_that.areas);case _:
+return $default(_that.parts,_that.areas,_that.cuts);case _:
   return null;
 
 }
@@ -775,16 +775,22 @@ return $default(_that.picture,_that.changed,_that.areas);case _:
 @JsonSerializable()
 
 class _DifferencePictures implements DifferencePictures {
-  const _DifferencePictures({required this.picture, required this.changed, required  List<List<double>> areas}): _areas = areas;
+  const _DifferencePictures({required this.parts, required  List<List<double>> areas, required  List<List<int>> cuts}): _areas = areas,_cuts = cuts;
   factory _DifferencePictures.fromJson(Map<String, dynamic> json) => _$DifferencePicturesFromJson(json);
 
-@override final  String picture;
-@override final  String changed;
+@override final  String parts;
  final  List<List<double>> _areas;
 @override List<List<double>> get areas {
   if (_areas is EqualUnmodifiableListView) return _areas;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_areas);
+}
+
+ final  List<List<int>> _cuts;
+@override List<List<int>> get cuts {
+  if (_cuts is EqualUnmodifiableListView) return _cuts;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_cuts);
 }
 
 
@@ -801,18 +807,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DifferencePictures&&(identical(other.picture, picture) || other.picture == picture)&&(identical(other.changed, changed) || other.changed == changed)&&const DeepCollectionEquality().equals(other.areas, _areas));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DifferencePictures&&(identical(other.parts, parts) || other.parts == parts)&&const DeepCollectionEquality().equals(other.areas, _areas)&&const DeepCollectionEquality().equals(other.cuts, _cuts));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,picture,changed,const DeepCollectionEquality().hash(_areas));
+    return Object.hash(runtimeType,parts,const DeepCollectionEquality().hash(_areas),const DeepCollectionEquality().hash(_cuts));
 }
 
 @override
 String toString() {
-    return 'DifferencePictures(picture: $picture, changed: $changed, areas: $areas)';
+    return 'DifferencePictures(parts: $parts, areas: $areas, cuts: $cuts)';
 }
 
 
@@ -823,7 +829,7 @@ abstract mixin class _$DifferencePicturesCopyWith<$Res> implements $DifferencePi
   factory _$DifferencePicturesCopyWith(_DifferencePictures value, $Res Function(_DifferencePictures) _then) = __$DifferencePicturesCopyWithImpl;
 @override @useResult
 $Res call({
- String picture, String changed, List<List<double>> areas
+ String parts, List<List<double>> areas, List<List<int>> cuts
 });
 
 
@@ -840,12 +846,12 @@ class __$DifferencePicturesCopyWithImpl<$Res>
 
 /// Create a copy of DifferencePictures
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? picture = null,Object? changed = null,Object? areas = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? parts = null,Object? areas = null,Object? cuts = null,}) {
   return _then(_DifferencePictures(
-picture: null == picture ? _self.picture : picture // ignore: cast_nullable_to_non_nullable
-as String,changed: null == changed ? _self.changed : changed // ignore: cast_nullable_to_non_nullable
+parts: null == parts ? _self.parts : parts // ignore: cast_nullable_to_non_nullable
 as String,areas: null == areas ? _self._areas : areas // ignore: cast_nullable_to_non_nullable
-as List<List<double>>,
+as List<List<double>>,cuts: null == cuts ? _self._cuts : cuts // ignore: cast_nullable_to_non_nullable
+as List<List<int>>,
   ));
 }
 

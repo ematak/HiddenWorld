@@ -164,9 +164,9 @@
       "of": "t06a", "kind": "tiles",
       "tiles": [
         "olive_branch", "lemon", "flour_sieve", "honey_jar", "copper_cauldron", "skimmer", "sherbet_glass", "pide_bread",
-        "fire_tongs", "salt_pot", "stone_mortar", "turkish_delight", "folded_kilim", "fig", "wheat_ear", "wooden_ladle",
-        "almond", "tin_lunchbox", "baklava", "dried_apricot", "sky_globe", "door_knocker", "green_sash", "turban",
-        "brazier", "candlestick", "quill", "sundial", "ribbon_scroll", "tabby_kitten", "bellows", "kaftan"
+        "fire_tongs", "salt_pot", "stone_mortar", "turkish_delight", "folded_kilim", "fig", "wheat_ear", "pressure_cooker",
+        "almond", "tin_lunchbox", "baklava", "dried_apricot", "sky_globe", "door_knocker", "stethoscope", "turban",
+        "brazier", "candlestick", "quill", "sundial", "pendulum", "chinchilla", "bellows", "kaftan"
       ],
       "intro": "Bahçedeki mermerlerin yanına oturdun. Taşların üstünde aşevinin yemekleri ve kütüphanenin eşyaları var: eşlerini bul.",
       "outro": "Ayasofya neredeyse bin yıl boyunca dünyanın en büyük katedraliydi. 1453'te cami oldu.",
@@ -227,7 +227,7 @@
         "cockatoo", "weather_vane", "pheasant", "hammock", "embroidery_hoop", "bath_wrap", "tape_measure", "safety_pin",
         "powder_compact", "fez", "tambur", "glass_marble", "roly_poly", "toy_block", "stuffed_elephant", "cello",
         "saxophone", "gong", "maraca", "metronome", "gramophone", "feather_mask", "orchid", "gecko",
-        "chess_king", "glass_slipper", "toucan", "lemur", "turtle", "paper_lantern", "white_lily", "steamboat"
+        "chess_king", "glass_slipper", "toucan", "lemur", "turtle", "paper_lantern", "wisteria", "steamboat"
       ],
       "intro": "Haremin sandıklarından çıkan eşyalar üst üste yığılmış. Açıkta kalanlardan başla ve eşlerini bul.",
       "outro": "Harem tek bir bina değil, küçük bir mahalle gibiydi: yüzlerce oda, avlular, hamamlar, mutfak, hatta bir hastane vardı.",
@@ -257,7 +257,7 @@
         "vulture", "scimitar", "breastplate", "flintlock", "mace", "arrow", "kettledrum", "sceptre",
         "ruby", "amethyst", "scorpion", "gauntlet", "money_box", "gold_medallion", "diamond", "emerald",
         "genie_lamp", "golden_apple", "wall_clock", "narghile", "goblet_with_lid", "dragon", "tiara", "crystal_ball",
-        "scales", "hot_air_balloon", "lighthouse", "shark", "sailor_hat", "parachute", "seaplane", "puffin"
+        "vinyl_record", "hot_air_balloon", "lighthouse", "shark", "sailor_hat", "parachute", "seaplane", "puffin"
       ],
       "intro": "Hazinenin parçaları üst üste dizildi. Üstü ve bir yanı boş olanları eşleştir.",
       "outro": "Hazinenin en ünlü taşı 86 karatlık Kaşıkçı Elması'dır. Söylentiye göre onu bulan kişi taşı bir kaşıkçıya üç kaşığa vermiş.",
@@ -314,7 +314,7 @@
     {
       "of": "t10a", "kind": "tiles",
       "tiles": [
-        "ibis", "yak", "tent", "iguana", "cobra", "flying_carpet", "zinc_bucket", "lion_cub",
+        "ibis", "yak", "tent", "iguana", "cobra", "flying_carpet", "cool_box", "lion_cub",
         "kiwi_bird", "target", "bumblebee", "cotton_candy", "puppet_horse", "typewriter", "orrery", "ukulele",
         "clarinet", "picture_frame", "bedside_lamp", "nightcap", "ammonite", "dried_rose", "domino_box", "gorilla",
         "skunk", "mammoth", "stag_beetle", "scarecrow", "garden_gnome", "raincoat", "bicycle", "grapefruit"

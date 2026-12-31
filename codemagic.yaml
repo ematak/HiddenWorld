@@ -35,9 +35,11 @@ workflows:
             "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
           flutter build ipa --release \
             --build-number=$((LAST + 1)) \
+            --split-debug-info=build/symbols \
             --export-options-plist=/Users/builder/export_options.plist
     artifacts:
       - build/ios/ipa/*.ipa
+      - build/symbols/*.symbols
       - /tmp/xcodebuild_logs/*.log
     publishing:
       app_store_connect:

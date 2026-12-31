@@ -104,8 +104,8 @@ void main() {
         }
       }
       if (entry.differences case final pictures?) {
-        await assets.load(pictures.picture);
-        await assets.load(pictures.changed);
+        await assets.load(pictures.parts);
+        expect(pictures.cuts, hasLength(pictures.areas.length));
         // Never side by side (in px of the 1530 x 2720 pictures).
         final middles = [
           for (final [left, top, right, bottom] in pictures.areas)

@@ -41,8 +41,12 @@ istemen gerekir.
 ## 3. Paketi derlemek
 
 ```powershell
-flutter build appbundle --release
+flutter build appbundle --release --split-debug-info=build/symbols
 ```
+
+`--split-debug-info` hata ayıklama bilgisini oyunun dışında tutar; oyun küçülür,
+davranışı değişmez. `build/symbols` klasörünü her sürüm için sakla: bir çökme
+kaydı ancak onunla okunur (`flutter symbolize`).
 
 Çıktı: `build/app/outputs/bundle/release/app-release.aab`. Play'e bu dosya
 yüklenir; Play her telefona yalnızca ona uyan parçaları gönderir.

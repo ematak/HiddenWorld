@@ -19,6 +19,7 @@ import os
 import re
 
 from city import CITY, LISTS, named, place
+from difference_parts import layout
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 CATALOG = os.path.join(ROOT, "assets", "levels", "catalog.json")
@@ -123,11 +124,9 @@ def entry(visit, assets, differences, things):
         made["tiles"] = tiles(visit, things)
     if kind == "differences":
         pictures = differences[of]
-        made["differences"] = {
-            "picture": pictures["to"] + "_a.webp",
-            "changed": pictures["to"] + "_b.webp",
-            "areas": list(pictures["areas"].values()),
-        }
+        areas = list(pictures["areas"].values())
+        cuts, _ = layout(areas, level["scene"]["width"], level["scene"]["height"])
+        made["differences"] = {"parts": pictures["to"] + "_parts.webp", "areas": areas, "cuts": cuts}
     return made
 
 

@@ -46,30 +46,37 @@ Map<String, dynamic> _$WorldEntryToJson(_WorldEntry instance) =>
       'levels': instance.levels.map((e) => e.toJson()).toList(),
     };
 
-_DifferencePictures _$DifferencePicturesFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('_DifferencePictures', json, ($checkedConvert) {
-      final val = _DifferencePictures(
-        picture: $checkedConvert('picture', (v) => v as String),
-        changed: $checkedConvert('changed', (v) => v as String),
-        areas: $checkedConvert(
-          'areas',
-          (v) => (v as List<dynamic>)
-              .map(
-                (e) => (e as List<dynamic>)
-                    .map((e) => (e as num).toDouble())
-                    .toList(),
-              )
-              .toList(),
-        ),
-      );
-      return val;
-    });
+_DifferencePictures _$DifferencePicturesFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('_DifferencePictures', json, ($checkedConvert) {
+  final val = _DifferencePictures(
+    parts: $checkedConvert('parts', (v) => v as String),
+    areas: $checkedConvert(
+      'areas',
+      (v) => (v as List<dynamic>)
+          .map(
+            (e) =>
+                (e as List<dynamic>).map((e) => (e as num).toDouble()).toList(),
+          )
+          .toList(),
+    ),
+    cuts: $checkedConvert(
+      'cuts',
+      (v) => (v as List<dynamic>)
+          .map(
+            (e) => (e as List<dynamic>).map((e) => (e as num).toInt()).toList(),
+          )
+          .toList(),
+    ),
+  );
+  return val;
+});
 
 Map<String, dynamic> _$DifferencePicturesToJson(_DifferencePictures instance) =>
     <String, dynamic>{
-      'picture': instance.picture,
-      'changed': instance.changed,
+      'parts': instance.parts,
       'areas': instance.areas,
+      'cuts': instance.cuts,
     };
 
 _LevelEntry _$LevelEntryFromJson(Map<String, dynamic> json) =>

@@ -66,7 +66,14 @@
       "title": "Altın Geyik",
       "picture": "packs/efes/images/treasures/golden_deer.webp",
       "about": "Artemis'in yanından ayrılmayan altın bir geyik.",
-      "clues": []
+      "clues": [
+        "Otların arasında ince, altın bir boynuz parladı. Ucuna minik bir arı kazınmış.",
+        "Gölge'den bir mektup: \"Kız kardeşim bu koruda oynardı. Altın geyik onun uğuruydu.\"",
+        "Mermer tozunun altından geyiğin gövdesi çıktı. Biri onu özenle bir beze sarmış.",
+        "Mektup sürüyor: \"Beş eseri de sen bul istedim. Çünkü ben çalıyorum, sen ise koruyorsun.\"",
+        "Geyiğin kaidesinde mührün son dilimi saklıymış. Arılı Mühür tamamlandı!",
+        "Geyik tamam, başı dimdik! Gölge'nin son notu: \"Mührü balmumuna bas. Yolum peri bacalarına çıkıyor.\""
+      ]
     }
   ]
 }

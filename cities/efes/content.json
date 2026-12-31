@@ -50,8 +50,8 @@
         "packs/efes/images/objects/e01a_dove.webp": "Kumru",
         "packs/efes/images/objects/e01a_key_bunch.webp": "Anahtar demeti",
         "packs/efes/images/objects/e01a_cornel_twig.webp": "Kızılcık dalı",
-        "packs/efes/images/objects/e01a_crayfish.webp": "Kerevit",
-        "packs/efes/images/objects/e01a_tangerine.webp": "Mandalina",
+        "packs/efes/images/objects/e01a_horseshoe_crab.webp": "At nalı yengeci",
+        "packs/efes/images/objects/e01a_rambutan.webp": "Rambutan",
         "packs/efes/images/objects/e01a_kale.webp": "Karalahana",
         "packs/efes/images/objects/e01b_galley_model.webp": "Kadırga maketi",
         "packs/efes/images/objects/e01b_wooden_chair.webp": "Tahta sandalye",
@@ -66,13 +66,13 @@
         "packs/efes/images/objects/e01b_beach_ball.webp": "Plaj topu",
         "packs/efes/images/objects/e01b_chickpea_pouch.webp": "Nohut kesesi",
         "packs/efes/images/objects/e01c_purple_cloth.webp": "Mor kumaş topu",
-        "packs/efes/images/objects/e01c_dye_pot.webp": "Boya küpü",
+        "packs/efes/images/objects/e01c_spray_can.webp": "Sprey boya",
         "packs/efes/images/objects/e01c_thread_box.webp": "İp yumağı kutusu",
         "packs/efes/images/objects/e01c_flower_basket.webp": "Çiçek sepeti",
         "packs/efes/images/objects/e01c_baby_bootie.webp": "Bebek patiği",
         "packs/efes/images/objects/e01c_loom_weight.webp": "Dokuma ağırlığı",
         "packs/efes/images/objects/e01c_parrot_feather.webp": "Papağan tüyü",
-        "packs/efes/images/objects/e01c_velvet_pouch.webp": "Kadife kese"
+        "packs/efes/images/objects/e01c_ironing_board.webp": "Ütü masası"
       }
     },
     {
@@ -95,19 +95,30 @@
         "more": "Kapı MÖ 4-3 yıllarından. Üstünde hem Latince hem Yunanca yazıtlar var; İmparator Augustus'un ailesine adanmış."
       },
       "differences": {
-        "picture": "packs/efes/images/plays/e01a_a.webp",
-        "changed": "packs/efes/images/plays/e01a_b.webp",
+        "parts": "packs/efes/images/plays/e01a_parts.webp",
         "areas": [
           [0.273, 0.188, 0.333, 0.243],
           [0.403, 0.293, 0.477, 0.346],
           [0.695, 0.307, 0.763, 0.376],
           [0.183, 0.399, 0.244, 0.444],
-          [0.858, 0.451, 0.935, 0.501],
+          [0.861, 0.454, 0.933, 0.499],
           [0.771, 0.575, 0.844, 0.617],
           [0.0, 0.66, 0.196, 0.746],
           [0.617, 0.651, 0.686, 0.727],
           [0.342, 0.782, 0.45, 0.823],
           [0.746, 0.898, 0.831, 0.944]
+        ],
+        "cuts": [
+          [418, 511, 91, 150, 528, 0],
+          [617, 797, 113, 144, 624, 0],
+          [1063, 835, 104, 188, 416, 0],
+          [280, 1085, 93, 123, 896, 0],
+          [1317, 1235, 110, 122, 0, 240],
+          [1180, 1564, 111, 114, 112, 240],
+          [0, 1795, 300, 234, 0, 0],
+          [944, 1771, 106, 206, 304, 0],
+          [523, 2127, 165, 112, 224, 240],
+          [1141, 2443, 130, 125, 752, 0]
         ]
       }
     },
@@ -152,18 +163,18 @@
         "more": "Bağışladığı altın ve gümüş heykelcikler, alayla bu tiyatroya taşınırdı."
       },
       "tiles": {
-        "packs/efes/images/objects/e02a_kithara.webp": "Kitara",
+        "packs/efes/images/objects/e02a_microphone.webp": "Mikrofon",
         "packs/efes/images/objects/e02a_double_flute.webp": "Çift kaval",
         "packs/efes/images/objects/e02a_marble_bust.webp": "Mermer büst",
-        "packs/efes/images/objects/e02a_snare_drum.webp": "Trampet",
+        "packs/efes/images/objects/e02a_spotlight.webp": "Spot lambası",
         "packs/efes/images/objects/e02a_crested_helmet.webp": "Tüylü miğfer",
         "packs/efes/images/objects/e02a_sun_disc.webp": "Güneş diski",
-        "packs/efes/images/objects/e02a_kettledrum.webp": "Timbal",
+        "packs/efes/images/objects/e02a_loudspeaker.webp": "Hoparlör",
         "packs/efes/images/objects/e02a_silver_ewer.webp": "Gümüş sürahi",
-        "packs/efes/images/objects/e02a_maple_leaf.webp": "Akçaağaç yaprağı",
+        "packs/efes/images/objects/e02a_marigold.webp": "Kadife çiçeği",
         "packs/efes/images/objects/e02a_wild_rose.webp": "Yaban gülü",
         "packs/efes/images/objects/e02a_blackbird.webp": "Karatavuk",
-        "packs/efes/images/objects/e02a_bongos.webp": "Bongo",
+        "packs/efes/images/objects/e02a_director_chair.webp": "Yönetmen koltuğu",
         "packs/efes/images/objects/e02b_eye_patch.webp": "Göz bandı",
         "packs/efes/images/objects/e02b_pirate_hook.webp": "Korsan kancası",
         "packs/efes/images/objects/e02b_curly_wig.webp": "Peruk",
@@ -175,7 +186,7 @@
         "packs/efes/images/objects/e02b_tuba.webp": "Tuba",
         "packs/efes/images/objects/e02b_high_heel.webp": "Topuklu ayakkabı",
         "packs/efes/images/objects/e02b_blush_box.webp": "Allık kutusu",
-        "packs/efes/images/objects/e02b_ukulele.webp": "Ukulele",
+        "packs/efes/images/objects/e02b_magic_wand.webp": "Sihirli değnek",
         "packs/efes/images/objects/e02c_banjo.webp": "Banjo",
         "packs/efes/images/objects/e02c_begonia.webp": "Begonya",
         "packs/efes/images/objects/e02c_well_pulley.webp": "Kuyu makarası",
@@ -206,8 +217,7 @@
         "more": "Tenteyle aynı yıllarda sahne binası da üçüncü katına kavuştu."
       },
       "differences": {
-        "picture": "packs/efes/images/plays/e02a_a.webp",
-        "changed": "packs/efes/images/plays/e02a_b.webp",
+        "parts": "packs/efes/images/plays/e02a_parts.webp",
         "areas": [
           [0.184, 0.178, 0.239, 0.23],
           [0.655, 0.261, 0.724, 0.3],
@@ -217,8 +227,20 @@
           [0.12, 0.592, 0.254, 0.679],
           [0.409, 0.587, 0.497, 0.624],
           [0.837, 0.685, 0.949, 0.762],
-          [0.175, 0.804, 0.305, 0.86],
+          [0.178, 0.805, 0.278, 0.858],
           [0.393, 0.912, 0.478, 0.951]
+        ],
+        "cuts": [
+          [282, 484, 84, 142, 784, 0],
+          [1002, 710, 106, 106, 160, 256],
+          [280, 1145, 130, 87, 560, 256],
+          [50, 2464, 230, 242, 0, 0],
+          [1330, 1439, 148, 117, 0, 256],
+          [184, 1610, 205, 237, 240, 0],
+          [626, 1597, 134, 100, 416, 256],
+          [1281, 1863, 171, 210, 448, 0],
+          [272, 2190, 153, 144, 624, 0],
+          [601, 2481, 130, 106, 272, 256]
         ]
       }
     },
@@ -264,7 +286,7 @@
       },
       "tiles": {
         "packs/efes/images/objects/e03a_lion_head.webp": "Mermer aslan başı",
-        "packs/efes/images/objects/e03a_eagle_owl.webp": "Puhu",
+        "packs/efes/images/objects/e03a_goldfinch.webp": "Saka kuşu",
         "packs/efes/images/objects/e03a_cheetah.webp": "Çita",
         "packs/efes/images/objects/e03a_geranium.webp": "Sardunya",
         "packs/efes/images/objects/e03a_sombrero.webp": "Sombrero",
@@ -273,11 +295,11 @@
         "packs/efes/images/objects/e03a_marble_ball.webp": "Mermer küre",
         "packs/efes/images/objects/e03a_great_tit.webp": "Baştankara",
         "packs/efes/images/objects/e03a_blackberries.webp": "Böğürtlen",
-        "packs/efes/images/objects/e03a_pine_cone.webp": "Kozalak",
+        "packs/efes/images/objects/e03a_roof_tile.webp": "Kiremit",
         "packs/efes/images/objects/e03a_sand_castle.webp": "Kum kalesi",
-        "packs/efes/images/objects/e03a_tortoise.webp": "Kara kaplumbağası",
+        "packs/efes/images/objects/e03a_pangolin.webp": "Pangolin",
         "packs/efes/images/objects/e03a_currants.webp": "Frenk üzümü",
-        "packs/efes/images/objects/e03b_folding_camera.webp": "Fotoğraf makinesi",
+        "packs/efes/images/objects/e03b_film_reel.webp": "Film makarası",
         "packs/efes/images/objects/e03b_lamp_shade.webp": "Abajur",
         "packs/efes/images/objects/e03b_book_basket.webp": "Kitap sepeti",
         "packs/efes/images/objects/e03b_desk_fan.webp": "Masa vantilatörü",
@@ -290,7 +312,7 @@
         "packs/efes/images/objects/e03b_seal_ring.webp": "Mühür yüzüğü",
         "packs/efes/images/objects/e03b_ginkgo_leaf.webp": "Ginkgo yaprağı",
         "packs/efes/images/objects/e03c_pencil_sharpener.webp": "Kalemtıraş",
-        "packs/efes/images/objects/e03c_canteen.webp": "Suluk",
+        "packs/efes/images/objects/e03c_hole_punch.webp": "Kâğıt delgeci",
         "packs/efes/images/objects/e03c_cuttlebone.webp": "Mürekkep balığı kemiği",
         "packs/efes/images/objects/e03c_sand_shaker.webp": "Kum serpme kabı",
         "packs/efes/images/objects/e03c_tape_roll.webp": "Bant rulosu",
@@ -317,19 +339,30 @@
         "more": "Depremde yıkılan cephe, 1970-1978 arasında yeniden ayağa kaldırıldı."
       },
       "differences": {
-        "picture": "packs/efes/images/plays/e03a_a.webp",
-        "changed": "packs/efes/images/plays/e03a_b.webp",
+        "parts": "packs/efes/images/plays/e03a_parts.webp",
         "areas": [
           [0.048, 0.101, 0.161, 0.168],
           [0.708, 0.215, 0.801, 0.26],
           [0.592, 0.546, 0.664, 0.599],
           [0.258, 0.684, 0.366, 0.771],
-          [0.797, 0.902, 0.886, 0.959],
-          [0.31, 0.363, 0.386, 0.412],
+          [0.775, 0.915, 0.901, 0.957],
+          [0.306, 0.374, 0.382, 0.41],
           [0.212, 0.461, 0.306, 0.537],
           [0.829, 0.535, 0.939, 0.638],
           [0.833, 0.744, 1.0, 0.804],
           [0.058, 0.803, 0.171, 0.87]
+        ],
+        "cuts": [
+          [73, 275, 173, 182, 496, 0],
+          [1083, 585, 143, 122, 368, 288],
+          [906, 1485, 110, 144, 256, 288],
+          [395, 1860, 165, 237, 176, 0],
+          [1186, 2489, 193, 114, 512, 288],
+          [468, 1017, 116, 98, 720, 288],
+          [324, 1254, 144, 207, 352, 0],
+          [1268, 1455, 169, 280, 0, 0],
+          [1274, 2024, 256, 163, 0, 288],
+          [89, 2184, 173, 182, 672, 0]
         ]
       }
     },
@@ -376,13 +409,13 @@
       "tiles": {
         "packs/efes/images/objects/e04a_aloe_vera.webp": "Aloe vera",
         "packs/efes/images/objects/e04a_cockatiel.webp": "Sultan papağanı",
-        "packs/efes/images/objects/e04a_pansy.webp": "Hercai menekşe",
+        "packs/efes/images/objects/e04a_gerbera.webp": "Gerbera",
         "packs/efes/images/objects/e04a_van_cat.webp": "Van kedisi",
         "packs/efes/images/objects/e04a_hydrangea.webp": "Ortanca",
         "packs/efes/images/objects/e04a_koi_fish.webp": "Koi balığı",
         "packs/efes/images/objects/e04a_tricycle.webp": "Üç tekerlekli bisiklet",
-        "packs/efes/images/objects/e04a_well_bucket.webp": "Sarnıç kovası",
-        "packs/efes/images/objects/e04a_lion_spout.webp": "Mermer çeşme aslanı",
+        "packs/efes/images/objects/e04a_barbecue.webp": "Barbekü",
+        "packs/efes/images/objects/e04a_water_pistol.webp": "Su tabancası",
         "packs/efes/images/objects/e04a_lemonade_jug.webp": "Limonata sürahisi",
         "packs/efes/images/objects/e04a_garden_hose.webp": "Bahçe hortumu",
         "packs/efes/images/objects/e04a_hibiscus.webp": "Hibiskus",
@@ -391,7 +424,7 @@
         "packs/efes/images/objects/e04a_stone_frog.webp": "Taş kurbağa",
         "packs/efes/images/objects/e04a_anemone.webp": "Anemon",
         "packs/efes/images/objects/e04b_drumstick.webp": "Tavuk budu",
-        "packs/efes/images/objects/e04b_sesame_ring.webp": "Halka çörek",
+        "packs/efes/images/objects/e04b_doughnut.webp": "Donut",
         "packs/efes/images/objects/e04b_cake_slice.webp": "Pasta dilimi",
         "packs/efes/images/objects/e04b_kunefe.webp": "Künefe",
         "packs/efes/images/objects/e04b_lattice_pie.webp": "Turta",
@@ -428,19 +461,152 @@
         "more": "Deprem anında evde tadilat vardı: takılmayı bekleyen mermer levhalar duvara dayalı bulundu."
       },
       "differences": {
-        "picture": "packs/efes/images/plays/e04a_a.webp",
-        "changed": "packs/efes/images/plays/e04a_b.webp",
+        "parts": "packs/efes/images/plays/e04a_parts.webp",
         "areas": [
           [0.307, 0.281, 0.413, 0.34],
-          [0.288, 0.458, 0.429, 0.572],
-          [0.607, 0.468, 0.659, 0.499],
+          [0.835, 0.221, 0.888, 0.259],
+          [0.677, 0.731, 0.779, 0.774],
           [0.061, 0.439, 0.2, 0.587],
           [0.348, 0.61, 0.414, 0.643],
           [0.924, 0.635, 0.982, 0.682],
           [0.012, 0.652, 0.084, 0.69],
-          [0.613, 0.615, 0.732, 0.671],
+          [0.025, 0.883, 0.163, 0.965],
           [0.894, 0.736, 1.0, 0.796],
           [0.263, 0.916, 0.332, 0.954]
+        ],
+        "cuts": [
+          [470, 764, 162, 161, 624, 0],
+          [1278, 601, 81, 103, 272, 416],
+          [1036, 1988, 156, 117, 0, 416],
+          [93, 1194, 213, 403, 0, 0],
+          [532, 1659, 101, 90, 480, 416],
+          [1414, 1727, 88, 128, 800, 0],
+          [18, 1773, 111, 104, 160, 416],
+          [38, 2402, 211, 223, 224, 0],
+          [1368, 2002, 162, 163, 448, 0],
+          [402, 2492, 106, 103, 368, 416]
+        ]
+      }
+    },
+    {
+      "id": "e05a",
+      "title": "Artemis Tapınağı",
+      "asset": "packs/efes/levels/efes/level_13.json"
+    },
+    {
+      "id": "e05a_puzzle",
+      "title": "Artemis Tapınağı",
+      "asset": "packs/efes/levels/efes/level_13.json",
+      "kind": "puzzle",
+      "story": {
+        "intro": "Güneş tapınağın üstüne doğuyor. Resim dağılmış: çatıyı, sütunları ve koyu yerine koy.",
+        "outro": "MÖ 356'da Herostratos adlı biri, sırf ünlü olmak için tapınağı yaktı. Efesliler de adının anılmasını yasakladı.",
+        "outroTitle": "Artemis Tapınağı",
+        "era": "MÖ 4. yüzyıl",
+        "builder": "Efesliler",
+        "teaser": "Dünyanın harikasını kim, neden yaktı?",
+        "more": "Yasak işe yaramadı: adını bugün bile biliyoruz."
+      },
+      "picture": "packs/efes/images/plays/e05p.webp"
+    },
+    {
+      "id": "e05b",
+      "title": "Taş Ustalarının Atölyesi",
+      "asset": "packs/efes/levels/efes/level_14.json"
+    },
+    {
+      "id": "e05b_tiles",
+      "title": "Taş Ustalarının Atölyesi",
+      "asset": "packs/efes/levels/efes/level_14.json",
+      "kind": "tiles",
+      "story": {
+        "intro": "Ustaların sandığı devrildi. Eşlerini bul, atölyeyi topla.",
+        "outro": "Büyük İskender tapınağı yeniden yaptırmayı önerdi. Efesliler onu kibarca geri çevirdi: \"Bir tanrının başka bir tanrıya tapınak yapması yakışmaz.\"",
+        "outroTitle": "Taş Ustalarının Atölyesi",
+        "era": "MÖ 6. yüzyıl",
+        "builder": "Khersiphron ile Metagenes",
+        "teaser": "Efesliler Büyük İskender'e nasıl \"hayır\" dedi?",
+        "more": "Tapınağı kendileri yeniden yaptılar. Yeni yapı eskisinden de büyüktü."
+      },
+      "tiles": {
+        "packs/efes/images/objects/e05a_roe_deer.webp": "Karaca",
+        "packs/efes/images/objects/e05a_porcupine.webp": "Oklu kirpi",
+        "packs/efes/images/objects/e05a_baboon.webp": "Babun",
+        "packs/efes/images/objects/e05a_azalea.webp": "Açelya",
+        "packs/efes/images/objects/e05a_yak.webp": "Yak",
+        "packs/efes/images/objects/e05a_spoonbill.webp": "Kaşıkçı kuşu",
+        "packs/efes/images/objects/e05a_weasel.webp": "Dağ gelinciği",
+        "packs/efes/images/objects/e05a_gold_cup.webp": "Altın kupa",
+        "packs/efes/images/objects/e05a_snow_leopard.webp": "Kar leoparı",
+        "packs/efes/images/objects/e05a_sparrowhawk.webp": "Atmaca",
+        "packs/efes/images/objects/e05a_honeysuckle.webp": "Hanımeli",
+        "packs/efes/images/objects/e05a_forget_me_not.webp": "Unutmabeni",
+        "packs/efes/images/objects/e05b_plaster_horse.webp": "Alçı at başı",
+        "packs/efes/images/objects/e05b_marble_wing.webp": "Mermer kanat",
+        "packs/efes/images/objects/e05b_welding_mask.webp": "Kaynak maskesi",
+        "packs/efes/images/objects/e05b_plaster_ear.webp": "Alçı kulak",
+        "packs/efes/images/objects/e05b_artist_dummy.webp": "Tahta manken",
+        "packs/efes/images/objects/e05b_hard_hat.webp": "Baret",
+        "packs/efes/images/objects/e05b_toolbox.webp": "Alet kutusu",
+        "packs/efes/images/objects/e05b_car_tyre.webp": "Araba lastiği",
+        "packs/efes/images/objects/e05c_swan_boat.webp": "Kuğulu sandal",
+        "packs/efes/images/objects/e05c_coati.webp": "Koati",
+        "packs/efes/images/objects/e05c_reed_hut.webp": "Saz kulübe",
+        "packs/efes/images/objects/e05c_gibbon.webp": "Gibon",
+        "packs/efes/images/objects/e05c_okapi.webp": "Okapi",
+        "packs/efes/images/objects/e05c_tackle_box.webp": "Olta kutusu",
+        "packs/efes/images/objects/e05c_ruddy_duck.webp": "Angut",
+        "packs/efes/images/objects/e05c_axolotl.webp": "Aksolotl",
+        "packs/efes/images/objects/e05c_wombat.webp": "Vombat",
+        "packs/efes/images/objects/e05c_mimosa.webp": "Mimoza",
+        "packs/efes/images/objects/e05c_rock_crystal.webp": "Kaya kristali",
+        "packs/efes/images/objects/e05c_petunia.webp": "Petunya"
+      }
+    },
+    {
+      "id": "e05c",
+      "title": "Göletli Koru",
+      "asset": "packs/efes/levels/efes/level_15.json"
+    },
+    {
+      "id": "e05a_differences",
+      "title": "Artemis Tapınağı",
+      "asset": "packs/efes/levels/efes/level_13.json",
+      "kind": "differences",
+      "story": {
+        "intro": "Aynı tapınak, iki ayrı an. Sütunlara, taşlara ve çalılara iyi bak: on şey değişmiş.",
+        "outro": "O dev tapınaktan bugün ayakta tek bir sütun var. O da bulunan parçalardan yeniden kuruldu.",
+        "outroTitle": "Artemis Tapınağı",
+        "era": "MÖ 4. yüzyıl",
+        "builder": "Efesliler",
+        "teaser": "127 sütundan bugün kaçı ayakta?",
+        "more": "Tapınağın yeri unutulmuştu. 1869'da John Turtle Wood'un ekibi yeniden buldu."
+      },
+      "differences": {
+        "parts": "packs/efes/images/plays/e05a_parts.webp",
+        "areas": [
+          [0.442, 0.07, 0.558, 0.135],
+          [0.637, 0.627, 0.736, 0.736],
+          [0.197, 0.74, 0.481, 0.921],
+          [0.247, 0.931, 0.429, 0.995],
+          [0.668, 0.186, 0.724, 0.229],
+          [0.358, 0.462, 0.422, 0.509],
+          [0.26, 0.576, 0.363, 0.624],
+          [0.876, 0.605, 1.0, 0.652],
+          [0.684, 0.806, 0.787, 0.849],
+          [0.864, 0.892, 0.971, 0.943]
+        ],
+        "cuts": [
+          [676, 190, 178, 177, 608, 0],
+          [975, 1705, 151, 297, 448, 0],
+          [301, 2013, 435, 492, 0, 0],
+          [378, 2532, 278, 174, 0, 496],
+          [1022, 506, 86, 117, 928, 496],
+          [548, 1257, 98, 127, 624, 496],
+          [398, 1567, 157, 130, 464, 496],
+          [1340, 1646, 190, 127, 736, 496],
+          [1047, 2192, 157, 117, 0, 672],
+          [1322, 2426, 164, 139, 288, 496]
         ]
       }
     }
@@ -578,8 +744,19 @@
           [476, 645],
           [504, 607]
         ],
-        "pictures": [],
-        "levels": []
+        "pictures": [
+          "e05a",
+          "e05b",
+          "e05c"
+        ],
+        "levels": [
+          "e05a",
+          "e05a_puzzle",
+          "e05b",
+          "e05b_tiles",
+          "e05c",
+          "e05a_differences"
+        ]
       }
     ]
   },
@@ -651,7 +828,14 @@
         "title": "Altın Geyik",
         "picture": "packs/efes/images/treasures/golden_deer.webp",
         "about": "Artemis'in yanından ayrılmayan altın bir geyik.",
-        "clues": []
+        "clues": [
+          "Otların arasında ince, altın bir boynuz parladı. Ucuna minik bir arı kazınmış.",
+          "Gölge'den bir mektup: \"Kız kardeşim bu koruda oynardı. Altın geyik onun uğuruydu.\"",
+          "Mermer tozunun altından geyiğin gövdesi çıktı. Biri onu özenle bir beze sarmış.",
+          "Mektup sürüyor: \"Beş eseri de sen bul istedim. Çünkü ben çalıyorum, sen ise koruyorsun.\"",
+          "Geyiğin kaidesinde mührün son dilimi saklıymış. Arılı Mühür tamamlandı!",
+          "Geyik tamam, başı dimdik! Gölge'nin son notu: \"Mührü balmumuna bas. Yolum peri bacalarına çıkıyor.\""
+        ]
       }
     ]
   }

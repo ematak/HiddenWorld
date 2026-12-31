@@ -9,6 +9,8 @@ Her yer 6 bölümdür: 1 nesne bul (1. sahne), 2 yapboz (kendi resmi), 3 nesne b
 
 Nesnelerin hiçbiri oyundaki 848 nesneyle ya da birbiriyle aynı değildir. Her sahnede ilk 15 nesne kolay, sonraki 6 orta, son 4 zordur.
 
+**Değişmez kural:** Aynı nesne oyunun hiçbir iki arama bölümünde aranmaz. Ölçü ad değil, tür ve görünüştür: serçe bir bölümde varsa başka bölümde serçe olmaz, kartal olabilir. Her yeni liste, çizimden önce bütün şehirlerin listeleriyle `tool/scenes/twins.py` ile karşılaştırılır; `test/content/no_repeated_objects_test.dart` bunu denetler, eş anlamlı nesneler `test/content/same_things.txt` dosyasındadır. Kural yalnız gizli nesne aramayı bağlar. Bu yüzden değişen 68 nesne `tool/scenes/degisen_nesneler.txt` dosyasında.
+
 ## Hikâye
 Madalyon Efes'i göstermişti. Bu kez Gölge kaçmaz: oyuncuya mektup bırakıp yol gösterir. Ailesinden kalan 5 eser Efes'e dağılmıştır. Her eserin arkasında **Arılı Mühür**'ün bir dilimi vardır; mühür tamamlanınca Kapadokya'nın yolu görünür. Eserler uydurmadır, oyun bunu söyler.
 
@@ -95,11 +97,11 @@ Zengin Efeslilerin mozaikli, duvar resimli evleri.
 ## 5. Artemis Tapınağı
 Dünyanın yedi harikasından biri. Eski yazarlara göre 127 sütunu vardı; bugün tek sütun ayakta.
 - Eser: **Altın Geyik**: ince boynuzlu altın bir geyik heykelciği.
-- Yapboz resmi: Göle yansıyan tapınak.
+- Yapboz resmi: Gün doğumunda kuşbakışı tapınak (koru sahnesinde tapınak zaten suya yansıyor).
 
 ### E05A: Sütun ormanı ve ön basamaklar
 - **Kolay (15):** Karaca, Dağ keçisi, Bronz okçu yayı, Babun, Mermer kurna, Açelya, Yak, Kaşıkçı kuşu, Taş küp, Sütun kaidesi, Dağ gelinciği, Altın kupa, Kızılağaç dalı, Kütük, Kar leoparı
-- **Orta (6):** Ağaç mantarı, Atmaca, Gümüş hilal, Hanımeli, Taş yumurta, Fulya
+- **Orta (6):** Ağaç mantarı, Atmaca, Gümüş şamdan, Hanımeli, Taş yumurta, Fulya
 - **Zor (4):** İpek kurdele, Kızıl yaprak, Ateş çiçeği, Çakmaktaşı
 
 ### E05B: Heykeltıraş atölyesi
@@ -108,7 +110,7 @@ Dünyanın yedi harikasından biri. Eski yazarlara göre 127 sütunu vardı; bug
 - **Zor (4):** Vida, Perçin çekici, Mermer burun, Somun
 
 ### E05C: Göletli kutsal koru
-- **Kolay (15):** Kuğulu sandal, Tapir, Saz kulübe, Gibon, Kapibara, Okapi, Ladin kozalağı, Köprü maketi, Piknik örtüsü, Okaliptüs dalı, Angut, Nilüfer yaprağı, Kamış demeti, Aksolotl, Vombat
+- **Kolay (15):** Kuğulu sandal, Koati, Saz kulübe, Gibon, Kapibara, Okapi, Ladin kozalağı, Köprü maketi, Piknik örtüsü, Okaliptüs dalı, Angut, Nilüfer yaprağı, Kamış demeti, Aksolotl, Vombat
 - **Orta (6):** Guguk kuşu, Mimoza, Sümüklüböcek, Kaya kristali, Petunya, Frezya
 - **Zor (4):** Gergedan böceği, İribaş, Ökse otu, Söğüt yaprağı
 
@@ -169,3 +171,15 @@ Kaynaklar: [Celsus Kütüphanesi](https://www.worldhistory.org/Celsus_Library/),
 - Yazılmadı: evlerin 7. yüzyıla kadar kullanılması (kaynaklar uyuşmuyor), çatının yapım yılı.
 - Kaynaklar: https://turkisharchaeonews.net/object/terrace-houses-ephesus ve https://world-archaeology.com/features/ephesus-4
 - Yeniden doğrulandı: birçok evde kuyu ya da sarnıç; mermer salon Hadrianus'un ilk yıllarında süslendi (yaklaşık MS 119-121) ve yemek salonuydu; listede Karaman kimyonu yarım as; depremden sonra bölge onlarca yıl boş kaldı.
+
+## 5. yer için doğrulanan bilgiler (31 Aralık 2026)
+
+- Dünyanın yedi harikasından biri. Son tapınak yaklaşık 137 x 69 m, 18 m yüksek, 127 sütunlu (Wikipedia); öbür kaynakta 127 sütun, 17,65 m, 13 basamaklı kaide.
+- MÖ 356'da Herostratos ünlü olmak için tapınağı yaktı; Efesliler adının anılmasını yasakladı.
+- Büyük İskender yeniden yapımın parasını ödemeyi önerdi. Efesliler "Bir tanrının başka bir tanrıya tapınak yapması yakışmaz" diyerek kibarca reddetti.
+- Plinius'a göre depreme karşı bataklık zemine kuruldu; temelin altına koyun postu ve dövülmüş kömür serildi.
+- Filozof Herakleitos'un tapınakta çocuklarla aşık oynadığı anlatılır. Tapınak, kaçanlara sığınaktı.
+- Önceki tapınağın yapımına Lidya kralı Krezüs destek verdi; mimarlar Giritli Khersiphron ile oğlu Metagenes.
+- Bugün parçalardan kurulmuş tek bir sütun ayakta. Yeri 1869'da John Turtle Wood'un ekibi buldu.
+- Yazılmadı: arama süresi (6 yıl ile 60 yıl diye çelişiyor), sütunların nasıl taşındığı ve banka olduğu (kaynakta yok).
+- Kaynaklar: https://en.wikipedia.org/wiki/Temple_of_Artemis ve https://turkisharchaeonews.net/object/temple-artemis-ephesus
