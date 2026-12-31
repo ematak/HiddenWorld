@@ -1,6 +1,6 @@
 # Kayıp Eser – Gizlilik Politikası
 
-*Son güncelleme: 28 Aralık 2026*
+*Son güncelleme: 31 Aralık 2026*
 
 Bu politika, AFA Soft ("biz") tarafından geliştirilen **Kayıp Eser**
 mobil oyununun (eski adıyla **Gizli Dünya**; "Oyun") hangi bilgileri nasıl kullandığını açıklar.
@@ -28,6 +28,11 @@ politikalarına göre bilgi toplayabilir:
 - **Google Play ve Apple App Store (uygulama içi satın almalar):** Satın
   alma işlemlerini telefonunuzun mağazası yürütür. Ödeme bilgileriniz bize
   ulaşmaz.
+- **GitHub (yeni şehirler):** Oyun yeni şehirleri GitHub sunucularından
+  indirir. İndirme sırasında GitHub, her internet bağlantısında olduğu gibi
+  IP adresinizi görür; Oyun bu sırada adınızı, ilerlemenizi veya başka bir
+  bilginizi göndermez.
+  GitHub'ın politikası: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
 
 ## Bildirimler
 
@@ -52,7 +57,7 @@ Sorularınız için: ematak34@hotmail.com
 
 # Kayıp Eser – Privacy Policy
 
-*Last updated: 28 December 2026*
+*Last updated: 31 December 2026*
 
 This policy explains what information the **Kayıp Eser** mobile game
 (formerly **Gizli Dünya**; "the Game"), developed by AFA Soft ("we"), uses and how.
@@ -77,6 +82,11 @@ under their own privacy policies:
   Google's policy: https://policies.google.com/privacy
 - **Google Play and Apple App Store (in-app purchases):** purchases are
   handled by the store of your phone; we never receive your payment details.
+- **GitHub (new cities):** the Game downloads new cities from GitHub's
+  servers. As with any internet connection, GitHub sees your IP address
+  during the download; the Game does not send your name, your progress or
+  any other information about you.
+  GitHub's policy: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
 
 ## Notifications
 

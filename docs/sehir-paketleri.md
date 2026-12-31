@@ -16,14 +16,20 @@
 3. Yayınlanan sürüm değişmez; düzeltme için `version` artar. Yeni sürüm Wi-Fi'da sessizce iner, bir sonraki açılışta kullanılır.
 4. Paket yeni bir oyun türü isterse `format` artar ve önce mağaza güncellemesi gerekir.
 
+## Şehri yayınlamak
+1. `HW_CITY` işleri bitince: `python tool/packs/build_pack.py cities/<id> build/packs/<id>_yayin https://github.com/ematak/kayip-eser/releases/download/<id>-<sürüm>`
+2. `kayip-eser` deposunda `<id>-<sürüm>` etiketiyle yeni bir Release açılır, `.pack` dosyası eklenir ve yayınlanır.
+3. Dosya indirilip özeti kontrol edildikten **sonra** `packs.json` güncellenir. Listede eski şehirler de kalmalıdır; araç yalnız verilen şehri yazar.
+
 ## Telefonda denemek
 1. `python tool/packs/make_trial.py build/packs/trial`, sonra `build_pack.py build/packs/trial build/packs/out http://127.0.0.1:8000`. Deneme paketi hiçbir zaman yayınlanmaz.
 2. `build/packs/out` klasöründe Range destekli bir sunucu, `adb reverse tcp:8000 tcp:8000`.
 3. Deneme sürümü: `--dart-define=PACK_LIST=http://127.0.0.1:8000/packs.json --dart-define=NEAR_THE_END=999`. Derlemeye `--android-project-arg=trialApp=true` eklenirse Play sürümünün yanına ayrı bir uygulama ("Kayıp Eser Deneme") kurulur; oyuncunun ilerlemesine dokunmaz. Bu ayarlar yayın paketinde olmaz.
 
 ## Yayından önce
-- [ ] Liste ve paketler için yer (GitHub) açılır; kullanıcı onayı gerekir. Kullanım sınırları o gün kontrol edilir.
-- [ ] Gizlilik politikasına, şehir indirirken sunucunun IP adresini gördüğü yazılır; mağazalardaki veri formları buna göre gözden geçirilir.
+- [x] Liste ve paketler için yer (31 Aralık 2026): `ematak/kayip-eser` deposu. `packs.json` GitHub Pages'te, şehir dosyaları Releases'ta (indirme trafiği sınırsız, dosya başına 2 GB). Pages ticari site barındırmak için değildir; oraya yalnız küçük liste konur.
+- [x] Gizlilik politikasına, şehir indirirken sunucunun IP adresini gördüğü yazıldı (31 Aralık 2026).
+- [ ] Mağazalardaki veri formları buna göre gözden geçirilir.
 - [ ] iPhone derlemesi (`AppDelegate.swift` değişti) Codemagic'te denenir.
 
 ## Yeni bir şehrin içeriği
@@ -31,6 +37,7 @@
 Şehrin listeleri ve dosyaları `cities/<id>/` klasöründedir (örnek: `cities/efes/`). Resim kaynakları her zamanki gibi `art_source/drawn/` altındadır. `HW_CITY=<id>` verilince aynı araçlar oyunun yerine bu klasöre çalışır (`tool/scenes/city.py`):
 
 1. `import_drawn.py`, `import_puzzles.py`, `import_differences.py`, `tool/ui/import_treasures.py`
+   `import_differences.py` sahnenin içe alınmış halini kullanır: sahne her değiştiğinde ondan sonra yeniden çalıştırılır.
 2. `build_map.py -- cities/<id>/map.json`
 3. `build_catalog.py` → `cities/<id>/content.json`
 4. `build_pack.py cities/<id> <çıktı> <adres>` → indirilen dosya
