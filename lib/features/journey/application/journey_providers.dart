@@ -5,12 +5,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/retry_policies.dart';
+import '../../city_packs/application/city_pack_providers.dart';
 import '../domain/journey.dart';
 
 /// The game's cities and landmarks. Override it in tests.
 final journeyProvider = FutureProvider<Journey>((ref) async {
+  final cities = ref.watch(cityContentsProvider);
   final raw = await rootBundle.loadString('assets/levels/journey.json');
-  return Journey.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+  return Journey.fromJson(
+    jsonDecode(raw) as Map<String, dynamic>,
+    cities: [for (final city in cities) city.place],
+  );
 }, retry: noRetry);
 
 /// A map's pictures, ready to draw.
@@ -58,10 +63,11 @@ final mapArtProvider = FutureProvider.autoDispose.family<MapArt, CityMap>((
   ref,
   map,
 ) async {
+  final bundle = ref.read(contentBundleProvider);
   final (picture, depth, noise, program) = await (
-    _decode(map.picture),
-    _decode(map.depth),
-    _decode('assets/images/maps/noise.png'),
+    _decode(bundle, map.picture),
+    _decode(bundle, map.depth),
+    _decode(bundle, 'assets/images/maps/noise.png'),
     _program(),
   ).wait;
   final art = MapArt(
@@ -83,8 +89,8 @@ Future<ui.FragmentProgram?> _program() async {
   }
 }
 
-Future<ui.Image> _decode(String asset) async {
-  final data = await rootBundle.load(asset);
+Future<ui.Image> _decode(AssetBundle bundle, String asset) async {
+  final data = await bundle.load(asset);
   final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
   try {
     return (await codec.getNextFrame()).image;

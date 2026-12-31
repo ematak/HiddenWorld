@@ -2809,14 +2809,7 @@
                 2290
               ]
             },
-            {
-              "id": "wooden_ladle",
-              "name": "Kepçe",
-              "at": [
-                350,
-                2370
-              ]
-            },
+            {"id": "pressure_cooker", "name": "Düdüklü tencere", "at": [641, 2255], "box": [532, 2164, 750, 2346], "only_box": true, "threshold": 0.05, "close": 8},
             {
               "id": "drum_stick",
               "name": "Davul tokmağı",
@@ -2856,14 +2849,7 @@
                 2600
               ]
             },
-            {
-              "id": "spice_pouch",
-              "name": "Baharat kesesi",
-              "at": [
-                1010,
-                2240
-              ]
-            },
+            {"id": "vanilla_pods", "name": "Vanilya çubuğu", "at": [1112, 2283], "box": [1047, 2184, 1178, 2382], "only_box": true},
             {
               "id": "tin_lunchbox",
               "name": "Sefer tası",
@@ -2931,14 +2917,7 @@
                 1880
               ]
             },
-            {
-              "id": "green_sash",
-              "name": "Kuşak",
-              "at": [
-                500,
-                1940
-              ]
-            },
+            {"id": "stethoscope", "name": "Stetoskop", "at": [499, 1951], "box": [457, 1860, 542, 2042], "only_box": true},
             {
               "id": "turban",
               "name": "Sarık",
@@ -3043,14 +3022,7 @@
                 2045
               ]
             },
-            {
-              "id": "ribbon_scroll",
-              "name": "Tomar",
-              "at": [
-                1240,
-                1985
-              ]
-            },
+            {"id": "pendulum", "name": "Saat sarkacı", "at": [1250, 1984], "box": [1180, 1950, 1320, 2018], "only_box": true},
             {
               "id": "silver_mirror",
               "name": "Gümüş ayna",
@@ -3083,14 +3055,7 @@
               "only_box": true,
               "threshold": 0.03
             },
-            {
-              "id": "tabby_kitten",
-              "name": "Yavru kedi",
-              "at": [
-                1255,
-                2105
-              ]
-            },
+            {"id": "chinchilla", "name": "Çinçilla", "at": [1247, 2078], "box": [1167, 2024, 1328, 2132], "only_box": true},
             {
               "id": "leaf_hinge",
               "name": "Menteşe",
@@ -3290,7 +3255,7 @@
             {"id": "lyre", "name": "Lir", "at": [530, 1810], "box": [465, 1742, 596, 1878], "only_box": true},
             {"id": "horse_comb", "name": "Kaşağı", "at": [1060, 1884], "box": [1012, 1842, 1108, 1926], "only_box": true},
             {"id": "bridle", "name": "Dizgin", "at": [187, 1632], "box": [125, 1450, 250, 1815], "only_box": true},
-            {"id": "nosebag", "name": "Yem torbası", "at": [1375, 2130], "box": [1282, 2012, 1468, 2248], "only_box": true},
+            {"id": "hay_bale", "name": "Saman balyası", "at": [1315, 2189], "box": [1228, 2124, 1402, 2254], "only_box": true},
             {"id": "dice_cup", "name": "Zar kabı", "at": [1275, 2544], "box": [1232, 2500, 1318, 2588], "only_box": true},
             {"id": "greyhound", "name": "Tazı", "at": [1170, 2000], "box": [1100, 1950, 1240, 2050], "only_box": true},
             {"id": "eagle", "name": "Kartal", "at": [125, 664], "box": [82, 630, 168, 698], "only_box": true},
@@ -3395,7 +3360,7 @@
             {"id": "candy_cane", "name": "Baston şeker", "at": [1236, 1781], "box": [1195, 1712, 1278, 1850], "only_box": true},
             {"id": "gift_box", "name": "Hediye kutusu", "at": [1310, 1972], "box": [1230, 1915, 1390, 2030], "only_box": true},
             {"id": "bauble", "name": "Süs topu", "at": [1321, 1267], "box": [1280, 1222, 1362, 1312], "only_box": true, "threshold": 0.05},
-            {"id": "kerosene_lamp", "name": "Gaz lambası", "at": [519, 1694], "box": [490, 1640, 548, 1748], "only_box": true, "threshold": 0.06},
+            {"id": "snowboard", "name": "Snowboard", "at": [529, 1636], "box": [496, 1530, 562, 1742], "only_box": true},
             {"id": "coal", "name": "Kömür", "at": [536, 2535], "box": [455, 2470, 618, 2600], "only_box": true},
             {"id": "firewood", "name": "Odun", "at": [1345, 2537], "box": [1200, 2455, 1490, 2620], "only_box": true},
             {"id": "snowdrop", "name": "Kardelen", "at": [310, 2607], "box": [240, 2525, 380, 2690], "only_box": true, "threshold": 0.06},
@@ -3534,7 +3499,7 @@
             {"id": "hair_curler", "name": "Bigudi", "at": [1085, 2230], "box": [1028, 2188, 1142, 2272], "only_box": true},
             {"id": "stuffed_elephant", "name": "Bez fil", "at": [440, 2140], "box": [368, 2088, 512, 2192], "only_box": true},
             {"id": "moth", "name": "Gece kelebeği", "at": [415, 2320], "box": [368, 2278, 462, 2362], "only_box": true},
-            {"id": "silk_shawl", "name": "Şal", "at": [1205, 1767], "box": [1148, 1712, 1262, 1822], "only_box": true}
+            {"id": "curling_iron", "name": "Saç maşası", "at": [918, 2069], "box": [805, 2015, 1031, 2123], "only_box": true}
           ]
         },
         {
@@ -3611,7 +3576,7 @@
             {"id": "wicker_chair", "name": "Hasır koltuk", "at": [1185, 1475], "box": [1108, 1408, 1262, 1542], "only_box": true},
             {"id": "butterfly_net", "name": "Kelebek filesi", "at": [525, 1468], "box": [482, 1375, 568, 1562], "only_box": true},
             {"id": "steamboat", "name": "Buharlı gemi", "at": [690, 1778], "box": [612, 1730, 768, 1826], "only_box": true},
-            {"id": "white_lily", "name": "Zambak", "at": [1385, 2144], "box": [1326, 2103, 1444, 2186], "only_box": true},
+            {"id": "wisteria", "name": "Mor salkım", "at": [1384, 2159], "box": [1324, 2108, 1444, 2210]},
             {"id": "mango", "name": "Mango", "at": [1465, 1632], "box": [1418, 1603, 1512, 1662], "only_box": true},
             {"id": "bird_feeder", "name": "Kuş yemliği", "at": [80, 1107], "box": [28, 1063, 132, 1152], "only_box": true},
             {"id": "fern_leaf", "name": "Eğrelti otu", "at": [100, 1655], "box": [58, 1618, 142, 1692], "only_box": true},
@@ -3621,7 +3586,7 @@
             {"id": "paper_parasol", "name": "Kâğıt şemsiye", "at": [385, 1305], "box": [308, 1248, 462, 1362], "only_box": true},
             {"id": "ballerina", "name": "Porselen balerin", "at": [1360, 1349], "box": [1326, 1298, 1394, 1400], "only_box": true},
             {"id": "tin_mouse", "name": "Kurmalı fare", "at": [430, 1700], "box": [378, 1668, 482, 1732], "only_box": true, "threshold": 0.06},
-            {"id": "diary", "name": "Kilitli defter", "at": [950, 2225], "box": [848, 2148, 1052, 2302], "only_box": true},
+            {"id": "easel", "name": "Resim sehpası", "at": [949, 2217], "box": [856, 2142, 1042, 2292], "only_box": true},
             {"id": "ivy_wreath", "name": "Sarmaşık çelenk", "at": [1225, 1635], "box": [1148, 1548, 1302, 1722], "only_box": true}
           ]
         },
@@ -3708,7 +3673,7 @@
             {"id": "griffin", "name": "Tek boynuzlu at", "at": [75, 1555], "box": [38, 1518, 112, 1592], "only_box": true},
             {"id": "crystal_ball", "name": "Kristal küre", "at": [725, 1550], "box": [698, 1518, 752, 1582], "only_box": true},
             {"id": "pocket_knife", "name": "Cep bıçağı", "at": [970, 1995], "box": [908, 1958, 1032, 2032], "only_box": true},
-            {"id": "scales", "name": "El terazisi", "at": [1040, 1670], "box": [998, 1628, 1082, 1712], "only_box": true},
+            {"id": "vinyl_record", "name": "Plak", "at": [1048, 1648], "box": [997, 1587, 1099, 1709], "only_box": true},
             {"id": "beetle", "name": "Mücevher böcek", "at": [420, 2285], "box": [378, 2248, 462, 2322], "only_box": true},
             {"id": "wrench", "name": "İngiliz anahtarı", "at": [1140, 2190], "box": [1048, 2138, 1232, 2242], "only_box": true}
           ]
@@ -3782,7 +3747,7 @@
             {"id": "broccoli", "name": "Brokoli", "at": [977, 1611], "box": [930, 1568, 1024, 1654], "only_box": true},
             {"id": "zucchini", "name": "Kabak", "at": [1050, 2005], "box": [978, 1948, 1122, 2062], "only_box": true},
             {"id": "okra", "name": "Bamya", "at": [90, 2115], "box": [8, 2058, 172, 2172], "only_box": true},
-            {"id": "fava_bean", "name": "Bezelye", "at": [500, 2275], "box": [418, 2208, 582, 2342], "only_box": true},
+            {"id": "brussels_sprouts", "name": "Brüksel lahanası", "at": [499, 2276], "box": [436, 2227, 563, 2326], "only_box": true},
             {"id": "ginger", "name": "Zencefil", "at": [95, 1604], "box": [42, 1578, 149, 1630], "only_box": true},
             {"id": "cleaver", "name": "Satır", "at": [1058, 1645], "box": [980, 1620, 1137, 1670], "only_box": true},
             {"id": "milk_can", "name": "Güğüm", "at": [396, 1575], "box": [360, 1518, 432, 1632], "only_box": true},
@@ -3842,7 +3807,7 @@
             {"id": "pepper_mill", "name": "Karabiber değirmeni", "at": [272, 1652], "box": [250, 1600, 294, 1704], "only_box": true},
             {"id": "leaf_wrap", "name": "Yaprak sarması", "at": [1193, 2407], "box": [1130, 2353, 1256, 2462], "only_box": true},
             {"id": "candy_mould", "name": "Kurabiye kalıbı", "at": [1330, 2040], "box": [1288, 2008, 1372, 2072], "only_box": true},
-            {"id": "dinner_fork", "name": "Çatal", "at": [745, 1755], "box": [688, 1718, 802, 1792], "only_box": true}
+            {"id": "tin_opener", "name": "Konserve açacağı", "at": [751, 1757], "box": [679, 1714, 823, 1800], "only_box": true}
           ]
         },
         {
@@ -3918,7 +3883,7 @@
             {"id": "flying_carpet", "name": "Uçan halı", "at": [1020, 1485], "box": [988, 1428, 1052, 1542], "only_box": true},
             {"id": "astrolabe_ring", "name": "Masa zili", "at": [295, 1920], "box": [248, 1878, 342, 1962], "only_box": true},
             {"id": "oleander", "name": "Zakkum", "at": [1255, 2140], "box": [1198, 2098, 1312, 2182], "only_box": true},
-            {"id": "zinc_bucket", "name": "Çinko kova", "at": [706, 1641], "box": [678, 1598, 735, 1685], "only_box": true},
+            {"id": "cool_box", "name": "Buz kutusu", "at": [728, 1635], "box": [676, 1575, 781, 1696], "only_box": true},
             {"id": "lion_cub", "name": "Aslan yavrusu", "at": [803, 1873], "box": [726, 1822, 880, 1924], "only_box": true},
             {"id": "kiwi_bird", "name": "Kivi kuşu", "at": [430, 2100], "box": [358, 2048, 502, 2152], "only_box": true},
             {"id": "polo_stick", "name": "Çevgan sopası", "at": [1096, 1303], "box": [1068, 1222, 1124, 1384], "only_box": true, "threshold": 0.05},
@@ -3926,7 +3891,7 @@
             {"id": "periscope", "name": "Kaleydoskop", "at": [530, 2480], "box": [438, 2408, 622, 2552], "only_box": true},
             {"id": "mosaic_star", "name": "Pirinç yıldız", "at": [730, 2100], "box": [668, 2068, 792, 2132], "only_box": true},
             {"id": "canteen", "name": "Emaye kupa", "at": [1125, 1960], "box": [1078, 1918, 1172, 2002], "only_box": true},
-            {"id": "pipe_bowl", "name": "Lüle", "at": [1255, 2325], "box": [1208, 2288, 1302, 2362], "only_box": true},
+            {"id": "flip_flop", "name": "Plaj terliği", "at": [1254, 2310], "box": [1191, 2257, 1317, 2364], "only_box": true},
             {"id": "bumblebee", "name": "Eşek arısı", "at": [121, 1770], "box": [88, 1746, 154, 1794], "only_box": true},
             {"id": "tent_peg", "name": "Çadır kazığı", "at": [1056, 2210], "box": [988, 2178, 1124, 2242], "only_box": true},
             {"id": "cotton_candy", "name": "Pamuk şeker", "at": [1166, 1592], "box": [1138, 1546, 1194, 1638], "only_box": true},

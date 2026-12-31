@@ -10,6 +10,8 @@ import '../../../app/router/main_shell.dart';
 import '../../../core/providers/clock_provider.dart';
 import '../../../core/widgets/event_button.dart';
 import '../../../core/widgets/game_ui.dart';
+import '../../city_packs/application/city_pack_providers.dart';
+import '../../city_packs/presentation/ask_for_city.dart';
 import '../../daily_cards/presentation/daily_cards_screen.dart';
 import '../../economy/domain/gifts.dart';
 import '../../gameplay/presentation/widgets/game_overlay_card.dart';
@@ -52,6 +54,12 @@ const _replayLevel = String.fromEnvironment('REPLAY_LEVEL');
   return next ?? catalog.nextToPlay(finished);
 }
 
+/// [id] with its place in the whole game; null if it is not in [catalog].
+({int number, LevelEntry level})? _entryOf(LevelCatalog catalog, String? id) {
+  final level = id == null ? null : catalog.levelById(id);
+  return level == null ? null : (number: catalog.numberOf(id!)!, level: level);
+}
+
 /// The game's front page: the city the player is in, as a living map, with
 /// the way on at the foot. The game goes on from where it was left.
 class HomeScreen extends ConsumerStatefulWidget {
@@ -70,6 +78,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   static const Duration _celebration = Duration(seconds: 5);
 
   bool _remindersChecked = false;
+
+  /// The next city is being offered.
+  bool _asking = false;
   Timer? _reminders;
 
   /// The opening card is up, or it is not known yet whether it has to be.
@@ -244,6 +255,34 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     });
   }
 
+  /// Near the end of the journey: looks for the next city, asks for it where
+  /// it would cost mobile data, and takes it in once it is there. Only while
+  /// the map is in front.
+  void _checkCities(CityPacks packs, int left) {
+    final near = left <= CityPacksNotifier.nearTheEnd;
+    if (_held || _asking || !(near || packs.installed.isNotEmpty)) return;
+    if (!TickerMode.valuesOf(context).enabled) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted || _asking) return;
+      if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+      final cities = ref.read(cityPacksProvider.notifier);
+      if (packs.step == PackStep.ready) return cities.activate();
+      if (packs.step == PackStep.none) return cities.look(near: near);
+      if (!cities.shouldAsk) return;
+      _asking = true;
+      if (!await ref.read(freeNetworkProvider)() && mounted) {
+        await askForCity(context, ref);
+      }
+      _asking = false;
+    });
+  }
+
+  /// Opens [level]; the map stays with the city it is in.
+  void _play(Journey? journey, String level) {
+    if (_city != null) _city = journey?.homeFor(level);
+    context.go(AppRoutes.level(level));
+  }
+
   Future<void> _claim(Gift gift, String message) async {
     final paid = await ref
         .read(progressRepositoryProvider)
@@ -277,9 +316,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         next == null &&
         (catalog?.worlds.isNotEmpty ?? false);
     _checkReminders(progress?.isNotEmpty ?? false);
+    final packs = ref.watch(cityPacksProvider);
+    if (progress != null && catalog != null) {
+      _checkCities(packs, catalog.leftAfter(progress.keys.toSet()));
+    }
 
     final journey = ref.watch(journeyProvider).value;
     final city = _city ?? journey?.homeFor(next?.level.id);
+    // The way on in the city that was picked; once that is finished, the
+    // game's.
+    final onward = _replayLevel.isEmpty && progress != null && catalog != null
+        ? _entryOf(catalog, city?.nextLevel(progress.keys.toSet())) ?? next
+        : next;
     final country = _country && journey?.map != null;
 
     return PopScope(
@@ -307,7 +355,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 key: ValueKey(city.title),
                 city: city,
                 progress: progress,
-                nextLevel: next?.level.id,
+                nextLevel: onward?.level.id,
                 held: _held,
                 covers: [_header, _events, _ways, _onward],
               ),
@@ -359,12 +407,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 Center(
                   child: _NextButton(
                     key: _onward,
-                    next: next,
+                    next: onward,
                     place: journey
-                        ?.homeFor(next?.level.id)
-                        ?.landmarkOf(next?.level.id)
+                        ?.homeFor(onward?.level.id)
+                        ?.landmarkOf(onward?.level.id)
                         ?.title,
+                    onPlay: () => _play(journey, onward!.level.id),
                     allDone: allDone,
+                    packs: packs,
+                    onCity: () => unawaited(askForCity(context, ref)),
                   ),
                 ),
               ],
@@ -500,7 +551,7 @@ class _MuseumButton extends ConsumerWidget {
     final finished =
         ref.watch(levelProgressProvider).value?.keys.toSet() ??
         const <String>{};
-    final whole = treasures.completeAmong(finished).length;
+    final whole = treasures.countComplete(finished);
     return Padding(
       padding: const EdgeInsets.only(top: 6, right: 8),
       child: EventButton(
@@ -508,7 +559,7 @@ class _MuseumButton extends ConsumerWidget {
         caption: 'Müze $whole/${treasures.all.length}',
         onPressed: () => context.go(AppRoutes.museum),
         picture: Image.asset(
-          treasures.medallion.picture,
+          treasures.stories.first.medallion.picture,
           cacheWidth: 180,
           excludeFromSemantics: true,
           errorBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -570,6 +621,9 @@ class _NextButton extends StatelessWidget {
     required this.next,
     required this.place,
     required this.allDone,
+    required this.packs,
+    required this.onCity,
+    required this.onPlay,
   });
 
   final ({int number, LevelEntry level})? next;
@@ -578,9 +632,24 @@ class _NextButton extends StatelessWidget {
   final String? place;
   final bool allDone;
 
+  /// The next city, for when every level is done.
+  final CityPacks packs;
+
+  /// Offers that city.
+  final VoidCallback onCity;
+
+  /// Opens [next].
+  final VoidCallback onPlay;
+
   @override
   Widget build(BuildContext context) {
     final next = this.next;
+    final canDownload =
+        allDone &&
+        switch (packs.step) {
+          PackStep.offered || PackStep.failed || PackStep.noRoom => true,
+          PackStep.none || PackStep.downloading || PackStep.ready => false,
+        };
     final difficulty = next == null
         ? null
         : LevelDifficulty.forNumber(next.number);
@@ -615,7 +684,9 @@ class _NextButton extends StatelessWidget {
                       children: [
                         if (next == null)
                           Text(
-                            'Yeni yerler yakında',
+                            packs.step == PackStep.none
+                                ? 'Yeni yerler yakında'
+                                : '${packs.offer!.title}: ${cityLine(packs)}',
                             style: gameLettering(14, color: GameArt.gold),
                           )
                         else ...[
@@ -641,15 +712,21 @@ class _NextButton extends StatelessWidget {
           const SizedBox(height: 3),
           ArtButton(
             key: HomeScreen.playKey,
-            label: allDone ? 'Oyunlar' : 'Oyna',
+            label: canDownload
+                ? 'Şehri İndir'
+                : allDone
+                ? 'Oyunlar'
+                : 'Oyna',
             height: 52,
             minWidth: 150,
             color: harder ? ArtButtonColor.orange : ArtButtonColor.green,
-            onPressed: allDone
+            onPressed: canDownload
+                ? onCity
+                : allDone
                 ? () => context.go(AppRoutes.games)
                 : next == null
                 ? null
-                : () => context.go(AppRoutes.level(next.level.id)),
+                : onPlay,
           ),
         ],
       ),

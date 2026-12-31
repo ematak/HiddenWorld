@@ -1,0 +1,79 @@
+{
+  "medallion": {
+    "title": "Arılı Mühür",
+    "picture": "packs/efes/images/treasures/bee_seal.webp",
+    "ending": "Mühür tamamlandı. Balmumuna basınca bacaları peri masalından çıkmış bir vadi belirdi: Kapadokya!"
+  },
+  "treasures": [
+    {
+      "place": "Ticaret Agorası",
+      "title": "Arılı Terazi",
+      "picture": "packs/efes/images/treasures/scale.webp",
+      "about": "Kefesinde küçük bir arı duran tunç bir terazi.",
+      "clues": [
+        "Bir küpün dibinde tunç bir zincir buldun. Yanında bir mektup: \"Hoş geldin. Gölge.\"",
+        "\"Bu kez kaçmıyorum,\" yazmış Gölge. \"Ailemin eserleri bu şehre dağıldı.\"",
+        "Rıhtımda tunç bir kefe parladı. İçine küçücük bir arı kazınmış.",
+        "Mektubun devamı: \"Dedem tüccardı. Terazisi hiç yanlış tartmazdı.\"",
+        "Kefenin altında bir mührün dilimi var. Üstünde bir kanat görünüyor.",
+        "Terazi tamam! Gölge'nin yeni mektubu: \"Binlerce kişinin aynı anda sustuğu yere git.\""
+      ]
+    },
+    {
+      "place": "Büyük Tiyatro",
+      "title": "Gümüş Maske",
+      "picture": "packs/efes/images/treasures/mask.webp",
+      "about": "Gülen bir oyuncunun gümüş maskesi.",
+      "clues": [
+        "Basamakların arasında ince bir gümüş parçası parladı. Bir kaş kıvrımına benziyor.",
+        "Gölge'den bir not: \"Büyükannem bu sahnede güldürürdü. İnsanlar onu maskesinden tanırdı.\"",
+        "Kostüm sandığının dibinde gümüş bir yanak buldun. Kenarında minik bir arı var.",
+        "Not sürüyor: \"Maske çalınınca bir daha sahneye çıkmadı. Ben de o gün hırsız olmaya karar verdim.\"",
+        "Maskenin arkasında mührün ikinci dilimi saklıymış. Arının gövdesi belirdi.",
+        "Maske tamam, gülümsüyor! Yeni mektup: \"Binlerce tomarın uyuduğu yere git. Orada sessiz ol.\""
+      ]
+    },
+    {
+      "place": "Celsus Kütüphanesi",
+      "title": "Gizli Tomar Kutusu",
+      "picture": "packs/efes/images/treasures/scroll_box.webp",
+      "about": "Bir tomarın saklandığı, sütunlarla süslü mermer bir kutu.",
+      "clues": [
+        "Basamağın altında küçük bir mermer kapak buldun. Üstüne incecik sütunlar oyulmuş.",
+        "Gölge'den bir mektup: \"Annem burada tomarları onarırdı. Bana okumayı o öğretti.\"",
+        "Boş bir rafın arkasında kutunun bir yanı duruyor. Köşesinde minik bir arı var.",
+        "Mektup sürüyor: \"Kutu kaybolunca aramaya çıktım. Sonra aradığım her şeyi almaya başladım.\"",
+        "Kutunun gizli bölmesi açıldı: mührün üçüncü dilimi! Arının öbür kanadı belirdi.",
+        "Kutu tamam, içindeki tomar sapasağlam. Yeni mektup: \"Yamaçtaki evlere çık. Duvarları konuşur.\""
+      ]
+    },
+    {
+      "place": "Yamaç Evler",
+      "title": "Mozaik Yunus",
+      "picture": "packs/efes/images/treasures/dolphin.webp",
+      "about": "Küçücük taşlardan yapılmış bir yunus.",
+      "clues": [
+        "Havuzun kenarında bir avuç mavi taş buldun. Yan yana gelince bir kuyruk oluyor.",
+        "Gölge'den bir mektup: \"Babam bu evlerin mozaiklerini döşerdi. En sevdiği hayvan yunustu.\"",
+        "Yastığın altından yunusun sırtı çıktı. Gözünün yanında minik bir arı var.",
+        "Mektup sürüyor: \"Babam bu yunusu benim için yapmıştı. Evin beyi beğendi, bizden aldı.\"",
+        "Levhanın arkasında mührün dördüncü dilimi saklıymış. Arının başı göründü.",
+        "Yunus tamam, yeniden yüzüyor! Yeni mektup: \"Son durak, sütun ormanı. Altın geyik orada bekliyor.\""
+      ]
+    },
+    {
+      "place": "Artemis Tapınağı",
+      "title": "Altın Geyik",
+      "picture": "packs/efes/images/treasures/golden_deer.webp",
+      "about": "Artemis'in yanından ayrılmayan altın bir geyik.",
+      "clues": [
+        "Otların arasında ince, altın bir boynuz parladı. Ucuna minik bir arı kazınmış.",
+        "Gölge'den bir mektup: \"Kız kardeşim bu koruda oynardı. Altın geyik onun uğuruydu.\"",
+        "Mermer tozunun altından geyiğin gövdesi çıktı. Biri onu özenle bir beze sarmış.",
+        "Mektup sürüyor: \"Beş eseri de sen bul istedim. Çünkü ben çalıyorum, sen ise koruyorsun.\"",
+        "Geyiğin kaidesinde mührün son dilimi saklıymış. Arılı Mühür tamamlandı!",
+        "Geyik tamam, başı dimdik! Gölge'nin son notu: \"Mührü balmumuna bas. Yolum peri bacalarına çıkıyor.\""
+      ]
+    }
+  ]
+}

@@ -2,21 +2,50 @@ import '../../economy/domain/gifts.dart';
 import '../../economy/domain/ledger_reason.dart';
 import '../../journey/domain/journey.dart';
 
-/// The stolen treasures of the story, read from
-/// `assets/levels/treasures.json`: one for each landmark of the journey, and
-/// the broken medallion whose slices they hide. All of them are made up for
+/// The stolen treasures of the whole journey. All of them are made up for
 /// the game.
 class Treasures {
-  const Treasures(this.all, {required this.medallion});
+  const Treasures(this.stories);
+
+  /// One story for each of [jsons]: the game's own
+  /// (`assets/levels/treasures.json`), then the downloaded cities'.
+  factory Treasures.fromJson(
+    List<Map<String, dynamic>> jsons,
+    Journey journey,
+  ) => Treasures([
+    for (final json in jsons) TreasureStory.fromJson(json, journey),
+  ]);
+
+  final List<TreasureStory> stories;
+
+  Iterable<Treasure> get all => stories.expand((story) => story.all);
+
+  /// The treasure [level] holds a piece of.
+  Treasure? of(String level) =>
+      all.where((treasure) => treasure.levels.contains(level)).firstOrNull;
+
+  /// How many are put together.
+  int countComplete(Set<String> finished) =>
+      all.where((treasure) => treasure.isComplete(finished)).length;
+
+  /// See [TreasureStory.findAt].
+  TreasureFind? findAt(String level, Set<String> before) =>
+      stories.map((story) => story.findAt(level, before)).nonNulls.firstOrNull;
+}
+
+/// The treasures of one story: one for each landmark of its city, and the
+/// broken medallion whose slices they hide.
+class TreasureStory {
+  const TreasureStory(this.all, {required this.medallion});
 
   /// The levels come from [journey]: a treasure has a piece in each level of
   /// its place.
-  factory Treasures.fromJson(Map<String, dynamic> json, Journey journey) {
+  factory TreasureStory.fromJson(Map<String, dynamic> json, Journey journey) {
     final levels = {
       for (final place in journey.places)
         for (final landmark in place.landmarks) landmark.title: landmark.levels,
     };
-    return Treasures(
+    return TreasureStory(
       [
         for (final raw
             in (json['treasures'] as List).cast<Map<String, dynamic>>())
@@ -30,10 +59,6 @@ class Treasures {
   final List<Treasure> all;
   final Medallion medallion;
 
-  /// The treasure [level] holds a piece of.
-  Treasure? of(String level) =>
-      all.where((treasure) => treasure.levels.contains(level)).firstOrNull;
-
   /// The treasures put together, by place in [all]: each gives its slice of
   /// the medallion.
   Set<int> completeAmong(Set<String> finished) => {
@@ -44,7 +69,7 @@ class Treasures {
   /// What finishing [level] brings to a player who had finished [before];
   /// null when its piece was found already, or it has none.
   TreasureFind? findAt(String level, Set<String> before) {
-    final treasure = of(level);
+    final treasure = all.where((t) => t.levels.contains(level)).firstOrNull;
     if (treasure == null || before.contains(level)) return null;
     final finished = {...before, level};
     return TreasureFind(
@@ -96,7 +121,9 @@ class Treasure {
       if (finished.contains(level)) i,
   };
 
-  bool isComplete(Set<String> finished) => levels.every(finished.contains);
+  /// One whose place is still to come has no levels, and is not complete.
+  bool isComplete(Set<String> finished) =>
+      levels.isNotEmpty && levels.every(finished.contains);
 
   /// The last level of the place is its finale.
   bool isFinale(String level) => levels.last == level;

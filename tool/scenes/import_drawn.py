@@ -26,8 +26,10 @@ from collections import deque
 import bpy
 import numpy as np
 
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import city
+
 ROOT = os.getcwd()
-SPEC = os.path.join(ROOT, "tool", "scenes")
 SOURCE = os.path.join(ROOT, "art_source", "drawn")
 
 # A pixel belongs to an object where the pictures differ by more than this,
@@ -831,7 +833,7 @@ def hex_colour(colour):
 def import_level(world, number, level):
     # The files go by number: a level put in before others would write over
     # theirs, so new levels belong at the end of the list.
-    there = os.path.join(ROOT, "assets", "levels", world["id"], f"level_{number:02d}.json")
+    there = city.place(city.named(f"assets/levels/{world['id']}/level_{number:02d}.json"))
     if os.path.exists(there):
         with open(there, encoding="utf-8") as file:
             owner = json.load(file)["id"]
@@ -882,12 +884,10 @@ def import_level(world, number, level):
     labels = segment(level, joined, core, boxes)
     labels, claimed = claim_edges(level, labels, joined)
 
-    sprite_dir = os.path.join(ROOT, "assets", "images", "sprites")
-    icon_dir = os.path.join(ROOT, "assets", "images", "objects")
-    scene_dir = os.path.join(ROOT, "assets", "images", "scenes", world["id"])
-    level_dir = os.path.join(ROOT, "assets", "levels", world["id"])
-    for d in (sprite_dir, icon_dir, scene_dir, level_dir, os.path.join(ROOT, "build", "scene_preview")):
-        os.makedirs(d, exist_ok=True)
+    for d in ("sprites", "objects", f"scenes/{world['id']}"):
+        city.folder(f"assets/images/{d}")
+    level_dir = city.folder(f"assets/levels/{world['id']}")
+    os.makedirs(os.path.join(ROOT, "build", "scene_preview"), exist_ok=True)
 
     # Icons are cut from the scene, so each is the very object the player
     # looks for. A generator redraws whatever it is asked for, so a sheet
@@ -994,8 +994,8 @@ def import_level(world, number, level):
         # A camouflaged object hardly differs from what is behind it in
         # places, which would leave holes and gaps in it: "close" joins its
         # parts over that many px.
-        if level.get("close"):
-            reach = level["close"]
+        reach = obj.get("close", level.get("close"))
+        if reach:
             room = np.pad(core, reach)
             core = fill_holes(shrink(grow(room, reach), reach))[reach:-reach, reach:-reach]
             mask |= core
@@ -1033,14 +1033,14 @@ def import_level(world, number, level):
                 sys.exit(f"{level['id']}: {obj['id']} does not fit in the scene")
 
         slug = f"{level['id']}_{obj['id']}"
-        sprite_path = f"assets/images/sprites/{slug}.webp"
-        icon_path = f"assets/images/objects/{slug}.webp"
+        sprite_path = city.named(f"assets/images/sprites/{slug}.webp")
+        icon_path = city.named(f"assets/images/objects/{slug}.webp")
         if level.get("sharpen"):
-            drawn = os.path.join(ROOT, f"assets/images/sprites/{slug}.png")
+            drawn = city.place(sprite_path.replace(".webp", ".png"))
             save(drawn, rgba)
-            sharpen(drawn, level["sharpen"], os.path.join(ROOT, sprite_path))
+            sharpen(drawn, level["sharpen"], city.place(sprite_path))
         else:
-            save(os.path.join(ROOT, sprite_path), rgba, "WEBP")
+            save(city.place(sprite_path), rgba, "WEBP")
         sw, sh = x1 - x0, y1 - y0
         # "scene_icon" cuts the icon from the scene even when the level uses
         # a sheet.
@@ -1072,7 +1072,7 @@ def import_level(world, number, level):
             icon = crop_to_alpha(np.concatenate([full[y0:y1, x0:x1], icon_alpha[..., None]], axis=2))
         ih, iw = icon.shape[:2]
         scale = min(1.0, ICON_SIZE / max(iw, ih))
-        save_scaled(os.path.join(ROOT, icon_path), icon, max(1, round(iw * scale)), max(1, round(ih * scale)))
+        save_scaled(city.place(icon_path), icon, max(1, round(iw * scale)), max(1, round(ih * scale)))
 
         my, mx = np.nonzero(mask)
         edge = [(int(x + x0), int(y + y0)) for x, y in zip(mx, my)]
@@ -1124,7 +1124,7 @@ def import_level(world, number, level):
         obj["hitArea"] = [{"x": round(x / w, 4), "y": round(y / h, 4)} for x, y in polygon]
 
     save(os.path.join(ROOT, "build", "scene_preview", f"{level['id']}_cuts.jpg"), check, "JPEG")
-    scene_path = f"assets/images/scenes/{world['id']}/level_{number:02d}.webp"
+    scene_path = city.named(f"assets/images/scenes/{world['id']}/level_{number:02d}.webp")
     # A seam: part of the full picture put back right against a searched
     # object's region, where the two pictures differ, shows a thing cut
     # off along a straight line.
@@ -1137,11 +1137,11 @@ def import_level(world, number, level):
             ys, xs = np.nonzero(edge)
             print(f"  seam {obj['id']}: {int(edge.sum())} px at {int(xs.mean())},{int(ys.mean())}")
     if level.get("sharpen"):
-        drawn = os.path.join(ROOT, scene_path.replace(".webp", ".jpg"))
+        drawn = city.place(scene_path.replace(".webp", ".jpg"))
         save(drawn, background, "JPEG")
-        sharpen(drawn, level["sharpen"], os.path.join(ROOT, scene_path))
+        sharpen(drawn, level["sharpen"], city.place(scene_path))
     else:
-        save(os.path.join(ROOT, scene_path), background, "WEBP")
+        save(city.place(scene_path), background, "WEBP")
 
     level_json = {
         "schemaVersion": 1,
@@ -1174,7 +1174,7 @@ def import_level(world, number, level):
 def main():
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     only = argv[argv.index("--level") + 1] if "--level" in argv else None
-    with open(os.path.join(SPEC, "levels_drawn.json"), encoding="utf-8") as f:
+    with open(os.path.join(city.LISTS, "levels_drawn.json"), encoding="utf-8") as f:
         spec = json.load(f)
     for world in spec["worlds"]:
         for number, level in enumerate(world["levels"], start=1):

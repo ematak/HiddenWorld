@@ -1,0 +1,360 @@
+{
+  "about": "The levels of Ephesus in play order, as tool/scenes/visits.json.",
+  "levels": [
+    {
+      "of": "e01a",
+      "kind": "search"
+    },
+    {
+      "of": "e01a",
+      "kind": "puzzle",
+      "picture": "e01p",
+      "intro": "Gün batıyor, çarşı boşalıyor. Resim dağılmış: tezgâhları ve sütunları yerine koy.",
+      "outro": "Bu çarşının çevresinde taştan bir su saatinin parçası bulundu. MÖ 250 dolaylarından kalmış olabilir.",
+      "teaser": "Efesliler güneş batınca saati nasıl biliyordu?",
+      "more": "Su saatinin parçası bugün Selçuk'taki Efes Müzesi'nde."
+    },
+    {
+      "of": "e01b",
+      "kind": "search"
+    },
+    {
+      "of": "e01b",
+      "kind": "tiles",
+      "tiles": [
+        "bronze_bee",
+        "olive_bowl",
+        "black_grapes",
+        "clay_horse",
+        "honeycomb",
+        "vine_leaf",
+        "dove",
+        "key_bunch",
+        "cornel_twig",
+        "horseshoe_crab",
+        "rambutan",
+        "kale",
+        "galley_model",
+        "wooden_chair",
+        "tuna",
+        "giant_clam",
+        "copper_ingot",
+        "murex",
+        "moray_eel",
+        "anglerfish",
+        "passion_fruit",
+        "megaphone",
+        "beach_ball",
+        "chickpea_pouch",
+        "purple_cloth",
+        "spray_can",
+        "thread_box",
+        "flower_basket",
+        "baby_bootie",
+        "loom_weight",
+        "parrot_feather",
+        "ironing_board"
+      ],
+      "intro": "Tüccarın sandığı devrildi, mallar üst üste yığıldı. Eşlerini bul, sandık boşalsın.",
+      "outro": "Efes'in gümüş paralarında bir arı vardı. Artemis'in rahibelerine de \"bal arıları\" denirdi.",
+      "teaser": "Efesliler paralarının üstüne kral değil, bir böcek basmıştı. Hangisi?",
+      "more": "Paranın öbür yüzünde bir geyik ile bir palmiye dururdu. İkisi de Artemis'i anlatır."
+    },
+    {
+      "of": "e01c",
+      "kind": "search"
+    },
+    {
+      "of": "e01a",
+      "kind": "differences",
+      "intro": "Aynı avlu, iki ayrı an. Çatıya, sütunlara ve tezgâhlara iyi bak: on şey değişmiş.",
+      "outro": "Çarşının güneydoğu kapısını, özgürlüğüne kavuşan iki köle yaptırdı: Mazaeus ve Mithridates. Bu, bir teşekkürdü.",
+      "teaser": "Bu çarşının en güzel kapısını bir kral mı yaptırdı, iki eski köle mi?",
+      "more": "Kapı MÖ 4-3 yıllarından. Üstünde hem Latince hem Yunanca yazıtlar var; İmparator Augustus'un ailesine adanmış."
+    },
+    {
+      "of": "e02a",
+      "kind": "search"
+    },
+    {
+      "of": "e02a",
+      "kind": "puzzle",
+      "picture": "e02p",
+      "intro": "Güneş alçaldı, sıralar altın rengi. Resim dağılmış: tiyatroyu ve limanı yerine koy.",
+      "outro": "Kente su getiren bir kanal, tiyatronun üst sıralarının içinden geçerdi. MS 2. yüzyılın başında açıldı.",
+      "teaser": "Tiyatronun üst sıralarının içinden ne geçerdi?",
+      "more": "Tiyatronun yapımına daha Hellenistik dönemde başlanmıştı."
+    },
+    {
+      "of": "e02b",
+      "kind": "search"
+    },
+    {
+      "of": "e02b",
+      "kind": "tiles",
+      "tiles": [
+        "microphone",
+        "double_flute",
+        "marble_bust",
+        "spotlight",
+        "crested_helmet",
+        "sun_disc",
+        "loudspeaker",
+        "silver_ewer",
+        "marigold",
+        "wild_rose",
+        "blackbird",
+        "director_chair",
+        "eye_patch",
+        "pirate_hook",
+        "curly_wig",
+        "cowboy_hat",
+        "witch_hat",
+        "bell_bracelet",
+        "jester_cap",
+        "puppet_theatre",
+        "tuba",
+        "high_heel",
+        "blush_box",
+        "magic_wand",
+        "banjo",
+        "begonia",
+        "well_pulley",
+        "marble_fish",
+        "racing_chariot",
+        "hawthorn",
+        "coin_box",
+        "dalmatian"
+      ],
+      "intro": "Sahne sandıkları karışmış, eşyalar üst üste. Eşlerini bul, sandıklar boşalsın.",
+      "outro": "MS 104'te Salutaris adlı zengin bir Efesli büyük bir bağış yaptı. Tiyatroya bunu anlatan 568 satır kazındı!",
+      "teaser": "Zengin bir Efesli bağışını tiyatroya kaç satırla kazıttı dersin?",
+      "more": "Bağışladığı altın ve gümüş heykelcikler, alayla bu tiyatroya taşınırdı."
+    },
+    {
+      "of": "e02c",
+      "kind": "search"
+    },
+    {
+      "of": "e02a",
+      "kind": "differences",
+      "intro": "Aynı tiyatro, iki ayrı an. Kemerlere, sahneye ve basamaklara iyi bak: on şey değişmiş.",
+      "outro": "Tiyatronun çatısı hiç olmadı. MS 2. yüzyılın ortasında izleyicilere güneşten ve yağmurdan koruyan bir tente eklendi.",
+      "teaser": "Tiyatroda yağmur başlayınca 24.000 kişi ne yapardı?",
+      "more": "Tenteyle aynı yıllarda sahne binası da üçüncü katına kavuştu."
+    },
+    {
+      "of": "e03a",
+      "kind": "search"
+    },
+    {
+      "of": "e03a",
+      "kind": "puzzle",
+      "picture": "e03p",
+      "intro": "Akşam ışığı sütunlara vurdu. Resim dağılmış: kütüphaneyi yerine koy.",
+      "outro": "Bu cephe gözünü aldatır! Ortadaki sütunlar kenardakilerden daha uzun; bina bu yüzden olduğundan büyük görünür.",
+      "teaser": "Kütüphanenin cephesinde bir göz aldatmacası var. Hangisi?",
+      "more": "Nişlerde dört kadın heykeli dururdu: bilgelik, erdem, bilgi ve düşünce. Asılları bugün Viyana'da."
+    },
+    {
+      "of": "e03b",
+      "kind": "search"
+    },
+    {
+      "of": "e03b",
+      "kind": "tiles",
+      "tiles": [
+        "lion_head",
+        "goldfinch",
+        "cheetah",
+        "geranium",
+        "sombrero",
+        "guitar",
+        "fig_leaf",
+        "marble_ball",
+        "great_tit",
+        "blackberries",
+        "roof_tile",
+        "sand_castle",
+        "pangolin",
+        "currants",
+        "film_reel",
+        "lamp_shade",
+        "book_basket",
+        "desk_fan",
+        "chess_queen",
+        "siamese_cat",
+        "bronze_sphinx",
+        "toy_robot",
+        "wrist_watch",
+        "alarm_clock",
+        "seal_ring",
+        "ginkgo_leaf",
+        "pencil_sharpener",
+        "hole_punch",
+        "cuttlebone",
+        "sand_shaker",
+        "tape_roll",
+        "copper_wire"
+      ],
+      "intro": "Raflar boşaltılmış, her şey üst üste yığılmış. Eşlerini bul, raflara yer açılsın.",
+      "outro": "Tomarların düşmanı nemdi. Duvarlar iki kat örüldü, arada boşluk bırakıldı; raflar böylece kuru kaldı.",
+      "teaser": "Binlerce papirüsü nemden ne korurdu?",
+      "more": "Yukarıdaki raflara, salonu üç yandan saran iki katlı bir galeriden uzanılırdı."
+    },
+    {
+      "of": "e03c",
+      "kind": "search"
+    },
+    {
+      "of": "e03a",
+      "kind": "differences",
+      "intro": "Aynı cephe, iki ayrı an. Alınlıklara, pencerelere ve nişlere iyi bak: on şey değişmiş.",
+      "outro": "Bu cepheyi belki cebinde taşımışsındır: 20 milyon liralık banknotun, sonra da 20 YTL'nin arkasındaydı.",
+      "teaser": "Celsus Kütüphanesi bir zamanlar cüzdanlardaydı. Nasıl?",
+      "more": "Depremde yıkılan cephe, 1970-1978 arasında yeniden ayağa kaldırıldı."
+    },
+    {
+      "of": "e04a",
+      "kind": "search"
+    },
+    {
+      "of": "e04a",
+      "kind": "puzzle",
+      "picture": "e04p",
+      "intro": "Mermer salon ışıl ışıl. Resim dağılmış: tavanı, sütunları ve mozaiği yerine koy.",
+      "outro": "Arkeologlar da burada yapboz yapıyor: bir salonun mermer kaplaması 120.000 parçaya ayrılmış hâlde bulundu.",
+      "teaser": "Arkeologların Efes'te gerçek bir yapbozu var. Kaç parça dersin?",
+      "more": "Parçaların yaklaşık yüzde doksanı duruyor. Salon, İmparator Hadrianus zamanında süslenmişti."
+    },
+    {
+      "of": "e04b",
+      "kind": "search"
+    },
+    {
+      "of": "e04b",
+      "kind": "tiles",
+      "tiles": [
+        "aloe_vera",
+        "cockatiel",
+        "gerbera",
+        "van_cat",
+        "hydrangea",
+        "koi_fish",
+        "tricycle",
+        "barbecue",
+        "water_pistol",
+        "lemonade_jug",
+        "garden_hose",
+        "hibiscus",
+        "door_bell",
+        "camellia",
+        "stone_frog",
+        "anemone",
+        "drumstick",
+        "doughnut",
+        "cake_slice",
+        "kunefe",
+        "lattice_pie",
+        "asparagus",
+        "balalaika",
+        "lychee",
+        "nectarine",
+        "caramel_custard",
+        "macaron",
+        "lollipop",
+        "baguette",
+        "turnip",
+        "cake_mould",
+        "gerbil"
+      ],
+      "intro": "Şölen bitti, sofra karıştı. Eşlerini bul, masayı topla.",
+      "outro": "Duvarlara gladyatörler, hayvanlar ve komik yüzler kazınmıştı. Karalama yapmak yeni bir şey değil!",
+      "teaser": "Yamaç Evler'in duvarlarına kimlerin resmi kazınmıştı?",
+      "more": "Aralarında şiirler ve sevgi sözleri de var."
+    },
+    {
+      "of": "e04c",
+      "kind": "search"
+    },
+    {
+      "of": "e04a",
+      "kind": "differences",
+      "intro": "Aynı avlu, iki ayrı an. Sütunlara, saksılara ve havuza iyi bak: on şey değişmiş.",
+      "outro": "MS 262'de büyük bir deprem ve yangın bu evlerin sonunu getirdi. Bölge onlarca yıl boş kaldı.",
+      "teaser": "Yamaç Evler'in görkemli günleri nasıl bitti?",
+      "more": "Deprem anında evde tadilat vardı: takılmayı bekleyen mermer levhalar duvara dayalı bulundu."
+    },
+    {
+      "of": "e05a",
+      "kind": "search"
+    },
+    {
+      "of": "e05a",
+      "kind": "puzzle",
+      "picture": "e05p",
+      "intro": "Güneş tapınağın üstüne doğuyor. Resim dağılmış: çatıyı, sütunları ve koyu yerine koy.",
+      "outro": "MÖ 356'da Herostratos adlı biri, sırf ünlü olmak için tapınağı yaktı. Efesliler de adının anılmasını yasakladı.",
+      "teaser": "Dünyanın harikasını kim, neden yaktı?",
+      "more": "Yasak işe yaramadı: adını bugün bile biliyoruz."
+    },
+    {
+      "of": "e05b",
+      "kind": "search"
+    },
+    {
+      "of": "e05b",
+      "kind": "tiles",
+      "tiles": [
+        "roe_deer",
+        "porcupine",
+        "baboon",
+        "azalea",
+        "yak",
+        "spoonbill",
+        "weasel",
+        "gold_cup",
+        "snow_leopard",
+        "sparrowhawk",
+        "honeysuckle",
+        "forget_me_not",
+        "plaster_horse",
+        "marble_wing",
+        "welding_mask",
+        "plaster_ear",
+        "artist_dummy",
+        "hard_hat",
+        "toolbox",
+        "car_tyre",
+        "swan_boat",
+        "coati",
+        "reed_hut",
+        "gibbon",
+        "okapi",
+        "tackle_box",
+        "ruddy_duck",
+        "axolotl",
+        "wombat",
+        "mimosa",
+        "rock_crystal",
+        "petunia"
+      ],
+      "intro": "Ustaların sandığı devrildi. Eşlerini bul, atölyeyi topla.",
+      "outro": "Büyük İskender tapınağı yeniden yaptırmayı önerdi. Efesliler onu kibarca geri çevirdi: \"Bir tanrının başka bir tanrıya tapınak yapması yakışmaz.\"",
+      "teaser": "Efesliler Büyük İskender'e nasıl \"hayır\" dedi?",
+      "more": "Tapınağı kendileri yeniden yaptılar. Yeni yapı eskisinden de büyüktü."
+    },
+    {
+      "of": "e05c",
+      "kind": "search"
+    },
+    {
+      "of": "e05a",
+      "kind": "differences",
+      "intro": "Aynı tapınak, iki ayrı an. Sütunlara, taşlara ve çalılara iyi bak: on şey değişmiş.",
+      "outro": "O dev tapınaktan bugün ayakta tek bir sütun var. O da bulunan parçalardan yeniden kuruldu.",
+      "teaser": "127 sütundan bugün kaçı ayakta?",
+      "more": "Tapınağın yeri unutulmuştu. 1869'da John Turtle Wood'un ekibi yeniden buldu."
+    }
+  ]
+}

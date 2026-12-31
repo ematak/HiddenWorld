@@ -253,8 +253,8 @@ class LevelProgressRow extends DataClass
   final int bestStars;
   final int? bestTimeMs;
 
-  /// The play's points (added in schema v3; null for levels finished
-  /// before).
+  /// Points of the plays (added in schema v3). The game has none any more;
+  /// the column stays so that saved games need no migration.
   final int? bestScore;
   final int completions;
   final DateTime firstCompletedAt;

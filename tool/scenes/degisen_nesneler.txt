@@ -1,0 +1,70 @@
+# Aynı nesne iki farklı arama bölümünde aranmaz. Değişenler:
+# sahne|eski nesne|benzeri (kalan)|yeni nesne|english for the drawing
+e05a|Dağ keçisi|Yaban keçisi e02a|Oklu kirpi|porcupine with long quills
+e05a|Bronz okçu yayı|Yay t08a|Yıldız çiçeği|dark red dahlia flower with stem
+e05a|Gümüş şamdan|Şamdan t06b|Termos|dull steel thermos flask
+e05a|Taş yumurta|Benekli yumurta t01a|Ragbi topu|worn brown leather rugby ball
+e05a|Fulya|Nergis t05c|Unutmabeni|sprig of small blue forget-me-not flowers
+e05a|Kızıl yaprak|Çınar yaprağı t10c|Frizbi|plain dull red frisbee disc
+e05a|Kütük|Odun t01f|Uyku tulumu|rolled up olive green sleeping bag with straps
+e05b|Taş tokmağı|Tokmak t05b|Kaynak maskesi|dark grey welding mask
+e05b|Pense|Kerpeten t05b|Karabina|steel climbing carabiner
+e05b|Alçı el|Mermer el t02a|Alçı kulak|big plaster ear
+e05b|Alçı kovası|Tahta kova t05a|Bidon|old dull green metal jerrycan
+e05b|Keser|Balta t04b|Tel fırça|wire brush with wooden handle
+e05b|Takım çantası|Deri çanta t01a|Alet kutusu|old grey metal toolbox with handle
+e05b|Kum torbası|Para kesesi t05a|El feneri|dull metal electric hand torch
+e05b|Perçin çekici|Çekiç t05b|Bisiklet pompası|old bicycle hand pump
+e05b|Mermer burun|Dev burun e02b|Toz maskesi|white paper dust mask with elastic band
+e05b|Eşek semeri|Eyer t04c|Araba lastiği|old car tyre
+e05c|Ladin kozalağı|Çam kozalağı t04a|Olta kutusu|small open green fishing tackle box with trays
+e05c|Piknik örtüsü|Peştamal t07a|Kamp sandalyesi|small folding camping chair with dull green cloth
+e01a|Mandalina|Portakal t04c|Rambutan|hairy red rambutan fruits
+e01a|Sarılı halı|Uçan halı t10a|Yoga matı|rolled up dull purple yoga mat
+e01a|Kerevit|Istakoz t03b|At nalı yengeci|horseshoe crab
+e01b|Kıskaç|Kerpeten t05b|Telsiz|old walkie-talkie with antenna
+e01c|Eşarp|Atkı t01f|Kot pantolon|folded blue denim jeans
+e01c|Güve|Gece kelebeği t07a|Ağustos böceği|cicada with clear wings
+e01c|Kadife kese|Para kesesi t05a|Ütü masası|folding ironing board
+e01c|Boya küpü|Boya kavanozu t06c|Sprey boya|plain spray paint can without label
+e01c|Kemik düğme|Düğme t04d|Fermuar|brass zip fastener half open
+e02a|Kitara|Lir t01e|Mikrofon|old silver stage microphone
+e02a|Timbal|Kös t08a|Hoparlör|old wooden loudspeaker box with round cone
+e02a|Trampet|Davul t01c|Spot lambası|black stage spotlight lamp
+e02a|Bongo|Kudüm t03c|Yönetmen koltuğu|folding director's chair with plain cloth
+e02a|Akçaağaç yaprağı|Çınar yaprağı t10c|Kadife çiçeği|orange marigold flower
+e02b|Ukulele|Gitar e03a|Sihirli değnek|black magic wand with white tips
+e03a|Kozalak|Çam kozalağı t04a|Kiremit|single curved red roof tile
+e03a|Puhu|Baykuş t01a|Saka kuşu|European goldfinch
+e03a|Kapı halkası|Kapı tokmağı t06b|Kapı kolu|old brass lever door handle
+e03a|Kara kaplumbağası|Bronz kaplumbağa t01b|Pangolin|pangolin
+e03b|Fotoğraf makinesi|Eski kamera t04b|Film makarası|metal cinema film reel
+e03b|Pirinç kilit|Asma kilit t01b|Çelik kasa|small old steel safe with a turning wheel
+e03b|Evrak çantası|Deri çanta t01a|Kâğıt sepeti|wire waste paper basket with crumpled paper
+e03b|Kitap ayracı kurdelesi|Püsküllü ayraç t06b|Kaset|plain audio cassette without label
+e03c|Suluk|Matara t01d|Kâğıt delgeci|metal two hole paper punch
+e04a|Hercai menekşe|Menekşe t10c|Gerbera|pink gerbera flower with stem
+e04a|Mermer çeşme aslanı|Mermer aslan başı e03a|Su tabancası|green plastic toy water pistol
+e04a|Gül kemeri|Çiçek kemeri e02c|Şezlong|wooden deck chair with striped cloth
+e04a|Sarnıç kovası|Tahta kova t05a|Barbekü|small round black kettle barbecue on legs
+e04b|Halka çörek|Simit t01a|Donut|doughnut with pink icing
+e04c|Oklava|Merdane t04a|Mikser|old hand mixer with two beaters
+e04c|Sosis dizisi|Sucuk t04b|Suşi|two pieces of sushi
+e04c|Kahve kupası|Emaye kupa t10a|Su ısıtıcısı|old steel electric kettle
+e04c|Tava|Kahve tavası t03c|Tost makinesi|old chrome toaster with two slices of toast
+e04c|Zeytinyağı şişesi|Yeşil şişe t03a|Ketçap şişesi|plain red squeeze bottle for ketchup
+t09b|Çatal|Çatal t01d|Konserve açacağı|metal tin opener with turning key
+t09a|Bezelye|Bezelye t01d|Brüksel lahanası|three Brussels sprouts
+t06b|Yavru kedi|Çizgili kedi t01a|Çinçilla|grey chinchilla
+t06b|Kuşak|Atkı t01f|Stetoskop|old doctor stethoscope with dark rubber tubes and a brass chest piece
+t06b|Tomar|Rulo harita t01a|Saat sarkacı|brass clock pendulum
+t01f|Gaz lambası|Fener t01a|Snowboard|worn plain snowboard
+t07a|Şal|Atkı t01f|Saç maşası|curling iron for hair
+t07c|Zambak|Nilüfer t01d|Mor salkım|hanging bunch of purple wisteria flowers
+t07c|Kilitli defter|Eski kitap t01a|Resim sehpası|small wooden painter's easel
+t06a|Baharat kesesi|Para kesesi t05a|Vanilya çubuğu|bundle of dark vanilla pods
+t06a|Kepçe|Tahta kaşık t01b|Düdüklü tencere|old steel pressure cooker
+t01e|Yem torbası|Para kesesi t05a|Saman balyası|small tied hay bale
+t08b|El terazisi|Terazi t04c|Plak|black vinyl record with plain centre
+t10a|Lüle|Pipo t03a|Plaj terliği|one worn flip-flop sandal
+t10a|Çinko kova|Bakraç t06a|Buz kutusu|small picnic cool box with handle

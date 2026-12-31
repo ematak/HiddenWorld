@@ -53,6 +53,10 @@ abstract class LevelCatalog with _$LevelCatalog {
     return null;
   }
 
+  /// How many levels are not in [completed].
+  int leftAfter(Set<String> completed) =>
+      _all.where((entry) => !completed.contains(entry.level.id)).length;
+
   /// Place of [levelId] in the whole game, from 1; null if unknown.
   int? numberOf(String levelId) {
     final index = _all.indexWhere((entry) => entry.level.id == levelId);
@@ -128,15 +132,19 @@ enum LevelKind {
   final String label;
 }
 
-/// The two pictures of a "Farkı Bul" level: the place with everything in it,
-/// and the same but for [areas], each left, top, right and bottom in parts of
-/// the scene.
+/// What a "Farkı Bul" level adds to its place, drawn as in the search level:
+/// [areas] that look otherwise in one of the two pictures, each left, top,
+/// right and bottom in parts of the scene.
+///
+/// [parts] is one picture with every area twice: as it is in the upper half,
+/// changed in the lower half. [cuts] tells where, for each area: x, y, width
+/// and height in the scene and x, y in either half, in pixels.
 @freezed
 abstract class DifferencePictures with _$DifferencePictures {
   const factory DifferencePictures({
-    required String picture,
-    required String changed,
+    required String parts,
     required List<List<double>> areas,
+    required List<List<int>> cuts,
   }) = _DifferencePictures;
 
   factory DifferencePictures.fromJson(Map<String, dynamic> json) =>

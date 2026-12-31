@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/features/gameplay/domain/object_distance.dart';
 import 'package:hidden_world/features/gameplay/domain/tray_order.dart';
@@ -10,15 +9,20 @@ import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level_catalog.dart';
 
 import '../helpers/side_by_side.dart';
+import '../helpers/whole_game.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  final assets = WholeGameBundle();
 
   /// Whole plays of every shipped level: objects near each other in the
   /// scene are never next to each other in the list, from the first find
   /// to the last.
   test('no shipped level ever lists near objects side by side', () async {
-    final repository = AssetLevelRepository(bundle: rootBundle);
+    final repository = AssetLevelRepository(
+      bundle: assets,
+      cities: [for (final city in laterCities) city.world],
+    );
     final catalog = await repository.loadCatalog();
     for (final world in catalog.worlds) {
       for (final entry in world.levels) {
@@ -42,12 +46,16 @@ void main() {
   });
 
   test('every level on the map ships and tells when it was made', () async {
-    final repository = AssetLevelRepository(bundle: rootBundle);
+    final repository = AssetLevelRepository(
+      bundle: assets,
+      cities: [for (final city in laterCities) city.world],
+    );
     final journey = Journey.fromJson(
-      await rootBundle.loadStructuredData(
+      await assets.loadStructuredData(
         'assets/levels/journey.json',
         (raw) async => jsonDecode(raw) as Map<String, dynamic>,
       ),
+      cities: [for (final city in laterCities) city.place],
     );
     expect(journey.levelIds, isNotEmpty);
     final catalog = await repository.loadCatalog();
@@ -92,12 +100,12 @@ void main() {
         expect(tiles.values.toSet(), hasLength(32), reason: entry.id);
         for (final picture in tiles.keys) {
           expect(onTiles.add(picture), true, reason: picture);
-          await rootBundle.load(picture);
+          await assets.load(picture);
         }
       }
       if (entry.differences case final pictures?) {
-        await rootBundle.load(pictures.picture);
-        await rootBundle.load(pictures.changed);
+        await assets.load(pictures.parts);
+        expect(pictures.cuts, hasLength(pictures.areas.length));
         // Never side by side (in px of the 1530 x 2720 pictures).
         final middles = [
           for (final [left, top, right, bottom] in pictures.areas)
@@ -118,13 +126,13 @@ void main() {
       expect(story?.teaser, isNotNull, reason: id);
       expect(story?.more, isNotNull, reason: id);
     }
-    await rootBundle.load(journey.map!.picture);
-    await rootBundle.load(journey.map!.depth);
+    await assets.load(journey.map!.picture);
+    await assets.load(journey.map!.depth);
     for (final place in journey.places) {
       expect(place.sign, isNotNull, reason: place.title);
       if (place.map case final map?) {
-        await rootBundle.load(map.picture);
-        await rootBundle.load(map.depth);
+        await assets.load(map.picture);
+        await assets.load(map.depth);
       }
       for (final landmark in place.landmarks) {
         for (final p in [landmark.marker, landmark.middle, ...landmark.road]) {

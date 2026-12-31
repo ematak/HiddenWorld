@@ -6,7 +6,11 @@ everything else with it. This keeps the picture as it is and takes from the
 changed picture (art_source/drawn/<level id>/changed.jpg) only the areas
 listed in differences.json, softly at their edges, so that the two differ
 nowhere else. Areas are left, top, right, bottom in shares of the picture.
-Writes <to>_a.webp and <to>_b.webp.
+
+The game draws the place from the search level's own scene and layers, so
+only the areas are written, as they are and as they were changed, in one
+picture: <to>_parts.webp (difference_parts.py says where each lies). Import
+the scene (import_drawn.py) first: the parts run softly into it.
 
     blender -b --factory-startup --python-exit-code 1 -P tool/scenes/import_differences.py -- [--check] [--level ID]
 
@@ -14,12 +18,17 @@ Writes <to>_a.webp and <to>_b.webp.
 picture, to see where the areas are.
 """
 
+import glob
 import json
 import os
 import sys
 
 import bpy
 import numpy as np
+
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import city
+from difference_parts import CELL, WIDTH, layout
 
 ROOT = os.getcwd()
 FEATHER = 14  # px
@@ -37,12 +46,33 @@ LEAST_SIDE = 35
 APART = 290
 
 
-def load(path):
+def load(path, channels=3):
     image = bpy.data.images.load(path)
     w, h = image.size
-    pixels = np.array(image.pixels[:], dtype=np.float32).reshape(h, w, 4)[::-1, :, :3]
+    pixels = np.array(image.pixels[:], dtype=np.float32).reshape(h, w, 4)[::-1, :, :channels].copy()
     bpy.data.images.remove(image)
     return pixels
+
+
+def search_level(level_id):
+    """The search level the parts belong to: its scene with every layer."""
+    for path in glob.glob(os.path.join(city.folder("assets/levels"), "*", "*.json")):
+        with open(path, encoding="utf-8") as f:
+            level = json.load(f)
+        if level["id"] == level_id:
+            break
+    else:
+        raise SystemExit(f"{level_id}: import its scene first")
+    scene = load(city.place(level["scene"]["asset"]))
+    h, w = scene.shape[:2]
+    things = [o["sprite"] for o in [*level["objects"], *level.get("decor", [])] if "sprite" in o]
+    for thing in sorted(things, key=lambda t: t.get("layer", 0)):
+        picture = load(city.place(thing["asset"]), 4)
+        x, y = round(thing["left"] * w), round(thing["top"] * h)
+        under = scene[y : y + picture.shape[0], x : x + picture.shape[1]]
+        picture = picture[: under.shape[0], : under.shape[1]]
+        under += (picture[..., :3] - under) * picture[..., 3:]
+    return scene
 
 
 def save(path, rgb):
@@ -52,7 +82,7 @@ def save(path, rgb):
     image.pixels = rgba[::-1].ravel()
     image.filepath_raw = path
     image.file_format = "WEBP" if path.endswith(".webp") else "JPEG"
-    image.save(quality=88)
+    image.save(quality=90)
     bpy.data.images.remove(image)
     print(f"  wrote {path} ({os.path.getsize(path) // 1024} KB)")
 
@@ -66,7 +96,7 @@ def blurred(a, r):
 
 def main():
     check = "--check" in sys.argv
-    with open(os.path.join(ROOT, "tool", "scenes", "differences.json"), encoding="utf-8") as f:
+    with open(os.path.join(city.LISTS, "differences.json"), encoding="utf-8") as f:
         spec = json.load(f)
     only = sys.argv[sys.argv.index("--level") + 1] if "--level" in sys.argv else None
     for level_id, level in spec.items():
@@ -116,9 +146,23 @@ def main():
             shown[..., 1] = np.maximum(shown[..., 1], (mask > 0) * 0.35)
             save(os.path.join(ROOT, "build", "scene_preview", f"{level_id}_apart.jpg"), shown.astype(np.float32))
             continue
-        out = scene + (changed - scene) * mask[..., None]
-        save(os.path.join(ROOT, level["to"] + "_a.webp"), scene)
-        save(os.path.join(ROOT, level["to"] + "_b.webp"), out.astype(np.float32))
+        place = search_level(level_id)
+        if place.shape != scene.shape:
+            raise SystemExit(f"{level_id}: the scene is {place.shape}, its picture {scene.shape}")
+        cuts, half = layout(level["areas"].values(), w, h)
+        parts = np.full((2 * half, WIDTH, 3), 0.5, np.float32)
+        for x, y, cw, ch, u, v in cuts:
+            there = np.s_[y : y + ch, x : x + cw]
+            soft = mask[there][..., None]
+            for top, picture in ((v, scene), (v + half, changed)):
+                part = place[there] + (picture[there] - place[there]) * soft
+                # Out to the end of its cells, so nothing bleeds into its edge.
+                rim = ((0, -ch % CELL), (0, -cw % CELL), (0, 0))
+                part = np.pad(part, rim, mode="edge")
+                parts[top : top + part.shape[0], u : u + part.shape[1]] = part
+        to = city.place(level["to"])
+        os.makedirs(os.path.dirname(to), exist_ok=True)
+        save(to + "_parts.webp", parts)
 
 
 main()

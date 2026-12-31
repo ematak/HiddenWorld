@@ -6,12 +6,24 @@ import 'dart:ui' show Offset;
 class Journey {
   const Journey(this.places, {this.title = '', this.map, this.coming});
 
-  factory Journey.fromJson(Map<String, dynamic> json) {
+  /// The downloaded [cities] take the places of those still to come under
+  /// their titles; one that has none comes last.
+  factory Journey.fromJson(
+    Map<String, dynamic> json, {
+    List<Map<String, dynamic>> cities = const [],
+  }) {
     final map = json['map'] as Map<String, dynamic>;
+    final places = (json['places'] as List).cast<Map<String, dynamic>>();
+    final titles = {for (final place in places) place['title']};
     return Journey(
       [
-        for (final place in json['places'] as List)
-          JourneyPlace.fromJson(place as Map<String, dynamic>, _sizeOf(map)),
+        for (final place in [
+          for (final place in places)
+            cities.where((c) => c['title'] == place['title']).firstOrNull ??
+                place,
+          ...cities.where((city) => !titles.contains(city['title'])),
+        ])
+          JourneyPlace.fromJson(place, _sizeOf(map)),
       ],
       title: json['title'] as String,
       map: CityMap.fromJson(map),
@@ -41,6 +53,11 @@ class Journey {
           )
           .firstOrNull ??
       home;
+
+  /// How far the player is with each city. Each goes on by itself.
+  List<LandmarkState> statesFor(Set<String> finished) => [
+    for (final place in places) place.stateFor(finished),
+  ];
 
   /// Every level on the maps, in order.
   Iterable<String> get levelIds => [
@@ -86,8 +103,14 @@ class JourneyPlace {
   /// Where it is on the country's map.
   final MapSpot? sign;
 
-  /// How far the player is with the city. One with a map is open: its
-  /// levels are played in the game's order, whichever city is looked at.
+  /// Where the player goes on in this city: its first level not in
+  /// [finished]. Null once all are, or while it has none.
+  String? nextLevel(Set<String> finished) => landmarks
+      .expand((landmark) => landmark.levels)
+      .where((level) => !finished.contains(level))
+      .firstOrNull;
+
+  /// How far the player is with the city. One with a map is open.
   LandmarkState stateFor(Set<String> finished) {
     if (map == null) return LandmarkState.coming;
     final states = statesFor(finished, null);

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older. The downloaded cities stay out of the backup: they
+     can be downloaded again, and their size would stop the backup of the
+     player's progress. -->
+<full-backup-content>
+    <exclude domain="file" path="packs/" />
+</full-backup-content>

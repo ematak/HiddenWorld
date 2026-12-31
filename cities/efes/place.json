@@ -1,0 +1,223 @@
+{
+  "title": "Efes",
+  "sign": {
+    "marker": [
+      175,
+      1040
+    ],
+    "below": true,
+    "middle": [
+      185,
+      975
+    ],
+    "road": [
+      [
+        195,
+        832
+      ],
+      [
+        178,
+        880
+      ],
+      [
+        205,
+        930
+      ]
+    ]
+  },
+  "map": {
+    "picture": "packs/efes/images/maps/efes.jpg",
+    "depth": "packs/efes/images/maps/efes_depth.png",
+    "width": 1000,
+    "height": 1778
+  },
+  "landmarks": [
+    {
+      "title": "Ticaret Agorası",
+      "era": "MÖ 3. yüzyıl",
+      "marker": [
+        680,
+        1190
+      ],
+      "middle": [
+        694,
+        1346
+      ],
+      "road": [
+        [
+          290,
+          1498
+        ],
+        [
+          331,
+          1422
+        ],
+        [
+          386,
+          1363
+        ],
+        [
+          442,
+          1322
+        ]
+      ],
+      "pictures": [
+        "e01a",
+        "e01b",
+        "e01c"
+      ]
+    },
+    {
+      "title": "Büyük Tiyatro",
+      "era": "Hellenistik dönem",
+      "marker": [
+        221,
+        939
+      ],
+      "middle": [
+        255,
+        1118
+      ],
+      "road": [
+        [
+          442,
+          1322
+        ],
+        [
+          497,
+          1263
+        ],
+        [
+          524,
+          1235
+        ]
+      ],
+      "pictures": [
+        "e02a",
+        "e02b",
+        "e02c"
+      ]
+    },
+    {
+      "title": "Celsus Kütüphanesi",
+      "era": "MS 2. yüzyıl",
+      "marker": [
+        766,
+        759
+      ],
+      "middle": [
+        766,
+        870
+      ],
+      "road": [
+        [
+          524,
+          1235
+        ],
+        [
+          621,
+          1187
+        ],
+        [
+          666,
+          1132
+        ],
+        [
+          642,
+          1063
+        ],
+        [
+          594,
+          1021
+        ]
+      ],
+      "pictures": [
+        "e03a",
+        "e03b",
+        "e03c"
+      ]
+    },
+    {
+      "title": "Yamaç Evler",
+      "era": "MS 1. yüzyıl",
+      "marker": [
+        228,
+        562
+      ],
+      "middle": [
+        262,
+        718
+      ],
+      "road": [
+        [
+          594,
+          1021
+        ],
+        [
+          497,
+          973
+        ],
+        [
+          407,
+          918
+        ],
+        [
+          373,
+          856
+        ],
+        [
+          428,
+          821
+        ]
+      ],
+      "pictures": [
+        "e04a",
+        "e04b",
+        "e04c"
+      ]
+    },
+    {
+      "title": "Artemis Tapınağı",
+      "era": "MÖ 6. yüzyıl",
+      "marker": [
+        697,
+        359
+      ],
+      "middle": [
+        690,
+        483
+      ],
+      "road": [
+        [
+          428,
+          821
+        ],
+        [
+          524,
+          773
+        ],
+        [
+          552,
+          725
+        ],
+        [
+          497,
+          669
+        ],
+        [
+          476,
+          645
+        ],
+        [
+          504,
+          607
+        ]
+      ],
+      "pictures": [
+        "e05a",
+        "e05b",
+        "e05c"
+      ]
+    }
+  ]
+}

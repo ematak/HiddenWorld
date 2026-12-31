@@ -1,9 +1,10 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/level/domain/level.dart';
+
+import '../helpers/whole_game.dart';
 
 /// Content integrity check: every level shipped in `assets/levels` must
 /// parse, validate and point at a scene image that exists and has the
@@ -14,9 +15,13 @@ const _maxObjects = 45;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  final assets = WholeGameBundle();
 
   test('every bundled level loads, validates and has its scene', () async {
-    final repository = AssetLevelRepository(bundle: rootBundle);
+    final repository = AssetLevelRepository(
+      bundle: assets,
+      cities: [for (final city in laterCities) city.world],
+    );
     final catalog = await repository.loadCatalog();
 
     expect(catalog.worlds, isNotEmpty);
@@ -37,21 +42,21 @@ void main() {
         );
         // Scenery objects are drawn too, so their pictures must ship.
         for (final object in level.decor) {
-          await rootBundle.load(object.sprite!.asset);
+          await assets.load(object.sprite!.asset);
         }
         for (final object in level.objects) {
           final icon = object.icon;
           expect(icon, isNotNull, reason: '${entry.id}/${object.id} icon');
           // Throws if the picture is not bundled.
-          await rootBundle.load(icon!);
+          await assets.load(icon!);
           // Every object leaves the scene when found.
           final sprite = object.sprite;
           expect(sprite, isNotNull, reason: '${entry.id}/${object.id} sprite');
-          await rootBundle.load(sprite!.asset);
+          await assets.load(sprite!.asset);
         }
         _expectNoOverlap(level);
 
-        final bytes = await rootBundle.load(level.scene.asset);
+        final bytes = await assets.load(level.scene.asset);
         final codec = await ui.instantiateImageCodec(
           bytes.buffer.asUint8List(),
         );

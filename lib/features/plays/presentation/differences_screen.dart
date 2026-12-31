@@ -8,9 +8,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../audio/application/game_feedback.dart';
 import '../../audio/domain/sound.dart';
-import '../../gameplay/application/scene_image_provider.dart';
 import '../../gameplay/presentation/widgets/search_ring.dart';
+import '../../level/application/level_providers.dart';
+import '../../level/domain/level.dart';
 import '../../level/domain/level_catalog.dart';
+import '../application/difference_pictures_provider.dart';
 import '../domain/differences.dart';
 import 'play_shell.dart';
 
@@ -42,23 +44,29 @@ class DifferencesScreen extends StatelessWidget {
         've üstüne dokun. Farklar resmin her yerinde: aşağısını görmek için '
         'parmağınla kaydır.',
     builder: (_, parts) => Consumer(
-      builder: (_, ref, _) => AsyncValueView<ui.Image>(
-        value: ref.watch(sceneImageProvider(pictures.picture)),
-        onRetry: () => ref.invalidate(sceneImageProvider(pictures.picture)),
-        data: (first) => AsyncValueView<ui.Image>(
-          value: ref.watch(sceneImageProvider(pictures.changed)),
-          onRetry: () => ref.invalidate(sceneImageProvider(pictures.changed)),
-          data: (second) => _Differences(
-            parts: parts,
-            picture: first,
-            changed: second,
-            areas: [
-              for (final [left, top, right, bottom] in pictures.areas)
-                Rect.fromLTRB(left, top, right, bottom),
-            ],
-            random: random ?? math.Random(),
-          ),
-        ),
+      builder: (_, ref, _) => AsyncValueView<Level>(
+        value: ref.watch(levelProvider(levelId)),
+        onRetry: () => ref.invalidate(levelProvider(levelId)),
+        data: (level) {
+          final two = differencePicturesProvider((
+            level: level,
+            differences: pictures,
+          ));
+          return AsyncValueView<TwoPictures>(
+            value: ref.watch(two),
+            onRetry: () => ref.invalidate(two),
+            data: (two) => _Differences(
+              parts: parts,
+              picture: two.picture,
+              changed: two.changed,
+              areas: [
+                for (final [left, top, right, bottom] in pictures.areas)
+                  Rect.fromLTRB(left, top, right, bottom),
+              ],
+              random: random ?? math.Random(),
+            ),
+          );
+        },
       ),
     ),
   );

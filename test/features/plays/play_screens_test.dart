@@ -13,6 +13,7 @@ import 'package:hidden_world/features/gameplay/presentation/widgets/search_ring.
 import 'package:hidden_world/features/level/application/level_providers.dart';
 import 'package:hidden_world/features/level/data/level_repository.dart';
 import 'package:hidden_world/features/monetization/application/monetization_providers.dart';
+import 'package:hidden_world/features/plays/application/difference_pictures_provider.dart';
 import 'package:hidden_world/features/plays/domain/differences.dart';
 import 'package:hidden_world/features/plays/domain/relic_tiles.dart';
 import 'package:hidden_world/features/plays/domain/swap_puzzle.dart';
@@ -99,13 +100,12 @@ void main() {
       await container.read(sceneImageProvider(level.scene.asset).future);
       await container.read(objectSpritesProvider(level).future);
       if (screen is DifferencesScreen) {
-        for (final asset in [
-          screen.pictures.picture,
-          screen.pictures.changed,
-        ]) {
-          container.listen(sceneImageProvider(asset), (_, _) {});
-          await container.read(sceneImageProvider(asset).future);
-        }
+        final two = differencePicturesProvider((
+          level: level,
+          differences: screen.pictures,
+        ));
+        container.listen(two, (_, _) {});
+        await container.read(two.future);
       }
       if (screen is RelicTilesScreen) {
         container.listen(relicArtProvider(levelId), (_, _) {});

@@ -76,5 +76,8 @@ Kullanıcı 27 Aralık 2026'da onayladı. Kalan görseller gelip 66 bölüm tama
 - App Store alt başlığı eklenir.
 - Önce Google Play kapalı testi, sonra iki mağaza.
 
+## Adım 5b: İndirme altyapısı (Faz 19)
+- Kod hazır, telefonda deneme ve yayın yeri bekliyor: `docs/sehir-paketleri.md`. Sonraki güncellemede ayrıca Play'in kenardan kenara ekran önerisine bakılır.
+
 ## Adım 6: Yeni şehirler (güncellemelerle)
 - Efes, sonra Kapadokya; her biri 8 bölüm ve kendi şehir haritası.

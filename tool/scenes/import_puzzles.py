@@ -8,12 +8,17 @@ packed smaller.
 
 import json
 import os
+import sys
 
 import bpy
 
-ROOT = os.getcwd()
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import city
 
-with open(os.path.join(ROOT, "tool", "scenes", "visits.json"), encoding="utf-8") as f:
+ROOT = os.getcwd()
+OUT = city.folder("assets/images/plays")
+
+with open(os.path.join(city.LISTS, "visits.json"), encoding="utf-8") as f:
     names = [visit["picture"] for visit in json.load(f)["levels"] if "picture" in visit]
 for name in names:
     source = os.path.join(ROOT, "art_source", "drawn", "plays", name + ".jpg")
@@ -21,7 +26,7 @@ for name in names:
         print(f"  not yet: {name}")
         continue
     image = bpy.data.images.load(source)
-    path = os.path.join(ROOT, "assets", "images", "plays", name + ".webp")
+    path = os.path.join(OUT, name + ".webp")
     # As changed pixels: an untouched picture is saved in the format it had.
     image.pixels = image.pixels[:]
     image.file_format = "WEBP"

@@ -1,0 +1,58 @@
+# Her satır tek bir nesnedir: bu adlardan yalnızca biri, yalnızca bir arama
+# bölümünde aranabilir. Yeni bir ikiz fark edilince buraya eklenir.
+Dağ keçisi, Yaban keçisi
+Bronz okçu yayı, Yay
+Gümüş şamdan, Şamdan
+Benekli yumurta, Taş yumurta
+Fulya, Nergis
+Akçaağaç yaprağı, Kızıl yaprak, Çınar yaprağı
+Kütük, Odun
+Taş tokmağı, Tokmak
+Kerpeten, Kıskaç, Pense
+Alçı el, Mermer el
+Alçı kovası, Sarnıç kovası, Tahta kova
+Balta, Keser
+Deri çanta, Evrak çantası, Takım çantası
+Baharat kesesi, Kadife kese, Kum torbası, Para kesesi, Yem torbası
+Perçin çekici, Çekiç
+Dev burun, Mermer burun
+Eyer, Eşek semeri
+Kozalak, Ladin kozalağı, Çam kozalağı
+Peştamal, Piknik örtüsü
+Mandalina, Portakal
+Sarılı halı, Uçan halı
+Istakoz, Kerevit
+Atkı, Eşarp, Kuşak, Şal
+Gece kelebeği, Güve
+Boya kavanozu, Boya küpü
+Düğme, Kemik düğme
+Kitara, Lir
+Kös, Timbal
+Davul, Trampet
+Bongo, Kudüm
+Gitar, Ukulele
+Baykuş, Puhu
+Kapı halkası, Kapı tokmağı
+Bronz kaplumbağa, Kara kaplumbağası
+Eski kamera, Fotoğraf makinesi
+Asma kilit, Pirinç kilit
+Kitap ayracı kurdelesi, Püsküllü ayraç
+Matara, Suluk
+Hercai menekşe, Menekşe
+Mermer aslan başı, Mermer çeşme aslanı
+Gül kemeri, Çiçek kemeri
+Halka çörek, Simit
+Merdane, Oklava
+Sosis dizisi, Sucuk
+Emaye kupa, Kahve kupası
+Kahve tavası, Tava
+Yeşil şişe, Zeytinyağı şişesi
+Yavru kedi, Çizgili kedi
+Rulo harita, Tomar
+Fener, Gaz lambası
+Nilüfer, Zambak
+Eski kitap, Kilitli defter
+Kepçe, Tahta kaşık
+El terazisi, Terazi
+Lüle, Pipo
+Bakraç, Çinko kova
